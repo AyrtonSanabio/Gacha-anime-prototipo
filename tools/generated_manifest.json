@@ -1,0 +1,14 @@
+{
+  "nota": "Impressao digital dos modulos Lua GERADOS. Rode check_generated.py --update depois de regerar de verdade.",
+  "arquivos": {
+    "combat_animation_pack_2026_07_17.lua": "7ffdd19d456e0926d05935b9b2a61a9015ff4cfcb5f236049ac0332b13d403ea",
+    "hud_idle_data.lua": "1af1f3033e0859b75e8a9feaae7de6fa8e1aa467af041ad33fae7cbcf544670a",
+    "items.lua": "146100ccba911540a669beef2dba77ffffb849c216fadc20994d1e9c0d08f9c7",
+    "logic/art_bounds.lua": "b8e8b2c0300dc342d8fe47ff05bc7589992cb6a9c2e27f54fde286ecb43bdab3",
+    "logic/combat_audio_site.lua": "6493e7c3e5443de93ef73898319fad1127fcbca789473b3cedc5f124adcaf8ef",
+    "logic/roster_curated_skins.lua": "31ab41aeca75baa0505e9dec49bb1280ee7b704c0b93f7fd46eca3c4494d938a",
+    "logic/roster_naruto_artfb.lua": "67fbe19c7797069f5efa3476bedfb580b753afc196113eda3c4cab821e489efb",
+    "logic/roster_one_piece_extracted.lua": "aca4c9e62c9092bac7e3298fb82db3829dc2377c8307fa464c7e049cbddf1028",
+    "rig_data.lua": "ee98289c32b508dc41b2a3e466310f412d9c71fda3c24680c412c41d6ed07b77"
+  }
+}

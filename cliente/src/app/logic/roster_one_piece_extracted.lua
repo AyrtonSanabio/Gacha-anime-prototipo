@@ -1,3 +1,4 @@
+-- GERADO por tools/preserve_extracted_one_piece_roster.py -- NAO EDITAR A MAO.
 -- Lote preservado da engenharia reversa: IDs One Piece ate 105 (com lacunas).
 -- Gerado por tools/preserve_extracted_one_piece_roster.py.
 return {

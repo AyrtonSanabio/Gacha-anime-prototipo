@@ -1,3 +1,5 @@
+-- GERADO por tools/build_character_rig.py -- NAO EDITAR A MAO: a proxima
+-- execucao da ferramenta descarta qualquer alteracao feita aqui.
 -- Rigs de recorte da HUD principal (protótipo 2026-07-23).
 --
 -- A arte de um personagem é cortada em faixas horizontais ENCADEADAS: cada faixa
