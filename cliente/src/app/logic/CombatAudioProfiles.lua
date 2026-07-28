@@ -325,8 +325,39 @@ for _, id in ipairs({ 20046, 20049, 20050, 20054, 20057, 20064, 20070, 20072 }) 
     }
 end
 
+-- Camada vinda da revisao feita no gerenciador de batalha. E um arquivo GERADO
+-- (_pipeline/gerar_audio_do_site.py) com os sons que as regras do usuario
+-- acrescentam por personagem e acao -- "som de energia nos ataques de Dragon
+-- Ball", "risada do Brook na ultimate", e por ai. Soma ao plano proprio; nao
+-- substitui, para nao apagar a linha do tempo do CombatFrameAudio.
+local ok, SITE = pcall(require, "app.logic.combat_audio_site")
+if not ok then SITE = {} end
+
 local function actionOf(event)
     return event and event.action or "basic"
+end
+
+-- concatena sem repetir: o plano do jogo e a camada do site costumam ter sons
+-- em comum, e tocar o mesmo arquivo duas vezes no mesmo quadro soa como eco.
+local function somar(base, extra)
+    if not extra or #extra == 0 then return base end
+    local saida, visto = {}, {}
+    for _, lista in ipairs({ base, extra }) do
+        for _, som in ipairs(lista or {}) do
+            if som and not visto[som] then
+                visto[som] = true
+                saida[#saida + 1] = som
+            end
+        end
+    end
+    return saida
+end
+
+local function doSite(unit, event, balde)
+    local id = tonumber(unit and unit.id or event and event.actorId)
+    local porAcao = id and SITE[id]
+    local plano = porAcao and porAcao[actionOf(event)]
+    return plano and plano[balde] or nil
 end
 
 function M.actionProfile(unit, event, fxKey)
@@ -340,29 +371,37 @@ end
 
 function M.startPlan(event, unit, fxKey)
     local family, specific = M.actionProfile(unit, event, fxKey)
-    if specific and specific.start then return specific.start end
-    local base = FAMILY_START[family] or FAMILY_START.physical
-    if actionOf(event) == "ultimate" and family == "physical" then
-        return { S.swing, S.attack }
+    local base
+    if specific and specific.start then
+        base = specific.start
+    elseif actionOf(event) == "ultimate" and family == "physical" then
+        base = { S.swing, S.attack }
+    else
+        base = FAMILY_START[family] or FAMILY_START.physical
     end
-    return base
+    return somar(base, doSite(unit, event, "start"))
 end
 
 function M.impactPlan(fxKey, event, unit)
     local family, specific = M.actionProfile(unit, event, fxKey)
-    if specific and specific.impact then return specific.impact end
-
-    local franchise = M.franchiseFor(unit)
-    if franchise == "dragon_ball" then
-        if family == "physical" or family == "tank" then return { S.dbPunch } end
-        if family == "energy" then return { S.dbEnergy } end
+    local base
+    if specific and specific.impact then
+        base = specific.impact
+    else
+        local franchise = M.franchiseFor(unit)
+        if franchise == "dragon_ball" and (family == "physical" or family == "tank") then
+            base = { S.dbPunch }
+        elseif franchise == "dragon_ball" and family == "energy" then
+            base = { S.dbEnergy }
+        elseif family == "physical" then
+            base = { PHYSICAL_ACCENT[actionOf(event)] or PHYSICAL_ACCENT.basic }
+        elseif family == "sword" then
+            base = { S.slash }
+        else
+            base = { FX_IMPACT[fxKey] or S.magic }
+        end
     end
-
-    if family == "physical" then
-        return { PHYSICAL_ACCENT[actionOf(event)] or PHYSICAL_ACCENT.basic }
-    end
-    if family == "sword" then return { S.slash } end
-    return { FX_IMPACT[fxKey] or S.magic }
+    return somar(base, doSite(unit, event, "impact"))
 end
 
 function M.allSounds()

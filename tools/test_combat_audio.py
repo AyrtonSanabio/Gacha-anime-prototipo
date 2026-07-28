@@ -134,13 +134,36 @@ assert lua_list(lua.globals().AUDIO_CALLS) == []
 assert plans(20090, "basic")[1] == ["sounds/franchise/common/water_splash.mp3"]
 
 # Composicoes especificas por franquia e tecnica.
-assert plans(20018, "basic")[1] == ["sounds/franchise/dragon_ball/energy_blast.mp3"]
-assert plans(20030, "ultimate")[1] == ["sounds/franchise/dragon_ball/kamehameha.mp3"]
+# O Gohan dispara TRES vezes no basico (aprovado pelo usuario em 28/07) e a
+# cauda do feixe fecha o golpe -- a camada de combat_audio_site.lua entra aqui.
+assert plans(20018, "basic")[1] == [
+    "sounds/franchise/dragon_ball/energy_blast_triple.mp3",
+    "sounds/franchise/dragon_ball/energy_finish.mp3",
+]
+assert plans(20030, "ultimate")[1] == [
+    "sounds/franchise/dragon_ball/kamehameha.mp3",
+    "sounds/franchise/dragon_ball/energy_finish.mp3",
+]
 assert plans(20095, "charged")[1] == ["sounds/franchise/naruto/rasengan.mp3"]
-assert plans(20115, "basic")[0] == ["sounds/franchise/naruto/teleport_sasuke.mp3"]
+assert plans(20115, "basic")[0] == [
+    "sounds/franchise/naruto/teleport_sasuke.mp3",
+    "sounds/franchise/naruto/jutsu_start.mp3",
+]
 assert plans(20043, "basic")[1] == ["sounds/franchise/one_piece/luffy_pistol.mp3"]
 assert plans(20124, "ultimate")[1] == ["sounds/franchise/one_piece/zoro_slash.mp3"]
 assert plans(20037, "basic")[1] == ["sounds/franchise/one_piece/kizaru_laser.mp3"]
+
+# Teto de camadas: a revisao do gerenciador soma sons ao plano curado
+# (combat_audio_site.lua). Sem limite isso vira lama -- houve um momento em que
+# o basico do Gohan chegou a cinco sons no mesmo quadro, incluindo o disparo
+# unico por cima da propria rajada tripla.
+for index in range(1, len(roster) + 1):
+    for action in ("basic", "charged", "ultimate"):
+        start_paths, impact_paths, _ = plans(roster[index].id, action)
+        character_id = roster[index].id
+        assert len(start_paths) <= 3, (character_id, action, start_paths)
+        assert len(impact_paths) <= 4, (character_id, action, impact_paths)
+        assert len(set(impact_paths)) == len(impact_paths), (character_id, action, impact_paths)
 
 # Corte nunca recebe pancada; pugilista nunca recebe corte.
 for character_id in (20004, 20038, 20077, 20110, 20117, 20118, 20120,
