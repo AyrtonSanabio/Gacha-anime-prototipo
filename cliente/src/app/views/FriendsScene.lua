@@ -37,10 +37,10 @@ local function toast(parent, text)
     end
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
     bg:setPosition(cx - 360/2, cy - 60/2)
-    parent:addChild(bg, 999)
+    parent:addChild(bg, ui.LAYER.ETIQUETA)
     local l = cc.Label:createWithSystemFont(text, "Arial", 18)
     l:setPosition(cx, cy)
-    parent:addChild(l, 1000)
+    parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
     local fadeOut = cc.Sequence:create(
         cc.DelayTime:create(1.3),

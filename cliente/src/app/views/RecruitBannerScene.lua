@@ -48,7 +48,7 @@ local function showPullResults(parent, results)
     local W, H = display.width, display.height
     local root = cc.Node:create()
     root:setCascadeOpacityEnabled(true)
-    parent:addChild(root, 2000)
+    parent:addChild(root, ui.LAYER.MODAL)
 
     local dim = cc.LayerColor:create(cc.c4b(0, 0, 0, 190), W, H)
     dim:setPosition(display.left, display.bottom)

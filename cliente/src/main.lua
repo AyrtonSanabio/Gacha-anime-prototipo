@@ -25,4 +25,6 @@ end
 local status, msg = xpcall(main, __G__TRACKBACK__)
 if not status then
     print(msg)
+    -- tambem em arquivo: o console do build nativo nao da para capturar
+    pcall(function() require("app.log").write("FALHA NO BOOT\n" .. tostring(msg)) end)
 end

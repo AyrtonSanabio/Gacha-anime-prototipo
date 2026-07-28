@@ -83,6 +83,8 @@ local function isWritable(dir)
     return true
 end
 
+-- exposta no fim do arquivo como M.writablePath: o log em arquivo precisa cair
+-- na mesma pasta do save, senao vira caca ao tesouro na hora de ler.
 local function writablePath()
     local override = os.getenv and os.getenv("GACHA_TEST_SAVE_DIR") or nil
     if override and override ~= "" then return withSlash(override) end
@@ -342,5 +344,6 @@ function M.wipe()
 end
 
 M.savePath = savePath
+M.writablePath = writablePath
 
 return M

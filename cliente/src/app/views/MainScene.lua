@@ -139,10 +139,10 @@ local function toast(parent, text)
     end
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
     bg:setPosition(cx - 360/2, cy - 60/2)
-    parent:addChild(bg, 999)
+    parent:addChild(bg, ui.LAYER.ETIQUETA)
     local l = cc.Label:createWithSystemFont(text, "Arial", 18)
     l:setPosition(cx, cy)
-    parent:addChild(l, 1000)
+    parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
     local fadeOut = cc.Sequence:create(
         cc.DelayTime:create(1.3),
@@ -581,7 +581,7 @@ function MainScene:onCreate()
     showBannerModal = function(auto)
         if bannerModal then bannerModal:removeFromParent() end
         bannerModal = cc.Node:create()
-        self:addChild(bannerModal, 900)
+        self:addChild(bannerModal, ui.LAYER.PAINEL)
 
         local dim = cc.LayerColor:create(cc.c4b(0, 0, 0, auto and 150 or 190), W, H)
         dim:setPosition(display.left, display.bottom)
@@ -653,34 +653,36 @@ function MainScene:onCreate()
         if pago then
             local root = cc.Node:create()
             root:setCascadeOpacityEnabled(true)
-            self:addChild(root, 4000)
+            self:addChild(root, ui.LAYER.BLOQUEIO)
 
             local dim = cc.LayerColor:create(cc.c4b(0, 0, 0, 170), W, H)
             dim:setPosition(display.left, display.bottom)
             root:addChild(dim)
 
             local pW, pH = W * 0.46, 188
-            -- O painel entra em z=2, entao TODO texto por cima dele precisa de um
-            -- z maior. Sem isso o conteudo fica escondido atras do creme e sobra
-            -- uma caixa branca muda -- e como o catcher abaixo engole o clique
-            -- ate ser tocado, o jogador fica sem saber por que os personagens
-            -- pararam de responder.
-            ui.creamPanel(root, cx - pW / 2, cy - pH / 2, pW, pH, 2)
+            -- A caixa usa SUB.PAINEL e TUDO que vai escrito nela usa
+            -- SUB.CONTEUDO. Quando esses numeros eram escritos no olho, quatro
+            -- dos seis textos ficaram atras do proprio painel e o popup virou um
+            -- retangulo branco mudo -- inclusive o aviso "toque para coletar",
+            -- sem o qual nao dava para saber por que os personagens tinham
+            -- parado de responder ao clique.
+            local dentro = ui.SUB.CONTEUDO
+            ui.creamPanel(root, cx - pW / 2, cy - pH / 2, pW, pH, ui.SUB.PAINEL)
             label(root, "BEM-VINDO DE VOLTA", cx, cy + pH / 2 - 30, 18,
-                cc.c3b(70, 45, 10)):setLocalZOrder(4)
+                cc.c3b(70, 45, 10)):setLocalZOrder(dentro)
             label(root, "ausente por " .. Offline.formatElapsed(resumo.cappedSeconds)
                 .. (resumo.capped and "  (teto de " .. Offline.MAX_ACCUM_HOURS .. "h)" or ""),
-                cx, cy + pH / 2 - 56, 12, cc.c3b(120, 96, 50)):setLocalZOrder(4)
+                cx, cy + pH / 2 - 56, 12, cc.c3b(120, 96, 50)):setLocalZOrder(dentro)
 
-            ui.icon(root, "op_coin.png", cx - 68, cy - 2, 0.34):setLocalZOrder(4)
+            ui.icon(root, "op_coin.png", cx - 68, cy - 2, 0.34):setLocalZOrder(dentro)
             label(root, "+" .. ui.formatAmount(resumo.coins), cx - 36, cy - 2, 22,
-                cc.c3b(150, 105, 20), "left"):setLocalZOrder(4)
+                cc.c3b(150, 105, 20), "left"):setLocalZOrder(dentro)
             if resumo.xp > 0 then
                 label(root, "+" .. resumo.xp .. " XP por personagem da formação",
-                    cx, cy - 38, 12, cc.c3b(60, 100, 55)):setLocalZOrder(4)
+                    cx, cy - 38, 12, cc.c3b(60, 100, 55)):setLocalZOrder(dentro)
             end
             label(root, "toque para coletar", cx, cy - pH / 2 + 22, 11,
-                cc.c3b(140, 130, 110)):setLocalZOrder(4)
+                cc.c3b(140, 130, 110)):setLocalZOrder(dentro)
 
             local catcher = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
             catcher:setOpacity(0)
@@ -692,7 +694,8 @@ function MainScene:onCreate()
                 root:runAction(cc.Sequence:create(cc.FadeOut:create(0.25),
                     cc.CallFunc:create(function() root:removeFromParent() end)))
             end)
-            cc.Menu:create(catcher):move(cx, cy):addTo(root, 20)
+            -- ACIMA de tudo: precisa receber o toque antes do conteudo.
+            cc.Menu:create(catcher):move(cx, cy):addTo(root, ui.SUB.ACIMA)
         end
     end
 

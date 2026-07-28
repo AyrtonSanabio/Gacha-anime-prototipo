@@ -36,7 +36,7 @@ function EventEggsScene:onCreate()
         h:drawSolidRect(cc.p(-6, -34), cc.p(6, 12), cc.c4f(0.4, 0.28, 0.16, 1))     -- cabo
         h:setPosition(x + 60, y + 90)
         h:setRotation(60)
-        self:addChild(h, 500)
+        self:addChild(h, ui.LAYER.PAINEL)
         h:runAction(cc.Sequence:create(
             cc.EaseSineIn:create(cc.RotateTo:create(0.18, -10)),
             cc.CallFunc:create(function() if onHit then onHit() end end),

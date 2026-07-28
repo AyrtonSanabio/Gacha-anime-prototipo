@@ -17,6 +17,36 @@ local okArtBounds, ART_BOUNDS = pcall(require, "app.logic.art_bounds")
 if not okArtBounds then ART_BOUNDS = {} end
 
 -- ============================================================
+-- Ordem de desenho POR NOME
+-- ============================================================
+-- Cada tela escolhia o z no olho, e o conteúdo de uma caixa podia acabar por
+-- baixo da própria caixa. Foi assim que o popup de renda offline da MainScene
+-- virou um retângulo branco mudo: o painel entrava em z=2 e quatro dos seis
+-- textos ficavam no z=0 padrão, atrás dele. Como o popup captura o toque até
+-- ser fechado, e o aviso "toque para coletar" era um dos textos escondidos, o
+-- jogo parecia ter parado de responder ao clique nos personagens.
+--
+-- REGRA: dentro de um container, a caixa usa SUB.PAINEL e tudo que vai escrito
+-- nela usa SUB.CONTEUDO. Nunca escreva o número solto.
+M.LAYER = {          -- posição na CENA
+    CENA            = 0,
+    HUD             = 100,
+    PAINEL          = 900,    -- painel/gaveta sobre a cena
+    ETIQUETA        = 999,    -- balão de dica e afins
+    ETIQUETA_TEXTO  = 1000,
+    MODAL           = 2000,   -- caixa que bloqueia a cena atrás
+    MODAL_ALTO      = 2500,
+    TOAST           = 3000,
+    BLOQUEIO        = 4000,   -- captura todo toque (recompensa offline)
+}
+M.SUB = {            -- posição DENTRO de um container
+    FUNDO    = 0,
+    PAINEL   = 10,
+    CONTEUDO = 20,
+    ACIMA    = 30,
+}
+
+-- ============================================================
 -- Cores de raridade (códigos reais do jogo-fonte: Branco/Verde/Azul/Roxo)
 -- ============================================================
 M.RARITY_COLOR = {
@@ -242,10 +272,10 @@ function M.toast(parent, text, opts)
 
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), w, h)
     bg:setPosition(cx - w / 2, cy - h / 2)
-    parent:addChild(bg, 999)
+    parent:addChild(bg, M.LAYER.ETIQUETA)
     local l = cc.Label:createWithSystemFont(text, "Arial", size)
     l:setPosition(cx, cy)
-    parent:addChild(l, 1000)
+    parent:addChild(l, M.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
 
     local fadeOut = cc.Sequence:create(
@@ -269,7 +299,7 @@ function M.confirm(parent, message, onConfirm, opts)
     if parent._activeConfirm then return false end
 
     local root = cc.Node:create()
-    parent:addChild(root, 2000)
+    parent:addChild(root, M.LAYER.MODAL)
     parent._activeConfirm = root
 
     local blocker = cc.LayerColor:create(cc.c4b(5, 7, 12, 205), display.width, display.height)
@@ -774,7 +804,7 @@ function M.pullSuspense(scene, results, opts)
     local W, H = display.width, display.height
     local root = cc.Node:create()
     root:setCascadeOpacityEnabled(true)
-    scene:addChild(root, 2500)
+    scene:addChild(root, M.LAYER.MODAL_ALTO)
 
     local dim = cc.LayerColor:create(cc.c4b(6, 6, 12, 225), W, H)
     dim:setPosition(display.left, display.bottom)
@@ -917,7 +947,7 @@ function M.revealCharacter(scene, character, opts)
     local W, H = display.width, display.height
     local root = cc.Node:create()
     root:setCascadeOpacityEnabled(true)
-    scene:addChild(root, 3000)
+    scene:addChild(root, M.LAYER.TOAST)
 
     local dim = cc.LayerColor:create(cc.c4b(0, 0, 0, opts.mangaSplash and 90 or 235), W, H)
     dim:setPosition(display.left, display.bottom)
