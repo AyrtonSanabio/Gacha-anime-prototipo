@@ -1,0 +1,184 @@
+local BellyMarketScene = class("BellyMarketScene", cc.load("mvc").ViewBase)
+
+-- Belly Market: modal alegre com personagem/tesouros escapando da moldura.
+
+local ui = require("app.ui")
+
+local function rect(parent, x, y, w, h, color, z)
+    local n = cc.LayerColor:create(color, w, h)
+    n:setPosition(x, y)
+    parent:addChild(n, z or 1)
+    return n
+end
+
+local function outline(parent, x, y, w, h, color, z)
+    local d = cc.DrawNode:create()
+    d:drawRect(cc.p(x, y), cc.p(x + w, y + h), color)
+    parent:addChild(d, z or 2)
+    return d
+end
+
+local function findByName(roster, token)
+    token = string.lower(token)
+    for _, c in ipairs(roster) do
+        if string.find(string.lower(c.name or ""), token, 1, true) then return c end
+    end
+end
+
+function BellyMarketScene:onCreate()
+    audio.playSound("sounds/sfx_transition.mp3")
+    audio.playMusic(require("app.music").sectionTrack("market"), true)
+
+    local shared = require("app.shared_state")
+    local BM = require("app.logic.BellyMarket")
+    local Music = require("app.music")
+    local CharacterData = require("app.logic.CharacterData")
+    local W, H = display.width, display.height
+
+    ui.background(self, "bg_belly_market_tesouro.png")
+    ui.dim(self, 150)
+
+    local panelX = display.left + W * 0.08
+    local panelY = display.bottom + H * 0.13
+    local panelW = W * 0.84
+    local panelH = H * 0.72
+
+    local modalFrame = ui.safeSprite("ui_recruit_result_container_x10.png")
+    local msz = modalFrame:getContentSize()
+    modalFrame:setScaleX(panelW / msz.width)
+    modalFrame:setScaleY(panelH / msz.height)
+    modalFrame:setPosition(panelX + panelW / 2, panelY + panelH / 2)
+    self:addChild(modalFrame, 3)
+
+    local titleX = panelX + panelW * 0.60
+    ui.label(self, "Belly Market", titleX, panelY + panelH - 58, 34, cc.c3b(255, 242, 205)):setLocalZOrder(7)
+    local renewLabel = ui.label(self, "", titleX, panelY + panelH - 90, 13, cc.c3b(255, 210, 115))
+
+    -- Tesouro falso/temporario ate entrar arte definitiva.
+    for i = 1, 8 do
+        local coin = ui.safeSprite("op_coin.png")
+        coin:setPosition(panelX + 70 + i * 20, panelY + 42 + (i % 3) * 8)
+        coin:setScale(0.35 + (i % 2) * 0.08)
+        coin:setRotation(i * 17)
+        self:addChild(coin, 8)
+    end
+
+    -- Vitrine ANIMADA: Nami (Praia, id 20088) executando o ataque de voleibol
+    -- em loop, com os mesmos quadros de combate de res/hud/animations.
+    local animFrames = {}
+    for i = 1, 6 do
+        animFrames[i] = string.format("animations/nami_praia/volleyball/frame_%02d.png", i)
+        display.loadImage("hud/" .. animFrames[i])
+    end
+    local figH = panelH * 0.82
+    -- personagem ocupa ~560px de altura no quadro 768x640 (visibleHeight do
+    -- perfil de combate); largura limitada pra nao invadir os cards de oferta
+    local animScale = math.min(figH / 560, (panelW * 0.34) / 768)
+    local anim = display.newSprite("hud/" .. animFrames[1])
+    anim:setAnchorPoint(0.5, 0)
+    anim:setScale(animScale)
+    anim:setPosition(panelX + panelW * 0.15, panelY + 70)
+    self:addChild(anim, 9)
+    local sequence = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 }
+    local steps = {}
+    for _, frameIndex in ipairs(sequence) do
+        steps[#steps + 1] = cc.CallFunc:create(function()
+            anim:setTexture("hud/" .. animFrames[frameIndex])
+        end)
+        steps[#steps + 1] = cc.DelayTime:create(0.12)
+    end
+    steps[#steps + 1] = cc.DelayTime:create(1.4) -- respiro entre um golpe e outro
+    anim:runAction(cc.RepeatForever:create(cc.Sequence:create(unpack(steps))))
+
+    local msgFrame = ui.safeSprite("ui_button_premium_wide.png")
+    local msgSz = msgFrame:getContentSize()
+    local msgW = panelW * 0.48
+    local msgX = panelX + panelW * 0.69
+    msgFrame:setScaleX(msgW / msgSz.width)
+    msgFrame:setScaleY(62 / msgSz.height)
+    msgFrame:setPosition(msgX, panelY + 48)
+    self:addChild(msgFrame, 6)
+    local msgLeft = msgX - msgW / 2 + 18
+    ui.label(self, "Tesouros frescos acabaram de chegar.", msgLeft, panelY + 55, 13,
+        cc.c3b(250, 246, 235), "left"):setLocalZOrder(8)
+    ui.label(self, "Pegue antes da proxima troca.", msgLeft, panelY + 34, 12,
+        cc.c3b(220, 224, 232), "left"):setLocalZOrder(8)
+
+    local btnLabels, cardIcons = {}, {}
+    local function refresh()
+        for i = 1, 3 do
+            local claimed = BM.isClaimed(shared, i)
+            local offer = BM.OFFERS[i]
+            if claimed then
+                btnLabels[i]:setString("PEGO")
+                btnLabels[i]:setColor(cc.c3b(145, 235, 155))
+                cardIcons[i]:setOpacity(115)
+            else
+                btnLabels[i]:setString(offer.price == 0 and "GRATIS" or (offer.price .. " diam."))
+                btnLabels[i]:setColor(cc.c3b(250, 246, 235))
+                cardIcons[i]:setOpacity(255)
+            end
+        end
+        renewLabel:setString("renova em " .. math.ceil(BM.secondsToRenew() / 60) .. " min")
+    end
+
+    local offerAreaX = panelX + panelW * 0.42
+    local offerY = panelY + panelH * 0.47
+    local cardW, cardH = panelW * 0.16, panelH * 0.43
+    for i, offer in ipairs(BM.OFFERS) do
+        local x = offerAreaX + (i - 1) * (cardW + 34)
+        local cardFrame = ui.safeSprite("ui_hero_card_panel.png")
+        local csz = cardFrame:getContentSize()
+        cardFrame:setScaleX(cardW / csz.width)
+        cardFrame:setScaleY(cardH / csz.height)
+        cardFrame:setPosition(x + cardW / 2, offerY)
+        self:addChild(cardFrame, 6)
+        rect(self, x + 8, offerY + cardH / 2 - 42, cardW - 16, 34, cc.c4b(242, 205, 112, 255), 8)
+        ui.label(self, ui.formatAmount(offer.coins), x + cardW / 2, offerY + cardH / 2 - 25, 15, cc.c3b(82, 48, 20)):setLocalZOrder(9)
+
+        local ic = ui.safeSprite(offer.icon)
+        ic:setPosition(x + cardW / 2, offerY - 8)
+        local isz = ic:getContentSize()
+        ic:setScale(math.min((cardW * 0.72) / isz.width, (cardH * 0.48) / isz.height))
+        self:addChild(ic, 9)
+        cardIcons[i] = ic
+
+        local btnY = offerY - cardH / 2 - 34
+        local btnFrame = ui.safeSprite("ui_button_small.png")
+        local bsz = btnFrame:getContentSize()
+        btnFrame:setScaleX((cardW - 8) / bsz.width)
+        btnFrame:setScaleY(38 / bsz.height)
+        btnFrame:setPosition(x + cardW / 2, btnY)
+        self:addChild(btnFrame, 8)
+        btnLabels[i] = ui.label(self, "", x + cardW / 2, btnY, 14, cc.c3b(250, 246, 235))
+        btnLabels[i]:setLocalZOrder(10)
+
+        local hit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
+        hit:setOpacity(0)
+        hit:setScaleX((cardW - 8) / 130)
+        hit:setScaleY(38 / 110)
+        hit:onClicked(function()
+            ui.playClick()
+            local ok, res = BM.claim(shared, i)
+            if not ok then
+                ui.toast(self, res)
+                return
+            end
+            shared.save()
+            audio.playSound("sounds/sfx_purchase.mp3")
+            ui.toast(self, "+" .. ui.formatAmount(res) .. " moedas")
+            refresh()
+        end)
+        cc.Menu:create(hit):move(x + cardW / 2, btnY):addTo(self, 12)
+    end
+
+    refresh()
+    self:runAction(cc.RepeatForever:create(cc.Sequence:create(cc.DelayTime:create(5), cc.CallFunc:create(refresh))))
+
+    local closeBtn = cc.MenuItemImage:create("hud/btn_back.png", "hud/btn_back.png")
+        :onClicked(function() ui.playClick(); self:getApp():enterScene("MainScene") end)
+    closeBtn:setScale(0.86)
+    cc.Menu:create(closeBtn):move(panelX + panelW - 28, panelY + panelH - 30):addTo(self, 20)
+end
+
+return BellyMarketScene

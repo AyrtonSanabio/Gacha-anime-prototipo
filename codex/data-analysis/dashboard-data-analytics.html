@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Analytics - Gacha Cliente Prototipo</title>
+  <style>
+    :root{--bg:#101318;--panel:#1a2029;--panel2:#222a36;--ink:#edf2fa;--muted:#aab5c5;--line:#3a4455;--gold:#f2c866;--green:#79d88c;--blue:#82b8ff;--purple:#c796ff;--red:#ff7e7e;--cyan:#73d8d4}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif;line-height:1.45}
+    header{padding:38px 46px 24px;background:#151a22;border-bottom:1px solid var(--line)} h1{margin:0 0 8px;font-size:34px} header p{margin:0;color:var(--muted);max-width:1050px}
+    main{width:min(1220px,calc(100% - 38px));margin:0 auto;padding:26px 0 60px} section{margin:22px 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+    h2{margin:0 0 16px;color:var(--gold);font-size:22px} h3{font-size:17px;margin:18px 0 10px}
+    .grid{display:grid;gap:14px}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:15px}.card strong{display:block;margin-bottom:5px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .metric{font-size:31px;color:var(--gold);font-weight:750;margin:5px 0}.sub{color:var(--muted);font-size:14px}.warn{color:var(--red)}.ok{color:var(--green)}
+    table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--gold);background:#151a22}tr:last-child td{border-bottom:0}
+    .bar-row{display:grid;grid-template-columns:190px 1fr 92px;gap:12px;align-items:center;margin:9px 0;color:var(--muted);font-size:14px}.bar{height:18px;background:#111720;border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}.bar.green i{background:var(--green)}.bar.blue i{background:var(--blue)}.bar.purple i{background:var(--purple)}.bar.red i{background:var(--red)}.bar.cyan i{background:var(--cyan)}
+    .flow{overflow:auto}svg{display:block;max-width:100%;height:auto}.note{color:var(--muted);font-size:14px;margin-top:12px}
+    .tag{display:inline-block;border-radius:999px;padding:3px 8px;font-size:12px;background:var(--gold);color:#111;font-weight:700}.tag.red{background:var(--red)}.tag.green{background:var(--green)}.tag.blue{background:var(--blue)}
+    @media(max-width:900px){header{padding:26px 20px}.cols2,.cols3,.cols4{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 72px}main{width:calc(100% - 20px)}section{padding:16px}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Data Analytics - Gacha Cliente Prototipo</h1>
+  <p>Pacote de analise de dados para o projeto: taxas efetivas, custo esperado, affordability por perfil de jogador, fragmentos, energia, funil de analytics e recomendacoes de instrumentacao.</p>
+</header>
+<main>
+  <section>
+    <h2>1. KPIs Principais</h2>
+    <div class="grid cols4">
+      <div class="card"><strong>Raro Atual Normal</strong><div class="metric">22.102%</div><p>Taxa efetiva com hard pity em 5 pulls.</p></div>
+      <div class="card"><strong>Custo Medio Normal</strong><div class="metric">452</div><p>Diamonds esperados por raro normal.</p></div>
+      <div class="card"><strong>Raro Atual Epic</strong><div class="metric">24.419%</div><p>Taxa efetiva do banner epic atual.</p></div>
+      <div class="card"><strong>Custo Medio Epic</strong><div class="metric">614</div><p>Diamonds esperados por raro epic.</p></div>
+    </div>
+    <p class="note">Diagnostico: o gacha atual esta calibrado para prototipo acelerado. O hard pity de 5 pulls cria taxa efetiva acima de 22%.</p>
+  </section>
+
+  <section>
+    <h2>2. Distribuicao Do Pity Atual</h2>
+    <div class="grid cols2">
+      <div class="card"><strong>Normal: probabilidade do raro cair em cada pull</strong><div class="bar-row"><span>1</span><div class="bar red"><i style="width:6.14%"></i></div><b>5%</b></div>
+<div class="bar-row"><span>2</span><div class="bar red"><i style="width:5.83%"></i></div><b>4.75%</b></div>
+<div class="bar-row"><span>3</span><div class="bar red"><i style="width:5.54%"></i></div><b>4.5125%</b></div>
+<div class="bar-row"><span>4</span><div class="bar red"><i style="width:5.26%"></i></div><b>4.28687%</b></div>
+<div class="bar-row"><span>5</span><div class="bar red"><i style="width:100.00%"></i></div><b>81.45062%</b></div></div>
+      <div class="card"><strong>Epic: probabilidade do raro cair em cada pull</strong><div class="bar-row"><span>1</span><div class="bar red"><i style="width:15.24%"></i></div><b>10%</b></div>
+<div class="bar-row"><span>2</span><div class="bar red"><i style="width:13.72%"></i></div><b>9%</b></div>
+<div class="bar-row"><span>3</span><div class="bar red"><i style="width:12.35%"></i></div><b>8.1%</b></div>
+<div class="bar-row"><span>4</span><div class="bar red"><i style="width:11.11%"></i></div><b>7.29%</b></div>
+<div class="bar-row"><span>5</span><div class="bar red"><i style="width:100.00%"></i></div><b>65.61%</b></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Cenariometria De Gacha</h2>
+    <table><thead><tr><th>Cenario</th><th>Base %</th><th>Pity</th><th>Pulls medios</th><th>Taxa efetiva %</th><th>Custo medio</th><th>Featured medio 50/50</th></tr></thead><tbody><tr><td>Atual Normal</td><td>5</td><td>5</td><td>4.524</td><td>22.102</td><td>452</td><td>679</td></tr><tr><td>Atual Epic</td><td>10</td><td>5</td><td>4.095</td><td>24.419</td><td>614</td><td>921</td></tr><tr><td>Raro Curto</td><td>5</td><td>10</td><td>8.025</td><td>12.461</td><td>803</td><td>1204</td></tr><tr><td>Epico Medio</td><td>2</td><td>50</td><td>31.792</td><td>3.145</td><td>4769</td><td>7153</td></tr><tr><td>Lendario Longo</td><td>0.6</td><td>90</td><td>69.7</td><td>1.435</td><td>20910</td><td>31365</td></tr><tr><td>Lendario Mais Acessivel</td><td>1</td><td>80</td><td>55.248</td><td>1.81</td><td>13812</td><td>20718</td></tr></tbody></table>
+    <p class="note">Featured medio 50/50 assume que, ao acertar a raridade maxima, ha 50% de chance do personagem destacado e garantia no proximo acerto se perder.</p>
+  </section>
+
+  <section>
+    <h2>4. Affordability Por Perfil De Jogador</h2>
+    <table><thead><tr><th>Perfil</th><th>Diamonds/mes</th><th>Cenario</th><th>Copias/mes</th><th>Featured/mes</th><th>Meses por featured</th></tr></thead><tbody><tr><td>F2P Casual</td><td>3600</td><td>Atual Epic</td><td>5.86</td><td>3.91</td><td>0.26</td></tr><tr><td>F2P Casual</td><td>3600</td><td>Epico Medio</td><td>0.75</td><td>0.5</td><td>1.99</td></tr><tr><td>F2P Casual</td><td>3600</td><td>Lendario Longo</td><td>0.17</td><td>0.11</td><td>8.71</td></tr><tr><td>F2P Ativo</td><td>7600</td><td>Atual Epic</td><td>12.37</td><td>8.25</td><td>0.12</td></tr><tr><td>F2P Ativo</td><td>7600</td><td>Epico Medio</td><td>1.59</td><td>1.06</td><td>0.94</td></tr><tr><td>F2P Ativo</td><td>7600</td><td>Lendario Longo</td><td>0.36</td><td>0.24</td><td>4.13</td></tr><tr><td>Pagante Leve</td><td>14400</td><td>Atual Epic</td><td>23.44</td><td>15.63</td><td>0.06</td></tr><tr><td>Pagante Leve</td><td>14400</td><td>Epico Medio</td><td>3.02</td><td>2.01</td><td>0.5</td></tr><tr><td>Pagante Leve</td><td>14400</td><td>Lendario Longo</td><td>0.69</td><td>0.46</td><td>2.18</td></tr><tr><td>Pagante Medio</td><td>29600</td><td>Atual Epic</td><td>48.19</td><td>32.13</td><td>0.03</td></tr><tr><td>Pagante Medio</td><td>29600</td><td>Epico Medio</td><td>6.21</td><td>4.14</td><td>0.24</td></tr><tr><td>Pagante Medio</td><td>29600</td><td>Lendario Longo</td><td>1.42</td><td>0.94</td><td>1.06</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>5. Economia De Energia</h2>
+    <div class="grid cols2">
+      <div class="card"><strong>Energia total diaria por modelo</strong><div class="bar-row"><span>Generoso</span><div class="bar green"><i style="width:100.00%"></i></div><b>408</b></div>
+<div class="bar-row"><span>Base recomendada</span><div class="bar green"><i style="width:88.24%"></i></div><b>360</b></div>
+<div class="bar-row"><span>Restritivo</span><div class="bar green"><i style="width:64.71%"></i></div><b>264</b></div>
+<div class="bar-row"><span>Midgame</span><div class="bar green"><i style="width:98.04%"></i></div><b>400</b></div></div>
+      <div class="card">
+        <table><thead><tr><th>Modelo</th><th>Energia/dia</th><th>Lutas custo 10</th><th>Runs custo 20</th></tr></thead><tbody><tr><td>Generoso</td><td>408</td><td>40</td><td>20</td></tr><tr><td>Base recomendada</td><td>360</td><td>36</td><td>18</td></tr><tr><td>Restritivo</td><td>264</td><td>26</td><td>13</td></tr><tr><td>Midgame</td><td>400</td><td>40</td><td>20</td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Fragmentos, Duplicatas E Star-Up</h2>
+    <div class="grid cols2">
+      <div class="card"><strong>Curva de Star-Up</strong><div class="bar-row"><span>4</span><div class="bar purple"><i style="width:37.04%"></i></div><b>20 shards</b></div>
+<div class="bar-row"><span>5</span><div class="bar purple"><i style="width:61.11%"></i></div><b>33 shards</b></div>
+<div class="bar-row"><span>6</span><div class="bar purple"><i style="width:100.00%"></i></div><b>54 shards</b></div><p class="note">Labels indicam estrela de destino. Total 3->6: 107 shards.</p></div>
+      <div class="card"><table><thead><tr><th>Raridade</th><th>Frag/dup</th><th>Desbloqueio</th><th>Dups p/ unlock</th></tr></thead><tbody><tr><td>Verde</td><td>5</td><td>20</td><td>4</td></tr><tr><td>Azul</td><td>10</td><td>40</td><td>4</td></tr><tr><td>Roxo</td><td>20</td><td>80</td><td>4</td></tr><tr><td>Lendario</td><td>40</td><td>120</td><td>3</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Funil De Analytics Recomendado</h2>
+    <div class="card"><div class="bar-row"><span>Abre jogo</span><div class="bar cyan"><i style="width:100.00%"></i></div><b>100%</b></div>
+<div class="bar-row"><span>Coleta login</span><div class="bar cyan"><i style="width:85.00%"></i></div><b>85%</b></div>
+<div class="bar-row"><span>Gasta energia</span><div class="bar cyan"><i style="width:65.00%"></i></div><b>65%</b></div>
+<div class="bar-row"><span>Faz gacha</span><div class="bar cyan"><i style="width:35.00%"></i></div><b>35%</b></div>
+<div class="bar-row"><span>Evolui personagem</span><div class="bar cyan"><i style="width:25.00%"></i></div><b>25%</b></div>
+<div class="bar-row"><span>Volta no dia seguinte</span><div class="bar cyan"><i style="width:18.00%"></i></div><b>18%</b></div></div>
+    <p class="note">Os percentuais sao metas/hipoteses iniciais para instrumentacao. Quando houver telemetria real, este funil vira medicao de produto.</p>
+  </section>
+
+  <section>
+    <h2>8. Fluxo De Eventos De Dados</h2>
+    <div class="flow">
+      <svg viewBox="0 0 1120 330" role="img" aria-label="Fluxo de dados recomendado">
+        <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#73d8d4"></path></marker></defs>
+        <style>.box{fill:#222a36;stroke:#3a4455;stroke-width:2;rx:8}.new{fill:#203326;stroke:#79d88c;stroke-width:2;rx:8}.txt{fill:#edf2fa;font:600 15px Segoe UI,Arial}.subt{fill:#aab5c5;font:12px Segoe UI,Arial}.ln{stroke:#73d8d4;stroke-width:3;marker-end:url(#arr)}</style>
+        <rect class="box" x="35" y="55" width="150" height="72"></rect><text class="txt" x="110" y="84" text-anchor="middle">Cena</text><text class="subt" x="110" y="106" text-anchor="middle">Recruit/Battle/etc</text>
+        <line class="ln" x1="185" y1="91" x2="245" y2="91"></line>
+        <rect class="new" x="245" y="55" width="170" height="72"></rect><text class="txt" x="330" y="84" text-anchor="middle">Game Service</text><text class="subt" x="330" y="106" text-anchor="middle">executa regra</text>
+        <line class="ln" x1="415" y1="91" x2="475" y2="91"></line>
+        <rect class="new" x="475" y="55" width="170" height="72"></rect><text class="txt" x="560" y="84" text-anchor="middle">Analytics.emit</text><text class="subt" x="560" y="106" text-anchor="middle">evento estruturado</text>
+        <line class="ln" x1="645" y1="91" x2="705" y2="91"></line>
+        <rect class="box" x="705" y="55" width="170" height="72"></rect><text class="txt" x="790" y="84" text-anchor="middle">Event Queue</text><text class="subt" x="790" y="106" text-anchor="middle">buffer local</text>
+        <line class="ln" x1="875" y1="91" x2="935" y2="91"></line>
+        <rect class="box" x="935" y="55" width="150" height="72"></rect><text class="txt" x="1010" y="84" text-anchor="middle">CSV/JSON</text><text class="subt" x="1010" y="106" text-anchor="middle">prototipo</text>
+        <rect class="box" x="245" y="220" width="170" height="72"></rect><text class="txt" x="330" y="249" text-anchor="middle">State Change</text><text class="subt" x="330" y="271" text-anchor="middle">wallet/collection</text>
+        <rect class="box" x="475" y="220" width="170" height="72"></rect><text class="txt" x="560" y="249" text-anchor="middle">Data Model</text><text class="subt" x="560" y="271" text-anchor="middle">schema de eventos</text>
+        <line class="ln" x1="330" y1="127" x2="330" y2="220"></line>
+        <line class="ln" x1="560" y1="127" x2="560" y2="220"></line>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>9. Catalogo De KPIs</h2>
+    <table><thead><tr><th>KPI</th><th>Por que medir</th><th>Prototipo</th><th>Live</th></tr></thead><tbody><tr><td>Pulls por dia</td><td>Mede engajamento com gacha</td><td>3-10</td><td>0.2-2</td></tr><tr><td>Diamonds gerados/dia</td><td>Controla inflacao premium</td><td>alto</td><td>60-180 F2P</td></tr><tr><td>Diamonds gastos/dia</td><td>Mostra saude dos sinks</td><td>alto</td><td>proximo da geracao</td></tr><tr><td>Fragmentos por personagem</td><td>Mede progresso mesmo sem sorte</td><td>manual</td><td>por origem</td></tr><tr><td>Tempo ate primeiro star-up</td><td>Primeira meta de progressao</td><td>1 sessao</td><td>1-3 dias</td></tr><tr><td>Retencao D1/D7/D30</td><td>Valida loops</td><td>qualitativo</td><td>instrumentado</td></tr><tr><td>Energia nao gasta</td><td>Mostra friccao ou falta de conteudo</td><td>n/a</td><td><30% do cap</td></tr><tr><td>Raros por 100 pulls</td><td>Audita RNG/pity</td><td>22-24 atual</td><td>por tier</td></tr></tbody></table>
+  </section>
+</main>
+</body>
+</html>

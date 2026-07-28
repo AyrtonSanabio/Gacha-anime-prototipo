@@ -1,0 +1,265 @@
+﻿ID,Personagem,Personagem base,Anime,Classe,Cobertura,Arquivo próprio,Básico,Carregado,Ultimate
+11040,Anciao Shinobi,Anciao Shinobi,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20003,Android 18 (Chines),Android 18,Dragon Ball,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11036,Anko Mitarashi,Anko Mitarashi,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+48,Arlong,Arlong,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+32,Babe (Mr. 4),Babe,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20130,Barba Branca (Guardiao),Barba Branca,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+17,Bartholomew Kuma,Bartholomew Kuma,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+34,Bartolomeo,Bartolomeo,One Piece,assassino,Voz própria,sounds/voices/bartolomeo.mp3,,,
+25,Basil Hawkins,Basil Hawkins,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+31,Bentham (Bon Clay),Bentham,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+1,Boa Hancock,Boa Hancock,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20031,Boa Hancock (Maga Batalha),Boa Hancock,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20037,Borsalino Kizaru (Ace),Borsalino Kizaru,One Piece,tank,Voz própria,sounds/voices/kizaru.mp3,,,
+16,Brook,Brook,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20004,Brook (Cavaleiro),Brook,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20005,Brook (Natal),Brook,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20006,Brook (Sans),Brook,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+35,Buggy,Buggy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20007,Buggy (Grimm),Buggy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20008,Buggy (Trobio),Buggy,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20009,Buggy (Trobio 2),Buggy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+37,Cabaji,Cabaji,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+57,Cavendish,Cavendish,One Piece,suporte,Voz própria,sounds/voices/cavendish.mp3,,,
+20036,Charlotte Katakuri (Doce),Charlotte Katakuri,One Piece,suporte,Voz própria,sounds/voices/katakuri.mp3,,,
+11054,Choji Akimichi,Choji Akimichi,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11069,Chunin Comum 09,Chunin Comum 09,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11071,Chunin Comum 11,Chunin Comum 11,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11072,Chunin Comum 12,Chunin Comum 12,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11064,Chunin da Folha (Espada),Chunin da Folha,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11066,Chunin da Folha (Oculos),Chunin da Folha,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+33,Crocodile,Crocodile,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20011,Crocodile (Mafioso),Crocodile,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20012,Crocodile (Mafioso 2),Crocodile,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+36,Don Krieg,Don Krieg,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20013,Donquixote Doflamingo (Mafia),Donquixote Doflamingo,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20014,Donquixote Doflamingo (Trobio),Donquixote Doflamingo,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20015,Donquixote Doflamingo (Trobio),Donquixote Doflamingo,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20016,Donquixote Doflamingo (Cantor),Donquixote Doflamingo,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+7,Dracule Mihawk,Dracule Mihawk,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20077,Dracule Mihawk (Cavaleiro),Dracule Mihawk,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+62,Edward Newgate,Edward Newgate,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+8,Emporio Ivankov,Emporio Ivankov,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+28,Enel,Enel,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11027,Espadachim da Nevoa,Espadachim da Nevoa,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+23,Eustass Kid,Eustass Kid,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+30,Franky,Franky,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20017,Franky (Natal),Franky,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11041,Gaara,Gaara,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11042,Gaara (Ataque),Gaara,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+24,Galdino (Mr. 3),Galdino,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+6,Gecko Moria,Gecko Moria,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+38,Gem (Mr. 5),Gem,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+43,Gin,Gin,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20018,Gohan (Original),Gohan,Dragon Ball,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20019,Gohan (Escolar),Gohan,Dragon Ball,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20020,Gohan (SSJ 2),Gohan,Dragon Ball,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20026,Goku (Original),Goku,Dragon Ball,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20027,Goku (Kamehamehaha),Goku,Dragon Ball,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20029,Goku (SSJ),Goku,Dragon Ball,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20030,Goku (Instinto Superior),Goku,Dragon Ball,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11018,Haku,Haku,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11037,Hayate Gekko,Hayate Gekko,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+51,Helmeppo,Helmeppo,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11055,Hinata Hyuga,Hinata Hyuga,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20032,Hinata Hyuga ( Patins Gelo),Hinata Hyuga,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20033,Hinata Hyuga (Rainha Xadrez),Hinata Hyuga,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11005,Hiruzen Sarutobi,Hiruzen Sarutobi,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11008,Ino Yamanaka,Ino Yamanaka,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11053,Ino Yamanaka,Ino Yamanaka,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20034,Ino Yamanaka (Pascoa),Ino Yamanaka,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11003,Iruka Umino,Iruka Umino,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11033,Itachi Uchiha (Akatsuki),Itachi Uchiha,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11073,Itachi Uchiha,Itachi Uchiha,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20035,Itachi Uchiha (Anbu),Itachi Uchiha,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+53,Jango,Jango,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+42,Jesus Burgess,Jesus Burgess,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11019,Jiraiya,Jiraiya,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+5,Jozu,Jozu,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11013,Kabuto Yakushi,Kabuto Yakushi,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11024,Kabuto Yakushi (Exames Chunin),Kabuto Yakushi,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11046,Kabuto Yakushi (Combate),Kabuto Yakushi,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20132,Kaido (Armadura Camadas),Kaido,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+2,Kaku,Kaku,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+13,Kalifa,Kalifa,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11023,Kankuro,Kankuro,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11039,Kiba Inuzuka e Akamaru,Kiba Inuzuka,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11043,Kiba Inuzuka (Patrulha),Kiba Inuzuka,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+19,Killer,Killer,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11079,Kimimaro,Kimimaro,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11029,Kin Tsuchi,Kin Tsuchi,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11074,Kisame Hoshigaki,Kisame Hoshigaki,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+39,Koby (Crianca),Koby,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+80,Koby (Crianca - Variante),Koby,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11010,Konohamaru Sarutobi,Konohamaru Sarutobi,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+49,Kuro,Kuro,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+50,Laki,Laki,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20076,Megumi Fushiguro (Cacador Vampiros),Megumi Fushiguro,Jujutsu Kaisen,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11038,Might Guy,Might Guy,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+47,Miss Goldenweek,Miss Goldenweek,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+9,Monkey D. Luffy (Casaco Vermelho),Monkey D. Luffy,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+10,Monkey D. Luffy (Colete Vermelho),Monkey D. Luffy,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+93,Luffy (Praia),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+94,Luffy (Escolar),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+95,Luffy (Muay Thai),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20039,Monkey D. Luffy (Angelical),Monkey D. Luffy,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20040,Monkey D. Luffy (Angry),Monkey D. Luffy,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),Monkey D. Luffy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20042,Monkey D. Luffy (Astronauta),Monkey D. Luffy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20043,Monkey D. Luffy (Base),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20044,Monkey D. Luffy (Box),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20046,Monkey D. Luffy (Capoeira),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20047,Monkey D. Luffy (Carnaval),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20048,Monkey D. Luffy (Doceria),Monkey D. Luffy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20049,Monkey D. Luffy (Egghead),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20050,Monkey D. Luffy (Elbaf),Monkey D. Luffy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20051,Monkey D. Luffy (Escola),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20052,Monkey D. Luffy (Futebol),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20053,Monkey D. Luffy (Futebol 2),Monkey D. Luffy,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20054,Monkey D. Luffy (Jiu Jitsu),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20055,Monkey D. Luffy (Miau),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20056,Monkey D. Luffy (Molhado),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20057,Monkey D. Luffy (Monge),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20064,Monkey D. Luffy (Muay Thaii),Monkey D. Luffy,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20065,Monkey D. Luffy (Natal),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20066,Monkey D. Luffy (Oriental),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20067,Monkey D. Luffy (Parkour),Monkey D. Luffy,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20068,Monkey D. Luffy (Praia),Monkey D. Luffy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20069,Monkey D. Luffy (Praia 2),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20070,Monkey D. Luffy (Praiaa),Monkey D. Luffy,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20072,Monkey D. Luffy (Taekwondo),Monkey D. Luffy,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20074,Monkey D. Luffy (Urbano),Monkey D. Luffy,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20075,Monkey D. Luffy (Volei),Monkey D. Luffy,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+52,Morgan (Mao de Machado),Morgan,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+29,Nami,Nami,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20078,Nami (Alice),Nami,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20079,Nami (Bruxa),Nami,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20080,Nami (Cantora),Nami,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20081,Nami (Devil),Nami,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20082,Nami (Devil 2),Nami,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20083,Nami (Halloween),Nami,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20084,Nami (Halloween 2),Nami,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20085,Nami (Hora Do Cha),Nami,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20086,Nami (Maga),Nami,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20087,Nami (Magaa),Nami,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20088,Nami (Praia),Nami,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20089,Nami (Professora),Nami,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20090,Nami (Verao),Nami,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20091,Nami (Volei),Nami,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11015,Naruto Casual,Naruto Uzumaki,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11048,Naruto Uzumaki,Naruto Uzumaki,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11059,Naruto Uzumaki (Pergaminho),Naruto Uzumaki,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20092,Naruto Uzumaki (Original),Naruto Uzumaki,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20093,Naruto Uzumaki (Carnaval),Naruto Uzumaki,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20094,Naruto Uzumaki (Doceria),Naruto Uzumaki,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20095,Naruto Uzumaki (Forma Padrao),Naruto Uzumaki,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20096,Naruto Uzumaki (Kid),Naruto Uzumaki,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20097,Naruto Uzumaki (Muay Thai),Naruto Uzumaki,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20098,Naruto Uzumaki (Natal),Naruto Uzumaki,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20099,Naruto Uzumaki (Praia),Naruto Uzumaki,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20100,Naruto Uzumaki (Seis Caminhos),Naruto Uzumaki,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20101,Naruto Uzumaki (Valentine),Naruto Uzumaki,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20,Nefertari Vivi,Nefertari Vivi,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11012,Neji Hyuga,Neji Hyuga,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11061,Neji Hyuga (Chunin),Neji Hyuga,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+22,Nico Robin (Roupa Preta),Nico Robin,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+99,Robin (Casaco Preto),Nico Robin,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+100,Robin (Professora),Nico Robin,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+101,Robin (Vestido Vermelho),Nico Robin,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+102,Robin (Maga),Nico Robin,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20103,Nico Robin (Doceria),Nico Robin,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20104,Nico Robin (Natal),Nico Robin,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11060,Ninja ANBU (Mascarado),Ninja ANBU,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11062,Ninja ANBU (Raposa),Ninja ANBU,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11063,Ninja ANBU (Agilidade),Ninja ANBU,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11065,Ninja ANBU (Mascara Branca),Ninja ANBU,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11035,Ninja Cinza,Ninja Cinza,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11028,Ninja do Som,Ninja do Som,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11025,Ninja Mascarado (Investida),Ninja Mascarado,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11026,Ninja Mascarado (Ataque),Ninja Mascarado,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11014,Obito Uchiha (Genin),Obito Uchiha,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+55,Oficial da Marinha (Lutador),Oficial da Marinha,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20102,Orochimaru (Magico),Orochimaru,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+15,Perona,Perona,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+4,Portgas D. Ace,Portgas D. Ace,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20002,Portgas D. Ace (Verao),Portgas D. Ace,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+12,Rob Lucci,Rob Lucci,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+14,Roronoa Zoro (Pre-Timeskip),Roronoa Zoro,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+56,Roronoa Zoro (Novo Mundo),Roronoa Zoro,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+96,Zoro (Ano Novo),Roronoa Zoro,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20124,Roronoa Zoro (Ano Novo),Roronoa Zoro,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20125,Roronoa Zoro (Carnaval),Roronoa Zoro,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),Roronoa Zoro,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20127,Roronoa Zoro (Gutts),Roronoa Zoro,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20128,Roronoa Zoro (Natal),Roronoa Zoro,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20129,Roronoa Zoro (Natal 2),Roronoa Zoro,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20133,Roronoa Zoro (Asura Manga),Roronoa Zoro,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20134,Roronoa Zoro (Capa Negra),Roronoa Zoro,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20135,Roronoa Zoro (Inverno),Roronoa Zoro,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20136,Roronoa Zoro (Ronin Negro),Roronoa Zoro,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20117,Ryomen Sukuna (Original),Ryomen Sukuna,Jujutsu Kaisen,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+97,Sabo (Noir),Sabo,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20105,Sabo (Boxe),Sabo,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20106,Sabo (Futebol),Sabo,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20107,Sabo (Realeza),Sabo,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20108,Sabo (Valentine),Sabo,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11067,Saisu Kamano,Saisu Kamano,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11,Sakazuki (Magma),Sakazuki,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+61,Sakazuki,Sakazuki,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11002,Sakura,Sakura Haruno,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11050,Sakura Haruno,Sakura Haruno,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20109,Sakura Haruno (Praia),Sakura Haruno,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11030,Samurai do Pais do Ferro (Guarda 1),Samurai do Pais do Ferro,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11031,Samurai do Pais do Ferro (Guarda 2),Samurai do Pais do Ferro,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11032,Samurai do Pais do Ferro (Guarda 3),Samurai do Pais do Ferro,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+3,Sanji,Sanji,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+21,Sanji (Terno Preto),Sanji,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+98,Sanji (Boxe),Sanji,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+104,Sanji (Traje Preto),Sanji,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+105,Sanji (Terno Branco),Sanji,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11001,Sasuke (Chamas),Sasuke Uchiha,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11034,Sasuke Shippuden,Sasuke Uchiha,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11049,Sasuke Uchiha,Sasuke Uchiha,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20110,Sasuke Uchiha (Carnaval),Sasuke Uchiha,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20111,Sasuke Uchiha (Cavaleiro),Sasuke Uchiha,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20112,Sasuke Uchiha (Muay Thai),Sasuke Uchiha,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20113,Sasuke Uchiha (Praia),Sasuke Uchiha,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20114,Sasuke Uchiha (Praia 2),Sasuke Uchiha,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20115,Sasuke Uchiha (The Last),Sasuke Uchiha,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20116,Sasuke Uchiha (Valentine),Sasuke Uchiha,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20021,Satoru Gojo (Original),Satoru Gojo,Jujutsu Kaisen,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20022,Satoru Gojo (Original 2),Satoru Gojo,Jujutsu Kaisen,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20023,Satoru Gojo (Mafia),Satoru Gojo,Jujutsu Kaisen,assassino,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20024,Satoru Gojo (Muay Thai),Satoru Gojo,Jujutsu Kaisen,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20025,Satoru Gojo (Onsen),Satoru Gojo,Jujutsu Kaisen,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20131,Satoru Gojo (Batalha),Satoru Gojo,Jujutsu Kaisen,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+64,Shanks,Shanks,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11007,Shikamaru Nara,Shikamaru Nara,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11052,Shikamaru Nara,Shikamaru Nara,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11004,Shino Aburame,Shino Aburame,Naruto,tank,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11057,Shino Aburame,Shino Aburame,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11044,Shinobi Civil,Shinobi Civil,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11078,Shizune,Shizune,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+46,Smoker,Smoker,One Piece,atk,Voz própria,sounds/voices/smoker.mp3,,,
+54,Soldado da Marinha (Rifle),Soldado da Marinha,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+27,Tashigi,Tashigi,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20118,Tashigi (Cacadora Vampiros),Tashigi,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11022,Temari,Temari,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20119,Temari (Elfa),Temari,Naruto,suporte,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11020,Tenten,Tenten,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+83,Tony Tony Chopper,Tony Tony Chopper,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20010,Tony Tony Chopper (Natal),Tony Tony Chopper,One Piece,suporte,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+18,Trafalgar Law,Trafalgar Law,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20038,Trafalgar Law (Dracula),Trafalgar Law,One Piece,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20120,Trunks (Yasuo),Trunks,Dragon Ball,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11056,Tsume Inuzuka,Tsume Inuzuka,Naruto,skill,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+45,Usopp,Usopp,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20121,Usopp (Estudante),Usopp,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+20123,Vegeta (SSJ Blue),Vegeta,Dragon Ball,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+59,Vinsmoke Reiju,Vinsmoke Reiju,One Piece,atk,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+26,Vista,Vista,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+41,Wapol,Wapol,One Piece,tank,Voz genérica,,sounds/voices/generic_attack_light_2.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11070,Yugao Uzuki,Yugao Uzuki,Naruto,atk,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+11058,Zabuza Momochi,Zabuza Momochi,Naruto,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3
+40,Zephyr (Braco Mecanico),Zephyr,One Piece,assassino,Voz genérica,,sounds/voices/generic_attack_light_1.mp3,sounds/voices/generic_attack_heavy.mp3,sounds/voices/generic_attack_ultimate.mp3

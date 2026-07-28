@@ -1,0 +1,14 @@
+{
+  "origem": "Oficina de Batalha",
+  "aplicado_em": "2026-07-26",
+  "alteracoes": [
+    {
+      "personagem_id": 20090,
+      "personagem": "Nami",
+      "skin": "Verao",
+      "acao": "basic",
+      "voz": "sounds/voices/generic_attack_ultimate.mp3",
+      "impacto": "sounds/sfx_recruit_pull.mp3"
+    }
+  ]
+}

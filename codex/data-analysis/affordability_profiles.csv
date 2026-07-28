@@ -1,0 +1,25 @@
+profileId,profile,monthlyDiamonds,scenarioId,scenario,expectedCopiesPerMonth,expectedFeaturedPerMonth,monthsPerExpectedFeatured
+f2p_casual,F2P Casual,3600,current_normal,Atual Normal,7.96,5.3,0.19
+f2p_casual,F2P Casual,3600,current_epic,Atual Epic,5.86,3.91,0.26
+f2p_casual,F2P Casual,3600,rare_short,Raro Curto,4.49,2.99,0.33
+f2p_casual,F2P Casual,3600,epic_mid,Epico Medio,0.75,0.5,1.99
+f2p_casual,F2P Casual,3600,legendary_long,Lendario Longo,0.17,0.11,8.71
+f2p_casual,F2P Casual,3600,legendary_soft,Lendario Mais Acessivel,0.26,0.17,5.75
+f2p_active,F2P Ativo,7600,current_normal,Atual Normal,16.8,11.2,0.09
+f2p_active,F2P Ativo,7600,current_epic,Atual Epic,12.37,8.25,0.12
+f2p_active,F2P Ativo,7600,rare_short,Raro Curto,9.47,6.31,0.16
+f2p_active,F2P Ativo,7600,epic_mid,Epico Medio,1.59,1.06,0.94
+f2p_active,F2P Ativo,7600,legendary_long,Lendario Longo,0.36,0.24,4.13
+f2p_active,F2P Ativo,7600,legendary_soft,Lendario Mais Acessivel,0.55,0.37,2.73
+low_spender,Pagante Leve,14400,current_normal,Atual Normal,31.83,21.22,0.05
+low_spender,Pagante Leve,14400,current_epic,Atual Epic,23.44,15.63,0.06
+low_spender,Pagante Leve,14400,rare_short,Raro Curto,17.94,11.96,0.08
+low_spender,Pagante Leve,14400,epic_mid,Epico Medio,3.02,2.01,0.5
+low_spender,Pagante Leve,14400,legendary_long,Lendario Longo,0.69,0.46,2.18
+low_spender,Pagante Leve,14400,legendary_soft,Lendario Mais Acessivel,1.04,0.7,1.44
+spender,Pagante Medio,29600,current_normal,Atual Normal,65.42,43.62,0.02
+spender,Pagante Medio,29600,current_epic,Atual Epic,48.19,32.13,0.03
+spender,Pagante Medio,29600,rare_short,Raro Curto,36.88,24.59,0.04
+spender,Pagante Medio,29600,epic_mid,Epico Medio,6.21,4.14,0.24
+spender,Pagante Medio,29600,legendary_long,Lendario Longo,1.42,0.94,1.06
+spender,Pagante Medio,29600,legendary_soft,Lendario Mais Acessivel,2.14,1.43,0.7

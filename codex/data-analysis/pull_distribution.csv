@@ -1,0 +1,241 @@
+scenarioId,scenario,pull,probabilityPct
+current_normal,Atual Normal,1,5
+current_normal,Atual Normal,2,4.75
+current_normal,Atual Normal,3,4.5125
+current_normal,Atual Normal,4,4.28687
+current_normal,Atual Normal,5,81.45062
+current_epic,Atual Epic,1,10
+current_epic,Atual Epic,2,9
+current_epic,Atual Epic,3,8.1
+current_epic,Atual Epic,4,7.29
+current_epic,Atual Epic,5,65.61
+rare_short,Raro Curto,1,5
+rare_short,Raro Curto,2,4.75
+rare_short,Raro Curto,3,4.5125
+rare_short,Raro Curto,4,4.28687
+rare_short,Raro Curto,5,4.07253
+rare_short,Raro Curto,6,3.8689
+rare_short,Raro Curto,7,3.67546
+rare_short,Raro Curto,8,3.49169
+rare_short,Raro Curto,9,3.3171
+rare_short,Raro Curto,10,63.02494
+epic_mid,Epico Medio,1,2
+epic_mid,Epico Medio,2,1.96
+epic_mid,Epico Medio,3,1.9208
+epic_mid,Epico Medio,4,1.88238
+epic_mid,Epico Medio,5,1.84474
+epic_mid,Epico Medio,6,1.80784
+epic_mid,Epico Medio,7,1.77168
+epic_mid,Epico Medio,8,1.73625
+epic_mid,Epico Medio,9,1.70153
+epic_mid,Epico Medio,10,1.6675
+epic_mid,Epico Medio,11,1.63415
+epic_mid,Epico Medio,12,1.60146
+epic_mid,Epico Medio,13,1.56943
+epic_mid,Epico Medio,14,1.53804
+epic_mid,Epico Medio,15,1.50728
+epic_mid,Epico Medio,16,1.47714
+epic_mid,Epico Medio,17,1.4476
+epic_mid,Epico Medio,18,1.41864
+epic_mid,Epico Medio,19,1.39027
+epic_mid,Epico Medio,20,1.36247
+epic_mid,Epico Medio,21,1.33522
+epic_mid,Epico Medio,22,1.30851
+epic_mid,Epico Medio,23,1.28234
+epic_mid,Epico Medio,24,1.25669
+epic_mid,Epico Medio,25,1.23156
+epic_mid,Epico Medio,26,1.20693
+epic_mid,Epico Medio,27,1.18279
+epic_mid,Epico Medio,28,1.15914
+epic_mid,Epico Medio,29,1.13595
+epic_mid,Epico Medio,30,1.11323
+epic_mid,Epico Medio,31,1.09097
+epic_mid,Epico Medio,32,1.06915
+epic_mid,Epico Medio,33,1.04777
+epic_mid,Epico Medio,34,1.02681
+epic_mid,Epico Medio,35,1.00627
+epic_mid,Epico Medio,36,0.98615
+epic_mid,Epico Medio,37,0.96643
+epic_mid,Epico Medio,38,0.9471
+epic_mid,Epico Medio,39,0.92816
+epic_mid,Epico Medio,40,0.90959
+epic_mid,Epico Medio,41,0.8914
+epic_mid,Epico Medio,42,0.87357
+epic_mid,Epico Medio,43,0.8561
+epic_mid,Epico Medio,44,0.83898
+epic_mid,Epico Medio,45,0.8222
+epic_mid,Epico Medio,46,0.80576
+epic_mid,Epico Medio,47,0.78964
+epic_mid,Epico Medio,48,0.77385
+epic_mid,Epico Medio,49,0.75837
+epic_mid,Epico Medio,50,37.16017
+legendary_long,Lendario Longo,1,0.6
+legendary_long,Lendario Longo,2,0.5964
+legendary_long,Lendario Longo,3,0.59282
+legendary_long,Lendario Longo,4,0.58926
+legendary_long,Lendario Longo,5,0.58573
+legendary_long,Lendario Longo,6,0.58221
+legendary_long,Lendario Longo,7,0.57872
+legendary_long,Lendario Longo,8,0.57525
+legendary_long,Lendario Longo,9,0.5718
+legendary_long,Lendario Longo,10,0.56837
+legendary_long,Lendario Longo,11,0.56496
+legendary_long,Lendario Longo,12,0.56157
+legendary_long,Lendario Longo,13,0.5582
+legendary_long,Lendario Longo,14,0.55485
+legendary_long,Lendario Longo,15,0.55152
+legendary_long,Lendario Longo,16,0.54821
+legendary_long,Lendario Longo,17,0.54492
+legendary_long,Lendario Longo,18,0.54165
+legendary_long,Lendario Longo,19,0.5384
+legendary_long,Lendario Longo,20,0.53517
+legendary_long,Lendario Longo,21,0.53196
+legendary_long,Lendario Longo,22,0.52877
+legendary_long,Lendario Longo,23,0.5256
+legendary_long,Lendario Longo,24,0.52244
+legendary_long,Lendario Longo,25,0.51931
+legendary_long,Lendario Longo,26,0.51619
+legendary_long,Lendario Longo,27,0.51309
+legendary_long,Lendario Longo,28,0.51002
+legendary_long,Lendario Longo,29,0.50696
+legendary_long,Lendario Longo,30,0.50391
+legendary_long,Lendario Longo,31,0.50089
+legendary_long,Lendario Longo,32,0.49789
+legendary_long,Lendario Longo,33,0.4949
+legendary_long,Lendario Longo,34,0.49193
+legendary_long,Lendario Longo,35,0.48898
+legendary_long,Lendario Longo,36,0.48604
+legendary_long,Lendario Longo,37,0.48313
+legendary_long,Lendario Longo,38,0.48023
+legendary_long,Lendario Longo,39,0.47735
+legendary_long,Lendario Longo,40,0.47448
+legendary_long,Lendario Longo,41,0.47164
+legendary_long,Lendario Longo,42,0.46881
+legendary_long,Lendario Longo,43,0.46599
+legendary_long,Lendario Longo,44,0.4632
+legendary_long,Lendario Longo,45,0.46042
+legendary_long,Lendario Longo,46,0.45766
+legendary_long,Lendario Longo,47,0.45491
+legendary_long,Lendario Longo,48,0.45218
+legendary_long,Lendario Longo,49,0.44947
+legendary_long,Lendario Longo,50,0.44677
+legendary_long,Lendario Longo,51,0.44409
+legendary_long,Lendario Longo,52,0.44142
+legendary_long,Lendario Longo,53,0.43878
+legendary_long,Lendario Longo,54,0.43614
+legendary_long,Lendario Longo,55,0.43353
+legendary_long,Lendario Longo,56,0.43093
+legendary_long,Lendario Longo,57,0.42834
+legendary_long,Lendario Longo,58,0.42577
+legendary_long,Lendario Longo,59,0.42322
+legendary_long,Lendario Longo,60,0.42068
+legendary_long,Lendario Longo,61,0.41815
+legendary_long,Lendario Longo,62,0.41564
+legendary_long,Lendario Longo,63,0.41315
+legendary_long,Lendario Longo,64,0.41067
+legendary_long,Lendario Longo,65,0.40821
+legendary_long,Lendario Longo,66,0.40576
+legendary_long,Lendario Longo,67,0.40332
+legendary_long,Lendario Longo,68,0.4009
+legendary_long,Lendario Longo,69,0.3985
+legendary_long,Lendario Longo,70,0.39611
+legendary_long,Lendario Longo,71,0.39373
+legendary_long,Lendario Longo,72,0.39137
+legendary_long,Lendario Longo,73,0.38902
+legendary_long,Lendario Longo,74,0.38668
+legendary_long,Lendario Longo,75,0.38436
+legendary_long,Lendario Longo,76,0.38206
+legendary_long,Lendario Longo,77,0.37977
+legendary_long,Lendario Longo,78,0.37749
+legendary_long,Lendario Longo,79,0.37522
+legendary_long,Lendario Longo,80,0.37297
+legendary_long,Lendario Longo,81,0.37073
+legendary_long,Lendario Longo,82,0.36851
+legendary_long,Lendario Longo,83,0.3663
+legendary_long,Lendario Longo,84,0.3641
+legendary_long,Lendario Longo,85,0.36192
+legendary_long,Lendario Longo,86,0.35974
+legendary_long,Lendario Longo,87,0.35759
+legendary_long,Lendario Longo,88,0.35544
+legendary_long,Lendario Longo,89,0.35331
+legendary_long,Lendario Longo,90,58.53131
+legendary_soft,Lendario Mais Acessivel,1,1
+legendary_soft,Lendario Mais Acessivel,2,0.99
+legendary_soft,Lendario Mais Acessivel,3,0.9801
+legendary_soft,Lendario Mais Acessivel,4,0.9703
+legendary_soft,Lendario Mais Acessivel,5,0.9606
+legendary_soft,Lendario Mais Acessivel,6,0.95099
+legendary_soft,Lendario Mais Acessivel,7,0.94148
+legendary_soft,Lendario Mais Acessivel,8,0.93207
+legendary_soft,Lendario Mais Acessivel,9,0.92274
+legendary_soft,Lendario Mais Acessivel,10,0.91352
+legendary_soft,Lendario Mais Acessivel,11,0.90438
+legendary_soft,Lendario Mais Acessivel,12,0.89534
+legendary_soft,Lendario Mais Acessivel,13,0.88638
+legendary_soft,Lendario Mais Acessivel,14,0.87752
+legendary_soft,Lendario Mais Acessivel,15,0.86875
+legendary_soft,Lendario Mais Acessivel,16,0.86006
+legendary_soft,Lendario Mais Acessivel,17,0.85146
+legendary_soft,Lendario Mais Acessivel,18,0.84294
+legendary_soft,Lendario Mais Acessivel,19,0.83451
+legendary_soft,Lendario Mais Acessivel,20,0.82617
+legendary_soft,Lendario Mais Acessivel,21,0.81791
+legendary_soft,Lendario Mais Acessivel,22,0.80973
+legendary_soft,Lendario Mais Acessivel,23,0.80163
+legendary_soft,Lendario Mais Acessivel,24,0.79361
+legendary_soft,Lendario Mais Acessivel,25,0.78568
+legendary_soft,Lendario Mais Acessivel,26,0.77782
+legendary_soft,Lendario Mais Acessivel,27,0.77004
+legendary_soft,Lendario Mais Acessivel,28,0.76234
+legendary_soft,Lendario Mais Acessivel,29,0.75472
+legendary_soft,Lendario Mais Acessivel,30,0.74717
+legendary_soft,Lendario Mais Acessivel,31,0.7397
+legendary_soft,Lendario Mais Acessivel,32,0.7323
+legendary_soft,Lendario Mais Acessivel,33,0.72498
+legendary_soft,Lendario Mais Acessivel,34,0.71773
+legendary_soft,Lendario Mais Acessivel,35,0.71055
+legendary_soft,Lendario Mais Acessivel,36,0.70345
+legendary_soft,Lendario Mais Acessivel,37,0.69641
+legendary_soft,Lendario Mais Acessivel,38,0.68945
+legendary_soft,Lendario Mais Acessivel,39,0.68255
+legendary_soft,Lendario Mais Acessivel,40,0.67573
+legendary_soft,Lendario Mais Acessivel,41,0.66897
+legendary_soft,Lendario Mais Acessivel,42,0.66228
+legendary_soft,Lendario Mais Acessivel,43,0.65566
+legendary_soft,Lendario Mais Acessivel,44,0.6491
+legendary_soft,Lendario Mais Acessivel,45,0.64261
+legendary_soft,Lendario Mais Acessivel,46,0.63619
+legendary_soft,Lendario Mais Acessivel,47,0.62982
+legendary_soft,Lendario Mais Acessivel,48,0.62353
+legendary_soft,Lendario Mais Acessivel,49,0.61729
+legendary_soft,Lendario Mais Acessivel,50,0.61112
+legendary_soft,Lendario Mais Acessivel,51,0.60501
+legendary_soft,Lendario Mais Acessivel,52,0.59896
+legendary_soft,Lendario Mais Acessivel,53,0.59297
+legendary_soft,Lendario Mais Acessivel,54,0.58704
+legendary_soft,Lendario Mais Acessivel,55,0.58117
+legendary_soft,Lendario Mais Acessivel,56,0.57535
+legendary_soft,Lendario Mais Acessivel,57,0.5696
+legendary_soft,Lendario Mais Acessivel,58,0.56391
+legendary_soft,Lendario Mais Acessivel,59,0.55827
+legendary_soft,Lendario Mais Acessivel,60,0.55268
+legendary_soft,Lendario Mais Acessivel,61,0.54716
+legendary_soft,Lendario Mais Acessivel,62,0.54169
+legendary_soft,Lendario Mais Acessivel,63,0.53627
+legendary_soft,Lendario Mais Acessivel,64,0.53091
+legendary_soft,Lendario Mais Acessivel,65,0.5256
+legendary_soft,Lendario Mais Acessivel,66,0.52034
+legendary_soft,Lendario Mais Acessivel,67,0.51514
+legendary_soft,Lendario Mais Acessivel,68,0.50999
+legendary_soft,Lendario Mais Acessivel,69,0.50489
+legendary_soft,Lendario Mais Acessivel,70,0.49984
+legendary_soft,Lendario Mais Acessivel,71,0.49484
+legendary_soft,Lendario Mais Acessivel,72,0.48989
+legendary_soft,Lendario Mais Acessivel,73,0.48499
+legendary_soft,Lendario Mais Acessivel,74,0.48014
+legendary_soft,Lendario Mais Acessivel,75,0.47534
+legendary_soft,Lendario Mais Acessivel,76,0.47059
+legendary_soft,Lendario Mais Acessivel,77,0.46588
+legendary_soft,Lendario Mais Acessivel,78,0.46122
+legendary_soft,Lendario Mais Acessivel,79,0.45661
+legendary_soft,Lendario Mais Acessivel,80,45.20437

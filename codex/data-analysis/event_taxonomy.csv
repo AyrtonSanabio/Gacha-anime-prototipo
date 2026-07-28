@@ -1,0 +1,26 @@
+event_name,category,when_to_emit,required_properties,main_questions_answered
+session_start,session,Quando o app abre,session_id;player_id;app_version;client_time,Quantas sessoes existem;qual a frequencia de abertura
+session_end,session,Quando o app fecha ou perde foco,session_id;player_id;duration_seconds,Quanto tempo o jogador fica;onde abandona
+login_claimed,retention,Quando o jogador coleta login diario,player_id;day_index;reward_type;reward_amount,Jogadores coletam login;login diario ajuda retencao
+currency_granted,economy,Sempre que moeda entra na conta,player_id;currency;amount;source;balance_after,Quais fontes geram inflacao;quanto cada fonte injeta
+currency_spent,economy,Sempre que moeda sai da conta,player_id;currency;amount;sink;balance_after,Quais sinks funcionam;onde jogadores gastam
+energy_regenerated,economy,Quando energia e calculada por tempo,player_id;amount;balance_after;minutes_elapsed,A regeneracao esta adequada;energia fica parada
+energy_spent,economy,Quando o jogador inicia conteudo com custo de energia,player_id;amount;content_id;balance_after,Quais conteudos consomem energia;ha gargalo
+gacha_banner_viewed,gacha,Quando abre a tela de banner,player_id;banner_id;featured_character_id,Quais banners atraem interesse
+gacha_pull_started,gacha,Antes de consumir moeda do pull,player_id;banner_id;pull_count;currency;cost,Puxadas tentadas;intencao de gasto
+gacha_pull_completed,gacha,Apos resolver o pull,player_id;banner_id;pull_count;cost;rare_count;highest_rarity;pity_before;pity_after,Taxa real;auditoria de RNG;pity
+character_obtained,collection,Para cada personagem novo obtido,player_id;character_id;rarity;source;banner_id,Colecao cresce;quais personagens sao obtidos
+character_duplicate_converted,collection,Quando duplicata vira fragmentos,player_id;character_id;rarity;fragments_granted;fragments_after,Duplicatas geram progresso suficiente
+character_fused,collection,Quando fragmentos desbloqueiam personagem,player_id;character_id;fragments_spent,Fragmentos convertem;tempo ate desbloqueio
+character_star_up,progression,Quando personagem sobe estrela,player_id;character_id;from_stars;to_stars;fragments_spent;power_before;power_after,Star-up e usado;impacto no poder
+character_level_up,progression,Quando personagem sobe nivel,player_id;character_id;from_level;to_level;resource_spent,Curva de nivel funciona;uso de materiais
+equipment_upgrade,progression,Quando equipamento sobe tier/despertar,player_id;slot;from_tier;to_tier;from_awaken;to_awaken;coin_spent,Equipamento e sink de coin suficiente
+battle_started,content,Quando entra em batalha,player_id;content_id;team_power;energy_cost,Conteudo e usado;poder medio de entrada
+battle_completed,content,Quando termina batalha,player_id;content_id;result;duration_seconds;team_power;rewards,Win rate;duracao;dificuldade
+daily_task_progress,quest,Quando progresso de diaria aumenta,player_id;task_id;progress;goal,Quais tarefas sao naturalmente completadas
+daily_task_claimed,quest,Quando recompensa de tarefa e coletada,player_id;task_id;reward_type;reward_amount,Tarefas geram retorno;quais sao ignoradas
+shop_item_viewed,shop,Quando item de loja aparece/clica,player_id;shop_id;item_id;price;currency,Interesse por ofertas
+shop_item_purchased,shop,Quando compra item,player_id;shop_id;item_id;price;currency;balance_after,Conversao da loja;precificacao
+guild_reward_claimed,social,Quando coleta recompensa de guilda,player_id;reward_type;reward_amount,Engajamento social;valor da guilda
+friend_gift_sent,social,Quando envia presente a amigo,player_id;friend_id;gift_type,Social loop e usado
+friend_gift_claimed,social,Quando recebe presente,player_id;friend_id;reward_type;reward_amount,Presentes ajudam retorno diario

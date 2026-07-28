@@ -1,0 +1,265 @@
+﻿ID,Personagem,Personagem base,Anime,Classe,Cobertura,Arquivo proprio,Basico,Carregado,Ultimate
+11040,Anciao Shinobi,Anciao Shinobi,Naruto,suporte,Sem voz,,,,
+20003,Android 18 (Chines),Android 18,Dragon Ball,tank,Sem voz,,,,
+11036,Anko Mitarashi,Anko Mitarashi,Naruto,skill,Sem voz,,,,
+48,Arlong,Arlong,One Piece,tank,Sem voz,,,,
+32,Babe (Mr. 4),Babe,One Piece,atk,Sem voz,,,,
+20130,Barba Branca (Guardiao),Barba Branca,One Piece,tank,Sem voz,,,,
+17,Bartholomew Kuma,Bartholomew Kuma,One Piece,assassino,Sem voz,,,,
+34,Bartolomeo,Bartolomeo,One Piece,assassino,Voz propria,sounds/voices/bartolomeo.mp3,sounds/voices/bartolomeo.mp3,sounds/voices/bartolomeo.mp3,sounds/voices/bartolomeo.mp3
+25,Basil Hawkins,Basil Hawkins,One Piece,suporte,Sem voz,,,,
+31,Bentham (Bon Clay),Bentham,One Piece,tank,Sem voz,,,,
+1,Boa Hancock,Boa Hancock,One Piece,atk,Sem voz,,,,
+20031,Boa Hancock (Maga Batalha),Boa Hancock,One Piece,skill,Sem voz,,,,
+20037,Borsalino Kizaru (Ace),Borsalino Kizaru,One Piece,tank,Voz propria,sounds/voices/kizaru.mp3,sounds/voices/kizaru.mp3,sounds/voices/kizaru.mp3,sounds/voices/kizaru.mp3
+16,Brook,Brook,One Piece,assassino,Sem voz,,,,
+20004,Brook (Cavaleiro),Brook,One Piece,tank,Sem voz,,,,
+20005,Brook (Natal),Brook,One Piece,suporte,Sem voz,,,,
+20006,Brook (Sans),Brook,One Piece,assassino,Sem voz,,,,
+35,Buggy,Buggy,One Piece,skill,Sem voz,,,,
+20007,Buggy (Grimm),Buggy,One Piece,skill,Sem voz,,,,
+20008,Buggy (Trobio),Buggy,One Piece,suporte,Sem voz,,,,
+20009,Buggy (Trobio 2),Buggy,One Piece,atk,Sem voz,,,,
+37,Cabaji,Cabaji,One Piece,tank,Sem voz,,,,
+57,Cavendish,Cavendish,One Piece,suporte,Voz propria,sounds/voices/cavendish.mp3,sounds/voices/cavendish.mp3,sounds/voices/cavendish.mp3,sounds/voices/cavendish.mp3
+20036,Charlotte Katakuri (Doce),Charlotte Katakuri,One Piece,suporte,Voz propria,sounds/voices/katakuri.mp3,sounds/voices/katakuri.mp3,sounds/voices/katakuri.mp3,sounds/voices/katakuri.mp3
+11054,Choji Akimichi,Choji Akimichi,Naruto,atk,Sem voz,,,,
+11069,Chunin Comum 09,Chunin Comum 09,Naruto,tank,Sem voz,,,,
+11071,Chunin Comum 11,Chunin Comum 11,Naruto,suporte,Sem voz,,,,
+11072,Chunin Comum 12,Chunin Comum 12,Naruto,skill,Sem voz,,,,
+11064,Chunin da Folha (Espada),Chunin da Folha,Naruto,atk,Sem voz,,,,
+11066,Chunin da Folha (Oculos),Chunin da Folha,Naruto,atk,Sem voz,,,,
+33,Crocodile,Crocodile,One Piece,tank,Sem voz,,,,
+20011,Crocodile (Mafioso),Crocodile,One Piece,assassino,Sem voz,,,,
+20012,Crocodile (Mafioso 2),Crocodile,One Piece,skill,Sem voz,,,,
+36,Don Krieg,Don Krieg,One Piece,skill,Sem voz,,,,
+20013,Donquixote Doflamingo (Mafia),Donquixote Doflamingo,One Piece,assassino,Sem voz,,,,
+20014,Donquixote Doflamingo (Trobio),Donquixote Doflamingo,One Piece,atk,Sem voz,,,,
+20015,Donquixote Doflamingo (Trobio),Donquixote Doflamingo,One Piece,atk,Sem voz,,,,
+20016,Donquixote Doflamingo (Cantor),Donquixote Doflamingo,One Piece,suporte,Sem voz,,,,
+7,Dracule Mihawk,Dracule Mihawk,One Piece,tank,Sem voz,,,,
+20077,Dracule Mihawk (Cavaleiro),Dracule Mihawk,One Piece,tank,Sem voz,,,,
+62,Edward Newgate,Edward Newgate,One Piece,atk,Sem voz,,,,
+8,Emporio Ivankov,Emporio Ivankov,One Piece,skill,Sem voz,,,,
+28,Enel,Enel,One Piece,assassino,Sem voz,,,,
+11027,Espadachim da Nevoa,Espadachim da Nevoa,Naruto,suporte,Sem voz,,,,
+23,Eustass Kid,Eustass Kid,One Piece,suporte,Sem voz,,,,
+30,Franky,Franky,One Piece,suporte,Sem voz,,,,
+20017,Franky (Natal),Franky,One Piece,atk,Sem voz,,,,
+11041,Gaara,Gaara,Naruto,suporte,Sem voz,,,,
+11042,Gaara (Ataque),Gaara,Naruto,suporte,Sem voz,,,,
+24,Galdino (Mr. 3),Galdino,One Piece,skill,Sem voz,,,,
+6,Gecko Moria,Gecko Moria,One Piece,atk,Sem voz,,,,
+38,Gem (Mr. 5),Gem,One Piece,atk,Sem voz,,,,
+43,Gin,Gin,One Piece,tank,Sem voz,,,,
+20018,Gohan (Original),Gohan,Dragon Ball,atk,Sem voz,,,,
+20019,Gohan (Escolar),Gohan,Dragon Ball,atk,Sem voz,,,,
+20020,Gohan (SSJ 2),Gohan,Dragon Ball,assassino,Sem voz,,,,
+20026,Goku (Original),Goku,Dragon Ball,suporte,Sem voz,,,,
+20027,Goku (Kamehamehaha),Goku,Dragon Ball,assassino,Sem voz,,,,
+20029,Goku (SSJ),Goku,Dragon Ball,skill,Sem voz,,,,
+20030,Goku (Instinto Superior),Goku,Dragon Ball,suporte,Sem voz,,,,
+11018,Haku,Haku,Naruto,skill,Sem voz,,,,
+11037,Hayate Gekko,Hayate Gekko,Naruto,assassino,Sem voz,,,,
+51,Helmeppo,Helmeppo,One Piece,suporte,Sem voz,,,,
+11055,Hinata Hyuga,Hinata Hyuga,Naruto,tank,Sem voz,,,,
+20032,Hinata Hyuga ( Patins Gelo),Hinata Hyuga,Naruto,atk,Sem voz,,,,
+20033,Hinata Hyuga (Rainha Xadrez),Hinata Hyuga,Naruto,skill,Sem voz,,,,
+11005,Hiruzen Sarutobi,Hiruzen Sarutobi,Naruto,skill,Sem voz,,,,
+11008,Ino Yamanaka,Ino Yamanaka,Naruto,suporte,Sem voz,,,,
+11053,Ino Yamanaka,Ino Yamanaka,Naruto,tank,Sem voz,,,,
+20034,Ino Yamanaka (Pascoa),Ino Yamanaka,Naruto,suporte,Sem voz,,,,
+11003,Iruka Umino,Iruka Umino,Naruto,assassino,Sem voz,,,,
+11033,Itachi Uchiha (Akatsuki),Itachi Uchiha,Naruto,suporte,Sem voz,,,,
+11073,Itachi Uchiha,Itachi Uchiha,Naruto,skill,Sem voz,,,,
+20035,Itachi Uchiha (Anbu),Itachi Uchiha,Naruto,assassino,Sem voz,,,,
+53,Jango,Jango,One Piece,tank,Sem voz,,,,
+42,Jesus Burgess,Jesus Burgess,One Piece,skill,Sem voz,,,,
+11019,Jiraiya,Jiraiya,Naruto,suporte,Sem voz,,,,
+5,Jozu,Jozu,One Piece,atk,Sem voz,,,,
+11013,Kabuto Yakushi,Kabuto Yakushi,Naruto,skill,Sem voz,,,,
+11024,Kabuto Yakushi (Exames Chunin),Kabuto Yakushi,Naruto,skill,Sem voz,,,,
+11046,Kabuto Yakushi (Combate),Kabuto Yakushi,Naruto,atk,Sem voz,,,,
+20132,Kaido (Armadura Camadas),Kaido,One Piece,tank,Sem voz,,,,
+2,Kaku,Kaku,One Piece,suporte,Sem voz,,,,
+13,Kalifa,Kalifa,One Piece,suporte,Sem voz,,,,
+11023,Kankuro,Kankuro,Naruto,skill,Sem voz,,,,
+11039,Kiba Inuzuka e Akamaru,Kiba Inuzuka,Naruto,atk,Sem voz,,,,
+11043,Kiba Inuzuka (Patrulha),Kiba Inuzuka,Naruto,tank,Sem voz,,,,
+19,Killer,Killer,One Piece,suporte,Sem voz,,,,
+11079,Kimimaro,Kimimaro,Naruto,atk,Sem voz,,,,
+11029,Kin Tsuchi,Kin Tsuchi,Naruto,atk,Sem voz,,,,
+11074,Kisame Hoshigaki,Kisame Hoshigaki,Naruto,skill,Sem voz,,,,
+39,Koby (Crianca),Koby,One Piece,tank,Sem voz,,,,
+80,Koby (Crianca - Variante),Koby,One Piece,skill,Sem voz,,,,
+11010,Konohamaru Sarutobi,Konohamaru Sarutobi,Naruto,assassino,Sem voz,,,,
+49,Kuro,Kuro,One Piece,tank,Sem voz,,,,
+50,Laki,Laki,One Piece,assassino,Sem voz,,,,
+20076,Megumi Fushiguro (Cacador Vampiros),Megumi Fushiguro,Jujutsu Kaisen,atk,Sem voz,,,,
+11038,Might Guy,Might Guy,Naruto,tank,Sem voz,,,,
+47,Miss Goldenweek,Miss Goldenweek,One Piece,suporte,Sem voz,,,,
+9,Monkey D. Luffy (Casaco Vermelho),Monkey D. Luffy,One Piece,assassino,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+10,Monkey D. Luffy (Colete Vermelho),Monkey D. Luffy,One Piece,suporte,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+93,Luffy (Praia),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+94,Luffy (Escolar),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+95,Luffy (Muay Thai),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20039,Monkey D. Luffy (Angelical),Monkey D. Luffy,One Piece,assassino,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20040,Monkey D. Luffy (Angry),Monkey D. Luffy,One Piece,assassino,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),Monkey D. Luffy,One Piece,skill,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20042,Monkey D. Luffy (Astronauta),Monkey D. Luffy,One Piece,skill,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20043,Monkey D. Luffy (Base),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20044,Monkey D. Luffy (Box),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20046,Monkey D. Luffy (Capoeira),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20047,Monkey D. Luffy (Carnaval),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20048,Monkey D. Luffy (Doceria),Monkey D. Luffy,One Piece,skill,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20049,Monkey D. Luffy (Egghead),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20050,Monkey D. Luffy (Elbaf),Monkey D. Luffy,One Piece,skill,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20051,Monkey D. Luffy (Escola),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20052,Monkey D. Luffy (Futebol),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20053,Monkey D. Luffy (Futebol 2),Monkey D. Luffy,One Piece,suporte,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20054,Monkey D. Luffy (Jiu Jitsu),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20055,Monkey D. Luffy (Miau),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20056,Monkey D. Luffy (Molhado),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20057,Monkey D. Luffy (Monge),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20064,Monkey D. Luffy (Muay Thaii),Monkey D. Luffy,One Piece,assassino,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20065,Monkey D. Luffy (Natal),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20066,Monkey D. Luffy (Oriental),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20067,Monkey D. Luffy (Parkour),Monkey D. Luffy,One Piece,suporte,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20068,Monkey D. Luffy (Praia),Monkey D. Luffy,One Piece,skill,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20069,Monkey D. Luffy (Praia 2),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20070,Monkey D. Luffy (Praiaa),Monkey D. Luffy,One Piece,skill,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20072,Monkey D. Luffy (Taekwondo),Monkey D. Luffy,One Piece,tank,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20074,Monkey D. Luffy (Urbano),Monkey D. Luffy,One Piece,suporte,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+20075,Monkey D. Luffy (Volei),Monkey D. Luffy,One Piece,atk,Voz propria,,,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3,sounds/voices/franchise/one_piece/luffy_gomu_gomu_no.mp3
+52,Morgan (Mao de Machado),Morgan,One Piece,suporte,Sem voz,,,,
+29,Nami,Nami,One Piece,tank,Sem voz,,,,
+20078,Nami (Alice),Nami,One Piece,skill,Sem voz,,,,
+20079,Nami (Bruxa),Nami,One Piece,tank,Sem voz,,,,
+20080,Nami (Cantora),Nami,One Piece,suporte,Sem voz,,,,
+20081,Nami (Devil),Nami,One Piece,tank,Sem voz,,,,
+20082,Nami (Devil 2),Nami,One Piece,suporte,Sem voz,,,,
+20083,Nami (Halloween),Nami,One Piece,skill,Sem voz,,,,
+20084,Nami (Halloween 2),Nami,One Piece,assassino,Sem voz,,,,
+20085,Nami (Hora Do Cha),Nami,One Piece,suporte,Sem voz,,,,
+20086,Nami (Maga),Nami,One Piece,assassino,Sem voz,,,,
+20087,Nami (Magaa),Nami,One Piece,skill,Sem voz,,,,
+20088,Nami (Praia),Nami,One Piece,atk,Sem voz,,,,
+20089,Nami (Professora),Nami,One Piece,skill,Sem voz,,,,
+20090,Nami (Verao),Nami,One Piece,tank,Sem voz,,,,
+20091,Nami (Volei),Nami,One Piece,tank,Sem voz,,,,
+11015,Naruto Casual,Naruto Uzumaki,Naruto,suporte,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+11048,Naruto Uzumaki,Naruto Uzumaki,Naruto,skill,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+11059,Naruto Uzumaki (Pergaminho),Naruto Uzumaki,Naruto,skill,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20092,Naruto Uzumaki (Original),Naruto Uzumaki,Naruto,assassino,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20093,Naruto Uzumaki (Carnaval),Naruto Uzumaki,Naruto,tank,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20094,Naruto Uzumaki (Doceria),Naruto Uzumaki,Naruto,suporte,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20095,Naruto Uzumaki (Forma Padrao),Naruto Uzumaki,Naruto,suporte,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20096,Naruto Uzumaki (Kid),Naruto Uzumaki,Naruto,tank,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20097,Naruto Uzumaki (Muay Thai),Naruto Uzumaki,Naruto,tank,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20098,Naruto Uzumaki (Natal),Naruto Uzumaki,Naruto,skill,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20099,Naruto Uzumaki (Praia),Naruto Uzumaki,Naruto,skill,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20100,Naruto Uzumaki (Seis Caminhos),Naruto Uzumaki,Naruto,tank,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20101,Naruto Uzumaki (Valentine),Naruto Uzumaki,Naruto,assassino,Voz propria,,,,sounds/voices/franchise/naruto/naruto_attack.mp3
+20,Nefertari Vivi,Nefertari Vivi,One Piece,suporte,Sem voz,,,,
+11012,Neji Hyuga,Neji Hyuga,Naruto,tank,Sem voz,,,,
+11061,Neji Hyuga (Chunin),Neji Hyuga,Naruto,suporte,Sem voz,,,,
+22,Nico Robin (Roupa Preta),Nico Robin,One Piece,assassino,Sem voz,,,,
+99,Robin (Casaco Preto),Nico Robin,One Piece,skill,Sem voz,,,,
+100,Robin (Professora),Nico Robin,One Piece,suporte,Sem voz,,,,
+101,Robin (Vestido Vermelho),Nico Robin,One Piece,skill,Sem voz,,,,
+102,Robin (Maga),Nico Robin,One Piece,skill,Sem voz,,,,
+20103,Nico Robin (Doceria),Nico Robin,One Piece,assassino,Sem voz,,,,
+20104,Nico Robin (Natal),Nico Robin,One Piece,atk,Sem voz,,,,
+11060,Ninja ANBU (Mascarado),Ninja ANBU,Naruto,assassino,Sem voz,,,,
+11062,Ninja ANBU (Raposa),Ninja ANBU,Naruto,assassino,Sem voz,,,,
+11063,Ninja ANBU (Agilidade),Ninja ANBU,Naruto,atk,Sem voz,,,,
+11065,Ninja ANBU (Mascara Branca),Ninja ANBU,Naruto,assassino,Sem voz,,,,
+11035,Ninja Cinza,Ninja Cinza,Naruto,skill,Sem voz,,,,
+11028,Ninja do Som,Ninja do Som,Naruto,suporte,Sem voz,,,,
+11025,Ninja Mascarado (Investida),Ninja Mascarado,Naruto,atk,Sem voz,,,,
+11026,Ninja Mascarado (Ataque),Ninja Mascarado,Naruto,suporte,Sem voz,,,,
+11014,Obito Uchiha (Genin),Obito Uchiha,Naruto,assassino,Sem voz,,,,
+55,Oficial da Marinha (Lutador),Oficial da Marinha,One Piece,atk,Sem voz,,,,
+20102,Orochimaru (Magico),Orochimaru,Naruto,tank,Sem voz,,,,
+15,Perona,Perona,One Piece,tank,Sem voz,,,,
+4,Portgas D. Ace,Portgas D. Ace,One Piece,assassino,Sem voz,,,,
+20002,Portgas D. Ace (Verao),Portgas D. Ace,One Piece,skill,Sem voz,,,,
+12,Rob Lucci,Rob Lucci,One Piece,skill,Sem voz,,,,
+14,Roronoa Zoro (Pre-Timeskip),Roronoa Zoro,One Piece,suporte,Sem voz,,,,
+56,Roronoa Zoro (Novo Mundo),Roronoa Zoro,One Piece,assassino,Sem voz,,,,
+96,Zoro (Ano Novo),Roronoa Zoro,One Piece,assassino,Sem voz,,,,
+20124,Roronoa Zoro (Ano Novo),Roronoa Zoro,One Piece,atk,Sem voz,,,,
+20125,Roronoa Zoro (Carnaval),Roronoa Zoro,One Piece,atk,Sem voz,,,,
+20126,Roronoa Zoro (Cavaleiro Sombrio),Roronoa Zoro,One Piece,skill,Sem voz,,,,
+20127,Roronoa Zoro (Gutts),Roronoa Zoro,One Piece,tank,Sem voz,,,,
+20128,Roronoa Zoro (Natal),Roronoa Zoro,One Piece,assassino,Sem voz,,,,
+20129,Roronoa Zoro (Natal 2),Roronoa Zoro,One Piece,tank,Sem voz,,,,
+20133,Roronoa Zoro (Asura Manga),Roronoa Zoro,One Piece,assassino,Sem voz,,,,
+20134,Roronoa Zoro (Capa Negra),Roronoa Zoro,One Piece,atk,Sem voz,,,,
+20135,Roronoa Zoro (Inverno),Roronoa Zoro,One Piece,atk,Sem voz,,,,
+20136,Roronoa Zoro (Ronin Negro),Roronoa Zoro,One Piece,atk,Sem voz,,,,
+20117,Ryomen Sukuna (Original),Ryomen Sukuna,Jujutsu Kaisen,suporte,Voz propria,,,,sounds/voices/franchise/jujutsu/sukuna_attack.mp3
+97,Sabo (Noir),Sabo,One Piece,skill,Sem voz,,,,
+20105,Sabo (Boxe),Sabo,One Piece,assassino,Sem voz,,,,
+20106,Sabo (Futebol),Sabo,One Piece,assassino,Sem voz,,,,
+20107,Sabo (Realeza),Sabo,One Piece,tank,Sem voz,,,,
+20108,Sabo (Valentine),Sabo,One Piece,atk,Sem voz,,,,
+11067,Saisu Kamano,Saisu Kamano,Naruto,atk,Sem voz,,,,
+11,Sakazuki (Magma),Sakazuki,One Piece,tank,Sem voz,,,,
+61,Sakazuki,Sakazuki,One Piece,tank,Sem voz,,,,
+11002,Sakura,Sakura Haruno,Naruto,suporte,Sem voz,,,,
+11050,Sakura Haruno,Sakura Haruno,Naruto,suporte,Sem voz,,,,
+20109,Sakura Haruno (Praia),Sakura Haruno,Naruto,tank,Sem voz,,,,
+11030,Samurai do Pais do Ferro (Guarda 1),Samurai do Pais do Ferro,Naruto,tank,Sem voz,,,,
+11031,Samurai do Pais do Ferro (Guarda 2),Samurai do Pais do Ferro,Naruto,suporte,Sem voz,,,,
+11032,Samurai do Pais do Ferro (Guarda 3),Samurai do Pais do Ferro,Naruto,suporte,Sem voz,,,,
+3,Sanji,Sanji,One Piece,skill,Sem voz,,,,
+21,Sanji (Terno Preto),Sanji,One Piece,atk,Sem voz,,,,
+98,Sanji (Boxe),Sanji,One Piece,atk,Sem voz,,,,
+104,Sanji (Traje Preto),Sanji,One Piece,assassino,Sem voz,,,,
+105,Sanji (Terno Branco),Sanji,One Piece,suporte,Sem voz,,,,
+11001,Sasuke (Chamas),Sasuke Uchiha,Naruto,suporte,Sem voz,,,,
+11034,Sasuke Shippuden,Sasuke Uchiha,Naruto,atk,Sem voz,,,,
+11049,Sasuke Uchiha,Sasuke Uchiha,Naruto,skill,Sem voz,,,,
+20110,Sasuke Uchiha (Carnaval),Sasuke Uchiha,Naruto,assassino,Sem voz,,,,
+20111,Sasuke Uchiha (Cavaleiro),Sasuke Uchiha,Naruto,tank,Sem voz,,,,
+20112,Sasuke Uchiha (Muay Thai),Sasuke Uchiha,Naruto,atk,Sem voz,,,,
+20113,Sasuke Uchiha (Praia),Sasuke Uchiha,Naruto,tank,Sem voz,,,,
+20114,Sasuke Uchiha (Praia 2),Sasuke Uchiha,Naruto,assassino,Sem voz,,,,
+20115,Sasuke Uchiha (The Last),Sasuke Uchiha,Naruto,suporte,Sem voz,,,,
+20116,Sasuke Uchiha (Valentine),Sasuke Uchiha,Naruto,suporte,Sem voz,,,,
+20021,Satoru Gojo (Original),Satoru Gojo,Jujutsu Kaisen,suporte,Sem voz,,,,
+20022,Satoru Gojo (Original 2),Satoru Gojo,Jujutsu Kaisen,atk,Sem voz,,,,
+20023,Satoru Gojo (Mafia),Satoru Gojo,Jujutsu Kaisen,assassino,Sem voz,,,,
+20024,Satoru Gojo (Muay Thai),Satoru Gojo,Jujutsu Kaisen,atk,Sem voz,,,,
+20025,Satoru Gojo (Onsen),Satoru Gojo,Jujutsu Kaisen,atk,Sem voz,,,,
+20131,Satoru Gojo (Batalha),Satoru Gojo,Jujutsu Kaisen,skill,Sem voz,,,,
+64,Shanks,Shanks,One Piece,tank,Sem voz,,,,
+11007,Shikamaru Nara,Shikamaru Nara,Naruto,skill,Sem voz,,,,
+11052,Shikamaru Nara,Shikamaru Nara,Naruto,suporte,Sem voz,,,,
+11004,Shino Aburame,Shino Aburame,Naruto,tank,Sem voz,,,,
+11057,Shino Aburame,Shino Aburame,Naruto,skill,Sem voz,,,,
+11044,Shinobi Civil,Shinobi Civil,Naruto,atk,Sem voz,,,,
+11078,Shizune,Shizune,Naruto,suporte,Sem voz,,,,
+46,Smoker,Smoker,One Piece,atk,Voz propria,sounds/voices/smoker.mp3,sounds/voices/smoker.mp3,sounds/voices/smoker.mp3,sounds/voices/smoker.mp3
+54,Soldado da Marinha (Rifle),Soldado da Marinha,One Piece,suporte,Sem voz,,,,
+27,Tashigi,Tashigi,One Piece,atk,Sem voz,,,,
+20118,Tashigi (Cacadora Vampiros),Tashigi,One Piece,assassino,Sem voz,,,,
+11022,Temari,Temari,Naruto,suporte,Sem voz,,,,
+20119,Temari (Elfa),Temari,Naruto,suporte,Sem voz,,,,
+11020,Tenten,Tenten,Naruto,assassino,Sem voz,,,,
+83,Tony Tony Chopper,Tony Tony Chopper,One Piece,skill,Sem voz,,,,
+20010,Tony Tony Chopper (Natal),Tony Tony Chopper,One Piece,suporte,Sem voz,,,,
+18,Trafalgar Law,Trafalgar Law,One Piece,skill,Sem voz,,,,
+20038,Trafalgar Law (Dracula),Trafalgar Law,One Piece,skill,Sem voz,,,,
+20120,Trunks (Yasuo),Trunks,Dragon Ball,skill,Sem voz,,,,
+11056,Tsume Inuzuka,Tsume Inuzuka,Naruto,skill,Sem voz,,,,
+45,Usopp,Usopp,One Piece,tank,Sem voz,,,,
+20121,Usopp (Estudante),Usopp,One Piece,tank,Sem voz,,,,
+20123,Vegeta (SSJ Blue),Vegeta,Dragon Ball,tank,Sem voz,,,,
+59,Vinsmoke Reiju,Vinsmoke Reiju,One Piece,atk,Sem voz,,,,
+26,Vista,Vista,One Piece,assassino,Sem voz,,,,
+41,Wapol,Wapol,One Piece,tank,Sem voz,,,,
+11070,Yugao Uzuki,Yugao Uzuki,Naruto,atk,Sem voz,,,,
+11058,Zabuza Momochi,Zabuza Momochi,Naruto,assassino,Sem voz,,,,
+40,Zephyr (Braco Mecanico),Zephyr,One Piece,assassino,Sem voz,,,,

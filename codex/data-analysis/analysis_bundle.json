@@ -1,0 +1,1979 @@
+{
+  "generatedAt": "2026-07-04T20:49:44.166Z",
+  "gachaRows": [
+    {
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "tier": "raro",
+      "baseRatePct": 5,
+      "hardPity": 5,
+      "pullCost": 100,
+      "expectedPulls": 4.524,
+      "effectiveRatePct": 22.102,
+      "expectedCurrency": 452,
+      "hardPityCurrency": 500,
+      "p50Pull": 5,
+      "p90Pull": 5,
+      "expectedFeaturedPulls50_50": 6.787,
+      "expectedFeaturedCurrency50_50": 679
+    },
+    {
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "tier": "raro+",
+      "baseRatePct": 10,
+      "hardPity": 5,
+      "pullCost": 150,
+      "expectedPulls": 4.095,
+      "effectiveRatePct": 24.419,
+      "expectedCurrency": 614,
+      "hardPityCurrency": 750,
+      "p50Pull": 5,
+      "p90Pull": 5,
+      "expectedFeaturedPulls50_50": 6.143,
+      "expectedFeaturedCurrency50_50": 921
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "tier": "raro",
+      "baseRatePct": 5,
+      "hardPity": 10,
+      "pullCost": 100,
+      "expectedPulls": 8.025,
+      "effectiveRatePct": 12.461,
+      "expectedCurrency": 803,
+      "hardPityCurrency": 1000,
+      "p50Pull": 10,
+      "p90Pull": 10,
+      "expectedFeaturedPulls50_50": 12.038,
+      "expectedFeaturedCurrency50_50": 1204
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "tier": "epico",
+      "baseRatePct": 2,
+      "hardPity": 50,
+      "pullCost": 150,
+      "expectedPulls": 31.792,
+      "effectiveRatePct": 3.145,
+      "expectedCurrency": 4769,
+      "hardPityCurrency": 7500,
+      "p50Pull": 35,
+      "p90Pull": 50,
+      "expectedFeaturedPulls50_50": 47.687,
+      "expectedFeaturedCurrency50_50": 7153
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "tier": "lendario",
+      "baseRatePct": 0.6,
+      "hardPity": 90,
+      "pullCost": 300,
+      "expectedPulls": 69.7,
+      "effectiveRatePct": 1.435,
+      "expectedCurrency": 20910,
+      "hardPityCurrency": 27000,
+      "p50Pull": 90,
+      "p90Pull": 90,
+      "expectedFeaturedPulls50_50": 104.55,
+      "expectedFeaturedCurrency50_50": 31365
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "tier": "lendario",
+      "baseRatePct": 1,
+      "hardPity": 80,
+      "pullCost": 250,
+      "expectedPulls": 55.248,
+      "effectiveRatePct": 1.81,
+      "expectedCurrency": 13812,
+      "hardPityCurrency": 20000,
+      "p50Pull": 69,
+      "p90Pull": 80,
+      "expectedFeaturedPulls50_50": 82.872,
+      "expectedFeaturedCurrency50_50": 20718
+    }
+  ],
+  "distributionRows": [
+    {
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "pull": 1,
+      "probabilityPct": 5
+    },
+    {
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "pull": 2,
+      "probabilityPct": 4.75
+    },
+    {
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "pull": 3,
+      "probabilityPct": 4.5125
+    },
+    {
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "pull": 4,
+      "probabilityPct": 4.28687
+    },
+    {
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "pull": 5,
+      "probabilityPct": 81.45062
+    },
+    {
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "pull": 1,
+      "probabilityPct": 10
+    },
+    {
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "pull": 2,
+      "probabilityPct": 9
+    },
+    {
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "pull": 3,
+      "probabilityPct": 8.1
+    },
+    {
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "pull": 4,
+      "probabilityPct": 7.29
+    },
+    {
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "pull": 5,
+      "probabilityPct": 65.61
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 1,
+      "probabilityPct": 5
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 2,
+      "probabilityPct": 4.75
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 3,
+      "probabilityPct": 4.5125
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 4,
+      "probabilityPct": 4.28687
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 5,
+      "probabilityPct": 4.07253
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 6,
+      "probabilityPct": 3.8689
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 7,
+      "probabilityPct": 3.67546
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 8,
+      "probabilityPct": 3.49169
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 9,
+      "probabilityPct": 3.3171
+    },
+    {
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "pull": 10,
+      "probabilityPct": 63.02494
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 1,
+      "probabilityPct": 2
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 2,
+      "probabilityPct": 1.96
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 3,
+      "probabilityPct": 1.9208
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 4,
+      "probabilityPct": 1.88238
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 5,
+      "probabilityPct": 1.84474
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 6,
+      "probabilityPct": 1.80784
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 7,
+      "probabilityPct": 1.77168
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 8,
+      "probabilityPct": 1.73625
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 9,
+      "probabilityPct": 1.70153
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 10,
+      "probabilityPct": 1.6675
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 11,
+      "probabilityPct": 1.63415
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 12,
+      "probabilityPct": 1.60146
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 13,
+      "probabilityPct": 1.56943
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 14,
+      "probabilityPct": 1.53804
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 15,
+      "probabilityPct": 1.50728
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 16,
+      "probabilityPct": 1.47714
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 17,
+      "probabilityPct": 1.4476
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 18,
+      "probabilityPct": 1.41864
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 19,
+      "probabilityPct": 1.39027
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 20,
+      "probabilityPct": 1.36247
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 21,
+      "probabilityPct": 1.33522
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 22,
+      "probabilityPct": 1.30851
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 23,
+      "probabilityPct": 1.28234
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 24,
+      "probabilityPct": 1.25669
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 25,
+      "probabilityPct": 1.23156
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 26,
+      "probabilityPct": 1.20693
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 27,
+      "probabilityPct": 1.18279
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 28,
+      "probabilityPct": 1.15914
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 29,
+      "probabilityPct": 1.13595
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 30,
+      "probabilityPct": 1.11323
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 31,
+      "probabilityPct": 1.09097
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 32,
+      "probabilityPct": 1.06915
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 33,
+      "probabilityPct": 1.04777
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 34,
+      "probabilityPct": 1.02681
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 35,
+      "probabilityPct": 1.00627
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 36,
+      "probabilityPct": 0.98615
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 37,
+      "probabilityPct": 0.96643
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 38,
+      "probabilityPct": 0.9471
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 39,
+      "probabilityPct": 0.92816
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 40,
+      "probabilityPct": 0.90959
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 41,
+      "probabilityPct": 0.8914
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 42,
+      "probabilityPct": 0.87357
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 43,
+      "probabilityPct": 0.8561
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 44,
+      "probabilityPct": 0.83898
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 45,
+      "probabilityPct": 0.8222
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 46,
+      "probabilityPct": 0.80576
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 47,
+      "probabilityPct": 0.78964
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 48,
+      "probabilityPct": 0.77385
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 49,
+      "probabilityPct": 0.75837
+    },
+    {
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "pull": 50,
+      "probabilityPct": 37.16017
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 1,
+      "probabilityPct": 0.6
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 2,
+      "probabilityPct": 0.5964
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 3,
+      "probabilityPct": 0.59282
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 4,
+      "probabilityPct": 0.58926
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 5,
+      "probabilityPct": 0.58573
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 6,
+      "probabilityPct": 0.58221
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 7,
+      "probabilityPct": 0.57872
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 8,
+      "probabilityPct": 0.57525
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 9,
+      "probabilityPct": 0.5718
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 10,
+      "probabilityPct": 0.56837
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 11,
+      "probabilityPct": 0.56496
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 12,
+      "probabilityPct": 0.56157
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 13,
+      "probabilityPct": 0.5582
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 14,
+      "probabilityPct": 0.55485
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 15,
+      "probabilityPct": 0.55152
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 16,
+      "probabilityPct": 0.54821
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 17,
+      "probabilityPct": 0.54492
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 18,
+      "probabilityPct": 0.54165
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 19,
+      "probabilityPct": 0.5384
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 20,
+      "probabilityPct": 0.53517
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 21,
+      "probabilityPct": 0.53196
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 22,
+      "probabilityPct": 0.52877
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 23,
+      "probabilityPct": 0.5256
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 24,
+      "probabilityPct": 0.52244
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 25,
+      "probabilityPct": 0.51931
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 26,
+      "probabilityPct": 0.51619
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 27,
+      "probabilityPct": 0.51309
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 28,
+      "probabilityPct": 0.51002
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 29,
+      "probabilityPct": 0.50696
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 30,
+      "probabilityPct": 0.50391
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 31,
+      "probabilityPct": 0.50089
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 32,
+      "probabilityPct": 0.49789
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 33,
+      "probabilityPct": 0.4949
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 34,
+      "probabilityPct": 0.49193
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 35,
+      "probabilityPct": 0.48898
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 36,
+      "probabilityPct": 0.48604
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 37,
+      "probabilityPct": 0.48313
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 38,
+      "probabilityPct": 0.48023
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 39,
+      "probabilityPct": 0.47735
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 40,
+      "probabilityPct": 0.47448
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 41,
+      "probabilityPct": 0.47164
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 42,
+      "probabilityPct": 0.46881
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 43,
+      "probabilityPct": 0.46599
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 44,
+      "probabilityPct": 0.4632
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 45,
+      "probabilityPct": 0.46042
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 46,
+      "probabilityPct": 0.45766
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 47,
+      "probabilityPct": 0.45491
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 48,
+      "probabilityPct": 0.45218
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 49,
+      "probabilityPct": 0.44947
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 50,
+      "probabilityPct": 0.44677
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 51,
+      "probabilityPct": 0.44409
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 52,
+      "probabilityPct": 0.44142
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 53,
+      "probabilityPct": 0.43878
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 54,
+      "probabilityPct": 0.43614
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 55,
+      "probabilityPct": 0.43353
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 56,
+      "probabilityPct": 0.43093
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 57,
+      "probabilityPct": 0.42834
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 58,
+      "probabilityPct": 0.42577
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 59,
+      "probabilityPct": 0.42322
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 60,
+      "probabilityPct": 0.42068
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 61,
+      "probabilityPct": 0.41815
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 62,
+      "probabilityPct": 0.41564
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 63,
+      "probabilityPct": 0.41315
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 64,
+      "probabilityPct": 0.41067
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 65,
+      "probabilityPct": 0.40821
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 66,
+      "probabilityPct": 0.40576
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 67,
+      "probabilityPct": 0.40332
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 68,
+      "probabilityPct": 0.4009
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 69,
+      "probabilityPct": 0.3985
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 70,
+      "probabilityPct": 0.39611
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 71,
+      "probabilityPct": 0.39373
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 72,
+      "probabilityPct": 0.39137
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 73,
+      "probabilityPct": 0.38902
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 74,
+      "probabilityPct": 0.38668
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 75,
+      "probabilityPct": 0.38436
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 76,
+      "probabilityPct": 0.38206
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 77,
+      "probabilityPct": 0.37977
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 78,
+      "probabilityPct": 0.37749
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 79,
+      "probabilityPct": 0.37522
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 80,
+      "probabilityPct": 0.37297
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 81,
+      "probabilityPct": 0.37073
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 82,
+      "probabilityPct": 0.36851
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 83,
+      "probabilityPct": 0.3663
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 84,
+      "probabilityPct": 0.3641
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 85,
+      "probabilityPct": 0.36192
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 86,
+      "probabilityPct": 0.35974
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 87,
+      "probabilityPct": 0.35759
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 88,
+      "probabilityPct": 0.35544
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 89,
+      "probabilityPct": 0.35331
+    },
+    {
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "pull": 90,
+      "probabilityPct": 58.53131
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 1,
+      "probabilityPct": 1
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 2,
+      "probabilityPct": 0.99
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 3,
+      "probabilityPct": 0.9801
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 4,
+      "probabilityPct": 0.9703
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 5,
+      "probabilityPct": 0.9606
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 6,
+      "probabilityPct": 0.95099
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 7,
+      "probabilityPct": 0.94148
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 8,
+      "probabilityPct": 0.93207
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 9,
+      "probabilityPct": 0.92274
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 10,
+      "probabilityPct": 0.91352
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 11,
+      "probabilityPct": 0.90438
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 12,
+      "probabilityPct": 0.89534
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 13,
+      "probabilityPct": 0.88638
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 14,
+      "probabilityPct": 0.87752
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 15,
+      "probabilityPct": 0.86875
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 16,
+      "probabilityPct": 0.86006
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 17,
+      "probabilityPct": 0.85146
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 18,
+      "probabilityPct": 0.84294
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 19,
+      "probabilityPct": 0.83451
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 20,
+      "probabilityPct": 0.82617
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 21,
+      "probabilityPct": 0.81791
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 22,
+      "probabilityPct": 0.80973
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 23,
+      "probabilityPct": 0.80163
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 24,
+      "probabilityPct": 0.79361
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 25,
+      "probabilityPct": 0.78568
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 26,
+      "probabilityPct": 0.77782
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 27,
+      "probabilityPct": 0.77004
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 28,
+      "probabilityPct": 0.76234
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 29,
+      "probabilityPct": 0.75472
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 30,
+      "probabilityPct": 0.74717
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 31,
+      "probabilityPct": 0.7397
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 32,
+      "probabilityPct": 0.7323
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 33,
+      "probabilityPct": 0.72498
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 34,
+      "probabilityPct": 0.71773
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 35,
+      "probabilityPct": 0.71055
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 36,
+      "probabilityPct": 0.70345
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 37,
+      "probabilityPct": 0.69641
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 38,
+      "probabilityPct": 0.68945
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 39,
+      "probabilityPct": 0.68255
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 40,
+      "probabilityPct": 0.67573
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 41,
+      "probabilityPct": 0.66897
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 42,
+      "probabilityPct": 0.66228
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 43,
+      "probabilityPct": 0.65566
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 44,
+      "probabilityPct": 0.6491
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 45,
+      "probabilityPct": 0.64261
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 46,
+      "probabilityPct": 0.63619
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 47,
+      "probabilityPct": 0.62982
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 48,
+      "probabilityPct": 0.62353
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 49,
+      "probabilityPct": 0.61729
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 50,
+      "probabilityPct": 0.61112
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 51,
+      "probabilityPct": 0.60501
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 52,
+      "probabilityPct": 0.59896
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 53,
+      "probabilityPct": 0.59297
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 54,
+      "probabilityPct": 0.58704
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 55,
+      "probabilityPct": 0.58117
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 56,
+      "probabilityPct": 0.57535
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 57,
+      "probabilityPct": 0.5696
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 58,
+      "probabilityPct": 0.56391
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 59,
+      "probabilityPct": 0.55827
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 60,
+      "probabilityPct": 0.55268
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 61,
+      "probabilityPct": 0.54716
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 62,
+      "probabilityPct": 0.54169
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 63,
+      "probabilityPct": 0.53627
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 64,
+      "probabilityPct": 0.53091
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 65,
+      "probabilityPct": 0.5256
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 66,
+      "probabilityPct": 0.52034
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 67,
+      "probabilityPct": 0.51514
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 68,
+      "probabilityPct": 0.50999
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 69,
+      "probabilityPct": 0.50489
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 70,
+      "probabilityPct": 0.49984
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 71,
+      "probabilityPct": 0.49484
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 72,
+      "probabilityPct": 0.48989
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 73,
+      "probabilityPct": 0.48499
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 74,
+      "probabilityPct": 0.48014
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 75,
+      "probabilityPct": 0.47534
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 76,
+      "probabilityPct": 0.47059
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 77,
+      "probabilityPct": 0.46588
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 78,
+      "probabilityPct": 0.46122
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 79,
+      "probabilityPct": 0.45661
+    },
+    {
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "pull": 80,
+      "probabilityPct": 45.20437
+    }
+  ],
+  "affordabilityRows": [
+    {
+      "profileId": "f2p_casual",
+      "profile": "F2P Casual",
+      "monthlyDiamonds": 3600,
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "expectedCopiesPerMonth": 7.96,
+      "expectedFeaturedPerMonth": 5.3,
+      "monthsPerExpectedFeatured": 0.19
+    },
+    {
+      "profileId": "f2p_casual",
+      "profile": "F2P Casual",
+      "monthlyDiamonds": 3600,
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "expectedCopiesPerMonth": 5.86,
+      "expectedFeaturedPerMonth": 3.91,
+      "monthsPerExpectedFeatured": 0.26
+    },
+    {
+      "profileId": "f2p_casual",
+      "profile": "F2P Casual",
+      "monthlyDiamonds": 3600,
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "expectedCopiesPerMonth": 4.49,
+      "expectedFeaturedPerMonth": 2.99,
+      "monthsPerExpectedFeatured": 0.33
+    },
+    {
+      "profileId": "f2p_casual",
+      "profile": "F2P Casual",
+      "monthlyDiamonds": 3600,
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "expectedCopiesPerMonth": 0.75,
+      "expectedFeaturedPerMonth": 0.5,
+      "monthsPerExpectedFeatured": 1.99
+    },
+    {
+      "profileId": "f2p_casual",
+      "profile": "F2P Casual",
+      "monthlyDiamonds": 3600,
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "expectedCopiesPerMonth": 0.17,
+      "expectedFeaturedPerMonth": 0.11,
+      "monthsPerExpectedFeatured": 8.71
+    },
+    {
+      "profileId": "f2p_casual",
+      "profile": "F2P Casual",
+      "monthlyDiamonds": 3600,
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "expectedCopiesPerMonth": 0.26,
+      "expectedFeaturedPerMonth": 0.17,
+      "monthsPerExpectedFeatured": 5.75
+    },
+    {
+      "profileId": "f2p_active",
+      "profile": "F2P Ativo",
+      "monthlyDiamonds": 7600,
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "expectedCopiesPerMonth": 16.8,
+      "expectedFeaturedPerMonth": 11.2,
+      "monthsPerExpectedFeatured": 0.09
+    },
+    {
+      "profileId": "f2p_active",
+      "profile": "F2P Ativo",
+      "monthlyDiamonds": 7600,
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "expectedCopiesPerMonth": 12.37,
+      "expectedFeaturedPerMonth": 8.25,
+      "monthsPerExpectedFeatured": 0.12
+    },
+    {
+      "profileId": "f2p_active",
+      "profile": "F2P Ativo",
+      "monthlyDiamonds": 7600,
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "expectedCopiesPerMonth": 9.47,
+      "expectedFeaturedPerMonth": 6.31,
+      "monthsPerExpectedFeatured": 0.16
+    },
+    {
+      "profileId": "f2p_active",
+      "profile": "F2P Ativo",
+      "monthlyDiamonds": 7600,
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "expectedCopiesPerMonth": 1.59,
+      "expectedFeaturedPerMonth": 1.06,
+      "monthsPerExpectedFeatured": 0.94
+    },
+    {
+      "profileId": "f2p_active",
+      "profile": "F2P Ativo",
+      "monthlyDiamonds": 7600,
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "expectedCopiesPerMonth": 0.36,
+      "expectedFeaturedPerMonth": 0.24,
+      "monthsPerExpectedFeatured": 4.13
+    },
+    {
+      "profileId": "f2p_active",
+      "profile": "F2P Ativo",
+      "monthlyDiamonds": 7600,
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "expectedCopiesPerMonth": 0.55,
+      "expectedFeaturedPerMonth": 0.37,
+      "monthsPerExpectedFeatured": 2.73
+    },
+    {
+      "profileId": "low_spender",
+      "profile": "Pagante Leve",
+      "monthlyDiamonds": 14400,
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "expectedCopiesPerMonth": 31.83,
+      "expectedFeaturedPerMonth": 21.22,
+      "monthsPerExpectedFeatured": 0.05
+    },
+    {
+      "profileId": "low_spender",
+      "profile": "Pagante Leve",
+      "monthlyDiamonds": 14400,
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "expectedCopiesPerMonth": 23.44,
+      "expectedFeaturedPerMonth": 15.63,
+      "monthsPerExpectedFeatured": 0.06
+    },
+    {
+      "profileId": "low_spender",
+      "profile": "Pagante Leve",
+      "monthlyDiamonds": 14400,
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "expectedCopiesPerMonth": 17.94,
+      "expectedFeaturedPerMonth": 11.96,
+      "monthsPerExpectedFeatured": 0.08
+    },
+    {
+      "profileId": "low_spender",
+      "profile": "Pagante Leve",
+      "monthlyDiamonds": 14400,
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "expectedCopiesPerMonth": 3.02,
+      "expectedFeaturedPerMonth": 2.01,
+      "monthsPerExpectedFeatured": 0.5
+    },
+    {
+      "profileId": "low_spender",
+      "profile": "Pagante Leve",
+      "monthlyDiamonds": 14400,
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "expectedCopiesPerMonth": 0.69,
+      "expectedFeaturedPerMonth": 0.46,
+      "monthsPerExpectedFeatured": 2.18
+    },
+    {
+      "profileId": "low_spender",
+      "profile": "Pagante Leve",
+      "monthlyDiamonds": 14400,
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "expectedCopiesPerMonth": 1.04,
+      "expectedFeaturedPerMonth": 0.7,
+      "monthsPerExpectedFeatured": 1.44
+    },
+    {
+      "profileId": "spender",
+      "profile": "Pagante Medio",
+      "monthlyDiamonds": 29600,
+      "scenarioId": "current_normal",
+      "scenario": "Atual Normal",
+      "expectedCopiesPerMonth": 65.42,
+      "expectedFeaturedPerMonth": 43.62,
+      "monthsPerExpectedFeatured": 0.02
+    },
+    {
+      "profileId": "spender",
+      "profile": "Pagante Medio",
+      "monthlyDiamonds": 29600,
+      "scenarioId": "current_epic",
+      "scenario": "Atual Epic",
+      "expectedCopiesPerMonth": 48.19,
+      "expectedFeaturedPerMonth": 32.13,
+      "monthsPerExpectedFeatured": 0.03
+    },
+    {
+      "profileId": "spender",
+      "profile": "Pagante Medio",
+      "monthlyDiamonds": 29600,
+      "scenarioId": "rare_short",
+      "scenario": "Raro Curto",
+      "expectedCopiesPerMonth": 36.88,
+      "expectedFeaturedPerMonth": 24.59,
+      "monthsPerExpectedFeatured": 0.04
+    },
+    {
+      "profileId": "spender",
+      "profile": "Pagante Medio",
+      "monthlyDiamonds": 29600,
+      "scenarioId": "epic_mid",
+      "scenario": "Epico Medio",
+      "expectedCopiesPerMonth": 6.21,
+      "expectedFeaturedPerMonth": 4.14,
+      "monthsPerExpectedFeatured": 0.24
+    },
+    {
+      "profileId": "spender",
+      "profile": "Pagante Medio",
+      "monthlyDiamonds": 29600,
+      "scenarioId": "legendary_long",
+      "scenario": "Lendario Longo",
+      "expectedCopiesPerMonth": 1.42,
+      "expectedFeaturedPerMonth": 0.94,
+      "monthsPerExpectedFeatured": 1.06
+    },
+    {
+      "profileId": "spender",
+      "profile": "Pagante Medio",
+      "monthlyDiamonds": 29600,
+      "scenarioId": "legendary_soft",
+      "scenario": "Lendario Mais Acessivel",
+      "expectedCopiesPerMonth": 2.14,
+      "expectedFeaturedPerMonth": 1.43,
+      "monthsPerExpectedFeatured": 0.7
+    }
+  ],
+  "starRows": [
+    {
+      "track": "3_to_6",
+      "fromStars": 3,
+      "toStars": 4,
+      "shardCost": 20,
+      "cumulativeCost": 20
+    },
+    {
+      "track": "3_to_6",
+      "fromStars": 4,
+      "toStars": 5,
+      "shardCost": 33,
+      "cumulativeCost": 53
+    },
+    {
+      "track": "3_to_6",
+      "fromStars": 5,
+      "toStars": 6,
+      "shardCost": 54,
+      "cumulativeCost": 107
+    },
+    {
+      "track": "4_to_6",
+      "fromStars": 4,
+      "toStars": 5,
+      "shardCost": 20,
+      "cumulativeCost": 20
+    },
+    {
+      "track": "4_to_6",
+      "fromStars": 5,
+      "toStars": 6,
+      "shardCost": 33,
+      "cumulativeCost": 53
+    },
+    {
+      "track": "5_to_6",
+      "fromStars": 5,
+      "toStars": 6,
+      "shardCost": 20,
+      "cumulativeCost": 20
+    }
+  ],
+  "duplicateRows": [
+    {
+      "rarity": "Verde",
+      "fragmentsPerDuplicate": 5,
+      "unlockFragments": 20,
+      "duplicatesToUnlock": 4
+    },
+    {
+      "rarity": "Azul",
+      "fragmentsPerDuplicate": 10,
+      "unlockFragments": 40,
+      "duplicatesToUnlock": 4
+    },
+    {
+      "rarity": "Roxo",
+      "fragmentsPerDuplicate": 20,
+      "unlockFragments": 80,
+      "duplicatesToUnlock": 4
+    },
+    {
+      "rarity": "Lendario",
+      "fragmentsPerDuplicate": 40,
+      "unlockFragments": 120,
+      "duplicatesToUnlock": 3
+    }
+  ],
+  "staminaRows": [
+    {
+      "model": "Generoso",
+      "cap": 120,
+      "minutesPerEnergy": 5,
+      "dailyRegen": 288,
+      "dailyTotalWithFullCap": 408,
+      "battlesAtCost6": 68,
+      "battlesAtCost10": 40,
+      "materialRunsAtCost20": 20
+    },
+    {
+      "model": "Base recomendada",
+      "cap": 120,
+      "minutesPerEnergy": 6,
+      "dailyRegen": 240,
+      "dailyTotalWithFullCap": 360,
+      "battlesAtCost6": 60,
+      "battlesAtCost10": 36,
+      "materialRunsAtCost20": 18
+    },
+    {
+      "model": "Restritivo",
+      "cap": 120,
+      "minutesPerEnergy": 10,
+      "dailyRegen": 144,
+      "dailyTotalWithFullCap": 264,
+      "battlesAtCost6": 44,
+      "battlesAtCost10": 26,
+      "materialRunsAtCost20": 13
+    },
+    {
+      "model": "Midgame",
+      "cap": 160,
+      "minutesPerEnergy": 6,
+      "dailyRegen": 240,
+      "dailyTotalWithFullCap": 400,
+      "battlesAtCost6": 66,
+      "battlesAtCost10": 40,
+      "materialRunsAtCost20": 20
+    }
+  ],
+  "funnelRows": [
+    {
+      "stage": "Abre jogo",
+      "conversionPct": 100,
+      "meaning": "Sessao iniciada"
+    },
+    {
+      "stage": "Coleta login",
+      "conversionPct": 85,
+      "meaning": "Engajamento inicial"
+    },
+    {
+      "stage": "Gasta energia",
+      "conversionPct": 65,
+      "meaning": "Entrou no core loop"
+    },
+    {
+      "stage": "Faz gacha",
+      "conversionPct": 35,
+      "meaning": "Interagiu com monetizacao/sorte"
+    },
+    {
+      "stage": "Evolui personagem",
+      "conversionPct": 25,
+      "meaning": "Fechou progressao"
+    },
+    {
+      "stage": "Volta no dia seguinte",
+      "conversionPct": 18,
+      "meaning": "Retencao D1 hipotetica"
+    }
+  ],
+  "kpiRows": [
+    {
+      "kpi": "Pulls por dia",
+      "why": "Mede engajamento com gacha",
+      "targetPrototype": "3-10",
+      "targetLive": "0.2-2"
+    },
+    {
+      "kpi": "Diamonds gerados/dia",
+      "why": "Controla inflacao premium",
+      "targetPrototype": "alto",
+      "targetLive": "60-180 F2P"
+    },
+    {
+      "kpi": "Diamonds gastos/dia",
+      "why": "Mostra saude dos sinks",
+      "targetPrototype": "alto",
+      "targetLive": "proximo da geracao"
+    },
+    {
+      "kpi": "Fragmentos por personagem",
+      "why": "Mede progresso mesmo sem sorte",
+      "targetPrototype": "manual",
+      "targetLive": "por origem"
+    },
+    {
+      "kpi": "Tempo ate primeiro star-up",
+      "why": "Primeira meta de progressao",
+      "targetPrototype": "1 sessao",
+      "targetLive": "1-3 dias"
+    },
+    {
+      "kpi": "Retencao D1/D7/D30",
+      "why": "Valida loops",
+      "targetPrototype": "qualitativo",
+      "targetLive": "instrumentado"
+    },
+    {
+      "kpi": "Energia nao gasta",
+      "why": "Mostra friccao ou falta de conteudo",
+      "targetPrototype": "n/a",
+      "targetLive": "<30% do cap"
+    },
+    {
+      "kpi": "Raros por 100 pulls",
+      "why": "Audita RNG/pity",
+      "targetPrototype": "22-24 atual",
+      "targetLive": "por tier"
+    }
+  ]
+}

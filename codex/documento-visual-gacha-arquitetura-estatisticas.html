@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gacha Cliente Prototipo - Documento Visual</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --panel: #1b2029;
+      --panel2: #222936;
+      --ink: #edf1f7;
+      --muted: #aab4c3;
+      --line: #394252;
+      --gold: #f2c866;
+      --green: #78d68a;
+      --blue: #7fb7ff;
+      --purple: #c894ff;
+      --red: #ff7d7d;
+      --cyan: #70d6d1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    header {
+      padding: 42px 48px 26px;
+      border-bottom: 1px solid var(--line);
+      background: #151922;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 980px;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    section {
+      margin: 26px 0;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: var(--gold);
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 18px 0 10px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 100px;
+    }
+
+    .card strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .metric {
+      font-size: 30px;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 6px 0 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--gold);
+      background: #171c25;
+      font-weight: 650;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      color: #111318;
+      background: var(--muted);
+    }
+
+    .tag.ok { background: var(--green); }
+    .tag.partial { background: var(--gold); }
+    .tag.missing { background: var(--red); }
+    .tag.blue { background: var(--blue); }
+    .tag.purple { background: var(--purple); }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 80px;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 18px;
+      background: #121722;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .bar.green span { background: var(--green); }
+    .bar.blue span { background: var(--blue); }
+    .bar.purple span { background: var(--purple); }
+    .bar.red span { background: var(--red); }
+
+    .flow {
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .heat {
+      display: grid;
+      grid-template-columns: 220px repeat(4, 1fr);
+      gap: 2px;
+      font-size: 13px;
+    }
+
+    .heat div {
+      padding: 10px;
+      background: #171c25;
+      border: 1px solid var(--line);
+    }
+
+    .heat .head {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .heat .good { background: rgba(120, 214, 138, 0.20); }
+    .heat .mid { background: rgba(242, 200, 102, 0.20); }
+    .heat .bad { background: rgba(255, 125, 125, 0.20); }
+    .heat .none { background: rgba(170, 180, 195, 0.08); color: var(--muted); }
+
+    .two-line {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      header { padding: 28px 22px 20px; }
+      main { width: min(100% - 22px, 1180px); }
+      section { padding: 18px; }
+      .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+      .heat { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 90px 1fr 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Gacha Cliente Prototipo - Documento Visual</h1>
+    <p>Fluxogramas, estatisticas e leitura tecnica dos pilares de gacha que ja existem e dos que faltam para transformar o prototipo em um loop de jogo completo.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Raio-X Atual</h2>
+      <div class="grid cols-4">
+        <div class="card">
+          <strong>Gacha</strong>
+          <div class="metric">Parcial</div>
+          <p>Banners, x1/x10, custo, pity e raridade ja existem.</p>
+        </div>
+        <div class="card">
+          <strong>Colecao</strong>
+          <div class="metric" style="color: var(--red)">Fraca</div>
+          <p>Resultado do pull ainda nao vira posse persistente.</p>
+        </div>
+        <div class="card">
+          <strong>Progressao</strong>
+          <div class="metric">Parcial</div>
+          <p>Equipamento evolui; personagem ainda nao tem star-up real.</p>
+        </div>
+        <div class="card">
+          <strong>Conteudo</strong>
+          <div class="metric" style="color: var(--red)">Baixo</div>
+          <p>Falta campanha, farming, tower, boss e metas recorrentes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Fluxo Atual Do Gacha</h2>
+      <div class="flow">
+        <svg viewBox="0 0 1120 270" role="img" aria-label="Fluxo atual do gacha">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#f2c866"></path>
+            </marker>
+            <style>
+              .box{fill:#222936;stroke:#394252;stroke-width:2;rx:8}
+              .warn{fill:#33252a;stroke:#ff7d7d;stroke-width:2;rx:8}
+              .txt{fill:#edf1f7;font:600 16px Segoe UI,Arial}
+              .sub{fill:#aab4c3;font:13px Segoe UI,Arial}
+              .line{stroke:#f2c866;stroke-width:3;marker-end:url(#arrow)}
+            </style>
+          </defs>
+
+          <rect class="box" x="20" y="80" width="145" height="80"></rect>
+          <text class="txt" x="92" y="112" text-anchor="middle">Pull</text>
+          <text class="sub" x="92" y="136" text-anchor="middle">x1 ou x10</text>
+
+          <line class="line" x1="165" y1="120" x2="230" y2="120"></line>
+          <rect class="box" x="230" y="80" width="160" height="80"></rect>
+          <text class="txt" x="310" y="112" text-anchor="middle">Gasta diamond</text>
+          <text class="sub" x="310" y="136" text-anchor="middle">100/150 por pull</text>
+
+          <line class="line" x1="390" y1="120" x2="455" y2="120"></line>
+          <rect class="box" x="455" y="80" width="170" height="80"></rect>
+          <text class="txt" x="540" y="112" text-anchor="middle">Rola raridade</text>
+          <text class="sub" x="540" y="136" text-anchor="middle">base + hard pity</text>
+
+          <line class="line" x1="625" y1="120" x2="690" y2="120"></line>
+          <rect class="box" x="690" y="80" width="170" height="80"></rect>
+          <text class="txt" x="775" y="112" text-anchor="middle">Escolhe unidade</text>
+          <text class="sub" x="775" y="136" text-anchor="middle">pool raro/comum</text>
+
+          <line class="line" x1="860" y1="120" x2="925" y2="120"></line>
+          <rect class="warn" x="925" y="80" width="170" height="80"></rect>
+          <text class="txt" x="1010" y="112" text-anchor="middle">Mostra resultado</text>
+          <text class="sub" x="1010" y="136" text-anchor="middle">nao salva colecao</text>
+
+          <text class="sub" x="1010" y="205" text-anchor="middle" fill="#ff7d7d">Lacuna critica: falta CollectionService</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Fluxo Recomendado</h2>
+      <div class="flow">
+        <svg viewBox="0 0 1120 360" role="img" aria-label="Fluxo recomendado de gacha completo">
+          <defs>
+            <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#70d6d1"></path>
+            </marker>
+            <style>
+              .box2{fill:#222936;stroke:#394252;stroke-width:2;rx:8}
+              .good2{fill:#203326;stroke:#78d68a;stroke-width:2;rx:8}
+              .txt2{fill:#edf1f7;font:600 15px Segoe UI,Arial}
+              .sub2{fill:#aab4c3;font:12px Segoe UI,Arial}
+              .line2{stroke:#70d6d1;stroke-width:3;marker-end:url(#arrow2)}
+            </style>
+          </defs>
+
+          <rect class="box2" x="30" y="55" width="150" height="72"></rect>
+          <text class="txt2" x="105" y="84" text-anchor="middle">Pull</text>
+          <text class="sub2" x="105" y="106" text-anchor="middle">banner + count</text>
+
+          <line class="line2" x1="180" y1="91" x2="240" y2="91"></line>
+          <rect class="box2" x="240" y="55" width="160" height="72"></rect>
+          <text class="txt2" x="320" y="84" text-anchor="middle">Wallet</text>
+          <text class="sub2" x="320" y="106" text-anchor="middle">spend diamond</text>
+
+          <line class="line2" x1="400" y1="91" x2="460" y2="91"></line>
+          <rect class="box2" x="460" y="55" width="170" height="72"></rect>
+          <text class="txt2" x="545" y="84" text-anchor="middle">GachaBanner</text>
+          <text class="sub2" x="545" y="106" text-anchor="middle">pity + rate-up</text>
+
+          <line class="line2" x1="630" y1="91" x2="690" y2="91"></line>
+          <rect class="good2" x="690" y="55" width="170" height="72"></rect>
+          <text class="txt2" x="775" y="84" text-anchor="middle">Collection</text>
+          <text class="sub2" x="775" y="106" text-anchor="middle">owned / duplicate</text>
+
+          <line class="line2" x1="860" y1="91" x2="920" y2="91"></line>
+          <rect class="good2" x="920" y="55" width="170" height="72"></rect>
+          <text class="txt2" x="1005" y="84" text-anchor="middle">Progression</text>
+          <text class="sub2" x="1005" y="106" text-anchor="middle">star-up / power</text>
+
+          <rect class="box2" x="255" y="220" width="170" height="72"></rect>
+          <text class="txt2" x="340" y="249" text-anchor="middle">EventService</text>
+          <text class="sub2" x="340" y="271" text-anchor="middle">daily tasks</text>
+
+          <rect class="box2" x="475" y="220" width="170" height="72"></rect>
+          <text class="txt2" x="560" y="249" text-anchor="middle">Inventory</text>
+          <text class="sub2" x="560" y="271" text-anchor="middle">shards / items</text>
+
+          <rect class="box2" x="695" y="220" width="170" height="72"></rect>
+          <text class="txt2" x="780" y="249" text-anchor="middle">Content</text>
+          <text class="sub2" x="780" y="271" text-anchor="middle">battle / tower</text>
+
+          <line class="line2" x1="775" y1="127" x2="575" y2="220"></line>
+          <line class="line2" x1="1005" y1="127" x2="805" y2="220"></line>
+          <line class="line2" x1="545" y1="127" x2="360" y2="220"></line>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Estatisticas Do Gacha Atual</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <strong>Banner Normal</strong>
+          <div class="metric">22,10%</div>
+          <p>Taxa efetiva de raro com chance base 5% e hard pity em 5 pulls.</p>
+        </div>
+        <div class="card">
+          <strong>Banner Epic</strong>
+          <div class="metric">24,42%</div>
+          <p>Taxa efetiva de raro com chance base dobrada para 10% e mesmo hard pity.</p>
+        </div>
+      </div>
+
+      <h3>Distribuicao: em qual pull o raro aparece</h3>
+      <div class="grid cols-2">
+        <div class="card">
+          <strong>Normal</strong>
+          <div class="bar-row"><span>Pull 1</span><div class="bar"><span style="width:5%"></span></div><span>5,00%</span></div>
+          <div class="bar-row"><span>Pull 2</span><div class="bar"><span style="width:4.75%"></span></div><span>4,75%</span></div>
+          <div class="bar-row"><span>Pull 3</span><div class="bar"><span style="width:4.51%"></span></div><span>4,51%</span></div>
+          <div class="bar-row"><span>Pull 4</span><div class="bar"><span style="width:4.29%"></span></div><span>4,29%</span></div>
+          <div class="bar-row"><span>Pull 5</span><div class="bar red"><span style="width:81.45%"></span></div><span>81,45%</span></div>
+          <p class="note">O pity concentra quase todos os raros no 5o pull.</p>
+        </div>
+        <div class="card">
+          <strong>Epic</strong>
+          <div class="bar-row"><span>Pull 1</span><div class="bar"><span style="width:10%"></span></div><span>10,00%</span></div>
+          <div class="bar-row"><span>Pull 2</span><div class="bar"><span style="width:9%"></span></div><span>9,00%</span></div>
+          <div class="bar-row"><span>Pull 3</span><div class="bar"><span style="width:8.1%"></span></div><span>8,10%</span></div>
+          <div class="bar-row"><span>Pull 4</span><div class="bar"><span style="width:7.29%"></span></div><span>7,29%</span></div>
+          <div class="bar-row"><span>Pull 5</span><div class="bar red"><span style="width:65.61%"></span></div><span>65,61%</span></div>
+          <p class="note">Mesmo no epic, o sistema ainda depende muito do hard pity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Comparacao De Economias</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Cenario</th>
+            <th>Chance base</th>
+            <th>Hard pity</th>
+            <th>Pulls medios</th>
+            <th>Taxa efetiva</th>
+            <th>Custo medio</th>
+            <th>Custo maximo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Atual normal</td>
+            <td>5%</td>
+            <td>5</td>
+            <td>4,524</td>
+            <td>22,10%</td>
+            <td>452</td>
+            <td>500</td>
+          </tr>
+          <tr>
+            <td>Atual epic</td>
+            <td>10%</td>
+            <td>5</td>
+            <td>4,095</td>
+            <td>24,42%</td>
+            <td>614</td>
+            <td>750</td>
+          </tr>
+          <tr>
+            <td>Raro curto</td>
+            <td>5%</td>
+            <td>10</td>
+            <td>8,025</td>
+            <td>12,46%</td>
+            <td>803</td>
+            <td>1.000</td>
+          </tr>
+          <tr>
+            <td>Epico medio</td>
+            <td>2%</td>
+            <td>50</td>
+            <td>31,792</td>
+            <td>3,15%</td>
+            <td>4.769</td>
+            <td>7.500</td>
+          </tr>
+          <tr>
+            <td>Lendario longo</td>
+            <td>0,6%</td>
+            <td>90</td>
+            <td>69,700</td>
+            <td>1,43%</td>
+            <td>20.910</td>
+            <td>27.000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Leitura: o prototipo esta calibrado para demonstracao rapida. Uma economia final precisa de camadas de raridade com pity separado.</p>
+    </section>
+
+    <section>
+      <h2>6. Pilares Do Gacha: Mapa De Maturidade</h2>
+      <div class="heat">
+        <div class="head">Pilar</div>
+        <div class="head">Atual</div>
+        <div class="head">Risco</div>
+        <div class="head">Proximo passo</div>
+        <div class="head">Modulo</div>
+
+        <div>Gacha / Pull</div>
+        <div class="mid">Parcial</div>
+        <div class="mid">Pity curto demais</div>
+        <div>Separar raridades e rate-up</div>
+        <div>GachaBanner.lua</div>
+
+        <div>Colecao</div>
+        <div class="bad">Fraco</div>
+        <div class="bad">Pull nao vira posse</div>
+        <div>Salvar owned/not-owned</div>
+        <div>Collection.lua</div>
+
+        <div>Fragmentos</div>
+        <div class="bad">Ausente</div>
+        <div class="bad">Sem progresso no azar</div>
+        <div>Duplicata -> shards</div>
+        <div>Collection.lua</div>
+
+        <div>Star-up</div>
+        <div class="mid">Visual</div>
+        <div class="mid">Botao sem efeito real</div>
+        <div>Custo por fragmento</div>
+        <div>CharacterService.lua</div>
+
+        <div>Equipamento</div>
+        <div class="good">Bom prototipo</div>
+        <div class="mid">Curvas placeholder</div>
+        <div>Dados externos</div>
+        <div>Equipment.lua</div>
+
+        <div>Energia</div>
+        <div class="mid">Existe</div>
+        <div class="mid">Sem regeneracao</div>
+        <div>Timer e cap</div>
+        <div>Energy.lua</div>
+
+        <div>Conteudo</div>
+        <div class="bad">Baixo</div>
+        <div class="bad">Sem motivo para evoluir</div>
+        <div>Campanha/farming/tower</div>
+        <div>Stage.lua</div>
+
+        <div>Persistencia</div>
+        <div class="bad">Ausente</div>
+        <div class="bad">Tudo reseta</div>
+        <div>Save JSON local</div>
+        <div>SaveService.lua</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Fragmentos E Star-Up: Curva Visual Proposta</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <strong>Custo de fragmentos por estrela</strong>
+          <div class="bar-row"><span>3 -> 4</span><div class="bar green"><span style="width:37%"></span></div><span>20</span></div>
+          <div class="bar-row"><span>4 -> 5</span><div class="bar blue"><span style="width:61%"></span></div><span>33</span></div>
+          <div class="bar-row"><span>5 -> 6</span><div class="bar purple"><span style="width:100%"></span></div><span>54</span></div>
+          <p class="note">Total de 107 fragmentos para subir de 3 para 6 estrelas neste modelo inicial.</p>
+        </div>
+        <div class="card">
+          <strong>Conversao sugerida de duplicata</strong>
+          <table>
+            <thead>
+              <tr><th>Raridade</th><th>Fragmentos por dup</th><th>Desbloqueio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Verde</td><td>5</td><td>20</td></tr>
+              <tr><td>Azul</td><td>10</td><td>40</td></tr>
+              <tr><td>Roxo</td><td>20</td><td>80</td></tr>
+              <tr><td>Lendario futuro</td><td>40</td><td>120</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Energia: Modelos De Regeneracao</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <strong>1 energia / 5 min</strong>
+          <div class="metric">408/dia</div>
+          <p>120 de cap + 288 regeneradas em 24h.</p>
+        </div>
+        <div class="card">
+          <strong>1 energia / 6 min</strong>
+          <div class="metric">360/dia</div>
+          <p>120 de cap + 240 regeneradas em 24h. Boa base inicial.</p>
+        </div>
+        <div class="card">
+          <strong>1 energia / 10 min</strong>
+          <div class="metric">264/dia</div>
+          <p>Mais restritivo, bom para jogo com sessoes curtas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>9. Arquitetura-Alvo</h2>
+      <div class="flow">
+        <svg viewBox="0 0 1120 430" role="img" aria-label="Arquitetura alvo">
+          <defs>
+            <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#f2c866"></path>
+            </marker>
+            <style>
+              .layer{fill:#171c25;stroke:#394252;stroke-width:2;rx:8}
+              .module{fill:#222936;stroke:#394252;stroke-width:2;rx:8}
+              .new{fill:#203326;stroke:#78d68a;stroke-width:2;rx:8}
+              .t{fill:#edf1f7;font:600 14px Segoe UI,Arial}
+              .s{fill:#aab4c3;font:12px Segoe UI,Arial}
+              .a{stroke:#f2c866;stroke-width:2.5;marker-end:url(#arrow3)}
+            </style>
+          </defs>
+
+          <rect class="layer" x="30" y="30" width="1060" height="70"></rect>
+          <text class="t" x="60" y="57">Views</text>
+          <rect class="module" x="180" y="45" width="130" height="38"></rect>
+          <text class="t" x="245" y="69" text-anchor="middle">RecruitScene</text>
+          <rect class="module" x="330" y="45" width="130" height="38"></rect>
+          <text class="t" x="395" y="69" text-anchor="middle">RosterScene</text>
+          <rect class="module" x="480" y="45" width="150" height="38"></rect>
+          <text class="t" x="555" y="69" text-anchor="middle">CharacterDetail</text>
+          <rect class="module" x="650" y="45" width="130" height="38"></rect>
+          <text class="t" x="715" y="69" text-anchor="middle">BattleScene</text>
+
+          <rect class="layer" x="30" y="135" width="1060" height="85"></rect>
+          <text class="t" x="60" y="162">Services</text>
+          <rect class="new" x="170" y="155" width="140" height="42"></rect>
+          <text class="t" x="240" y="181" text-anchor="middle">GachaService</text>
+          <rect class="new" x="330" y="155" width="150" height="42"></rect>
+          <text class="t" x="405" y="181" text-anchor="middle">CollectionService</text>
+          <rect class="new" x="500" y="155" width="130" height="42"></rect>
+          <text class="t" x="565" y="181" text-anchor="middle">Wallet</text>
+          <rect class="new" x="650" y="155" width="130" height="42"></rect>
+          <text class="t" x="715" y="181" text-anchor="middle">Energy</text>
+          <rect class="new" x="800" y="155" width="150" height="42"></rect>
+          <text class="t" x="875" y="181" text-anchor="middle">Progression</text>
+
+          <rect class="layer" x="30" y="255" width="1060" height="85"></rect>
+          <text class="t" x="60" y="282">Domain Logic</text>
+          <rect class="module" x="170" y="275" width="130" height="42"></rect>
+          <text class="t" x="235" y="301" text-anchor="middle">Economy</text>
+          <rect class="new" x="320" y="275" width="130" height="42"></rect>
+          <text class="t" x="385" y="301" text-anchor="middle">Collection</text>
+          <rect class="module" x="470" y="275" width="130" height="42"></rect>
+          <text class="t" x="535" y="301" text-anchor="middle">CharacterData</text>
+          <rect class="module" x="620" y="275" width="130" height="42"></rect>
+          <text class="t" x="685" y="301" text-anchor="middle">Equipment</text>
+          <rect class="module" x="770" y="275" width="150" height="42"></rect>
+          <text class="t" x="845" y="301" text-anchor="middle">DamageFormula</text>
+
+          <rect class="layer" x="30" y="370" width="1060" height="45"></rect>
+          <text class="t" x="60" y="398">State + Data</text>
+          <text class="s" x="210" y="398">shared_state.lua agora; depois save JSON + data/*.json</text>
+
+          <line class="a" x1="245" y1="83" x2="240" y2="155"></line>
+          <line class="a" x1="395" y1="83" x2="405" y2="155"></line>
+          <line class="a" x1="555" y1="83" x2="875" y2="155"></line>
+          <line class="a" x1="240" y1="197" x2="235" y2="275"></line>
+          <line class="a" x1="405" y1="197" x2="385" y2="275"></line>
+          <line class="a" x1="565" y1="197" x2="560" y2="370"></line>
+          <line class="a" x1="385" y1="317" x2="560" y2="370"></line>
+        </svg>
+      </div>
+      <p class="note">Verde = modulos novos mais importantes para fechar o loop de gacha.</p>
+    </section>
+
+    <section>
+      <h2>10. Roadmap Visual</h2>
+      <div class="grid cols-4">
+        <div class="card">
+          <span class="tag missing">1</span>
+          <strong>Colecao</strong>
+          <p>Salvar personagens obtidos, owned/not-owned e duplicatas.</p>
+        </div>
+        <div class="card">
+          <span class="tag missing">2</span>
+          <strong>Fragmentos</strong>
+          <p>Duplicatas viram shards; shards fazem fusao e star-up.</p>
+        </div>
+        <div class="card">
+          <span class="tag partial">3</span>
+          <strong>Banner Real</strong>
+          <p>Pity por banner, rate-up e garantia 50/50.</p>
+        </div>
+        <div class="card">
+          <span class="tag partial">4</span>
+          <strong>Energia</strong>
+          <p>Cap, regeneracao, custo por fase e refill.</p>
+        </div>
+        <div class="card">
+          <span class="tag blue">5</span>
+          <strong>Conteudo</strong>
+          <p>Campanha, farming, boss, tower e eventos.</p>
+        </div>
+        <div class="card">
+          <span class="tag blue">6</span>
+          <strong>Persistencia</strong>
+          <p>Save local JSON e reset diario.</p>
+        </div>
+        <div class="card">
+          <span class="tag purple">7</span>
+          <strong>Balanceamento</strong>
+          <p>Dados externos para rates, custos, rewards e curvas.</p>
+        </div>
+        <div class="card">
+          <span class="tag ok">8</span>
+          <strong>Telemetria</strong>
+          <p>Medir pulls, recursos, progresso e retenção.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

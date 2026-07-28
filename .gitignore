@@ -1,0 +1,38 @@
+# Arte e binarios: ~1,1 GB, nao cabe e nao muda por edicao de codigo.
+res/
+cliente/res/
+cliente/runtime/
+cocos2d-x-3.5/
+cliente/frameworks/
+
+# Saidas de ferramenta e testes
+_test_output/
+tmp/
+temporario/
+*.pyc
+__pycache__/
+
+# Arte de origem e entregas intermediarias (centenas de MB de PNG)
+_source_assets/
+_handoff/
+prompts_skins/
+imagens/
+*.png
+*.jpg
+*.jpeg
+*.psd
+*.xlsx
+
+# Backups manuais: o git substitui essa pratica.
+_backups/
+_backup_*/
+**/_backups/
+*.bak
+*.corrompido.bak
+
+# Save do jogador (fica em %LOCALAPPDATA%, nunca no repo)
+*.save
+gacha_save.lua*
+
+# Imagens soltas na raiz do projeto
+/t_login*.png

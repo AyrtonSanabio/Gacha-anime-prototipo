@@ -1,0 +1,803 @@
+﻿ID,Personagem,Acao,Quadro,Funcao,Tempo cinematica (s),Tempo palco (s),Sons
+20002,Portgas D. Ace (Verao),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20002,Portgas D. Ace (Verao),basic,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20002,Portgas D. Ace (Verao),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20002,Portgas D. Ace (Verao),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20002,Portgas D. Ace (Verao),charged,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20002,Portgas D. Ace (Verao),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20002,Portgas D. Ace (Verao),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20002,Portgas D. Ace (Verao),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20002,Portgas D. Ace (Verao),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20004,Brook (Cavaleiro),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20004,Brook (Cavaleiro),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20004,Brook (Cavaleiro),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20004,Brook (Cavaleiro),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20004,Brook (Cavaleiro),ultimate,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20006,Brook (Sans),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20006,Brook (Sans),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20006,Brook (Sans),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20006,Brook (Sans),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20006,Brook (Sans),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20006,Brook (Sans),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20006,Brook (Sans),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20006,Brook (Sans),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20006,Brook (Sans),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20007,Buggy (Grimm),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20007,Buggy (Grimm),basic,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20007,Buggy (Grimm),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20007,Buggy (Grimm),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20007,Buggy (Grimm),charged,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20007,Buggy (Grimm),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20007,Buggy (Grimm),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20007,Buggy (Grimm),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20007,Buggy (Grimm),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20008,Buggy (Trobio),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20008,Buggy (Trobio),basic,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20008,Buggy (Trobio),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20008,Buggy (Trobio),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20008,Buggy (Trobio),charged,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20008,Buggy (Trobio),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20008,Buggy (Trobio),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20008,Buggy (Trobio),ultimate,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20008,Buggy (Trobio),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20009,Buggy (Trobio 2),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20009,Buggy (Trobio 2),basic,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20009,Buggy (Trobio 2),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20009,Buggy (Trobio 2),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20009,Buggy (Trobio 2),charged,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20009,Buggy (Trobio 2),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20009,Buggy (Trobio 2),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20009,Buggy (Trobio 2),ultimate,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20009,Buggy (Trobio 2),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20011,Crocodile (Mafioso),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20011,Crocodile (Mafioso),basic,3,release,0.350,0.184,sounds/sfx_wind.mp3
+20011,Crocodile (Mafioso),basic,5,impact,0.700,0.368,sounds/sfx_wind.mp3
+20011,Crocodile (Mafioso),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20011,Crocodile (Mafioso),charged,3,release,0.350,0.184,sounds/sfx_wind.mp3
+20011,Crocodile (Mafioso),charged,5,impact,0.700,0.368,sounds/sfx_wind.mp3
+20011,Crocodile (Mafioso),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20011,Crocodile (Mafioso),ultimate,3,release,0.350,0.184,sounds/sfx_wind.mp3
+20011,Crocodile (Mafioso),ultimate,5,impact,0.700,0.368,sounds/sfx_wind.mp3
+20012,Crocodile (Mafioso 2),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20012,Crocodile (Mafioso 2),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20012,Crocodile (Mafioso 2),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20012,Crocodile (Mafioso 2),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20012,Crocodile (Mafioso 2),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20012,Crocodile (Mafioso 2),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20012,Crocodile (Mafioso 2),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20012,Crocodile (Mafioso 2),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20012,Crocodile (Mafioso 2),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20013,Donquixote Doflamingo (Mafia),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20013,Donquixote Doflamingo (Mafia),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20014,Donquixote Doflamingo (Trobio),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20015,Donquixote Doflamingo (Trobio),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20016,Donquixote Doflamingo (Cantor),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20017,Franky (Natal),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20017,Franky (Natal),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20017,Franky (Natal),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20017,Franky (Natal),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20017,Franky (Natal),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20017,Franky (Natal),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20017,Franky (Natal),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20017,Franky (Natal),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20017,Franky (Natal),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20018,Gohan (Original),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20018,Gohan (Original),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20018,Gohan (Original),basic,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20018,Gohan (Original),charged,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/energy_blast.mp3
+20018,Gohan (Original),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20018,Gohan (Original),charged,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20018,Gohan (Original),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20018,Gohan (Original),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20018,Gohan (Original),ultimate,5,impact,0.700,0.368,sounds/sfx_energy.mp3
+20020,Gohan (SSJ 2),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20020,Gohan (SSJ 2),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20020,Gohan (SSJ 2),basic,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20020,Gohan (SSJ 2),charged,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/energy_blast.mp3
+20020,Gohan (SSJ 2),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20020,Gohan (SSJ 2),charged,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20020,Gohan (SSJ 2),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20020,Gohan (SSJ 2),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20020,Gohan (SSJ 2),ultimate,5,impact,0.700,0.368,sounds/sfx_energy.mp3
+20023,Satoru Gojo (Mafia),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20023,Satoru Gojo (Mafia),ultimate,5,impact,0.700,0.368,sounds/franchise/jujutsu/gojo_domain.mp3
+20024,Satoru Gojo (Muay Thai),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20024,Satoru Gojo (Muay Thai),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20024,Satoru Gojo (Muay Thai),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20024,Satoru Gojo (Muay Thai),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20024,Satoru Gojo (Muay Thai),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20024,Satoru Gojo (Muay Thai),charged,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20024,Satoru Gojo (Muay Thai),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20024,Satoru Gojo (Muay Thai),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20024,Satoru Gojo (Muay Thai),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20024,Satoru Gojo (Muay Thai),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20024,Satoru Gojo (Muay Thai),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20025,Satoru Gojo (Onsen),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20025,Satoru Gojo (Onsen),basic,3,release,0.350,0.184,sounds/sfx_water.mp3
+20025,Satoru Gojo (Onsen),basic,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20025,Satoru Gojo (Onsen),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20025,Satoru Gojo (Onsen),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20025,Satoru Gojo (Onsen),charged,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20025,Satoru Gojo (Onsen),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20025,Satoru Gojo (Onsen),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20025,Satoru Gojo (Onsen),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20029,Goku (SSJ),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20029,Goku (SSJ),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20029,Goku (SSJ),basic,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20029,Goku (SSJ),charged,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/energy_blast.mp3
+20029,Goku (SSJ),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20029,Goku (SSJ),charged,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20029,Goku (SSJ),ultimate,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/teleport.mp3
+20029,Goku (SSJ),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20029,Goku (SSJ),ultimate,5,impact,0.700,0.368,sounds/franchise/dragon_ball/kamehameha.mp3
+20030,Goku (Instinto Superior),basic,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/teleport.mp3
+20030,Goku (Instinto Superior),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20030,Goku (Instinto Superior),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20030,Goku (Instinto Superior),basic,5,impact,0.700,0.368,sounds/franchise/dragon_ball/punch_heavy.mp3
+20030,Goku (Instinto Superior),charged,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/teleport.mp3
+20030,Goku (Instinto Superior),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20030,Goku (Instinto Superior),charged,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20030,Goku (Instinto Superior),ultimate,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/teleport.mp3
+20030,Goku (Instinto Superior),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20030,Goku (Instinto Superior),ultimate,5,impact,0.700,0.368,sounds/franchise/dragon_ball/kamehameha.mp3
+20031,Boa Hancock (Maga Batalha),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20031,Boa Hancock (Maga Batalha),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20032,Hinata Hyuga ( Patins Gelo),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20032,Hinata Hyuga ( Patins Gelo),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20032,Hinata Hyuga ( Patins Gelo),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20032,Hinata Hyuga ( Patins Gelo),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20032,Hinata Hyuga ( Patins Gelo),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20032,Hinata Hyuga ( Patins Gelo),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20032,Hinata Hyuga ( Patins Gelo),charged,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20032,Hinata Hyuga ( Patins Gelo),charged,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20032,Hinata Hyuga ( Patins Gelo),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20032,Hinata Hyuga ( Patins Gelo),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20032,Hinata Hyuga ( Patins Gelo),ultimate,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20032,Hinata Hyuga ( Patins Gelo),ultimate,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20033,Hinata Hyuga (Rainha Xadrez),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20033,Hinata Hyuga (Rainha Xadrez),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20033,Hinata Hyuga (Rainha Xadrez),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20033,Hinata Hyuga (Rainha Xadrez),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20033,Hinata Hyuga (Rainha Xadrez),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20033,Hinata Hyuga (Rainha Xadrez),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20033,Hinata Hyuga (Rainha Xadrez),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20033,Hinata Hyuga (Rainha Xadrez),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20033,Hinata Hyuga (Rainha Xadrez),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20033,Hinata Hyuga (Rainha Xadrez),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20034,Ino Yamanaka (Pascoa),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20035,Itachi Uchiha (Anbu),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20035,Itachi Uchiha (Anbu),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20035,Itachi Uchiha (Anbu),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20035,Itachi Uchiha (Anbu),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20035,Itachi Uchiha (Anbu),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20035,Itachi Uchiha (Anbu),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20035,Itachi Uchiha (Anbu),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20035,Itachi Uchiha (Anbu),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20035,Itachi Uchiha (Anbu),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/sharingan.mp3 | sounds/franchise/naruto/jutsu_start.mp3
+20035,Itachi Uchiha (Anbu),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3 | sounds/sfx_hit_2.mp3
+20035,Itachi Uchiha (Anbu),ultimate,4,impact,0.525,0.276,sounds/sfx_fire.mp3
+20035,Itachi Uchiha (Anbu),ultimate,5,impact,0.700,0.368,sounds/sfx_fire.mp3
+20037,Borsalino Kizaru (Ace),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20037,Borsalino Kizaru (Ace),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20037,Borsalino Kizaru (Ace),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/kizaru_laser.mp3
+20037,Borsalino Kizaru (Ace),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20037,Borsalino Kizaru (Ace),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20037,Borsalino Kizaru (Ace),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/kizaru_laser.mp3
+20037,Borsalino Kizaru (Ace),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20037,Borsalino Kizaru (Ace),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20037,Borsalino Kizaru (Ace),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/kizaru_laser.mp3
+20039,Monkey D. Luffy (Angelical),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20039,Monkey D. Luffy (Angelical),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20039,Monkey D. Luffy (Angelical),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20039,Monkey D. Luffy (Angelical),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20039,Monkey D. Luffy (Angelical),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20039,Monkey D. Luffy (Angelical),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20039,Monkey D. Luffy (Angelical),charged,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20039,Monkey D. Luffy (Angelical),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20039,Monkey D. Luffy (Angelical),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20039,Monkey D. Luffy (Angelical),ultimate,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20040,Monkey D. Luffy (Angry),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20040,Monkey D. Luffy (Angry),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20040,Monkey D. Luffy (Angry),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20040,Monkey D. Luffy (Angry),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20040,Monkey D. Luffy (Angry),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20040,Monkey D. Luffy (Angry),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20040,Monkey D. Luffy (Angry),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20040,Monkey D. Luffy (Angry),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20040,Monkey D. Luffy (Angry),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20040,Monkey D. Luffy (Angry),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3 | sounds/sfx_hit_2.mp3
+20040,Monkey D. Luffy (Angry),ultimate,4,impact,0.525,0.276,sounds/sfx_fire.mp3
+20040,Monkey D. Luffy (Angry),ultimate,5,impact,0.700,0.368,sounds/franchise/common/fire_whoosh.mp3 | sounds/sfx_hit_3.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3 | sounds/sfx_hit_2.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),ultimate,4,impact,0.525,0.276,sounds/sfx_fire.mp3
+20041,Monkey D. Luffy (Ano Novo Chines),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20044,Monkey D. Luffy (Box),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20044,Monkey D. Luffy (Box),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20044,Monkey D. Luffy (Box),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20044,Monkey D. Luffy (Box),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20044,Monkey D. Luffy (Box),charged,2,prepare,0.175,0.092,sounds/sfx_shield.mp3
+20044,Monkey D. Luffy (Box),charged,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20044,Monkey D. Luffy (Box),charged,5,impact,0.700,0.368,sounds/sfx_shield.mp3
+20044,Monkey D. Luffy (Box),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20044,Monkey D. Luffy (Box),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20044,Monkey D. Luffy (Box),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20044,Monkey D. Luffy (Box),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_3.mp3
+20049,Monkey D. Luffy (Egghead),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20049,Monkey D. Luffy (Egghead),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20049,Monkey D. Luffy (Egghead),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20049,Monkey D. Luffy (Egghead),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20049,Monkey D. Luffy (Egghead),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20049,Monkey D. Luffy (Egghead),charged,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20049,Monkey D. Luffy (Egghead),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20049,Monkey D. Luffy (Egghead),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20049,Monkey D. Luffy (Egghead),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20049,Monkey D. Luffy (Egghead),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20049,Monkey D. Luffy (Egghead),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20050,Monkey D. Luffy (Elbaf),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20050,Monkey D. Luffy (Elbaf),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20050,Monkey D. Luffy (Elbaf),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20050,Monkey D. Luffy (Elbaf),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20050,Monkey D. Luffy (Elbaf),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20050,Monkey D. Luffy (Elbaf),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20050,Monkey D. Luffy (Elbaf),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20050,Monkey D. Luffy (Elbaf),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20050,Monkey D. Luffy (Elbaf),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20050,Monkey D. Luffy (Elbaf),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20050,Monkey D. Luffy (Elbaf),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20050,Monkey D. Luffy (Elbaf),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20052,Monkey D. Luffy (Futebol),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20052,Monkey D. Luffy (Futebol),basic,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20052,Monkey D. Luffy (Futebol),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20052,Monkey D. Luffy (Futebol),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20052,Monkey D. Luffy (Futebol),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20052,Monkey D. Luffy (Futebol),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20052,Monkey D. Luffy (Futebol),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20052,Monkey D. Luffy (Futebol),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20052,Monkey D. Luffy (Futebol),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20052,Monkey D. Luffy (Futebol),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20052,Monkey D. Luffy (Futebol),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20055,Monkey D. Luffy (Miau),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20055,Monkey D. Luffy (Miau),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20055,Monkey D. Luffy (Miau),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20055,Monkey D. Luffy (Miau),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20055,Monkey D. Luffy (Miau),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20055,Monkey D. Luffy (Miau),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20055,Monkey D. Luffy (Miau),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20055,Monkey D. Luffy (Miau),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20055,Monkey D. Luffy (Miau),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20055,Monkey D. Luffy (Miau),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20055,Monkey D. Luffy (Miau),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20055,Monkey D. Luffy (Miau),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20056,Monkey D. Luffy (Molhado),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20056,Monkey D. Luffy (Molhado),basic,3,release,0.350,0.184,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),basic,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),basic,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20056,Monkey D. Luffy (Molhado),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),charged,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),charged,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20056,Monkey D. Luffy (Molhado),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),ultimate,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20056,Monkey D. Luffy (Molhado),ultimate,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20057,Monkey D. Luffy (Monge),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20057,Monkey D. Luffy (Monge),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20057,Monkey D. Luffy (Monge),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20057,Monkey D. Luffy (Monge),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20057,Monkey D. Luffy (Monge),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20057,Monkey D. Luffy (Monge),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20057,Monkey D. Luffy (Monge),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20057,Monkey D. Luffy (Monge),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20057,Monkey D. Luffy (Monge),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20057,Monkey D. Luffy (Monge),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20057,Monkey D. Luffy (Monge),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20066,Monkey D. Luffy (Oriental),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20066,Monkey D. Luffy (Oriental),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20066,Monkey D. Luffy (Oriental),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20066,Monkey D. Luffy (Oriental),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20066,Monkey D. Luffy (Oriental),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20066,Monkey D. Luffy (Oriental),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20066,Monkey D. Luffy (Oriental),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20066,Monkey D. Luffy (Oriental),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20066,Monkey D. Luffy (Oriental),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20066,Monkey D. Luffy (Oriental),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20066,Monkey D. Luffy (Oriental),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20066,Monkey D. Luffy (Oriental),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20067,Monkey D. Luffy (Parkour),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20067,Monkey D. Luffy (Parkour),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20067,Monkey D. Luffy (Parkour),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20067,Monkey D. Luffy (Parkour),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20067,Monkey D. Luffy (Parkour),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20067,Monkey D. Luffy (Parkour),charged,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20067,Monkey D. Luffy (Parkour),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20067,Monkey D. Luffy (Parkour),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20067,Monkey D. Luffy (Parkour),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20067,Monkey D. Luffy (Parkour),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20067,Monkey D. Luffy (Parkour),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20068,Monkey D. Luffy (Praia),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20068,Monkey D. Luffy (Praia),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20068,Monkey D. Luffy (Praia),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20068,Monkey D. Luffy (Praia),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20068,Monkey D. Luffy (Praia),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20068,Monkey D. Luffy (Praia),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20068,Monkey D. Luffy (Praia),charged,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20068,Monkey D. Luffy (Praia),charged,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20068,Monkey D. Luffy (Praia),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20068,Monkey D. Luffy (Praia),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20068,Monkey D. Luffy (Praia),ultimate,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20068,Monkey D. Luffy (Praia),ultimate,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20075,Monkey D. Luffy (Volei),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20075,Monkey D. Luffy (Volei),basic,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20075,Monkey D. Luffy (Volei),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20075,Monkey D. Luffy (Volei),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20075,Monkey D. Luffy (Volei),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20075,Monkey D. Luffy (Volei),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20075,Monkey D. Luffy (Volei),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20075,Monkey D. Luffy (Volei),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20075,Monkey D. Luffy (Volei),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20075,Monkey D. Luffy (Volei),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20075,Monkey D. Luffy (Volei),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20077,Dracule Mihawk (Cavaleiro),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20077,Dracule Mihawk (Cavaleiro),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20077,Dracule Mihawk (Cavaleiro),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20077,Dracule Mihawk (Cavaleiro),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20077,Dracule Mihawk (Cavaleiro),ultimate,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20078,Nami (Alice),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20078,Nami (Alice),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20078,Nami (Alice),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20078,Nami (Alice),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20078,Nami (Alice),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20078,Nami (Alice),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20078,Nami (Alice),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20078,Nami (Alice),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20078,Nami (Alice),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),basic,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20079,Nami (Bruxa),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),charged,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20079,Nami (Bruxa),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20079,Nami (Bruxa),ultimate,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20080,Nami (Cantora),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20080,Nami (Cantora),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20080,Nami (Cantora),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20080,Nami (Cantora),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20080,Nami (Cantora),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20080,Nami (Cantora),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20080,Nami (Cantora),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20080,Nami (Cantora),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20080,Nami (Cantora),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20081,Nami (Devil),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20081,Nami (Devil),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20081,Nami (Devil),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20081,Nami (Devil),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20081,Nami (Devil),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20081,Nami (Devil),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20081,Nami (Devil),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20081,Nami (Devil),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20081,Nami (Devil),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20083,Nami (Halloween),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20083,Nami (Halloween),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20083,Nami (Halloween),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20083,Nami (Halloween),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20083,Nami (Halloween),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20083,Nami (Halloween),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20083,Nami (Halloween),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20083,Nami (Halloween),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20083,Nami (Halloween),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),basic,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20085,Nami (Hora Do Cha),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),charged,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20085,Nami (Hora Do Cha),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20085,Nami (Hora Do Cha),ultimate,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20088,Nami (Praia),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20088,Nami (Praia),basic,3,release,0.350,0.184,sounds/sfx_water.mp3
+20088,Nami (Praia),basic,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20088,Nami (Praia),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20088,Nami (Praia),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20088,Nami (Praia),charged,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20088,Nami (Praia),charged,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20088,Nami (Praia),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20088,Nami (Praia),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20088,Nami (Praia),ultimate,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20088,Nami (Praia),ultimate,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20089,Nami (Professora),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20089,Nami (Professora),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20089,Nami (Professora),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20089,Nami (Professora),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20089,Nami (Professora),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20089,Nami (Professora),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20089,Nami (Professora),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20089,Nami (Professora),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20089,Nami (Professora),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20090,Nami (Verao),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20090,Nami (Verao),basic,3,release,0.350,0.184,sounds/sfx_water.mp3
+20090,Nami (Verao),basic,5,impact,0.700,0.368,sounds/franchise/common/water_splash.mp3
+20090,Nami (Verao),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20090,Nami (Verao),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20090,Nami (Verao),charged,5,impact,0.700,0.368,sounds/franchise/common/water_splash.mp3
+20090,Nami (Verao),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20090,Nami (Verao),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20090,Nami (Verao),ultimate,5,impact,0.700,0.368,sounds/franchise/common/water_splash.mp3
+20094,Naruto Uzumaki (Doceria),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),charged,5,impact,0.700,0.368,sounds/sfx_heal.mp3
+20094,Naruto Uzumaki (Doceria),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20094,Naruto Uzumaki (Doceria),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20095,Naruto Uzumaki (Forma Padrao),basic,2,prepare,0.175,0.092,sounds/franchise/naruto/clone.mp3
+20095,Naruto Uzumaki (Forma Padrao),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20095,Naruto Uzumaki (Forma Padrao),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20095,Naruto Uzumaki (Forma Padrao),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20095,Naruto Uzumaki (Forma Padrao),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20095,Naruto Uzumaki (Forma Padrao),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20095,Naruto Uzumaki (Forma Padrao),charged,5,impact,0.700,0.368,sounds/franchise/naruto/rasengan.mp3
+20095,Naruto Uzumaki (Forma Padrao),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20095,Naruto Uzumaki (Forma Padrao),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20095,Naruto Uzumaki (Forma Padrao),ultimate,5,impact,0.700,0.368,sounds/franchise/naruto/rasenshuriken.mp3
+20099,Naruto Uzumaki (Praia),basic,2,prepare,0.175,0.092,sounds/franchise/naruto/clone.mp3
+20099,Naruto Uzumaki (Praia),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20099,Naruto Uzumaki (Praia),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20099,Naruto Uzumaki (Praia),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20099,Naruto Uzumaki (Praia),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20099,Naruto Uzumaki (Praia),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20099,Naruto Uzumaki (Praia),charged,5,impact,0.700,0.368,sounds/franchise/common/water_splash.mp3
+20099,Naruto Uzumaki (Praia),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20099,Naruto Uzumaki (Praia),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20099,Naruto Uzumaki (Praia),ultimate,5,impact,0.700,0.368,sounds/franchise/naruto/rasengan.mp3
+20100,Naruto Uzumaki (Seis Caminhos),basic,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20100,Naruto Uzumaki (Seis Caminhos),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20100,Naruto Uzumaki (Seis Caminhos),basic,5,impact,0.700,0.368,sounds/sfx_energy.mp3
+20100,Naruto Uzumaki (Seis Caminhos),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20100,Naruto Uzumaki (Seis Caminhos),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20100,Naruto Uzumaki (Seis Caminhos),charged,5,impact,0.700,0.368,sounds/franchise/naruto/rasenshuriken.mp3
+20100,Naruto Uzumaki (Seis Caminhos),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20100,Naruto Uzumaki (Seis Caminhos),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20100,Naruto Uzumaki (Seis Caminhos),ultimate,5,impact,0.700,0.368,sounds/franchise/naruto/rasengan.mp3
+20102,Orochimaru (Magico),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),basic,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),basic,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),charged,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),ultimate,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20102,Orochimaru (Magico),ultimate,5,impact,0.700,0.368,sounds/sfx_magic.mp3
+20105,Sabo (Boxe),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20105,Sabo (Boxe),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20105,Sabo (Boxe),basic,5,impact,0.700,0.368,sounds/sfx_hit_3.mp3
+20105,Sabo (Boxe),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20105,Sabo (Boxe),charged,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20105,Sabo (Boxe),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20105,Sabo (Boxe),charged,6,impact,0.875,0.461,sounds/franchise/common/fire_whoosh.mp3 | sounds/sfx_impact.mp3
+20105,Sabo (Boxe),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20105,Sabo (Boxe),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20105,Sabo (Boxe),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20105,Sabo (Boxe),ultimate,5,impact,0.700,0.368,sounds/franchise/common/fire_whoosh.mp3 | sounds/sfx_hit_2.mp3
+20105,Sabo (Boxe),ultimate,6,impact,0.875,0.461,sounds/sfx_fire.mp3 | sounds/sfx_impact.mp3
+20106,Sabo (Futebol),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20106,Sabo (Futebol),basic,4,impact,0.525,0.276,sounds/sfx_hit_1.mp3
+20106,Sabo (Futebol),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20106,Sabo (Futebol),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20106,Sabo (Futebol),charged,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20106,Sabo (Futebol),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20106,Sabo (Futebol),charged,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20106,Sabo (Futebol),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20106,Sabo (Futebol),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20106,Sabo (Futebol),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20106,Sabo (Futebol),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20107,Sabo (Realeza),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20107,Sabo (Realeza),basic,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20107,Sabo (Realeza),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20107,Sabo (Realeza),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20107,Sabo (Realeza),charged,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20107,Sabo (Realeza),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20107,Sabo (Realeza),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20107,Sabo (Realeza),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20107,Sabo (Realeza),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20107,Sabo (Realeza),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20107,Sabo (Realeza),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20108,Sabo (Valentine),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20108,Sabo (Valentine),basic,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20108,Sabo (Valentine),basic,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20108,Sabo (Valentine),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20108,Sabo (Valentine),charged,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20108,Sabo (Valentine),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20108,Sabo (Valentine),charged,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20108,Sabo (Valentine),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20108,Sabo (Valentine),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20108,Sabo (Valentine),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20108,Sabo (Valentine),ultimate,5,impact,0.700,0.368,sounds/sfx_hit_2.mp3
+20109,Sakura Haruno (Praia),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20109,Sakura Haruno (Praia),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20109,Sakura Haruno (Praia),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20109,Sakura Haruno (Praia),basic,5,impact,0.700,0.368,sounds/sfx_hit_1.mp3
+20109,Sakura Haruno (Praia),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20109,Sakura Haruno (Praia),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20109,Sakura Haruno (Praia),charged,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20109,Sakura Haruno (Praia),charged,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20109,Sakura Haruno (Praia),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20109,Sakura Haruno (Praia),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20109,Sakura Haruno (Praia),ultimate,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20109,Sakura Haruno (Praia),ultimate,5,impact,0.700,0.368,sounds/sfx_water.mp3
+20112,Sasuke Uchiha (Muay Thai),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20112,Sasuke Uchiha (Muay Thai),basic,3,impact,0.350,0.184,sounds/sfx_hit_1.mp3
+20112,Sasuke Uchiha (Muay Thai),basic,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20112,Sasuke Uchiha (Muay Thai),basic,5,impact,0.700,0.368,sounds/franchise/naruto/chidori.mp3 | sounds/sfx_thunder.mp3
+20112,Sasuke Uchiha (Muay Thai),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20112,Sasuke Uchiha (Muay Thai),charged,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20112,Sasuke Uchiha (Muay Thai),charged,4,impact,0.525,0.276,sounds/sfx_hit_2.mp3
+20112,Sasuke Uchiha (Muay Thai),charged,5,impact,0.700,0.368,sounds/franchise/naruto/chidori.mp3 | sounds/sfx_thunder.mp3
+20112,Sasuke Uchiha (Muay Thai),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/sharingan.mp3
+20112,Sasuke Uchiha (Muay Thai),ultimate,3,release,0.350,0.184,sounds/sfx_thunder.mp3
+20112,Sasuke Uchiha (Muay Thai),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_3.mp3
+20112,Sasuke Uchiha (Muay Thai),ultimate,5,impact,0.700,0.368,sounds/franchise/naruto/chidori.mp3 | sounds/sfx_thunder.mp3
+20113,Sasuke Uchiha (Praia),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20113,Sasuke Uchiha (Praia),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20113,Sasuke Uchiha (Praia),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20113,Sasuke Uchiha (Praia),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20113,Sasuke Uchiha (Praia),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20113,Sasuke Uchiha (Praia),charged,3,release,0.350,0.184,sounds/sfx_water.mp3
+20113,Sasuke Uchiha (Praia),charged,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20113,Sasuke Uchiha (Praia),charged,5,impact,0.700,0.368,sounds/franchise/common/water_splash.mp3
+20113,Sasuke Uchiha (Praia),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/jutsu_start.mp3
+20113,Sasuke Uchiha (Praia),ultimate,3,release,0.350,0.184,sounds/sfx_water.mp3
+20113,Sasuke Uchiha (Praia),ultimate,4,impact,0.525,0.276,sounds/sfx_water.mp3
+20113,Sasuke Uchiha (Praia),ultimate,5,impact,0.700,0.368,sounds/franchise/common/water_splash.mp3
+20115,Sasuke Uchiha (The Last),basic,2,prepare,0.175,0.092,sounds/franchise/naruto/teleport_sasuke.mp3
+20115,Sasuke Uchiha (The Last),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20115,Sasuke Uchiha (The Last),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20115,Sasuke Uchiha (The Last),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20115,Sasuke Uchiha (The Last),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/teleport_sasuke.mp3
+20115,Sasuke Uchiha (The Last),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20115,Sasuke Uchiha (The Last),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20115,Sasuke Uchiha (The Last),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20115,Sasuke Uchiha (The Last),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/teleport_sasuke.mp3
+20115,Sasuke Uchiha (The Last),ultimate,3,release,0.350,0.184,sounds/sfx_thunder.mp3 | sounds/sfx_hit_2.mp3
+20115,Sasuke Uchiha (The Last),ultimate,4,impact,0.525,0.276,sounds/sfx_thunder.mp3
+20115,Sasuke Uchiha (The Last),ultimate,5,impact,0.700,0.368,sounds/franchise/naruto/chidori.mp3
+20116,Sasuke Uchiha (Valentine),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20116,Sasuke Uchiha (Valentine),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20116,Sasuke Uchiha (Valentine),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20116,Sasuke Uchiha (Valentine),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20116,Sasuke Uchiha (Valentine),charged,2,prepare,0.175,0.092,sounds/franchise/naruto/sharingan.mp3
+20116,Sasuke Uchiha (Valentine),charged,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20116,Sasuke Uchiha (Valentine),charged,5,impact,0.700,0.368,sounds/franchise/naruto/amaterasu.mp3
+20116,Sasuke Uchiha (Valentine),ultimate,2,prepare,0.175,0.092,sounds/franchise/naruto/sharingan.mp3
+20116,Sasuke Uchiha (Valentine),ultimate,3,release,0.350,0.184,sounds/franchise/common/fire_whoosh.mp3
+20116,Sasuke Uchiha (Valentine),ultimate,5,impact,0.700,0.368,sounds/franchise/naruto/amaterasu.mp3
+20117,Ryomen Sukuna (Original),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20117,Ryomen Sukuna (Original),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),basic,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20117,Ryomen Sukuna (Original),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20117,Ryomen Sukuna (Original),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20117,Ryomen Sukuna (Original),ultimate,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20123,Vegeta (SSJ Blue),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20123,Vegeta (SSJ Blue),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20123,Vegeta (SSJ Blue),basic,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20123,Vegeta (SSJ Blue),charged,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/energy_blast.mp3
+20123,Vegeta (SSJ Blue),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20123,Vegeta (SSJ Blue),charged,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20123,Vegeta (SSJ Blue),ultimate,2,prepare,0.175,0.092,sounds/franchise/dragon_ball/energy_blast.mp3
+20123,Vegeta (SSJ Blue),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20123,Vegeta (SSJ Blue),ultimate,5,impact,0.700,0.368,sounds/franchise/dragon_ball/energy_blast.mp3
+20124,Roronoa Zoro (Ano Novo),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20124,Roronoa Zoro (Ano Novo),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20124,Roronoa Zoro (Ano Novo),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20124,Roronoa Zoro (Ano Novo),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20124,Roronoa Zoro (Ano Novo),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20124,Roronoa Zoro (Ano Novo),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20124,Roronoa Zoro (Ano Novo),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20124,Roronoa Zoro (Ano Novo),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20124,Roronoa Zoro (Ano Novo),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20124,Roronoa Zoro (Ano Novo),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20124,Roronoa Zoro (Ano Novo),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20124,Roronoa Zoro (Ano Novo),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20125,Roronoa Zoro (Carnaval),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20125,Roronoa Zoro (Carnaval),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20125,Roronoa Zoro (Carnaval),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20125,Roronoa Zoro (Carnaval),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),charged,6,impact,0.875,0.461,sounds/franchise/one_piece/zoro_slash.mp3
+20125,Roronoa Zoro (Carnaval),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20125,Roronoa Zoro (Carnaval),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20125,Roronoa Zoro (Carnaval),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20126,Roronoa Zoro (Cavaleiro Sombrio),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20127,Roronoa Zoro (Gutts),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20127,Roronoa Zoro (Gutts),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20127,Roronoa Zoro (Gutts),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20127,Roronoa Zoro (Gutts),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20127,Roronoa Zoro (Gutts),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20127,Roronoa Zoro (Gutts),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20127,Roronoa Zoro (Gutts),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20127,Roronoa Zoro (Gutts),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20127,Roronoa Zoro (Gutts),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20127,Roronoa Zoro (Gutts),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20127,Roronoa Zoro (Gutts),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20127,Roronoa Zoro (Gutts),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20128,Roronoa Zoro (Natal),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20128,Roronoa Zoro (Natal),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20128,Roronoa Zoro (Natal),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20128,Roronoa Zoro (Natal),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20128,Roronoa Zoro (Natal),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20128,Roronoa Zoro (Natal),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20128,Roronoa Zoro (Natal),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20128,Roronoa Zoro (Natal),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20128,Roronoa Zoro (Natal),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20128,Roronoa Zoro (Natal),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20128,Roronoa Zoro (Natal),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20128,Roronoa Zoro (Natal),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20130,Barba Branca (Guardiao),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20130,Barba Branca (Guardiao),basic,3,impact,0.350,0.184,sounds/sfx_hit_2.mp3
+20130,Barba Branca (Guardiao),basic,4,impact,0.525,0.276,sounds/sfx_hit_3.mp3
+20130,Barba Branca (Guardiao),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/whitebeard_gura.mp3
+20130,Barba Branca (Guardiao),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20130,Barba Branca (Guardiao),charged,3,release,0.350,0.184,sounds/sfx_magic.mp3
+20130,Barba Branca (Guardiao),charged,5,impact,0.700,0.368,sounds/sfx_shield.mp3
+20130,Barba Branca (Guardiao),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20130,Barba Branca (Guardiao),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_2.mp3
+20130,Barba Branca (Guardiao),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_3.mp3
+20130,Barba Branca (Guardiao),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/whitebeard_gura.mp3 | sounds/sfx_shield.mp3
+20131,Satoru Gojo (Batalha),basic,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20131,Satoru Gojo (Batalha),basic,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20131,Satoru Gojo (Batalha),basic,5,impact,0.700,0.368,sounds/sfx_energy.mp3
+20131,Satoru Gojo (Batalha),charged,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20131,Satoru Gojo (Batalha),charged,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20131,Satoru Gojo (Batalha),charged,5,impact,0.700,0.368,sounds/sfx_energy.mp3
+20131,Satoru Gojo (Batalha),ultimate,2,prepare,0.175,0.092,sounds/sfx_magic.mp3
+20131,Satoru Gojo (Batalha),ultimate,3,release,0.350,0.184,sounds/sfx_energy.mp3
+20131,Satoru Gojo (Batalha),ultimate,5,impact,0.700,0.368,sounds/franchise/jujutsu/gojo_domain.mp3
+20132,Kaido (Armadura Camadas),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20132,Kaido (Armadura Camadas),basic,3,impact,0.350,0.184,sounds/sfx_hit_2.mp3
+20132,Kaido (Armadura Camadas),basic,4,impact,0.525,0.276,sounds/sfx_hit_3.mp3
+20132,Kaido (Armadura Camadas),basic,5,impact,0.700,0.368,sounds/sfx_impact.mp3
+20132,Kaido (Armadura Camadas),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20132,Kaido (Armadura Camadas),charged,3,impact,0.350,0.184,sounds/sfx_hit_2.mp3
+20132,Kaido (Armadura Camadas),charged,4,impact,0.525,0.276,sounds/sfx_hit_3.mp3
+20132,Kaido (Armadura Camadas),charged,5,impact,0.700,0.368,sounds/sfx_impact.mp3 | sounds/franchise/one_piece/armament_haki.mp3
+20132,Kaido (Armadura Camadas),ultimate,2,prepare,0.175,0.092,sounds/franchise/one_piece/armament_haki.mp3
+20132,Kaido (Armadura Camadas),ultimate,3,impact,0.350,0.184,sounds/sfx_hit_2.mp3
+20132,Kaido (Armadura Camadas),ultimate,4,impact,0.525,0.276,sounds/sfx_hit_3.mp3
+20132,Kaido (Armadura Camadas),ultimate,5,impact,0.700,0.368,sounds/sfx_impact.mp3
+20133,Roronoa Zoro (Asura Manga),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20133,Roronoa Zoro (Asura Manga),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20133,Roronoa Zoro (Asura Manga),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20133,Roronoa Zoro (Asura Manga),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20133,Roronoa Zoro (Asura Manga),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20133,Roronoa Zoro (Asura Manga),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20133,Roronoa Zoro (Asura Manga),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20133,Roronoa Zoro (Asura Manga),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20133,Roronoa Zoro (Asura Manga),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20133,Roronoa Zoro (Asura Manga),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20133,Roronoa Zoro (Asura Manga),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20133,Roronoa Zoro (Asura Manga),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20134,Roronoa Zoro (Capa Negra),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20134,Roronoa Zoro (Capa Negra),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20134,Roronoa Zoro (Capa Negra),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20134,Roronoa Zoro (Capa Negra),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),charged,5,impact,0.700,0.368,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),charged,6,impact,0.875,0.461,sounds/franchise/one_piece/zoro_slash.mp3
+20134,Roronoa Zoro (Capa Negra),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20134,Roronoa Zoro (Capa Negra),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20134,Roronoa Zoro (Capa Negra),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),basic,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20136,Roronoa Zoro (Ronin Negro),basic,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),basic,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),basic,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),charged,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20136,Roronoa Zoro (Ronin Negro),charged,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),charged,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),charged,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),ultimate,2,prepare,0.175,0.092,sounds/sfx_swing.mp3
+20136,Roronoa Zoro (Ronin Negro),ultimate,3,impact,0.350,0.184,sounds/sfx_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),ultimate,4,impact,0.525,0.276,sounds/sfx_slash.mp3
+20136,Roronoa Zoro (Ronin Negro),ultimate,5,impact,0.700,0.368,sounds/franchise/one_piece/zoro_slash.mp3

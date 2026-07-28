@@ -1,0 +1,5 @@
+model,cap,minutesPerEnergy,dailyRegen,dailyTotalWithFullCap,battlesAtCost6,battlesAtCost10,materialRunsAtCost20
+Generoso,120,5,288,408,68,40,20
+Base recomendada,120,6,240,360,60,36,18
+Restritivo,120,10,144,264,44,26,13
+Midgame,160,6,240,400,66,40,20

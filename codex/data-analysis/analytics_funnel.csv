@@ -1,0 +1,7 @@
+stage,conversionPct,meaning
+Abre jogo,100,Sessao iniciada
+Coleta login,85,Engajamento inicial
+Gasta energia,65,Entrou no core loop
+Faz gacha,35,Interagiu com monetizacao/sorte
+Evolui personagem,25,Fechou progressao
+Volta no dia seguinte,18,Retencao D1 hipotetica

@@ -1,0 +1,7 @@
+track,fromStars,toStars,shardCost,cumulativeCost
+3_to_6,3,4,20,20
+3_to_6,4,5,33,53
+3_to_6,5,6,54,107
+4_to_6,4,5,20,20
+4_to_6,5,6,33,53
+5_to_6,5,6,20,20
