@@ -60,6 +60,23 @@ function M.frame(unit, event, sequencePosition, frameIndex)
     end
 end
 
+-- Um grupo representa sons que devem nascer no mesmo instante da timeline.
+-- Cada membro aponta para um quadro ja catalogado em CombatFrameAudio, evitando
+-- duplicar caminhos de arquivos dentro do JSON de movimentos.
+function M.group(unit, event, group)
+    if not audio then return end
+    local played = {}
+    for _, member in ipairs(group and group.members or {}) do
+        for _, sound in ipairs(FrameAudio.soundsAt(unit, event,
+            member.sequence, member.frame)) do
+            if not played[sound] then
+                played[sound] = true
+                play(sound)
+            end
+        end
+    end
+end
+
 function M.hitCount(event)
     if not event or event.support then return 1 end
     local count = #(event.hits or {})

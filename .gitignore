@@ -1,6 +1,9 @@
 # Arte e binarios: ~1,1 GB, nao cabe e nao muda por edicao de codigo.
-res/
-cliente/res/
+/res/
+cliente/res/*
+!cliente/res/data/
+cliente/res/data/*
+!cliente/res/data/combat_move_timelines.json
 cliente/runtime/
 cocos2d-x-3.5/
 cliente/frameworks/

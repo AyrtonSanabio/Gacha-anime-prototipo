@@ -1,6 +1,9 @@
 local M = {}
 
 local CombatAudio = require("app.logic.CombatAudio")
+local MoveDefinitions = require("app.logic.CombatMoveDefinitions")
+local TimelinePlayer = require("app.logic.CombatTimelinePlayer")
+local ReactionPlayer = require("app.logic.CombatReactionPlayer")
 
 -- 0.20 executa as Actions em um quinto da velocidade original. A apresentacao
 -- completa passa a durar cerca de 4-5 segundos, sem reescrever cada keyframe.
@@ -241,10 +244,19 @@ M.playFx = playFx
 -- Retorna sprite, duracao. Devolve nil quando o personagem nao tem folha
 -- dedicada -- ai o palco fica so com a investida, sem quebrar nada.
 -- ============================================================
-function M.playStageAttack(parent, ui, unit, event, height, mirrored)
+function M.timelineFor(unit, event)
+    return MoveDefinitions.forUnit(unit, event)
+end
+
+function M.impactTime(unit, event)
+    return MoveDefinitions.primaryImpactTime(M.timelineFor(unit, event))
+end
+
+function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
     local animation = M.animationFor(unit, event)
     if not animation or not animation.frames or not animation.frames[1] then return nil end
     if not ui.assetUsable(animation.frames[1]) then return nil end
+    options = options or {}
 
     local sprite = ui.safeSprite(animation.frames[1])
     sprite:setAnchorPoint(0.5, 0)
@@ -254,24 +266,38 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored)
     sprite:setScaleY(scale)
     parent:addChild(sprite)
 
-    local actions = {}
-    for index, frameIndex in ipairs(animation.sequence) do
-        local cuePosition, cueFrame = index, frameIndex
-        if index > 1 then
-            local texture = "hud/" .. animation.frames[frameIndex]
-            actions[#actions + 1] = cc.CallFunc:create(function()
-                sprite:setTexture(texture)
-            end)
-        end
-        actions[#actions + 1] = cc.CallFunc:create(function()
-            CombatAudio.frame(unit, event, cuePosition, cueFrame)
-        end)
-        actions[#actions + 1] = cc.DelayTime:create(animation.frameDelay)
-    end
-    actions[#actions + 1] = cc.RemoveSelf:create()
-    sprite:runAction(cc.Speed:create(cc.Sequence:create(unpack(actions)),
-        M.STAGE_PLAYBACK_SPEED))
-    return sprite, #animation.sequence * animation.frameDelay / M.STAGE_PLAYBACK_SPEED
+    local definition = M.timelineFor(unit, event)
+    local timelineDriven = definition ~= nil
+    definition = definition or TimelinePlayer.fromLegacy(animation, M.STAGE_PLAYBACK_SPEED)
+    local duration, handle = TimelinePlayer.play(definition, {
+        sprite = sprite,
+        motionNode = timelineDriven and options.motionNode or nil,
+        eventNode = options.eventNode or parent,
+        completionNode = parent,
+        side = options.side or (unit.team == "player" and 1 or -1),
+        travel = options.travel,
+        framePath = function(frame)
+            local path = animation.frames[frame]
+            return path and "hud/" .. path or nil
+        end,
+        onAudioFrame = function(cue)
+            CombatAudio.frame(unit, event, cue.sequence, cue.frame)
+        end,
+        onAudioGroup = function(group)
+            CombatAudio.group(unit, event, group)
+        end,
+        onContact = options.onContact,
+        onHitstop = options.onHitstop,
+        onFx = options.onFx,
+        onCamera = options.onCamera,
+        onStateChange = options.onStateChange,
+        onCancel = options.onCancel,
+        onComplete = function()
+            if sprite:getParent() then sprite:removeFromParent() end
+            if options.onComplete then options.onComplete() end
+        end,
+    })
+    return sprite, duration, timelineDriven, handle
 end
 
 local function eventText(attacker, event)
@@ -427,21 +453,17 @@ end
 
 local function animateCharacterFrames(sprite, animation, unit, event)
     if not animation then return end
-    local actions = {}
-    for index, frameIndex in ipairs(animation.sequence) do
-        local cuePosition, cueFrame = index, frameIndex
-        if index > 1 then
-            local texture = "hud/" .. animation.frames[frameIndex]
-            actions[#actions + 1] = cc.CallFunc:create(function()
-                sprite:setTexture(texture)
-            end)
-        end
-        actions[#actions + 1] = cc.CallFunc:create(function()
-            CombatAudio.frame(unit, event, cuePosition, cueFrame)
-        end)
-        actions[#actions + 1] = cc.DelayTime:create(animation.frameDelay)
-    end
-    runSlow(sprite, cc.Sequence:create(unpack(actions)))
+    TimelinePlayer.play(TimelinePlayer.fromLegacy(animation, M.PLAYBACK_SPEED), {
+        sprite = sprite,
+        eventNode = sprite,
+        framePath = function(frame)
+            local path = animation.frames[frame]
+            return path and "hud/" .. path or nil
+        end,
+        onAudioFrame = function(cue)
+            CombatAudio.frame(unit, event, cue.sequence, cue.frame)
+        end,
+    })
 end
 
 local function impactBurst(parent, x, y, profile, ultimate)
@@ -703,64 +725,138 @@ function M.create(scene, ui, battleTeams)
         root:addChild(attackerRoot, 5)
         local puppet = createPuppet(ui, attacker, attackerRoot, ultimate and 285 or 258,
             side < 0, profile, characterAnimation)
-        animateCharacterFrames(puppet.body, characterAnimation, attacker, event)
-        animatePuppet(puppet, profile, side, travel, ultimate, characterAnimation)
+        local timeline = M.timelineFor(attacker, event)
+        if timeline then
+            local function contact(marker)
+                ReactionPlayer.play({ body = targetRoot, figure = targetSprite }, marker, {
+                    direction = side, baseX = targetX, baseY = groundY,
+                })
 
-        if supportive then
-            runSlow(targetRoot, cc.Sequence:create(
-                cc.DelayTime:create(.13),
-                cc.Spawn:create(cc.MoveBy:create(.15, cc.p(0, 14)), cc.ScaleBy:create(.15, 1.06)),
-                cc.Spawn:create(cc.MoveBy:create(.22, cc.p(0, -14)), cc.ScaleBy:create(.22, 1 / 1.06))))
-            runSlow(targetSprite, cc.Sequence:create(
-                cc.DelayTime:create(.13),
-                cc.TintTo:create(.08, 105, 255, 160),
-                cc.TintTo:create(.22, 255, 255, 255)))
-        else
-            runSlow(targetRoot, cc.Sequence:create(
-                cc.DelayTime:create(profile.style == "elbaf" and .18 or .13),
-                cc.MoveBy:create(.045, cc.p(side * 16, 2)),
-                cc.MoveBy:create(.045, cc.p(-side * 25, -4)),
-                cc.MoveBy:create(.055, cc.p(side * 9, 2))))
-            runSlow(targetSprite, cc.Sequence:create(
-                cc.DelayTime:create(profile.style == "elbaf" and .18 or .13),
-                cc.TintTo:create(.04, 255, 95, 80),
-                cc.TintTo:create(.13, 255, 255, 255)))
-        end
-
-        runSlow(root, cc.Sequence:create(
-            cc.DelayTime:create(profile.style == "elbaf" and .18 or .14),
-            cc.CallFunc:create(function()
-                if supportive then
-                    local effect = supportFx(event)
-                    CombatAudio.impact(effect, event, attacker)
-                    local size = FX[effect].size * (ultimate and 1.18 or 1)
-                    if not playFx(root, effect, targetX, groundY + 132, size, 8, side > 0) then
-                        aura(root, targetX, groundY + 125, GENERIC_PROFILES.support, ultimate)
-                    end
-                else
-                    local effect = M.effectFor(attacker, event)
-                    playImpactAudioSequence(root, effect, event,
-                        math.max(impactCount(attacker, profile, ultimate),
-                            CombatAudio.hitCount(event)), attacker)
-                    local size = FX[effect].size * (ultimate and 1.22 or 1)
-                    if not playFx(root, effect, targetX - side * 18, groundY + 135,
-                        size, 8, side > 0) then
-                        impactBurst(root, targetX - side * 28, groundY + 130, profile, ultimate)
-                    end
-                    if hasAbsorbedHit(event) then
-                        playFx(root, "shield_break", targetX, groundY + 138,
-                            FX.shield_break.size, 10, side > 0)
-                    elseif hasNegativeStatus(event) then
-                        playFx(root, "debuff", targetX, groundY + 145,
-                            FX.debuff.size, 10, side > 0)
-                    end
+                local effect = marker.fx or M.effectFor(attacker, event)
+                local size = FX[effect].size * (marker.primary and 1.22 or .88)
+                if not playFx(root, effect, targetX - side * 18, groundY + 135,
+                    size, 8, side > 0) then
+                    impactBurst(root, targetX - side * 28, groundY + 130,
+                        profile, marker.primary or ultimate)
                 end
-            end),
-            cc.DelayTime:create(ultimate and .78 or .58),
-            cc.CallFunc:create(function()
-                root:removeAllChildren()
-                root:setVisible(false)
-            end)))
+                if marker.primary and hasAbsorbedHit(event) then
+                    playFx(root, "shield_break", targetX, groundY + 138,
+                        FX.shield_break.size, 10, side > 0)
+                elseif marker.primary and hasNegativeStatus(event) then
+                    playFx(root, "debuff", targetX, groundY + 145,
+                        FX.debuff.size, 10, side > 0)
+                end
+            end
+
+            local function timelineFx(marker)
+                local actorAnchor = marker.anchor == "actor"
+                local x = actorAnchor and startX or targetX
+                local y = groundY + (actorAnchor and 142 or 135)
+                local base = FX[marker.cue]
+                if base then
+                    playFx(root, marker.cue, x, y,
+                        base.size * tonumber(marker.scale or 1),
+                        marker.layer == "anticipation" and 4 or 9, side > 0)
+                end
+            end
+
+            local function timelineCamera(marker)
+                local strength = math.max(0, math.min(1, tonumber(marker.strength or 0)))
+                local flash = cc.LayerColor:create(
+                    cc.c4b(255, 255, 255, math.floor(22 + strength * 48)), W, 330)
+                flash:setPosition(display.left, display.cy - 175)
+                root:addChild(flash, 12)
+                flash:runAction(cc.Sequence:create(
+                    cc.FadeOut:create(tonumber(marker.duration or .14)),
+                    cc.RemoveSelf:create()))
+            end
+
+            local duration = TimelinePlayer.play(timeline, {
+                sprite = puppet.body,
+                motionNode = puppet,
+                eventNode = attackerRoot,
+                side = side,
+                travel = travel,
+                framePath = function(frame)
+                    local path = characterAnimation and characterAnimation.frames[frame]
+                    return path and "hud/" .. path or nil
+                end,
+                onAudioFrame = function(cue)
+                    CombatAudio.frame(attacker, event, cue.sequence, cue.frame)
+                end,
+                onAudioGroup = function(group)
+                    CombatAudio.group(attacker, event, group)
+                end,
+                onContact = contact,
+                onFx = timelineFx,
+                onCamera = timelineCamera,
+            })
+            root:runAction(cc.Sequence:create(
+                cc.DelayTime:create(duration + .42),
+                cc.CallFunc:create(function()
+                    root:removeAllChildren()
+                    root:setVisible(false)
+                end)))
+        else
+            animateCharacterFrames(puppet.body, characterAnimation, attacker, event)
+            animatePuppet(puppet, profile, side, travel, ultimate, characterAnimation)
+
+            if supportive then
+                runSlow(targetRoot, cc.Sequence:create(
+                    cc.DelayTime:create(.13),
+                    cc.Spawn:create(cc.MoveBy:create(.15, cc.p(0, 14)), cc.ScaleBy:create(.15, 1.06)),
+                    cc.Spawn:create(cc.MoveBy:create(.22, cc.p(0, -14)), cc.ScaleBy:create(.22, 1 / 1.06))))
+                runSlow(targetSprite, cc.Sequence:create(
+                    cc.DelayTime:create(.13),
+                    cc.TintTo:create(.08, 105, 255, 160),
+                    cc.TintTo:create(.22, 255, 255, 255)))
+            else
+                runSlow(targetRoot, cc.Sequence:create(
+                    cc.DelayTime:create(profile.style == "elbaf" and .18 or .13),
+                    cc.MoveBy:create(.045, cc.p(side * 16, 2)),
+                    cc.MoveBy:create(.045, cc.p(-side * 25, -4)),
+                    cc.MoveBy:create(.055, cc.p(side * 9, 2))))
+                runSlow(targetSprite, cc.Sequence:create(
+                    cc.DelayTime:create(profile.style == "elbaf" and .18 or .13),
+                    cc.TintTo:create(.04, 255, 95, 80),
+                    cc.TintTo:create(.13, 255, 255, 255)))
+            end
+
+            runSlow(root, cc.Sequence:create(
+                cc.DelayTime:create(profile.style == "elbaf" and .18 or .14),
+                cc.CallFunc:create(function()
+                    if supportive then
+                        local effect = supportFx(event)
+                        CombatAudio.impact(effect, event, attacker)
+                        local size = FX[effect].size * (ultimate and 1.18 or 1)
+                        if not playFx(root, effect, targetX, groundY + 132, size, 8, side > 0) then
+                            aura(root, targetX, groundY + 125, GENERIC_PROFILES.support, ultimate)
+                        end
+                    else
+                        local effect = M.effectFor(attacker, event)
+                        playImpactAudioSequence(root, effect, event,
+                            math.max(impactCount(attacker, profile, ultimate),
+                                CombatAudio.hitCount(event)), attacker)
+                        local size = FX[effect].size * (ultimate and 1.22 or 1)
+                        if not playFx(root, effect, targetX - side * 18, groundY + 135,
+                            size, 8, side > 0) then
+                            impactBurst(root, targetX - side * 28, groundY + 130, profile, ultimate)
+                        end
+                        if hasAbsorbedHit(event) then
+                            playFx(root, "shield_break", targetX, groundY + 138,
+                                FX.shield_break.size, 10, side > 0)
+                        elseif hasNegativeStatus(event) then
+                            playFx(root, "debuff", targetX, groundY + 145,
+                                FX.debuff.size, 10, side > 0)
+                        end
+                    end
+                end),
+                cc.DelayTime:create(ultimate and .78 or .58),
+                cc.CallFunc:create(function()
+                    root:removeAllChildren()
+                    root:setVisible(false)
+                end)))
+        end
         return true
     end
 

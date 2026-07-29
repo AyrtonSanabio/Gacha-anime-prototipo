@@ -1,0 +1,2999 @@
+{
+  "version": 2,
+  "schema": "combat-move-timeline-v2",
+  "defaults": {
+    "returnState": "idle",
+    "missingAsset": "legacy",
+    "audioCutAfter": 1.0
+  },
+  "characters": {
+    "20105": {
+      "basic": {
+        "name": "Jab e direto",
+        "duration": 1.18,
+        "phases": {
+          "startup": [
+            0.0,
+            0.3
+          ],
+          "active": [
+            0.3,
+            0.72
+          ],
+          "recovery": [
+            0.72,
+            1.18
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.14,
+            "frame": 2
+          },
+          {
+            "time": 0.32,
+            "frame": 3
+          },
+          {
+            "time": 0.48,
+            "frame": 4
+          },
+          {
+            "time": 0.66,
+            "frame": 5
+          },
+          {
+            "time": 0.82,
+            "frame": 6
+          },
+          {
+            "time": 1.02,
+            "frame": 2
+          },
+          {
+            "time": 1.18,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.14,
+            "x": -0.08,
+            "y": -2,
+            "scale": 0.99,
+            "rotation": -4,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.32,
+            "x": 0.5,
+            "y": 1,
+            "scale": 1.03,
+            "rotation": 5,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.48,
+            "x": 0.68,
+            "y": 0,
+            "scale": 1,
+            "rotation": -3,
+            "easing": "sineInOut"
+          },
+          {
+            "time": 0.66,
+            "x": 0.94,
+            "y": 2,
+            "scale": 1.05,
+            "rotation": 5,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.82,
+            "x": 0.72,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.18,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.14,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.14,
+            "type": "fx",
+            "cue": "speed_trail",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.72
+          },
+          {
+            "time": 0.32,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.32,
+            "type": "contact",
+            "frame": 3,
+            "strength": "light",
+            "reaction": "light",
+            "hitstop": 0.045,
+            "fx": "impact_physical",
+            "primary": false
+          },
+          {
+            "time": 0.32,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.25,
+            "zoom": 1.01,
+            "duration": 0.16499999999999998
+          },
+          {
+            "time": 0.48,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.66,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.66,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "heavy",
+            "hitstop": 0.075,
+            "fx": "impact_physical",
+            "primary": true
+          },
+          {
+            "time": 0.66,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.55,
+            "zoom": 1.025,
+            "duration": 0.195
+          },
+          {
+            "time": 0.76,
+            "type": "fx",
+            "cue": "shockwave",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.55
+          },
+          {
+            "time": 0.82,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.02,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "charged": {
+        "name": "Esquiva e cruzado flamejante",
+        "duration": 1.42,
+        "phases": {
+          "startup": [
+            0.0,
+            0.46
+          ],
+          "active": [
+            0.46,
+            0.98
+          ],
+          "recovery": [
+            0.98,
+            1.42
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.18,
+            "frame": 2
+          },
+          {
+            "time": 0.35,
+            "frame": 3
+          },
+          {
+            "time": 0.52,
+            "frame": 4
+          },
+          {
+            "time": 0.7,
+            "frame": 5
+          },
+          {
+            "time": 0.91,
+            "frame": 6
+          },
+          {
+            "time": 1.18,
+            "frame": 2
+          },
+          {
+            "time": 1.42,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.18,
+            "x": -0.2,
+            "y": -4,
+            "scale": 0.98,
+            "rotation": -7,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.35,
+            "x": -0.08,
+            "y": 2,
+            "scale": 1,
+            "rotation": 4,
+            "easing": "backOut"
+          },
+          {
+            "time": 0.52,
+            "x": 0.42,
+            "y": 3,
+            "scale": 1.03,
+            "rotation": -5,
+            "easing": "inQuad"
+          },
+          {
+            "time": 0.7,
+            "x": 0.78,
+            "y": 1,
+            "scale": 1.06,
+            "rotation": 7,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.91,
+            "x": 1,
+            "y": 3,
+            "scale": 1.09,
+            "rotation": 10,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.12,
+            "x": 0.72,
+            "y": 0,
+            "scale": 1.02,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.42,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "fx",
+            "cue": "speed_trail",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.85
+          },
+          {
+            "time": 0.35,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.52,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.7,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.7,
+            "type": "contact",
+            "frame": 5,
+            "strength": "medium",
+            "reaction": "medium",
+            "hitstop": 0.055,
+            "fx": "impact_physical",
+            "primary": false
+          },
+          {
+            "time": 0.7,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.38,
+            "zoom": 1.018,
+            "duration": 0.175
+          },
+          {
+            "time": 0.91,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 0.91,
+            "type": "contact",
+            "frame": 6,
+            "strength": "heavy",
+            "reaction": "heavy",
+            "hitstop": 0.09,
+            "fx": "fire",
+            "primary": true
+          },
+          {
+            "time": 0.91,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.78,
+            "zoom": 1.04,
+            "duration": 0.21
+          },
+          {
+            "time": 1.03,
+            "type": "fx",
+            "cue": "fire",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.72
+          },
+          {
+            "time": 1.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.42,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "ultimate": {
+        "name": "Combinacao do Dragao de Fogo",
+        "duration": 1.68,
+        "phases": {
+          "startup": [
+            0.0,
+            0.5
+          ],
+          "active": [
+            0.5,
+            1.14
+          ],
+          "recovery": [
+            1.14,
+            1.68
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.2,
+            "frame": 2
+          },
+          {
+            "time": 0.4,
+            "frame": 3
+          },
+          {
+            "time": 0.6,
+            "frame": 4
+          },
+          {
+            "time": 0.82,
+            "frame": 5
+          },
+          {
+            "time": 1.05,
+            "frame": 6
+          },
+          {
+            "time": 1.34,
+            "frame": 2
+          },
+          {
+            "time": 1.68,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.2,
+            "x": -0.14,
+            "y": -3,
+            "scale": 0.98,
+            "rotation": -6,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.4,
+            "x": 0.25,
+            "y": 4,
+            "scale": 1.02,
+            "rotation": 3,
+            "easing": "backOut"
+          },
+          {
+            "time": 0.6,
+            "x": 0.58,
+            "y": 2,
+            "scale": 1.06,
+            "rotation": -6,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.82,
+            "x": 0.82,
+            "y": 5,
+            "scale": 1.09,
+            "rotation": 7,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.05,
+            "x": 1,
+            "y": 7,
+            "scale": 1.13,
+            "rotation": 11,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.24,
+            "x": 0.7,
+            "y": 1,
+            "scale": 1.04,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.68,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.2,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.2,
+            "type": "fx",
+            "cue": "fire",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.95
+          },
+          {
+            "time": 0.4,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.6,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.6,
+            "type": "contact",
+            "frame": 4,
+            "strength": "light",
+            "reaction": "light",
+            "hitstop": 0.045,
+            "fx": "impact_physical",
+            "primary": false
+          },
+          {
+            "time": 0.6,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.32,
+            "zoom": 1.012,
+            "duration": 0.16499999999999998
+          },
+          {
+            "time": 0.82,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.82,
+            "type": "contact",
+            "frame": 5,
+            "strength": "medium",
+            "reaction": "medium",
+            "hitstop": 0.065,
+            "fx": "fire",
+            "primary": false
+          },
+          {
+            "time": 0.82,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.55,
+            "zoom": 1.026,
+            "duration": 0.185
+          },
+          {
+            "time": 1.05,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.05,
+            "type": "contact",
+            "frame": 6,
+            "strength": "heavy",
+            "reaction": "heavy",
+            "hitstop": 0.11,
+            "fx": "fire",
+            "primary": true
+          },
+          {
+            "time": 1.05,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 1,
+            "zoom": 1.065,
+            "duration": 0.22999999999999998
+          },
+          {
+            "time": 1.2,
+            "type": "fx",
+            "cue": "fire",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.95
+          },
+          {
+            "time": 1.34,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.68,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "20112": {
+      "basic": {
+        "name": "Sequencia Muay Thai com Chidori",
+        "duration": 1.24,
+        "phases": {
+          "startup": [
+            0.0,
+            0.28
+          ],
+          "active": [
+            0.28,
+            0.8
+          ],
+          "recovery": [
+            0.8,
+            1.24
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.15,
+            "frame": 2
+          },
+          {
+            "time": 0.33,
+            "frame": 3
+          },
+          {
+            "time": 0.5,
+            "frame": 4
+          },
+          {
+            "time": 0.7,
+            "frame": 5
+          },
+          {
+            "time": 0.86,
+            "frame": 6
+          },
+          {
+            "time": 1.08,
+            "frame": 2
+          },
+          {
+            "time": 1.24,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.15,
+            "x": -0.1,
+            "y": 0,
+            "scale": 0.99,
+            "rotation": -3,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.33,
+            "x": 0.44,
+            "y": 1,
+            "scale": 1.03,
+            "rotation": 4,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.5,
+            "x": 0.66,
+            "y": 0,
+            "scale": 1.01,
+            "rotation": -5,
+            "easing": "inOutQuad"
+          },
+          {
+            "time": 0.7,
+            "x": 0.92,
+            "y": 2,
+            "scale": 1.07,
+            "rotation": 7,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.86,
+            "x": 0.76,
+            "y": 0,
+            "scale": 1.01,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.24,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.15,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.33,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.33,
+            "type": "contact",
+            "frame": 3,
+            "strength": "light",
+            "reaction": "light",
+            "hitstop": 0.04,
+            "fx": "impact_physical",
+            "primary": false
+          },
+          {
+            "time": 0.33,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.24,
+            "zoom": 1.01,
+            "duration": 0.16
+          },
+          {
+            "time": 0.5,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.52,
+            "type": "fx",
+            "cue": "lightning",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.72
+          },
+          {
+            "time": 0.7,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.7,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "energy",
+            "hitstop": 0.085,
+            "fx": "lightning",
+            "primary": true
+          },
+          {
+            "time": 0.7,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.72,
+            "zoom": 1.038,
+            "duration": 0.20500000000000002
+          },
+          {
+            "time": 0.83,
+            "type": "fx",
+            "cue": "lightning",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.62
+          },
+          {
+            "time": 0.86,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.08,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.24,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "charged": {
+        "name": "Joelhada Relampago",
+        "duration": 1.38,
+        "phases": {
+          "startup": [
+            0.0,
+            0.4
+          ],
+          "active": [
+            0.4,
+            0.88
+          ],
+          "recovery": [
+            0.88,
+            1.38
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.18,
+            "frame": 2
+          },
+          {
+            "time": 0.36,
+            "frame": 3
+          },
+          {
+            "time": 0.56,
+            "frame": 4
+          },
+          {
+            "time": 0.77,
+            "frame": 5
+          },
+          {
+            "time": 0.94,
+            "frame": 6
+          },
+          {
+            "time": 1.18,
+            "frame": 2
+          },
+          {
+            "time": 1.38,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.18,
+            "x": -0.08,
+            "y": 0,
+            "scale": 0.99,
+            "rotation": -2,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.36,
+            "x": 0.2,
+            "y": 2,
+            "scale": 1.02,
+            "rotation": 3,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.56,
+            "x": 0.6,
+            "y": 8,
+            "scale": 1.06,
+            "rotation": -5,
+            "easing": "inQuad"
+          },
+          {
+            "time": 0.77,
+            "x": 0.96,
+            "y": 12,
+            "scale": 1.1,
+            "rotation": 8,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.94,
+            "x": 0.7,
+            "y": 3,
+            "scale": 1.03,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.38,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "fx",
+            "cue": "lightning",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.78
+          },
+          {
+            "time": 0.36,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.56,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.77,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.77,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "energy",
+            "hitstop": 0.095,
+            "fx": "lightning",
+            "primary": true
+          },
+          {
+            "time": 0.77,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.82,
+            "zoom": 1.045,
+            "duration": 0.215
+          },
+          {
+            "time": 0.9,
+            "type": "fx",
+            "cue": "shockwave",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.62
+          },
+          {
+            "time": 0.94,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.38,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "ultimate": {
+        "name": "Investida do Chidori",
+        "duration": 1.58,
+        "phases": {
+          "startup": [
+            0.0,
+            0.46
+          ],
+          "active": [
+            0.46,
+            1.08
+          ],
+          "recovery": [
+            1.08,
+            1.58
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.2,
+            "frame": 2
+          },
+          {
+            "time": 0.42,
+            "frame": 3
+          },
+          {
+            "time": 0.7,
+            "frame": 4
+          },
+          {
+            "time": 0.96,
+            "frame": 5
+          },
+          {
+            "time": 1.14,
+            "frame": 6
+          },
+          {
+            "time": 1.36,
+            "frame": 2
+          },
+          {
+            "time": 1.58,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.2,
+            "x": -0.12,
+            "y": 0,
+            "scale": 0.98,
+            "rotation": -4,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.42,
+            "x": 0.35,
+            "y": 2,
+            "scale": 1.04,
+            "rotation": 5,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.7,
+            "x": 0.78,
+            "y": 8,
+            "scale": 1.08,
+            "rotation": -8,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.96,
+            "x": 1,
+            "y": 4,
+            "scale": 1.13,
+            "rotation": 10,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.14,
+            "x": 0.78,
+            "y": 1,
+            "scale": 1.03,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.58,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.2,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.2,
+            "type": "fx",
+            "cue": "lightning",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 1.0
+          },
+          {
+            "time": 0.42,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.7,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.7,
+            "type": "contact",
+            "frame": 4,
+            "strength": "medium",
+            "reaction": "medium",
+            "hitstop": 0.055,
+            "fx": "impact_physical",
+            "primary": false
+          },
+          {
+            "time": 0.7,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.48,
+            "zoom": 1.022,
+            "duration": 0.175
+          },
+          {
+            "time": 0.96,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.96,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "energy",
+            "hitstop": 0.115,
+            "fx": "lightning",
+            "primary": true
+          },
+          {
+            "time": 0.96,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 1,
+            "zoom": 1.07,
+            "duration": 0.235
+          },
+          {
+            "time": 1.12,
+            "type": "fx",
+            "cue": "lightning",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.88
+          },
+          {
+            "time": 1.14,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.36,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.58,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "20124": {
+      "basic": {
+        "name": "Iai de Ano Novo",
+        "duration": 1.22,
+        "phases": {
+          "startup": [
+            0.0,
+            0.27
+          ],
+          "active": [
+            0.27,
+            0.76
+          ],
+          "recovery": [
+            0.76,
+            1.22
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.14,
+            "frame": 2
+          },
+          {
+            "time": 0.31,
+            "frame": 3
+          },
+          {
+            "time": 0.49,
+            "frame": 4
+          },
+          {
+            "time": 0.67,
+            "frame": 5
+          },
+          {
+            "time": 0.83,
+            "frame": 6
+          },
+          {
+            "time": 1.04,
+            "frame": 2
+          },
+          {
+            "time": 1.22,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.14,
+            "x": -0.08,
+            "y": -2,
+            "scale": 0.99,
+            "rotation": -3,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.31,
+            "x": 0.35,
+            "y": 0,
+            "scale": 1.02,
+            "rotation": 4,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.49,
+            "x": 0.62,
+            "y": 1,
+            "scale": 1.04,
+            "rotation": -5,
+            "easing": "inOutQuad"
+          },
+          {
+            "time": 0.67,
+            "x": 0.88,
+            "y": 2,
+            "scale": 1.07,
+            "rotation": 7,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.83,
+            "x": 0.65,
+            "y": 0,
+            "scale": 1.01,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.22,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.14,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.14,
+            "type": "fx",
+            "cue": "speed_trail",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.75
+          },
+          {
+            "time": 0.31,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.31,
+            "type": "contact",
+            "frame": 3,
+            "strength": "light",
+            "reaction": "slash",
+            "hitstop": 0.04,
+            "fx": "sword_diagonal",
+            "primary": false
+          },
+          {
+            "time": 0.31,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.26,
+            "zoom": 1.01,
+            "duration": 0.16
+          },
+          {
+            "time": 0.49,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.49,
+            "type": "contact",
+            "frame": 4,
+            "strength": "medium",
+            "reaction": "slash",
+            "hitstop": 0.05,
+            "fx": "sword_diagonal",
+            "primary": false
+          },
+          {
+            "time": 0.49,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.42,
+            "zoom": 1.018,
+            "duration": 0.16999999999999998
+          },
+          {
+            "time": 0.67,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.67,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "slash",
+            "hitstop": 0.085,
+            "fx": "sword_cross",
+            "primary": true
+          },
+          {
+            "time": 0.67,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.78,
+            "zoom": 1.04,
+            "duration": 0.20500000000000002
+          },
+          {
+            "time": 0.81,
+            "type": "fx",
+            "cue": "wind",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.6
+          },
+          {
+            "time": 0.83,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.04,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.22,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "charged": {
+        "name": "Corte Cruzado de Tres Espadas",
+        "duration": 1.4,
+        "phases": {
+          "startup": [
+            0.0,
+            0.38
+          ],
+          "active": [
+            0.38,
+            0.94
+          ],
+          "recovery": [
+            0.94,
+            1.4
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.18,
+            "frame": 2
+          },
+          {
+            "time": 0.38,
+            "frame": 3
+          },
+          {
+            "time": 0.6,
+            "frame": 4
+          },
+          {
+            "time": 0.82,
+            "frame": 5
+          },
+          {
+            "time": 1.0,
+            "frame": 6
+          },
+          {
+            "time": 1.2,
+            "frame": 2
+          },
+          {
+            "time": 1.4,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.18,
+            "x": -0.1,
+            "y": 0,
+            "scale": 0.98,
+            "rotation": -4,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.38,
+            "x": 0.2,
+            "y": 2,
+            "scale": 1.02,
+            "rotation": 3,
+            "easing": "backOut"
+          },
+          {
+            "time": 0.6,
+            "x": 0.62,
+            "y": 2,
+            "scale": 1.06,
+            "rotation": -7,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.82,
+            "x": 0.95,
+            "y": 4,
+            "scale": 1.11,
+            "rotation": 9,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.0,
+            "x": 0.72,
+            "y": 0,
+            "scale": 1.03,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.4,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "fx",
+            "cue": "wind",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.76
+          },
+          {
+            "time": 0.38,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.6,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.6,
+            "type": "contact",
+            "frame": 4,
+            "strength": "medium",
+            "reaction": "slash",
+            "hitstop": 0.055,
+            "fx": "sword_diagonal",
+            "primary": false
+          },
+          {
+            "time": 0.6,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.46,
+            "zoom": 1.022,
+            "duration": 0.175
+          },
+          {
+            "time": 0.82,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.82,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "slash",
+            "hitstop": 0.1,
+            "fx": "sword_cross",
+            "primary": true
+          },
+          {
+            "time": 0.82,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.92,
+            "zoom": 1.055,
+            "duration": 0.22
+          },
+          {
+            "time": 0.98,
+            "type": "fx",
+            "cue": "wind",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.72
+          },
+          {
+            "time": 1.0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.2,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.4,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "ultimate": {
+        "name": "Tempestade de Laminas",
+        "duration": 1.72,
+        "phases": {
+          "startup": [
+            0.0,
+            0.48
+          ],
+          "active": [
+            0.48,
+            1.16
+          ],
+          "recovery": [
+            1.16,
+            1.72
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.18,
+            "frame": 2
+          },
+          {
+            "time": 0.4,
+            "frame": 3
+          },
+          {
+            "time": 0.64,
+            "frame": 4
+          },
+          {
+            "time": 0.9,
+            "frame": 5
+          },
+          {
+            "time": 1.1,
+            "frame": 6
+          },
+          {
+            "time": 1.42,
+            "frame": 2
+          },
+          {
+            "time": 1.72,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.18,
+            "x": -0.06,
+            "y": 0,
+            "scale": 0.99,
+            "rotation": -2,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.4,
+            "x": 0.14,
+            "y": 2,
+            "scale": 1.03,
+            "rotation": 4,
+            "easing": "backOut"
+          },
+          {
+            "time": 0.64,
+            "x": 0.58,
+            "y": 5,
+            "scale": 1.08,
+            "rotation": -8,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.9,
+            "x": 0.92,
+            "y": 6,
+            "scale": 1.13,
+            "rotation": 11,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.1,
+            "x": 0.7,
+            "y": 1,
+            "scale": 1.04,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.72,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "fx",
+            "cue": "wind",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.92
+          },
+          {
+            "time": 0.4,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.4,
+            "type": "contact",
+            "frame": 3,
+            "strength": "light",
+            "reaction": "slash",
+            "hitstop": 0.04,
+            "fx": "sword_diagonal",
+            "primary": false
+          },
+          {
+            "time": 0.4,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.28,
+            "zoom": 1.012,
+            "duration": 0.16
+          },
+          {
+            "time": 0.64,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.64,
+            "type": "contact",
+            "frame": 4,
+            "strength": "medium",
+            "reaction": "slash",
+            "hitstop": 0.06,
+            "fx": "sword_cross",
+            "primary": false
+          },
+          {
+            "time": 0.64,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.58,
+            "zoom": 1.03,
+            "duration": 0.18
+          },
+          {
+            "time": 0.9,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.9,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "slash",
+            "hitstop": 0.12,
+            "fx": "sword_cross",
+            "primary": true
+          },
+          {
+            "time": 0.9,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 1,
+            "zoom": 1.075,
+            "duration": 0.24
+          },
+          {
+            "time": 1.1,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.12,
+            "type": "fx",
+            "cue": "wind",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.94
+          },
+          {
+            "time": 1.42,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.72,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "20029": {
+      "basic": {
+        "name": "Rajada de Ki",
+        "duration": 1.2,
+        "phases": {
+          "startup": [
+            0.0,
+            0.24
+          ],
+          "active": [
+            0.24,
+            0.74
+          ],
+          "recovery": [
+            0.74,
+            1.2
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.16,
+            "frame": 2
+          },
+          {
+            "time": 0.32,
+            "frame": 3
+          },
+          {
+            "time": 0.49,
+            "frame": 4
+          },
+          {
+            "time": 0.66,
+            "frame": 5
+          },
+          {
+            "time": 0.82,
+            "frame": 6
+          },
+          {
+            "time": 1.02,
+            "frame": 2
+          },
+          {
+            "time": 1.2,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.16,
+            "x": -0.04,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.32,
+            "x": 0.05,
+            "y": 1,
+            "scale": 1.03,
+            "rotation": -2,
+            "easing": "outQuad"
+          },
+          {
+            "time": 0.49,
+            "x": 0.08,
+            "y": 1,
+            "scale": 1.04,
+            "rotation": -2,
+            "easing": "inOutQuad"
+          },
+          {
+            "time": 0.66,
+            "x": 0.1,
+            "y": 1,
+            "scale": 1.06,
+            "rotation": -3,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.82,
+            "x": 0.05,
+            "y": 0,
+            "scale": 1.01,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.2,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.16,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.16,
+            "type": "fx",
+            "cue": "energy_projectile",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.68
+          },
+          {
+            "time": 0.32,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.32,
+            "type": "contact",
+            "frame": 3,
+            "strength": "light",
+            "reaction": "energy",
+            "hitstop": 0.035,
+            "fx": "energy_projectile",
+            "primary": false
+          },
+          {
+            "time": 0.32,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.24,
+            "zoom": 1.008,
+            "duration": 0.155
+          },
+          {
+            "time": 0.49,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.49,
+            "type": "contact",
+            "frame": 4,
+            "strength": "light",
+            "reaction": "energy",
+            "hitstop": 0.04,
+            "fx": "energy_projectile",
+            "primary": false
+          },
+          {
+            "time": 0.49,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.32,
+            "zoom": 1.012,
+            "duration": 0.16
+          },
+          {
+            "time": 0.66,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.66,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "energy",
+            "hitstop": 0.075,
+            "fx": "energy_projectile",
+            "primary": true
+          },
+          {
+            "time": 0.66,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.66,
+            "zoom": 1.032,
+            "duration": 0.195
+          },
+          {
+            "time": 0.78,
+            "type": "fx",
+            "cue": "shockwave",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.52
+          },
+          {
+            "time": 0.82,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.02,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.2,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "charged": {
+        "name": "Investida Kaioken",
+        "duration": 1.42,
+        "phases": {
+          "startup": [
+            0.0,
+            0.42
+          ],
+          "active": [
+            0.42,
+            0.92
+          ],
+          "recovery": [
+            0.92,
+            1.42
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.18,
+            "frame": 2
+          },
+          {
+            "time": 0.38,
+            "frame": 3
+          },
+          {
+            "time": 0.58,
+            "frame": 4
+          },
+          {
+            "time": 0.78,
+            "frame": 5
+          },
+          {
+            "time": 0.96,
+            "frame": 6
+          },
+          {
+            "time": 1.2,
+            "frame": 2
+          },
+          {
+            "time": 1.42,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.18,
+            "x": -0.08,
+            "y": 0,
+            "scale": 0.99,
+            "rotation": -2,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.38,
+            "x": 0.18,
+            "y": 1,
+            "scale": 1.04,
+            "rotation": 3,
+            "easing": "backOut"
+          },
+          {
+            "time": 0.58,
+            "x": 0.68,
+            "y": 5,
+            "scale": 1.09,
+            "rotation": -5,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.78,
+            "x": 1,
+            "y": 4,
+            "scale": 1.14,
+            "rotation": 8,
+            "easing": "outCubic"
+          },
+          {
+            "time": 0.96,
+            "x": 0.7,
+            "y": 1,
+            "scale": 1.04,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.42,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.18,
+            "type": "fx",
+            "cue": "fire",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 0.92
+          },
+          {
+            "time": 0.38,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.58,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.78,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 0.78,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "heavy",
+            "hitstop": 0.1,
+            "fx": "impact_physical",
+            "primary": true
+          },
+          {
+            "time": 0.78,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.9,
+            "zoom": 1.055,
+            "duration": 0.22
+          },
+          {
+            "time": 0.92,
+            "type": "fx",
+            "cue": "shockwave",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.74
+          },
+          {
+            "time": 0.96,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.2,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.42,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      },
+      "ultimate": {
+        "name": "Kamehameha Kaioken",
+        "duration": 1.82,
+        "phases": {
+          "startup": [
+            0.0,
+            0.56
+          ],
+          "active": [
+            0.56,
+            1.28
+          ],
+          "recovery": [
+            1.28,
+            1.82
+          ]
+        },
+        "poses": [
+          {
+            "time": 0,
+            "frame": 1
+          },
+          {
+            "time": 0.2,
+            "frame": 2
+          },
+          {
+            "time": 0.46,
+            "frame": 3
+          },
+          {
+            "time": 0.72,
+            "frame": 4
+          },
+          {
+            "time": 1.02,
+            "frame": 5
+          },
+          {
+            "time": 1.26,
+            "frame": 6
+          },
+          {
+            "time": 1.54,
+            "frame": 2
+          },
+          {
+            "time": 1.82,
+            "frame": 1
+          }
+        ],
+        "motion": [
+          {
+            "time": 0,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "linear"
+          },
+          {
+            "time": 0.2,
+            "x": -0.05,
+            "y": 0,
+            "scale": 1.01,
+            "rotation": 0,
+            "easing": "sineIn"
+          },
+          {
+            "time": 0.46,
+            "x": -0.02,
+            "y": -2,
+            "scale": 1.05,
+            "rotation": -2,
+            "easing": "inQuad"
+          },
+          {
+            "time": 0.72,
+            "x": 0.02,
+            "y": 1,
+            "scale": 1.09,
+            "rotation": 2,
+            "easing": "outQuad"
+          },
+          {
+            "time": 1.02,
+            "x": 0.05,
+            "y": 2,
+            "scale": 1.14,
+            "rotation": 3,
+            "easing": "outCubic"
+          },
+          {
+            "time": 1.26,
+            "x": 0.02,
+            "y": 0,
+            "scale": 1.05,
+            "rotation": 0,
+            "easing": "sineOut"
+          },
+          {
+            "time": 1.82,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0,
+            "easing": "sineOut"
+          }
+        ],
+        "events": [
+          {
+            "time": 0,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 1,
+                "frame": 1
+              }
+            ]
+          },
+          {
+            "time": 0.2,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 2,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 0.2,
+            "type": "fx",
+            "cue": "energy_projectile",
+            "anchor": "actor",
+            "layer": "anticipation",
+            "scale": 1.06
+          },
+          {
+            "time": 0.46,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 3,
+                "frame": 3
+              }
+            ]
+          },
+          {
+            "time": 0.72,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 4,
+                "frame": 4
+              }
+            ]
+          },
+          {
+            "time": 0.72,
+            "type": "contact",
+            "frame": 4,
+            "strength": "medium",
+            "reaction": "energy",
+            "hitstop": 0.055,
+            "fx": "energy_projectile",
+            "primary": false
+          },
+          {
+            "time": 0.72,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 0.46,
+            "zoom": 1.025,
+            "duration": 0.175
+          },
+          {
+            "time": 1.02,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 5,
+                "frame": 5
+              }
+            ]
+          },
+          {
+            "time": 1.02,
+            "type": "contact",
+            "frame": 5,
+            "strength": "heavy",
+            "reaction": "energy",
+            "hitstop": 0.14,
+            "fx": "energy_projectile",
+            "primary": true
+          },
+          {
+            "time": 1.02,
+            "type": "camera",
+            "mode": "impact",
+            "strength": 1,
+            "zoom": 1.085,
+            "duration": 0.26
+          },
+          {
+            "time": 1.24,
+            "type": "fx",
+            "cue": "shockwave",
+            "anchor": "target",
+            "layer": "residue",
+            "scale": 0.96
+          },
+          {
+            "time": 1.26,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 6,
+                "frame": 6
+              }
+            ]
+          },
+          {
+            "time": 1.54,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 7,
+                "frame": 2
+              }
+            ]
+          },
+          {
+            "time": 1.82,
+            "type": "audio_group",
+            "members": [
+              {
+                "sequence": 8,
+                "frame": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
