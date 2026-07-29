@@ -191,23 +191,79 @@ function BattleScene:onCreate()
     dim:setPosition(display.left, display.bottom)
     battlefieldRoot:addChild(dim)
 
-    local function playBattleCamera(marker, direction)
+    -- Efeitos de tela pertencem ao palco, mas ficam abaixo do HUD de retratos.
+    -- Assim um flash reforca o impacto sem apagar HP, SP ou selecao de alvo.
+    local screenFxLayer = cc.LayerColor:create(cc.c4b(255, 255, 255, 255), W, H)
+    screenFxLayer:setPosition(display.left, display.bottom)
+    screenFxLayer:setOpacity(0)
+    screenFxLayer:setVisible(false)
+    self:addChild(screenFxLayer, 58)
+
+    local function resetBattleCamera(duration)
+        battlefieldRoot:stopAllActions()
+        duration = tonumber(duration or 0)
+        if duration <= 0 then
+            battlefieldRoot:setPosition(0, 0)
+            battlefieldRoot:setScale(1)
+            return
+        end
+        battlefieldRoot:runAction(cc.Spawn:create(
+            cc.EaseSineOut:create(cc.MoveTo:create(duration, cc.p(0, 0))),
+            cc.EaseSineOut:create(cc.ScaleTo:create(duration, 1))))
+    end
+
+    local function playBattleCamera(marker, direction, actorCard, targetCard)
         local strength = math.max(0, math.min(1, tonumber(marker and marker.strength or 0)))
         local zoom = math.max(1, tonumber(marker and marker.zoom or 1))
         local duration = math.max(.08, tonumber(marker and marker.duration or .14))
-        local focusX = display.cx * (1 - zoom) - direction * strength * 8
-        local focusY = display.cy * (1 - zoom) - strength * 2
+        local mode = marker and marker.mode or "impact"
+        local focus = marker and marker.focus or "midpoint"
+        local pointX, pointY = display.cx, display.cy
+        local actorX, actorY, targetX, targetY
+        if actorCard then actorX, actorY = actorCard.root:getPosition() end
+        if targetCard then targetX, targetY = targetCard.root:getPosition() end
+        if mode == "shot" then
+            if focus == "actor" and actorX then
+                pointX, pointY = actorX, actorY + actorCard.figH * .46
+            elseif focus == "target" and targetX then
+                pointX, pointY = targetX, targetY + targetCard.figH * .46
+            elseif actorX and targetX then
+                pointX = (actorX + targetX) * .5
+                pointY = (actorY + actorCard.figH * .46
+                    + targetY + targetCard.figH * .46) * .5
+            end
+        end
+        local focusX = display.cx - pointX * zoom - direction * strength * 8
+        local focusY = display.cy - pointY * zoom - strength * 2
+        local inDuration = mode == "shot" and tonumber(marker.inDuration or .08) or .035
+        local outDuration = mode == "shot" and tonumber(marker.outDuration or .12) or duration
+        local holdDuration = mode == "shot" and duration or duration * .35
         battlefieldRoot:stopAllActions()
         battlefieldRoot:setPosition(0, 0)
         battlefieldRoot:setScale(1)
         battlefieldRoot:runAction(cc.Sequence:create(
             cc.Spawn:create(
-                cc.EaseSineOut:create(cc.MoveTo:create(.035, cc.p(focusX, focusY))),
-                cc.EaseSineOut:create(cc.ScaleTo:create(.035, zoom))),
-            cc.DelayTime:create(duration * .35),
+                cc.EaseSineOut:create(cc.MoveTo:create(inDuration, cc.p(focusX, focusY))),
+                cc.EaseSineOut:create(cc.ScaleTo:create(inDuration, zoom))),
+            cc.DelayTime:create(holdDuration),
             cc.Spawn:create(
-                cc.EaseSineOut:create(cc.MoveTo:create(duration, cc.p(0, 0))),
-                cc.EaseSineOut:create(cc.ScaleTo:create(duration, 1)))))
+                cc.EaseSineOut:create(cc.MoveTo:create(outDuration, cc.p(0, 0))),
+                cc.EaseSineOut:create(cc.ScaleTo:create(outDuration, 1)))))
+    end
+
+    local function playScreenFx(marker)
+        local mode = marker and marker.mode or "white_flash"
+        local color = mode == "dim" and cc.c3b(0, 0, 0) or cc.c3b(255, 255, 255)
+        screenFxLayer:stopAllActions()
+        screenFxLayer:setColor(color)
+        screenFxLayer:setOpacity(0)
+        screenFxLayer:setVisible(true)
+        screenFxLayer:runAction(cc.Sequence:create(
+            cc.FadeTo:create(tonumber(marker and marker.inDuration or .025),
+                tonumber(marker and marker.opacity or 165)),
+            cc.DelayTime:create(tonumber(marker and marker.duration or .045)),
+            cc.FadeOut:create(tonumber(marker and marker.outDuration or .11)),
+            cc.CallFunc:create(function() screenFxLayer:setVisible(false) end)))
     end
 
     local formationOk, formationReason = Formation.validateForBattle(shared, CharacterData)
@@ -913,17 +969,24 @@ function BattleScene:onCreate()
                 travel = travel,
                 onContact = contact,
                 onFx = timelineFx,
-                onCamera = function(marker) playBattleCamera(marker, dir) end,
+                onCamera = function(marker)
+                    playBattleCamera(marker, dir, card, targetCard)
+                end,
+                onScreenFx = playScreenFx,
                 onStateChange = function(state)
                     if not card.dead then card.combatState = state end
                 end,
                 onCancel = function()
+                    resetBattleCamera(.08)
+                    screenFxLayer:stopAllActions()
+                    screenFxLayer:setVisible(false)
                     if not card.dead then
                         card.combatState = "idle"
                         card.idleNode:setVisible(true)
                     end
                 end,
                 onComplete = function()
+                    resetBattleCamera(.08)
                     if not card.dead then card.combatState = "idle" end
                     card.timelineHandle = nil
                 end,
