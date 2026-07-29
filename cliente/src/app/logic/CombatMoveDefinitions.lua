@@ -7,7 +7,7 @@ local Scheduler = require("app.logic.CombatTimelineScheduler")
 
 local function emptyDefinitions()
     return {
-        version = 3,
+        version = 4,
         characters = {},
     }
 end

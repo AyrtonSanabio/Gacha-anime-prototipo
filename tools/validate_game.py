@@ -1187,6 +1187,9 @@ test("combat_timeline_scheduler_v4", function()
         "eventos no dominio real nao devem herdar pausas")
     assert(math.abs(Scheduler.duration(compiled, 1) - 1.195) < .0001)
     assert(math.abs(Scheduler.logicalAtPlayback(compiled, .25, 1) - .2) < .0001)
+    local trace = Scheduler.trace(compiled, 1)
+    assert(#trace == #compiled.events and trace[1].playbackTime <= trace[#trace].playbackTime)
+    assert(trace[1].logicalTime == .2 and trace[1].type == "hold")
 end)
 
 return results

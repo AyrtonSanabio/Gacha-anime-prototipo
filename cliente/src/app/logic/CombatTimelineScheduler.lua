@@ -68,6 +68,20 @@ function M.schedule(definition, scale)
     return schedule
 end
 
+function M.trace(definition, scale)
+    local result = {}
+    for _, event in ipairs(M.schedule(definition, scale)) do
+        result[#result + 1] = {
+            order = event._order,
+            type = event.type,
+            logicalTime = tonumber(event.time or 0),
+            playbackTime = event._playbackTime,
+            timeDomain = event.timeDomain or "animation",
+        }
+    end
+    return result
+end
+
 function M.logicalAtPlayback(definition, playback, scale)
     local wanted = math.max(0, tonumber(playback or 0)) / math.max(.0001, tonumber(scale or 1))
     local logical, consumed = wanted, 0
