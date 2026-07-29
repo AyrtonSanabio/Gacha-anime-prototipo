@@ -4,6 +4,7 @@ local CombatAudio = require("app.logic.CombatAudio")
 local MoveDefinitions = require("app.logic.CombatMoveDefinitions")
 local TimelinePlayer = require("app.logic.CombatTimelinePlayer")
 local ReactionPlayer = require("app.logic.CombatReactionPlayer")
+local VfxDirector = require("app.logic.CombatVfxDirector")
 
 -- 0.20 executa as Actions em um quinto da velocidade original. A apresentacao
 -- completa passa a durar cerca de 4-5 segundos, sem reescrever cada keyframe.
@@ -24,10 +25,6 @@ local choreographySpeed = nil
 
 local function runSlow(node, action)
     node:runAction(cc.Speed:create(action, choreographySpeed or M.PLAYBACK_SPEED))
-end
-
-local function runFx(node, action)
-    node:runAction(cc.Speed:create(action, M.FX_PLAYBACK_SPEED))
 end
 
 -- Perfis exclusivos mantem cor, ritmo e linguagem visual coerentes com a skin.
@@ -63,23 +60,7 @@ local GENERIC_PROFILES = {
 
 -- Spritesheets gerados para o combate, ja separados em quadros RGBA. O corte
 -- diagonal omite os quadros 4 e 5 porque a arte gerada desenhou espadas neles.
-local FX = {
-    impact_physical = { frames = { 2, 3, 4, 5, 6, 7 }, size = 238 },
-    sword_diagonal = { frames = { 3, 6, 7 }, size = 300 },
-    sword_cross = { frames = { 2, 3, 4, 5, 6, 7 }, size = 330 },
-    speed_trail = { frames = { 3, 4, 5, 6, 7 }, size = 285 },
-    shockwave = { frames = { 2, 3, 4, 5, 6, 7 }, size = 285 },
-    energy_projectile = { frames = { 2, 3, 4, 5, 6 }, size = 285 },
-    fire = { frames = { 2, 3, 4, 5, 6, 7, 8 }, size = 310 },
-    lightning = { frames = { 3, 4, 5, 6, 7 }, size = 325 },
-    water = { frames = { 2, 3, 4, 5, 6, 7 }, size = 310 },
-    ice = { frames = { 2, 3, 4, 5, 6, 7 }, size = 310 },
-    wind = { frames = { 2, 3, 4, 5, 6, 7 }, size = 310 },
-    healing = { frames = { 2, 3, 4, 5, 6, 7 }, size = 280 },
-    shield_form = { frames = { 1, 2, 3, 4, 5, 6, 7 }, size = 310 },
-    shield_break = { frames = { 1, 2, 3, 4, 5, 6, 7 }, size = 270 },
-    debuff = { frames = { 1, 2, 3, 4, 5, 6, 7 }, size = 250 },
-}
+local FX = VfxDirector.CONFIG
 
 local function characterAnimation(name, folder)
     local frames = {}
@@ -186,44 +167,10 @@ local function hasToken(value, tokens)
     return false
 end
 
-local function framePath(effect, frame)
-    return "hud/fx/combat/" .. effect .. string.format("/frame_%02d.png", frame)
-end
-
 local function playFx(parent, key, x, y, size, z, mirrored)
-    local config = FX[key]
-    if not config then return false end
-    local files = {}
-    local fileUtils = cc.FileUtils:getInstance()
-    for _, frame in ipairs(config.frames) do
-        local path = framePath(key, frame)
-        if not fileUtils:isFileExist(path) then return false end
-        files[#files + 1] = path
-    end
-
-    local sprite = cc.Sprite:create(files[1])
-    if not sprite then return false end
-    sprite:setAnchorPoint(0.5, 0.5)
-    sprite:setPosition(x, y)
-    local content = sprite:getContentSize()
-    local scale = (size or config.size) / math.max(1, content.width)
-    sprite:setScaleX(mirrored and -scale or scale)
-    sprite:setScaleY(scale)
-    parent:addChild(sprite, z or 9)
-
-    local actions = {}
-    for index, path in ipairs(files) do
-        if index > 1 then
-            local nextTexture = path
-            actions[#actions + 1] = cc.CallFunc:create(function()
-                sprite:setTexture(nextTexture)
-            end)
-        end
-        actions[#actions + 1] = cc.DelayTime:create(.042)
-    end
-    actions[#actions + 1] = cc.RemoveSelf:create()
-    runFx(sprite, cc.Sequence:create(unpack(actions)))
-    return true
+    return VfxDirector.play(parent, key, {
+        x = x, y = y, size = size, z = z, mirrored = mirrored,
+    }) ~= nil
 end
 
 -- Exposto para o combate no PALCO: a mesma folha de efeito usada pela cinematica
@@ -289,6 +236,7 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
         onContact = options.onContact,
         onHitstop = options.onHitstop,
         onFx = options.onFx,
+        onFxWindow = options.onFxWindow,
         onCamera = options.onCamera,
         onScreenFx = options.onScreenFx,
         onStateChange = options.onStateChange,

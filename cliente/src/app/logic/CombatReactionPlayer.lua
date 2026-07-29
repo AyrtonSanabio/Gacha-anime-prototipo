@@ -1,16 +1,70 @@
+local Presets = require("app.logic.CombatPresentationPresets")
+
 local M = {}
 
-local PRESETS = {
-    light = { distance = 7, lift = 1, rotation = 2, squash = .985, color = { 255, 170, 145 } },
-    medium = { distance = 12, lift = 2, rotation = 4, squash = .97, color = { 255, 125, 105 } },
-    heavy = { distance = 18, lift = 4, rotation = 7, squash = .945, color = { 255, 92, 78 } },
-    slash = { distance = 14, lift = 3, rotation = 6, squash = .96, color = { 205, 235, 255 } },
-    energy = { distance = 16, lift = 5, rotation = 5, squash = .95, color = { 145, 205, 255 } },
-}
-
 local function presetFor(marker)
-    local name = marker and marker.reaction or marker and marker.strength or "medium"
-    return PRESETS[name] or PRESETS.medium
+    return Presets.resolveReaction(marker)
+end
+
+local function movementFor(preset, direction, hold, baseX, baseY)
+    local distance = direction * tonumber(preset.distance or 0)
+    local lift = tonumber(preset.lift or 0)
+    local rotation = direction * tonumber(preset.rotation or 0)
+    local squash = tonumber(preset.squash or 1)
+    local kind = preset.kind or "stagger"
+
+    if kind == "armor" then
+        return cc.Sequence:create(
+            cc.ScaleTo:create(.035, .985, 1.015),
+            cc.DelayTime:create(hold),
+            cc.EaseSineOut:create(cc.ScaleTo:create(.11, 1)))
+    elseif kind == "guard" then
+        return cc.Sequence:create(
+            cc.Spawn:create(
+                cc.MoveBy:create(.03, cc.p(distance, 0)),
+                cc.ScaleTo:create(.03, squash, 1.02)),
+            cc.DelayTime:create(hold),
+            cc.EaseBackOut:create(cc.Spawn:create(
+                cc.MoveTo:create(.14, cc.p(baseX, baseY)),
+                cc.ScaleTo:create(.14, 1))))
+    elseif kind == "launch" then
+        return cc.Sequence:create(
+            cc.Spawn:create(
+                cc.EaseSineOut:create(cc.MoveBy:create(.07, cc.p(distance, lift))),
+                cc.RotateTo:create(.07, rotation),
+                cc.ScaleTo:create(.07, squash, 1.04)),
+            cc.DelayTime:create(hold),
+            cc.Spawn:create(
+                cc.EaseSineIn:create(cc.MoveTo:create(.19, cc.p(baseX, baseY))),
+                cc.RotateTo:create(.19, 0), cc.ScaleTo:create(.19, 1)))
+    elseif kind == "knockdown" then
+        return cc.Sequence:create(
+            cc.Spawn:create(
+                cc.MoveBy:create(.055, cc.p(distance, lift)),
+                cc.RotateTo:create(.055, rotation),
+                cc.ScaleTo:create(.055, 1.08, squash)),
+            cc.DelayTime:create(hold + .035),
+            cc.Spawn:create(
+                cc.EaseBackOut:create(cc.MoveTo:create(.20, cc.p(baseX, baseY))),
+                cc.EaseBackOut:create(cc.RotateTo:create(.20, 0)),
+                cc.EaseBackOut:create(cc.ScaleTo:create(.20, 1))))
+    end
+
+    local recoil = kind == "execution" and 12 or 7
+    return cc.Sequence:create(
+        cc.Spawn:create(
+            cc.MoveBy:create(.028, cc.p(distance, lift)),
+            cc.ScaleTo:create(.028, squash, 1.025),
+            cc.RotateTo:create(.028, rotation)),
+        cc.DelayTime:create(hold),
+        cc.Spawn:create(
+            cc.MoveBy:create(.05, cc.p(-direction * (preset.distance + recoil), -lift - 2)),
+            cc.ScaleTo:create(.05, 1.025, .98),
+            cc.RotateTo:create(.05, -rotation * .55)),
+        cc.Spawn:create(
+            cc.EaseSineOut:create(cc.MoveTo:create(.13, cc.p(baseX, baseY))),
+            cc.EaseSineOut:create(cc.ScaleTo:create(.13, 1)),
+            cc.EaseSineOut:create(cc.RotateTo:create(.13, 0))))
 end
 
 function M.play(target, marker, options)
@@ -26,20 +80,7 @@ function M.play(target, marker, options)
     target.body:setPosition(baseX, baseY)
     target.body:setScale(1)
     target.body:setRotation(0)
-    target.body:runAction(cc.Sequence:create(
-        cc.Spawn:create(
-            cc.MoveBy:create(.028, cc.p(direction * preset.distance, preset.lift)),
-            cc.ScaleTo:create(.028, preset.squash, 1.025),
-            cc.RotateTo:create(.028, direction * preset.rotation)),
-        cc.DelayTime:create(hold),
-        cc.Spawn:create(
-            cc.MoveBy:create(.05, cc.p(-direction * (preset.distance + 7), -preset.lift - 2)),
-            cc.ScaleTo:create(.05, 1.025, .98),
-            cc.RotateTo:create(.05, -direction * preset.rotation * .55)),
-        cc.Spawn:create(
-            cc.EaseSineOut:create(cc.MoveTo:create(.13, cc.p(baseX, baseY))),
-            cc.EaseSineOut:create(cc.ScaleTo:create(.13, 1)),
-            cc.EaseSineOut:create(cc.RotateTo:create(.13, 0)))))
+    target.body:runAction(movementFor(preset, direction, hold, baseX, baseY))
 
     local color = preset.color
     target.figure:stopAllActions()
