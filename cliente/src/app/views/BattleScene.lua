@@ -23,6 +23,7 @@ local Skills = require("app.logic.Skills")
 local CharacterKits = require("app.logic.CharacterKits")
 local CombatAnimation = require("app.combat_animation")
 local CombatAudio = require("app.logic.CombatAudio")
+local ReactionPlayer = require("app.logic.CombatReactionPlayer")
 local Stage = require("app.logic.BattleStage")
 local BattleFacing = require("app.logic.BattleFacing")
 local HudIdle = require("app.hud_idle_data")
@@ -177,7 +178,9 @@ function BattleScene:onCreate()
     local W, H, cx = display.width, display.height, display.cx
 
     audio.playMusic("sounds/bgm_battle.mp3", true)
-    local background = display.newSprite("hud/battle_arena_bg.png"):addTo(self)
+    local battlefieldRoot = cc.Node:create()
+    self:addChild(battlefieldRoot)
+    local background = display.newSprite("hud/battle_arena_bg.png"):addTo(battlefieldRoot)
     background:setPosition(display.cx, display.cy)
     local bgSize = background:getContentSize()
     background:setScaleX(W / math.max(1, bgSize.width))
@@ -186,7 +189,26 @@ function BattleScene:onCreate()
     -- personagens e o assunto principal da tela e nao pode ficar apagada.
     local dim = cc.LayerColor:create(cc.c4b(5, 8, 15, 96), W, H)
     dim:setPosition(display.left, display.bottom)
-    self:addChild(dim)
+    battlefieldRoot:addChild(dim)
+
+    local function playBattleCamera(marker, direction)
+        local strength = math.max(0, math.min(1, tonumber(marker and marker.strength or 0)))
+        local zoom = math.max(1, tonumber(marker and marker.zoom or 1))
+        local duration = math.max(.08, tonumber(marker and marker.duration or .14))
+        local focusX = display.cx * (1 - zoom) - direction * strength * 8
+        local focusY = display.cy * (1 - zoom) - strength * 2
+        battlefieldRoot:stopAllActions()
+        battlefieldRoot:setPosition(0, 0)
+        battlefieldRoot:setScale(1)
+        battlefieldRoot:runAction(cc.Sequence:create(
+            cc.Spawn:create(
+                cc.EaseSineOut:create(cc.MoveTo:create(.035, cc.p(focusX, focusY))),
+                cc.EaseSineOut:create(cc.ScaleTo:create(.035, zoom))),
+            cc.DelayTime:create(duration * .35),
+            cc.Spawn:create(
+                cc.EaseSineOut:create(cc.MoveTo:create(duration, cc.p(0, 0))),
+                cc.EaseSineOut:create(cc.ScaleTo:create(duration, 1)))))
+    end
 
     local formationOk, formationReason = Formation.validateForBattle(shared, CharacterData)
     if not formationOk then
@@ -387,7 +409,7 @@ function BattleScene:onCreate()
     -- Leitura sobre o campo (status/seta) e HUD de retratos sao camadas separadas.
     -- A cinematica continua acima delas (z 55+).
     local readLayer = cc.Node:create()
-    self:addChild(readLayer, 50)
+    battlefieldRoot:addChild(readLayer, 50)
     local portraitHudLayer = cc.Node:create()
     self:addChild(portraitHudLayer, 61)
 
@@ -404,7 +426,7 @@ function BattleScene:onCreate()
         local root = cc.Node:create()
         root:setPosition(spec.x, spec.feetY)
         root:setCascadeOpacityEnabled(true)
-        self:addChild(root, spec.z)
+        battlefieldRoot:addChild(root, spec.z)
 
         -- halo da cor do time no chao: reforca "dois times se enfrentando" sem
         -- recorrer a moldura, e ancora a figura no palco junto com a sombra.
@@ -623,6 +645,9 @@ function BattleScene:onCreate()
             shadow = shadow,
             enemy = enemy,
             dead = false,
+            deathPending = false,
+            combatState = "idle",
+            timelineHandle = nil,
         }
     end
 
@@ -649,31 +674,24 @@ function BattleScene:onCreate()
 
     local function killFighter(card)
         if card.dead then return end
+        if card.timelineHandle then
+            card.timelineHandle:cancel("death")
+            card.timelineHandle = nil
+        end
         card.dead = true
+        card.deathPending = false
+        card.combatState = "dead"
         card.hovering = false
         card.bodyHit:setEnabled(false)
         card.hudHit:setEnabled(false)
-        card.body:stopAllActions()
-        card.body:setPosition(0, 0)
-        card.hover:stopAllActions()
-        card.hover:setPosition(0, 0)
         card.readRoot:setVisible(false)
         setGlow(card.glowReady, false)
         setGlow(card.glowUltimate, false)
         setGlow(card.glowTarget, false)
         card.halo:setVisible(false)
 
-        -- O derrotado abandona o palco na direcao do proprio lado e desaparece.
-        -- Nao sobra silhueta translucida na frente dos sobreviventes.
-        local exitX = card.enemy and display.width * 0.34 or -display.width * 0.34
-        card.root:stopAllActions()
-        card.figure:runAction(cc.Spawn:create(
-            cc.TintTo:create(0.20, 110, 110, 118),
-            cc.FadeOut:create(0.34)))
-        card.shadow:runAction(cc.FadeOut:create(0.24))
-        card.root:runAction(cc.Sequence:create(
-            cc.EaseSineIn:create(cc.MoveBy:create(0.40, cc.p(exitX, -10))),
-            cc.CallFunc:create(function() card.root:setVisible(false) end)))
+        -- A morte e um estado formal e usa a mesma saida para qualquer causa.
+        ReactionPlayer.playDeath(card, card.enemy and 1 or -1)
 
         -- O retrato continua como registro da vaga, mas morto e nao clicavel.
         card.portrait:setColor(cc.c3b(92, 92, 98))
@@ -697,7 +715,7 @@ function BattleScene:onCreate()
             card.plateW * math.max(0, math.min(1, unit.sp / unit.maxSp)), 3))
 
         if not alive then
-            killFighter(card)
+            if not card.deathPending then killFighter(card) end
             setGlow(card.glowReady, false)
             setGlow(card.glowUltimate, false)
             setGlow(card.glowTarget, false)
@@ -864,10 +882,54 @@ function BattleScene:onCreate()
     -- do ataque dedicado e devolve a ocioso no fim. Sem isso, ataque basico e
     -- carregado -- que deixaram de ir pra cinematica -- ficariam sem animacao
     -- nenhuma, so com a investida.
-    local function playStageAttack(card, unit, event)
-        local sprite, duration = CombatAnimation.playStageAttack(
-            card.hover, ui, unit, event, card.figH, card.spec.mirrored)
+    local function playStageAttack(card, unit, event, targetCard, dir, travel)
+        local function contact(marker)
+            if not targetCard or targetCard.dead then return end
+            ReactionPlayer.play(targetCard, marker, { direction = dir })
+
+            local effect = marker.fx or CombatAnimation.effectFor(unit, event)
+            local multiplier = marker.primary and 1.28 or .9
+            CombatAnimation.playFx(targetCard.root, effect, 0,
+                targetCard.figH * 0.52, targetCard.figH * multiplier, 30, dir > 0)
+        end
+
+        local function timelineFx(marker)
+            local actorAnchor = marker.anchor == "actor" or not targetCard
+            local owner = actorAnchor and card or targetCard
+            if not owner or owner.dead then return end
+            local size = owner.figH * tonumber(marker.scale or .8)
+            CombatAnimation.playFx(owner.root, marker.cue, 0,
+                owner.figH * .52, size,
+                marker.layer == "anticipation" and 2 or 31, dir > 0)
+        end
+
+        if card.timelineHandle then card.timelineHandle:cancel("new_action") end
+
+        local sprite, duration, timelineDriven, handle = CombatAnimation.playStageAttack(
+            card.hover, ui, unit, event, card.figH, card.spec.mirrored, {
+                motionNode = card.body,
+                eventNode = card.root,
+                side = dir,
+                travel = travel,
+                onContact = contact,
+                onFx = timelineFx,
+                onCamera = function(marker) playBattleCamera(marker, dir) end,
+                onStateChange = function(state)
+                    if not card.dead then card.combatState = state end
+                end,
+                onCancel = function()
+                    if not card.dead then
+                        card.combatState = "idle"
+                        card.idleNode:setVisible(true)
+                    end
+                end,
+                onComplete = function()
+                    if not card.dead then card.combatState = "idle" end
+                    card.timelineHandle = nil
+                end,
+            })
         if not sprite then return false end
+        card.timelineHandle = handle
         card.idleNode:setVisible(false)
         card.attackToken = (card.attackToken or 0) + 1
         local token = card.attackToken
@@ -878,7 +940,7 @@ function BattleScene:onCreate()
                 -- em sequencia nao podem reaparecer a figura no meio do segundo.
                 if card.attackToken == token then card.idleNode:setVisible(true) end
             end)))
-        return true
+        return { framed = true, timelineDriven = timelineDriven, duration = duration }
     end
 
     local function animateEvent(unit, event)
@@ -891,6 +953,7 @@ function BattleScene:onCreate()
         end
 
         local cinematicPlayed = false
+        local stageAttack
         if targetCard and Config.cinematicActions[event.action] then
             cinematicPlayed = combatAnimation:play(unit, targetCard.unit, event)
         end
@@ -901,17 +964,18 @@ function BattleScene:onCreate()
                 cc.TintTo:create(.08, 255, 220, 120), cc.TintTo:create(.18, 255, 255, 255)))
         elseif not actorCard.dead then
             local acting = not event.stunned and not event.diedToDot
-            -- folha de quadros dedicada quando o personagem tem uma...
-            local framed = acting and playStageAttack(actorCard, unit, event)
-            -- ...e SEMPRE a coreografia da classe por cima, que e o que a
-            -- cinematica fazia. Quem nao tem folha (a maior parte do roster
-            -- generico) depende so dela pra ter golpe.
             actorCard.body:stopAllActions()
             actorCard.body:setPosition(0, 0)
             actorCard.body:setScale(1)
             actorCard.body:setOpacity(255)
             local travel = event.action == "ultimate" and 110 or 84
-            if acting and not CombatAnimation.playStageChoreography(
+            -- A timeline dedicada ja move o corpo e sincroniza os contatos. O
+            -- adaptador legado continua usando a coreografia por classe.
+            stageAttack = acting and playStageAttack(actorCard, unit, event,
+                targetCard, dir, travel)
+            local framed = stageAttack and stageAttack.framed
+            if acting and not (stageAttack and stageAttack.timelineDriven)
+                and not CombatAnimation.playStageChoreography(
                 actorCard.body, unit, event, travel) then
                 actorCard.body:runAction(cc.Sequence:create(
                     cc.EaseSineOut:create(cc.MoveBy:create(0.11, cc.p(-dir * 14, 0))),
@@ -924,7 +988,8 @@ function BattleScene:onCreate()
             end
         end
 
-        if targetCard and not targetCard.dead then
+        local timelineDriven = stageAttack and stageAttack.timelineDriven
+        if targetCard and not targetCard.dead and not timelineDriven then
             if event.support then
                 targetCard.figure:runAction(cc.Sequence:create(
                     cc.DelayTime:create(0.14),
@@ -964,16 +1029,39 @@ function BattleScene:onCreate()
         if targetCard then
             local critical = false
             for _, hit in ipairs(event.hits or {}) do critical = critical or hit.crit == true end
-            if event.support then
-                local meta = Effects.KEYWORDS[event.support.keyword] or {}
-                floatNumber(targetCard,
-                    "+" .. string.upper(meta.label or event.support.keyword or "EFEITO"),
-                    cc.c3b(120, 245, 160), false)
-            elseif (event.damage or 0) > 0 then
-                floatNumber(targetCard, "-" .. formatCombatNumber(event.damage),
-                    critical and cc.c3b(255, 208, 60) or cc.c3b(255, 116, 96), critical)
-            elseif event.stunned then
-                floatNumber(targetCard, "ATORDOADO", cc.c3b(198, 180, 255), false)
+            local function showFeedback()
+                if event.support then
+                    local meta = Effects.KEYWORDS[event.support.keyword] or {}
+                    floatNumber(targetCard,
+                        "+" .. string.upper(meta.label or event.support.keyword or "EFEITO"),
+                        cc.c3b(120, 245, 160), false)
+                elseif (event.damage or 0) > 0 then
+                    floatNumber(targetCard, "-" .. formatCombatNumber(event.damage),
+                        critical and cc.c3b(255, 208, 60) or cc.c3b(255, 116, 96), critical)
+                elseif event.stunned then
+                    floatNumber(targetCard, "ATORDOADO", cc.c3b(198, 180, 255), false)
+                end
+            end
+            local feedbackDelay = (timelineDriven or cinematicPlayed)
+                and CombatAnimation.impactTime(unit, event) or nil
+            if feedbackDelay and feedbackDelay > 0 then
+                targetCard.root:runAction(cc.Sequence:create(
+                    cc.DelayTime:create(feedbackDelay),
+                    cc.CallFunc:create(showFeedback)))
+            else
+                showFeedback()
+            end
+
+
+            -- O motor ja resolveu o HP, mas a apresentacao da morte espera o
+            -- contato principal. Assim o alvo nao desaparece antes do golpe.
+            if not Combat.isAlive(targetCard.unit) and not targetCard.dead then
+                targetCard.deathPending = true
+                targetCard.root:runAction(cc.Sequence:create(
+                    cc.DelayTime:create(math.max(.02, tonumber(feedbackDelay or 0) + .04)),
+                    cc.CallFunc:create(function()
+                        if not targetCard.dead then killFighter(targetCard) end
+                    end)))
             end
         end
         return cinematicPlayed
