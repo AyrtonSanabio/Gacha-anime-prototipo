@@ -20,7 +20,7 @@ O preview usa `combat_move_timelines.js`, gerado a partir do JSON:
 python tools/export_combat_move_timelines.py
 ```
 
-## Esquema v2
+## Esquema v3
 
 - `duration`: duracao logica, sem somar os congelamentos de impacto;
 - `phases`: intervalos de `startup`, `active` e `recovery`;
@@ -30,13 +30,18 @@ python tools/export_combat_move_timelines.py
   primario;
 - `events/fx`: antecipacao, impacto ou residuo visual;
 - `events/camera`: pulso de camera, zoom, intensidade e duracao;
+- `events/hold`: pausa de antecipacao sem contato, dano ou reacao;
+- `events/camera` com `mode: "shot"`: tomada delimitada, com foco no ator,
+  alvo ou ponto medio e tempos independentes de entrada e saida;
+- `events/screen_fx`: flash branco ou escurecimento sobre o palco, abaixo do HUD;
 - `events/audio_group`: sons simultaneos associados aos quadros auditados.
 
 Em `motion.x`, `0` e a marca inicial e `1` e a distancia total recebida pelo
 executor. O sinal e invertido automaticamente para o time inimigo.
 
-O `hitstop` congela pose e movimento sem alterar o tempo logico dos marcadores
-seguintes. O executor converte o tempo logico em tempo de reproducao. Um contato
+O `hitstop` e o `hold` congelam pose e movimento sem alterar o tempo logico dos
+marcadores seguintes. O `hold` serve para leitura de antecipacao; ele nunca
+dispara contato. O executor converte o tempo logico em tempo de reproducao. Um contato
 com `primary: true` determina quando o dano total aparece; contatos secundarios
 causam reacao, FX e audio sem repetir o numero.
 
@@ -49,7 +54,7 @@ reacao formal e remove a figura do palco.
 
 ## Personagens migrados
 
-As tres acoes dos seguintes personagens usam o esquema v2:
+As tres acoes dos seguintes personagens usam o esquema v3:
 
 - Sabo Boxe (`20105`);
 - Sasuke Muay Thai (`20112`);
@@ -62,10 +67,12 @@ as animacoes atuais.
 ## Oficina de Batalha
 
 O preview local exibe uma timeline por ataque com pistas para fases, poses,
-movimento, contatos, FX, camera e audio. Os marcadores podem ser arrastados; a
+movimento, pausas, contatos, FX, efeitos de tela, camera e audio. Os marcadores podem ser arrastados; a
 duracao pode ser escalada; `Restaurar` recupera a definicao canonica e
 `Exportar timelines` baixa o JSON editado. O preview soma `hitstop`, portanto o
-ritmo visto ali corresponde ao runtime.
+ritmo visto ali corresponde ao runtime. Alterar a versao do esquema invalida o
+rascunho antigo do navegador para impedir que uma definicao v2 esconda os novos
+eventos.
 
 ## Validacao
 
@@ -81,6 +88,8 @@ python tools/smoke_scenes.py BattleScene --save-novo
 - a timeline nao calcula dano;
 - o mesmo JSON alimenta jogo e preview;
 - velocidade escala pose, movimento, hitstop e audio juntos;
+- tomadas sempre retornam a camera ao enquadramento neutro;
+- efeitos de tela ficam abaixo do HUD e nao escondem a leitura das barras;
 - personagens nao migrados continuam no adaptador legado;
 - o time inimigo reutiliza a timeline com direcao invertida;
 - morte e nova acao cancelam callbacks pendentes.

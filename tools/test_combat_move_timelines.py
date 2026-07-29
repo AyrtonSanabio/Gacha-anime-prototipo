@@ -21,7 +21,7 @@ def assert_timed(values: list[dict], duration: float, label: str) -> None:
 def main() -> None:
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     expected_characters = {"20105", "20112", "20124", "20029"}
-    assert source["version"] == 2
+    assert source["version"] == 3
     assert set(source["characters"]) == expected_characters
 
     move_count = 0
@@ -44,6 +44,17 @@ def main() -> None:
             assert any(value["type"] == "camera" for value in events)
             assert any(value["type"] == "fx" for value in events)
             assert any(value["type"] == "audio_group" for value in events)
+            holds = [value for value in events if value["type"] == "hold"]
+            assert all(float(value.get("duration", 0)) > 0 for value in holds)
+            if action == "ultimate":
+                assert len(holds) == 1
+                assert any(
+                    value["type"] == "camera"
+                    and value.get("mode") == "shot"
+                    and value.get("focus") in {"actor", "target", "midpoint"}
+                    for value in events
+                )
+                assert sum(value["type"] == "screen_fx" for value in events) == 1
             phases = move["phases"]
             assert phases["startup"][0] == 0
             assert phases["startup"][1] == phases["active"][0]

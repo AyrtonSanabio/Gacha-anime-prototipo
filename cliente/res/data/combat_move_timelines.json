@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "schema": "combat-move-timeline-v2",
   "defaults": {
     "returnState": "idle",
@@ -651,6 +651,22 @@
             "scale": 0.95
           },
           {
+            "time": 0.32,
+            "type": "hold",
+            "duration": 0.1,
+            "reason": "anticipation"
+          },
+          {
+            "time": 0.32,
+            "type": "camera",
+            "mode": "shot",
+            "focus": "midpoint",
+            "zoom": 1.045,
+            "duration": 0.24,
+            "inDuration": 0.08,
+            "outDuration": 0.12
+          },
+          {
             "time": 0.4,
             "type": "audio_group",
             "members": [
@@ -743,6 +759,14 @@
             "strength": 1,
             "zoom": 1.065,
             "duration": 0.22999999999999998
+          },
+          {
+            "time": 1.05,
+            "type": "screen_fx",
+            "mode": "white_flash",
+            "opacity": 170,
+            "duration": 0.045,
+            "outDuration": 0.11
           },
           {
             "time": 1.2,
@@ -1385,6 +1409,22 @@
             "scale": 1.0
           },
           {
+            "time": 0.34,
+            "type": "hold",
+            "duration": 0.12,
+            "reason": "anticipation"
+          },
+          {
+            "time": 0.34,
+            "type": "camera",
+            "mode": "shot",
+            "focus": "actor",
+            "zoom": 1.055,
+            "duration": 0.26,
+            "inDuration": 0.08,
+            "outDuration": 0.12
+          },
+          {
             "time": 0.42,
             "type": "audio_group",
             "members": [
@@ -1449,6 +1489,14 @@
             "strength": 1,
             "zoom": 1.07,
             "duration": 0.235
+          },
+          {
+            "time": 0.96,
+            "type": "screen_fx",
+            "mode": "white_flash",
+            "opacity": 185,
+            "duration": 0.04,
+            "outDuration": 0.12
           },
           {
             "time": 1.12,
@@ -2137,6 +2185,22 @@
             "scale": 0.92
           },
           {
+            "time": 0.28,
+            "type": "hold",
+            "duration": 0.1,
+            "reason": "anticipation"
+          },
+          {
+            "time": 0.28,
+            "type": "camera",
+            "mode": "shot",
+            "focus": "midpoint",
+            "zoom": 1.05,
+            "duration": 0.22,
+            "inDuration": 0.07,
+            "outDuration": 0.11
+          },
+          {
             "time": 0.4,
             "type": "audio_group",
             "members": [
@@ -2219,6 +2283,14 @@
             "strength": 1,
             "zoom": 1.075,
             "duration": 0.24
+          },
+          {
+            "time": 0.9,
+            "type": "screen_fx",
+            "mode": "white_flash",
+            "opacity": 178,
+            "duration": 0.035,
+            "outDuration": 0.1
           },
           {
             "time": 1.1,
@@ -2889,6 +2961,22 @@
             "scale": 1.06
           },
           {
+            "time": 0.38,
+            "type": "hold",
+            "duration": 0.16,
+            "reason": "anticipation"
+          },
+          {
+            "time": 0.38,
+            "type": "camera",
+            "mode": "shot",
+            "focus": "actor",
+            "zoom": 1.065,
+            "duration": 0.3,
+            "inDuration": 0.09,
+            "outDuration": 0.14
+          },
+          {
             "time": 0.46,
             "type": "audio_group",
             "members": [
@@ -2953,6 +3041,14 @@
             "strength": 1,
             "zoom": 1.085,
             "duration": 0.26
+          },
+          {
+            "time": 1.02,
+            "type": "screen_fx",
+            "mode": "white_flash",
+            "opacity": 200,
+            "duration": 0.05,
+            "outDuration": 0.14
           },
           {
             "time": 1.24,

@@ -290,6 +290,7 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
         onHitstop = options.onHitstop,
         onFx = options.onFx,
         onCamera = options.onCamera,
+        onScreenFx = options.onScreenFx,
         onStateChange = options.onStateChange,
         onCancel = options.onCancel,
         onComplete = function()
@@ -771,6 +772,22 @@ function M.create(scene, ui, battleTeams)
                     cc.RemoveSelf:create()))
             end
 
+            local function timelineScreenFx(marker)
+                local mode = marker.mode or "white_flash"
+                local color = mode == "dim" and cc.c4b(0, 0, 0, 0)
+                    or cc.c4b(255, 255, 255, 0)
+                local flash = cc.LayerColor:create(color, W, 330)
+                flash:setPosition(display.left, display.cy - 175)
+                flash:setOpacity(0)
+                root:addChild(flash, 13)
+                flash:runAction(cc.Sequence:create(
+                    cc.FadeTo:create(tonumber(marker.inDuration or .025),
+                        tonumber(marker.opacity or 165)),
+                    cc.DelayTime:create(tonumber(marker.duration or .045)),
+                    cc.FadeOut:create(tonumber(marker.outDuration or .11)),
+                    cc.RemoveSelf:create()))
+            end
+
             local duration = TimelinePlayer.play(timeline, {
                 sprite = puppet.body,
                 motionNode = puppet,
@@ -790,6 +807,7 @@ function M.create(scene, ui, battleTeams)
                 onContact = contact,
                 onFx = timelineFx,
                 onCamera = timelineCamera,
+                onScreenFx = timelineScreenFx,
             })
             root:runAction(cc.Sequence:create(
                 cc.DelayTime:create(duration + .42),

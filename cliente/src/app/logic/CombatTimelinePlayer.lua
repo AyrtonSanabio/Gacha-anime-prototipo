@@ -14,24 +14,29 @@ local function sorted(values)
     return copy
 end
 
-local function hitstops(definition)
-    local stops = {}
+local function pauses(definition)
+    local values = {}
     for _, event in ipairs(definition and definition.events or {}) do
-        local duration = tonumber(event.hitstop or 0)
-        if event.type == "contact" and duration > 0 then
-            stops[#stops + 1] = { time = tonumber(event.time or 0), duration = duration }
+        local duration = event.type == "hold" and tonumber(event.duration or 0)
+            or tonumber(event.hitstop or 0)
+        if (event.type == "hold" or event.type == "contact") and duration > 0 then
+            values[#values + 1] = {
+                time = tonumber(event.time or 0),
+                duration = duration,
+                kind = event.type,
+            }
         end
     end
-    table.sort(stops, function(left, right) return left.time < right.time end)
-    return stops
+    table.sort(values, function(left, right) return left.time < right.time end)
+    return values
 end
 
-local function playbackTime(stops, value, scale, includeSame)
+local function playbackTime(values, value, scale, includeSame)
     local logical = math.max(0, tonumber(value or 0))
     local hold = 0
-    for _, stop in ipairs(stops or {}) do
-        if stop.time < logical or (includeSame and stop.time <= logical) then
-            hold = hold + stop.duration
+    for _, pause in ipairs(values or {}) do
+        if pause.time < logical or (includeSame and pause.time <= logical) then
+            hold = hold + pause.duration
         end
     end
     return (logical + hold) * (scale or 1)
@@ -101,13 +106,13 @@ local function expandedMotion(definition, timeAt, scale)
         copy.playbackTime = timeAt(key.time, false)
         points[#points + 1] = copy
     end
-    for _, stop in ipairs(hitstops(definition)) do
-        local sampled = sampleMotion(keys, stop.time)
+    for _, pause in ipairs(pauses(definition)) do
+        local sampled = sampleMotion(keys, pause.time)
         if sampled then
             local holdStart, holdEnd = {}, {}
             for name, value in pairs(sampled) do holdStart[name], holdEnd[name] = value, value end
-            holdStart.playbackTime = timeAt(stop.time, false)
-            holdEnd.playbackTime = holdStart.playbackTime + stop.duration * scale
+            holdStart.playbackTime = timeAt(pause.time, false)
+            holdEnd.playbackTime = holdStart.playbackTime + pause.duration * scale
             holdStart.easing, holdEnd.easing = "linear", "linear"
             points[#points + 1], points[#points + 1] = holdStart, holdEnd
         end
@@ -207,6 +212,10 @@ local function playEvents(handle, definition, context, timeAt, timeScale)
             context.onFx(event)
         elseif event.type == "camera" and context.onCamera then
             context.onCamera(event)
+        elseif event.type == "screen_fx" and context.onScreenFx then
+            context.onScreenFx(event)
+        elseif event.type == "hold" and context.onHold then
+            context.onHold(event, tonumber(event.duration or 0) * timeScale)
         elseif context.onEvent then
             context.onEvent(event)
         end
@@ -242,7 +251,7 @@ function M.play(definition, context)
     if not definition then return nil end
     context = context or {}
     local timeScale = tonumber(context.timeScale or 1)
-    local stops = hitstops(definition)
+    local stops = pauses(definition)
     local function timeAt(value, includeSame)
         return playbackTime(stops, value, timeScale, includeSame)
     end
@@ -283,7 +292,7 @@ end
 
 function M.duration(definition, timeScale)
     if not definition then return 0 end
-    return playbackTime(hitstops(definition), definition.duration,
+    return playbackTime(pauses(definition), definition.duration,
         tonumber(timeScale or 1), true)
 end
 

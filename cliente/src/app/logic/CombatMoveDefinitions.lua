@@ -4,7 +4,7 @@ local cached
 
 local function emptyDefinitions()
     return {
-        version = 2,
+        version = 3,
         characters = {},
     }
 end
@@ -60,7 +60,9 @@ function M.primaryImpactTime(definition)
         return tonumber(left.time or 0) < tonumber(right.time or 0)
     end)
     for _, event in ipairs(events) do
-        if event.type == "contact" then
+        if event.type == "hold" then
+            accumulated = accumulated + tonumber(event.duration or 0)
+        elseif event.type == "contact" then
             local visibleTime = tonumber(event.time or 0) + accumulated
             fallback = fallback or visibleTime
             if event.primary then return visibleTime end
