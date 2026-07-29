@@ -1,6 +1,9 @@
 local M = {}
 
 local cached
+local compiledCache = {}
+local Compiler = require("app.logic.CombatMoveCompiler")
+local Scheduler = require("app.logic.CombatTimelineScheduler")
 
 local function emptyDefinitions()
     return {
@@ -46,12 +49,28 @@ end
 
 function M.forUnit(unit, event)
     local characters = data().characters or {}
-    local character = characters[tostring(unit and unit.id or event and event.actorId)]
-    return character and character[actionOf(event)] or nil
+    local characterId = tostring(unit and unit.id or event and event.actorId)
+    local action = actionOf(event)
+    local key = characterId .. "." .. action
+    if compiledCache[key] ~= nil then return compiledCache[key] or nil end
+    local character = characters[characterId]
+    local definition = character and character[action] or nil
+    if not definition then
+        compiledCache[key] = false
+        return nil
+    end
+    local compiled, errors = Compiler.compile(definition, key)
+    if not compiled then
+        print("[combat timeline] " .. table.concat(errors or { "compile failed" }, "; "))
+        compiledCache[key] = false
+        return nil
+    end
+    compiledCache[key] = compiled
+    return compiled
 end
 
 function M.primaryImpactTime(definition)
-    local fallback, accumulated = nil, 0
+    local fallback = nil
     local events = {}
     for index, event in ipairs(definition and definition.events or {}) do
         events[index] = event
@@ -60,13 +79,11 @@ function M.primaryImpactTime(definition)
         return tonumber(left.time or 0) < tonumber(right.time or 0)
     end)
     for _, event in ipairs(events) do
-        if event.type == "hold" then
-            accumulated = accumulated + tonumber(event.duration or 0)
-        elseif event.type == "contact" then
-            local visibleTime = tonumber(event.time or 0) + accumulated
+        if event.type == "contact" then
+            local visibleTime = Scheduler.playbackTime(definition, event.time, 1, false,
+                event.timeDomain or "animation")
             fallback = fallback or visibleTime
             if event.primary then return visibleTime end
-            accumulated = accumulated + tonumber(event.hitstop or 0)
         end
     end
     return fallback

@@ -1157,6 +1157,38 @@ test("shop_tower_boss_campaign", function()
     assert(replay == nil and saves > 0)
 end)
 
+test("combat_timeline_scheduler_v4", function()
+    local Compiler = require("app.logic.CombatMoveCompiler")
+    local Scheduler = require("app.logic.CombatTimelineScheduler")
+    local definition = {
+        duration=1,
+        phases={ startup={0,.2}, active={.2,.7}, recovery={.7,1} },
+        poses={ {time=0,frame=1}, {time=1,frame=1} },
+        motion={ {time=0,x=0}, {time=1,x=0} },
+        events={
+            {time=.2,type="hold",duration=.1},
+            {time=.4,type="contact",primary=true,strength="heavy",reaction="knockback"},
+            {time=.45,type="camera",preset="heavyHit"},
+            {time=.6,type="fx",cue="impact_physical"},
+            {time=.6,type="screen_fx",mode="white_flash",timeDomain="real"},
+        },
+    }
+    local compiled, errors = Compiler.compile(definition, "test")
+    assert(compiled and not errors)
+    assert(compiled.events[2].hitstop == .095)
+    assert(compiled.events[3].mode == "impact" and compiled.events[3].zoom > 1)
+    local schedule = Scheduler.schedule(compiled, 1)
+    assert(math.abs(schedule[2]._playbackTime - .5) < .0001)
+    local realEvent
+    for _, event in ipairs(schedule) do
+        if event.type == "screen_fx" then realEvent = event end
+    end
+    assert(realEvent and math.abs(realEvent._playbackTime - .6) < .0001,
+        "eventos no dominio real nao devem herdar pausas")
+    assert(math.abs(Scheduler.duration(compiled, 1) - 1.195) < .0001)
+    assert(math.abs(Scheduler.logicalAtPlayback(compiled, .25, 1) - .2) < .0001)
+end)
+
 return results
 '''
 

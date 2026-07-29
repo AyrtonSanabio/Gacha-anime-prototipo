@@ -1,46 +1,6 @@
+local Scheduler = require("app.logic.CombatTimelineScheduler")
+
 local M = {}
-
-local function sorted(values)
-    local copy = {}
-    for index, value in ipairs(values or {}) do
-        copy[index] = value
-        copy[index]._order = index
-    end
-    table.sort(copy, function(left, right)
-        local leftTime, rightTime = tonumber(left.time or 0), tonumber(right.time or 0)
-        if leftTime == rightTime then return left._order < right._order end
-        return leftTime < rightTime
-    end)
-    return copy
-end
-
-local function pauses(definition)
-    local values = {}
-    for _, event in ipairs(definition and definition.events or {}) do
-        local duration = event.type == "hold" and tonumber(event.duration or 0)
-            or tonumber(event.hitstop or 0)
-        if (event.type == "hold" or event.type == "contact") and duration > 0 then
-            values[#values + 1] = {
-                time = tonumber(event.time or 0),
-                duration = duration,
-                kind = event.type,
-            }
-        end
-    end
-    table.sort(values, function(left, right) return left.time < right.time end)
-    return values
-end
-
-local function playbackTime(values, value, scale, includeSame)
-    local logical = math.max(0, tonumber(value or 0))
-    local hold = 0
-    for _, pause in ipairs(values or {}) do
-        if pause.time < logical or (includeSame and pause.time <= logical) then
-            hold = hold + pause.duration
-        end
-    end
-    return (logical + hold) * (scale or 1)
-end
 
 local function track(handle, node, action)
     if not node or not action then return end
@@ -50,9 +10,9 @@ end
 local function runTimed(handle, node, entries, timeAt, callback)
     if not node or not entries or #entries == 0 then return end
     local actions, cursor = {}, 0
-    for _, entry in ipairs(sorted(entries)) do
+    for _, entry in ipairs(Scheduler.sorted(entries)) do
         local timedEntry = entry
-        local wanted = timeAt(entry.time, false)
+        local wanted = timeAt(entry.time, false, entry.timeDomain)
         if wanted > cursor then actions[#actions + 1] = cc.DelayTime:create(wanted - cursor) end
         actions[#actions + 1] = cc.CallFunc:create(function()
             if not handle.cancelled then callback(timedEntry) end
@@ -98,7 +58,7 @@ local function sampleMotion(keys, time)
 end
 
 local function expandedMotion(definition, timeAt, scale)
-    local keys = sorted(definition.motion)
+    local keys = Scheduler.sorted(definition.motion)
     local points = {}
     for _, key in ipairs(keys) do
         local copy = {}
@@ -106,7 +66,7 @@ local function expandedMotion(definition, timeAt, scale)
         copy.playbackTime = timeAt(key.time, false)
         points[#points + 1] = copy
     end
-    for _, pause in ipairs(pauses(definition)) do
+    for _, pause in ipairs(Scheduler.pauses(definition)) do
         local sampled = sampleMotion(keys, pause.time)
         if sampled then
             local holdStart, holdEnd = {}, {}
@@ -210,6 +170,8 @@ local function playEvents(handle, definition, context, timeAt, timeScale)
             end
         elseif event.type == "fx" and context.onFx then
             context.onFx(event)
+        elseif event.type == "fx_window" and context.onFxWindow then
+            context.onFxWindow(event, tonumber(event.duration or 0) * timeScale)
         elseif event.type == "camera" and context.onCamera then
             context.onCamera(event)
         elseif event.type == "screen_fx" and context.onScreenFx then
@@ -251,12 +213,24 @@ function M.play(definition, context)
     if not definition then return nil end
     context = context or {}
     local timeScale = tonumber(context.timeScale or 1)
-    local stops = pauses(definition)
-    local function timeAt(value, includeSame)
-        return playbackTime(stops, value, timeScale, includeSame)
+    local function timeAt(value, includeSame, timeDomain)
+        return Scheduler.playbackTime(definition, value, timeScale, includeSame, timeDomain)
     end
     local duration = timeAt(definition.duration, true)
-    local handle = { actions = {}, state = "idle", cancelled = false, duration = duration }
+    local handle = {
+        actions = {}, cleanups = {}, state = "idle", cancelled = false,
+        completed = false, duration = duration,
+    }
+
+    function handle:addCleanup(callback)
+        if callback then self.cleanups[#self.cleanups + 1] = callback end
+    end
+
+    function handle:cleanup(reason)
+        local callbacks = self.cleanups
+        self.cleanups = {}
+        for _, callback in ipairs(callbacks) do pcall(callback, reason) end
+    end
 
     function handle:cancel(reason)
         if self.cancelled then return end
@@ -266,6 +240,7 @@ function M.play(definition, context)
         end
         local previous = self.state
         self.state = "cancelled"
+        self:cleanup(reason or "interrupted")
         if context.onStateChange then context.onStateChange("cancelled", previous) end
         if context.onCancel then context.onCancel(reason or "interrupted") end
     end
@@ -281,8 +256,10 @@ function M.play(definition, context)
             cc.DelayTime:create(duration),
             cc.CallFunc:create(function()
                 if handle.cancelled then return end
+                handle.completed = true
                 local previous = handle.state
                 handle.state = "idle"
+                handle:cleanup("complete")
                 if context.onStateChange then context.onStateChange("idle", previous) end
                 if context.onComplete then context.onComplete() end
             end)))
@@ -291,9 +268,7 @@ function M.play(definition, context)
 end
 
 function M.duration(definition, timeScale)
-    if not definition then return 0 end
-    return playbackTime(pauses(definition), definition.duration,
-        tonumber(timeScale or 1), true)
+    return Scheduler.duration(definition, tonumber(timeScale or 1))
 end
 
 return M
