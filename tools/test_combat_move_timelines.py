@@ -20,8 +20,12 @@ def assert_timed(values: list[dict], duration: float, label: str) -> None:
 
 def main() -> None:
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
-    expected_characters = {"20105", "20112", "20124", "20029"}
-    assert source["version"] == 3
+    expected_characters = {
+        "20029", "20044", "20049", "20050", "20057", "20067", "20078", "20079",
+        "20081", "20088", "20105", "20112", "20124", "20125", "20126", "20128",
+    }
+    assert source["version"] == 4
+    assert source["schema"] == "combat-move-timeline-v4"
     assert set(source["characters"]) == expected_characters
 
     move_count = 0
@@ -55,6 +59,7 @@ def main() -> None:
                     for value in events
                 )
                 assert sum(value["type"] == "screen_fx" for value in events) == 1
+                assert sum(value["type"] == "fx_window" for value in events) >= 1
             phases = move["phases"]
             assert phases["startup"][0] == 0
             assert phases["startup"][1] == phases["active"][0]
