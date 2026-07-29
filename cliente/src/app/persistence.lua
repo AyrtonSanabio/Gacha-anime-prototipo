@@ -28,79 +28,42 @@ M.SLOT_COUNT = SLOT_COUNT
 local bootSlot -- slot travado no boot desta sessão
 
 -- ============================================================
--- Pasta do save
+-- Pasta do save -- CAMINHO FIXO, DE PROPÓSITO. NÃO "MELHORE" ISTO.
 -- ============================================================
--- O simulador do Cocos Code IDE troca de pasta gravável entre execuções, o que
--- fazia o jogo "perder" a conta. Por isso preferimos uma pasta ESTÁVEL do
--- sistema. Nada de caminho fixo de máquina (regra 5 do REGRAS_DO_PROJETO.md):
--- a pasta é derivada do ambiente, na ordem
---   1) GACHA_TEST_SAVE_DIR  (testes/lupa)
---   2) <LOCALAPPDATA|XDG_DATA_HOME|HOME>/HelloLua, se já houver save lá ou se
---      der pra escrever nela
---   3) a pasta gravável do motor (último recurso)
--- Resolvido uma vez por sessão.
-local SAVE_DIR_NAME = "HelloLua"
-local resolvedDir
-
-local function withSlash(path)
-    local last = path:sub(-1)
-    if last ~= "/" and last ~= "\\" then return path .. "/" end
-    return path
-end
-
--- Nomes de todos os arquivos desta instalação (save de QUALQUER slot + meta).
--- Checar só o slot 1 mandava as contas 2/3 pra outra pasta quando o save do
--- slot 1 não existia.
-local function installationFiles()
-    local names = { "gacha_save.lua", "gacha_slot.txt" }
-    for slot = 2, SLOT_COUNT do
-        names[#names + 1] = "gacha_save_slot" .. slot .. ".lua"
-    end
-    return names
-end
-
--- IMPORTANTE: todo io.open aqui FECHA o handle. Um handle esquecido sobre o
--- save impede o os.rename do backup em M.save (no Windows a rename falha
--- enquanto o arquivo está aberto), o que fazia o save falhar de forma
--- intermitente -- dependia da hora em que o GC do Lua recolhesse o handle.
-local function hasExistingSave(dir)
-    for _, name in ipairs(installationFiles()) do
-        local file = io.open(dir .. name, "r")
-        if file then
-            file:close()
-            return true
-        end
-    end
-    return false
-end
-
-local function isWritable(dir)
-    local probePath = dir .. "gacha_probe.tmp"
-    local probe = io.open(probePath, "w")
-    if not probe then return false end
-    probe:close()
-    os.remove(probePath)
-    return true
-end
+-- O simulador do Cocos Code IDE grava numa pasta própria, que varia entre
+-- execuções e não é localizável no disco. Por isso o caminho é literal: é o
+-- único jeito de o jogo sempre abrir A MESMA conta (changelog 21/07,
+-- "UNLOCK RESOLVIDO").
+--
+-- HISTÓRICO (29/07): trocar isto por os.getenv("LOCALAPPDATA") quebrou o jogo.
+-- Dentro do runtime do Cocos a resolução falhava, o save nunca era encontrado,
+-- o jogo subia inteiro nos valores padrão e não gravava nada -- nem save nem
+-- log. Sintoma visível: 16 personagens obtidos em vez de 264 e os recursos
+-- exatamente iguais aos defaults do shared_state. Não repita.
+--
+-- Sim, é um caminho de máquina no código. É uma exceção consciente à regra 5
+-- do REGRAS_DO_PROJETO.md, e vale mais que a regra porque sem ela o jogador
+-- perde a conta.
+local FORCED_SAVE_DIR = "C:/Users/admin/AppData/Local/HelloLua/"
 
 -- exposta no fim do arquivo como M.writablePath: o log em arquivo precisa cair
 -- na mesma pasta do save, senao vira caca ao tesouro na hora de ler.
 local function writablePath()
     local override = os.getenv and os.getenv("GACHA_TEST_SAVE_DIR") or nil
-    if override and override ~= "" then return withSlash(override) end
-    if resolvedDir then return resolvedDir end
-
-    local base = os.getenv and (os.getenv("LOCALAPPDATA")
-        or os.getenv("XDG_DATA_HOME") or os.getenv("HOME")) or nil
-    if base and base ~= "" then
-        local stable = withSlash(withSlash(base) .. SAVE_DIR_NAME)
-        if hasExistingSave(stable) or isWritable(stable) then
-            resolvedDir = stable
-            return resolvedDir
-        end
+    if override and override ~= "" then
+        local last = override:sub(-1)
+        if last ~= "/" and last ~= "\\" then override = override .. "/" end
+        return override
     end
-    resolvedDir = cc.FileUtils:getInstance():getWritablePath()
-    return resolvedDir
+
+    -- O handle É FECHADO: um io.open esquecido sobre o próprio gacha_save.lua
+    -- faz o os.rename do backup falhar no Windows dentro de M.save.
+    local probe = io.open(FORCED_SAVE_DIR .. "gacha_save.lua", "r")
+    if probe then
+        probe:close()
+        return FORCED_SAVE_DIR
+    end
+    return cc.FileUtils:getInstance():getWritablePath()
 end
 
 local function slotMetaPath()

@@ -68,6 +68,19 @@ def compile_lua(lua) -> int:
 
 
 def validate_persistence() -> str:
+    source = (SRC / "app" / "persistence.lua").read_text(encoding="utf-8-sig")
+    forced_dir = 'local FORCED_SAVE_DIR = "C:/Users/admin/AppData/Local/HelloLua/"'
+    assert forced_dir in source, (
+        "persistence.lua deve manter o caminho fixo do save usado pelo DevManager"
+    )
+    executable_source = "\n".join(
+        line for line in source.splitlines()
+        if not line.lstrip().startswith("--")
+    )
+    assert 'os.getenv("LOCALAPPDATA")' not in executable_source, (
+        "LOCALAPPDATA nao e confiavel dentro do runtime Cocos; use FORCED_SAVE_DIR"
+    )
+
     previous = os.environ.get("GACHA_TEST_SAVE_DIR")
     try:
         with tempfile.TemporaryDirectory(prefix="gacha_persistence_") as temp_dir:

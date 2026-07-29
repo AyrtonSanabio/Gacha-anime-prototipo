@@ -81,6 +81,22 @@ Em 29/07 Claude trocou isso por `os.getenv("LOCALAPPDATA")` tentando "tirar o
 hardcoded". Se essa variável não existir dentro do runtime Lua do Cocos, o jogo
 cai na pasta do simulador e o jogador perde a conta. Revertido no mesmo dia.
 
+### Aplicativos empacotados virtualizam o caminho do save
+
+O aplicativo Claude instalado pela Microsoft Store virtualiza o caminho
+`C:/Users/admin/AppData/Local/HelloLua/` para:
+
+```
+C:/Users/admin/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Local/HelloLua/
+```
+
+Um jogo iniciado pelo Claude pode, portanto, enxergar uma conta diferente do
+mesmo executável iniciado pelo DevManager. Em 29/07 isso produziu a assimetria
+`AYRTON/264` no Claude e `Capitão/16` no DevManager. Antes de diagnosticar uma
+falha de código, compare os dois arquivos de save e restaure a cópia correta no
+caminho público usado pelo DevManager. Nunca conclua que os caminhos são iguais
+apenas porque a string exibida no log é a mesma.
+
 ### `BattleConfig.initialSp`
 
 Se estiver em 90, é modo de TESTE (ultimate na rodada 2), não balanceamento.
