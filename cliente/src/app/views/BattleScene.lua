@@ -24,6 +24,9 @@ local CharacterKits = require("app.logic.CharacterKits")
 local CombatAnimation = require("app.combat_animation")
 local CombatAudio = require("app.logic.CombatAudio")
 local ReactionPlayer = require("app.logic.CombatReactionPlayer")
+local CameraDirector = require("app.logic.CombatCameraDirector")
+local ScreenFxDirector = require("app.logic.CombatScreenFxDirector")
+local PresentationController = require("app.logic.CombatPresentationController")
 local Stage = require("app.logic.BattleStage")
 local BattleFacing = require("app.logic.BattleFacing")
 local HudIdle = require("app.hud_idle_data")
@@ -198,73 +201,12 @@ function BattleScene:onCreate()
     screenFxLayer:setOpacity(0)
     screenFxLayer:setVisible(false)
     self:addChild(screenFxLayer, 58)
-
-    local function resetBattleCamera(duration)
-        battlefieldRoot:stopAllActions()
-        duration = tonumber(duration or 0)
-        if duration <= 0 then
-            battlefieldRoot:setPosition(0, 0)
-            battlefieldRoot:setScale(1)
-            return
-        end
-        battlefieldRoot:runAction(cc.Spawn:create(
-            cc.EaseSineOut:create(cc.MoveTo:create(duration, cc.p(0, 0))),
-            cc.EaseSineOut:create(cc.ScaleTo:create(duration, 1))))
-    end
-
-    local function playBattleCamera(marker, direction, actorCard, targetCard)
-        local strength = math.max(0, math.min(1, tonumber(marker and marker.strength or 0)))
-        local zoom = math.max(1, tonumber(marker and marker.zoom or 1))
-        local duration = math.max(.08, tonumber(marker and marker.duration or .14))
-        local mode = marker and marker.mode or "impact"
-        local focus = marker and marker.focus or "midpoint"
-        local pointX, pointY = display.cx, display.cy
-        local actorX, actorY, targetX, targetY
-        if actorCard then actorX, actorY = actorCard.root:getPosition() end
-        if targetCard then targetX, targetY = targetCard.root:getPosition() end
-        if mode == "shot" then
-            if focus == "actor" and actorX then
-                pointX, pointY = actorX, actorY + actorCard.figH * .46
-            elseif focus == "target" and targetX then
-                pointX, pointY = targetX, targetY + targetCard.figH * .46
-            elseif actorX and targetX then
-                pointX = (actorX + targetX) * .5
-                pointY = (actorY + actorCard.figH * .46
-                    + targetY + targetCard.figH * .46) * .5
-            end
-        end
-        local focusX = display.cx - pointX * zoom - direction * strength * 8
-        local focusY = display.cy - pointY * zoom - strength * 2
-        local inDuration = mode == "shot" and tonumber(marker.inDuration or .08) or .035
-        local outDuration = mode == "shot" and tonumber(marker.outDuration or .12) or duration
-        local holdDuration = mode == "shot" and duration or duration * .35
-        battlefieldRoot:stopAllActions()
-        battlefieldRoot:setPosition(0, 0)
-        battlefieldRoot:setScale(1)
-        battlefieldRoot:runAction(cc.Sequence:create(
-            cc.Spawn:create(
-                cc.EaseSineOut:create(cc.MoveTo:create(inDuration, cc.p(focusX, focusY))),
-                cc.EaseSineOut:create(cc.ScaleTo:create(inDuration, zoom))),
-            cc.DelayTime:create(holdDuration),
-            cc.Spawn:create(
-                cc.EaseSineOut:create(cc.MoveTo:create(outDuration, cc.p(0, 0))),
-                cc.EaseSineOut:create(cc.ScaleTo:create(outDuration, 1)))))
-    end
-
-    local function playScreenFx(marker)
-        local mode = marker and marker.mode or "white_flash"
-        local color = mode == "dim" and cc.c3b(0, 0, 0) or cc.c3b(255, 255, 255)
-        screenFxLayer:stopAllActions()
-        screenFxLayer:setColor(color)
-        screenFxLayer:setOpacity(0)
-        screenFxLayer:setVisible(true)
-        screenFxLayer:runAction(cc.Sequence:create(
-            cc.FadeTo:create(tonumber(marker and marker.inDuration or .025),
-                tonumber(marker and marker.opacity or 165)),
-            cc.DelayTime:create(tonumber(marker and marker.duration or .045)),
-            cc.FadeOut:create(tonumber(marker and marker.outDuration or .11)),
-            cc.CallFunc:create(function() screenFxLayer:setVisible(false) end)))
-    end
+    local cameraDirector = CameraDirector.new(battlefieldRoot)
+    local screenFxDirector = ScreenFxDirector.new(screenFxLayer)
+    local presentation = PresentationController.new({
+        camera = cameraDirector,
+        screen = screenFxDirector,
+    })
 
     local formationOk, formationReason = Formation.validateForBattle(shared, CharacterData)
     if not formationOk then
@@ -939,27 +881,29 @@ function BattleScene:onCreate()
     -- carregado -- que deixaram de ir pra cinematica -- ficariam sem animacao
     -- nenhuma, so com a investida.
     local function playStageAttack(card, unit, event, targetCard, dir, travel)
-        local function contact(marker)
-            if not targetCard or targetCard.dead then return end
-            ReactionPlayer.play(targetCard, marker, { direction = dir })
-
-            local effect = marker.fx or CombatAnimation.effectFor(unit, event)
-            local multiplier = marker.primary and 1.28 or .9
-            CombatAnimation.playFx(targetCard.root, effect, 0,
-                targetCard.figH * 0.52, targetCard.figH * multiplier, 30, dir > 0)
-        end
-
-        local function timelineFx(marker)
-            local actorAnchor = marker.anchor == "actor" or not targetCard
-            local owner = actorAnchor and card or targetCard
-            if not owner or owner.dead then return end
-            local size = owner.figH * tonumber(marker.scale or .8)
-            CombatAnimation.playFx(owner.root, marker.cue, 0,
-                owner.figH * .52, size,
-                marker.layer == "anticipation" and 2 or 31, dir > 0)
-        end
-
-        if card.timelineHandle then card.timelineHandle:cancel("new_action") end
+        presentation:cancel("new_action")
+        local callbacks = presentation:callbacks({
+            actorCard = card,
+            targetCard = targetCard,
+            direction = dir,
+            effectFor = function()
+                return CombatAnimation.effectFor(unit, event)
+            end,
+            onStateChange = function(state)
+                if not card.dead then card.combatState = state end
+            end,
+            onCancel = function()
+                card.timelineHandle = nil
+                if not card.dead then
+                    card.combatState = "idle"
+                    card.idleNode:setVisible(true)
+                end
+            end,
+            onComplete = function()
+                if not card.dead then card.combatState = "idle" end
+                card.timelineHandle = nil
+            end,
+        })
 
         local sprite, duration, timelineDriven, handle = CombatAnimation.playStageAttack(
             card.hover, ui, unit, event, card.figH, card.spec.mirrored, {
@@ -967,31 +911,17 @@ function BattleScene:onCreate()
                 eventNode = card.root,
                 side = dir,
                 travel = travel,
-                onContact = contact,
-                onFx = timelineFx,
-                onCamera = function(marker)
-                    playBattleCamera(marker, dir, card, targetCard)
-                end,
-                onScreenFx = playScreenFx,
-                onStateChange = function(state)
-                    if not card.dead then card.combatState = state end
-                end,
-                onCancel = function()
-                    resetBattleCamera(.08)
-                    screenFxLayer:stopAllActions()
-                    screenFxLayer:setVisible(false)
-                    if not card.dead then
-                        card.combatState = "idle"
-                        card.idleNode:setVisible(true)
-                    end
-                end,
-                onComplete = function()
-                    resetBattleCamera(.08)
-                    if not card.dead then card.combatState = "idle" end
-                    card.timelineHandle = nil
-                end,
+                onContact = callbacks.onContact,
+                onFx = callbacks.onFx,
+                onFxWindow = callbacks.onFxWindow,
+                onCamera = callbacks.onCamera,
+                onScreenFx = callbacks.onScreenFx,
+                onStateChange = callbacks.onStateChange,
+                onCancel = callbacks.onCancel,
+                onComplete = callbacks.onComplete,
             })
         if not sprite then return false end
+        presentation:track(handle)
         card.timelineHandle = handle
         card.idleNode:setVisible(false)
         card.attackToken = (card.attackToken or 0) + 1
