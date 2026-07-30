@@ -81,31 +81,8 @@ function CharacterDetailScene:onCreate()
     local cx, cy = display.cx, display.cy
     local nameColor = ui.rarityColor(character.rarityName)
 
-    -- Storm 4/FighterZ usam a arte do personagem como foco e mantem os
-    -- controles em blocos fixos. O fundo manga preserva a identidade das telas
-    -- Crew/Formacao sem competir com a silhueta colorida.
-    ui.background(self, "bg_formation_manga_deep.png")
-    ui.dim(self, 32)
-    ui.topBar(self, 72, "Personagem")
-
-    local stageX = display.left + W * 0.075
-    local stageY = display.bottom + H * 0.045
-    local stageW = W * 0.48
-    local stageH = H * 0.83
-    rect(self, stageX, stageY, stageW, stageH, cc.c4b(250, 247, 237, 176), 1)
-    outline(self, stageX, stageY, stageW, stageH, cc.c4f(0.03, 0.03, 0.03, 0.95), 2)
-    outline(self, stageX, stageY, stageW, stageH, cc.c4f(0.03, 0.03, 0.03, 0.45), 2, 4)
-
-    -- Placa de identidade: leitura imediata antes de stats e equipamentos.
-    local identityY = display.top - H * 0.155
-    rect(self, stageX + 12, identityY - 28, stageW - 24, 56, cc.c4b(18, 18, 18, 246), 3)
-    rect(self, stageX + 12, identityY - 28, 8, 56, cc.c4b(250, 199, 0, 255), 4)
-    ui.titleLabel(self, ui.compactCharacterName(character), stageX + 32, identityY + 9, 22,
-        ui.HIFI_WHITE, "left"):setLocalZOrder(5)
-    ui.label(self, string.upper(character.anime or "") .. "  /  " ..
-        string.upper(CharacterData.CLASS_LABEL[character.charType] or ""),
-        stageX + 32, identityY - 14, 11, cc.c3b(205, 205, 205), "left")
-        :setLocalZOrder(5)
+    ui.background(self, "bg_formation.png")
+    ui.dim(self, 165)
 
     local function findItem(key)
         for _, it in ipairs(ITEMS) do
@@ -117,26 +94,26 @@ function CharacterDetailScene:onCreate()
     -- corpo inteiro CENTRO-ESQUERDA + PWR embaixo (ref: PWR vermelho sob o
     -- personagem)
     ----------------------------------------------------------------
-    local FIG_X = display.left + W * 0.34
-    local FIG_FEET_Y = display.bottom + H * 0.19
-    local FIG_H = H * 0.57
+    local FIG_X = display.left + W * 0.36
+    local FIG_FEET_Y = display.bottom + H * 0.17
+    local FIG_H = H * 0.58
     -- Preferência: rig de recorte (movimento interpolado) > folha 03_HUD_MAIN já
     -- alinhada por hud_idle_data.lua > figura estática com respiro.
     local fig, figScale, figW, figH, fromSheet
     local rigData = require("app.rig_data")[character.id]
     if rigData then
         fig, figScale, figW, figH = ui.plantHudRig(self, rigData, FIG_X, FIG_FEET_Y, FIG_H,
-            { maxWidth = W * 0.27 })
+            { maxWidth = W * 0.30 })
     end
     local idleData = require("app.hud_idle_data")[character.id]
     if not fig and idleData then
         fig, figScale, figW, figH = ui.plantHudIdle(self, idleData, FIG_X, FIG_FEET_Y, FIG_H,
-            { maxWidth = W * 0.27 })
+            { maxWidth = W * 0.30 })
         fromSheet = fig ~= nil
     end
     if not fig then
         fig = ui.plantFigure(self, character.fullbody or character.portrait, FIG_X,
-            FIG_FEET_Y, FIG_H, { maxWidth = W * 0.27 })
+            FIG_FEET_Y, FIG_H, { maxWidth = W * 0.30 })
         ui.breathe(fig, fig:getScale())
     -- a reação por toque é da folha de quadros: o rig não tem pose dramática
     elseif fromSheet and idleData.react and #idleData.react > 0 then
@@ -150,30 +127,22 @@ function CharacterDetailScene:onCreate()
         cc.Menu:create(hit):move(FIG_X, FIG_FEET_Y + (figH or 0) / 2):addTo(self, 5)
     end
 
-    if fig then
-        fig:setLocalZOrder(3)
-    end
-
-    local powerPlateW = W * 0.19
-    rect(self, FIG_X - powerPlateW / 2, display.bottom + H * 0.125,
-        powerPlateW, 29, cc.c4b(18, 18, 18, 238), 3)
-    local pwrLabel = ui.label(self, "", FIG_X, display.bottom + H * 0.148, 16,
-        ui.HIFI_YELLOW)
-    pwrLabel:setLocalZOrder(5)
+    local pwrLabel = ui.label(self, "", FIG_X, display.bottom + H * 0.105, 20,
+        cc.c3b(255, 90, 70))
 
     ----------------------------------------------------------------
     -- QUADRADOS DE EQUIPAMENTO ao redor do corpo: 6 slots TIPADOS
     -- (anel/capacete/bota/peitoral/luva/colar -- Progression.GEAR_SLOTS);
     -- cada slot só aceita item do seu tipo (item.gearSlot)
     ----------------------------------------------------------------
-    local SLOT = 64
+    local SLOT = 62
     local slotDefs = {
-        { fx = 0.145, fy = 0.65, idx = 1 }, -- Anel
-        { fx = 0.525, fy = 0.65, idx = 2 }, -- Capacete
-        { fx = 0.145, fy = 0.43, idx = 3 }, -- Bota
-        { fx = 0.525, fy = 0.43, idx = 4 }, -- Peitoral
-        { fx = 0.145, fy = 0.22, idx = 5 }, -- Luva
-        { fx = 0.525, fy = 0.22, idx = 6 }, -- Colar
+        { fx = 0.225, fy = 0.66, idx = 1 }, -- Anel
+        { fx = 0.495, fy = 0.66, idx = 2 }, -- Capacete
+        { fx = 0.215, fy = 0.42, idx = 3 }, -- Bota
+        { fx = 0.505, fy = 0.42, idx = 4 }, -- Peitoral
+        { fx = 0.26,  fy = 0.20, idx = 5 }, -- Luva
+        { fx = 0.46,  fy = 0.20, idx = 6 }, -- Colar
     }
     local slotIconNodes = {}
     local refresh -- forward (os slots redesenham stats/pwr ao equipar)
@@ -251,18 +220,9 @@ function CharacterDetailScene:onCreate()
         local x = display.left + W * sd.fx
         local y = display.bottom + H * sd.fy
         local gear = Progression.GEAR_SLOTS[sd.idx]
-        rect(self, x - SLOT / 2 - 3, y - SLOT / 2 - 3, SLOT + 6, SLOT + 6,
-            cc.c4b(15, 15, 15, 250), 3)
-        rect(self, x - SLOT / 2, y - SLOT / 2, SLOT, SLOT,
-            cc.c4b(252, 249, 238, 248), 4)
-        rect(self, x - SLOT / 2, y + SLOT / 2 - 5, SLOT, 5,
-            cc.c4b(250, 199, 0, 255), 5)
-        outline(self, x - SLOT / 2, y - SLOT / 2, SLOT, SLOT,
-            cc.c4f(0.10, 0.10, 0.10, 1), 5, 2)
-        rect(self, x - SLOT / 2 - 3, y - SLOT / 2 - 21, SLOT + 6, 17,
-            cc.c4b(18, 18, 18, 238), 4)
-        ui.label(self, string.upper(gear.label), x, y - SLOT / 2 - 13, 9,
-            ui.HIFI_WHITE):setLocalZOrder(5)
+        ui.creamPanel(self, x - SLOT / 2, y - SLOT / 2, SLOT, SLOT)
+        ui.label(self, string.upper(gear.label), x, y - SLOT / 2 - 9, 9,
+            cc.c3b(235, 225, 195)):setLocalZOrder(4)
 
         local hit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
         hit:setOpacity(0)
@@ -283,9 +243,10 @@ function CharacterDetailScene:onCreate()
             end
         end)
         cc.Menu:create(hit):move(x, y):addTo(self, 5)
-        local plus = ui.label(self, "+", x, y, 26, ui.HIFI_BLACK)
-        plus:setLocalZOrder(6)
-        slotIconNodes[sd.idx] = { x = x, y = y, node = nil, plus = plus }
+        slotIconNodes[sd.idx] = {
+            x = x, y = y, node = nil,
+            plus = ui.label(self, "+", x, y, 26, cc.c3b(45, 35, 20)),
+        }
     end
 
     ----------------------------------------------------------------
@@ -515,7 +476,6 @@ function CharacterDetailScene:onCreate()
                 p:setPosition(info.x, info.y)
                 p:setScale(0.42)
                 p:addTo(self)
-                p:setLocalZOrder(6)
                 info.node = p
                 info.plus:setString("")
             else
@@ -648,26 +608,19 @@ function CharacterDetailScene:onCreate()
 
     -- pedras de atributo (5, compactas na base do lado esquerdo)
     local STONES = { { "green", "+HP" }, { "blue", "+ATK" }, { "purple", "+DEF" }, { "yellow", "+CRIT" }, { "red", "+Tudo" } }
-    rect(self, stageX + 12, display.bottom + H * 0.018, stageW - 24, H * 0.082,
-        cc.c4b(18, 18, 18, 242), 3)
-    rect(self, stageX + 12, display.bottom + H * 0.092, stageW - 24, 5,
-        cc.c4b(250, 199, 0, 255), 4)
-    ui.label(self, "TREINO DE ATRIBUTOS", stageX + 22,
-        display.bottom + H * 0.085, 9, ui.HIFI_YELLOW, "left")
-        :setLocalZOrder(5)
-    local stoneSpacing = math.min(64, stageW * 0.13)
+    local stoneSpacing = 58
     local stoneStartX = Layout.centeredRow(FIG_X, #STONES, stoneSpacing)
     for i, s in ipairs(STONES) do
         local bx = stoneStartX + (i - 1) * stoneSpacing
         local sb = cc.MenuItemImage:create("hud/stone_" .. s[1] .. "1.png", "hud/stone_" .. s[1] .. "1.png")
             :onClicked(function() ui.playClick(); useStone(s[1]) end)
-        sb:setScale(0.42)
-        cc.Menu:create(sb):move(bx, display.bottom + H * 0.052):addTo(self, 5)
-        ui.label(self, s[2], bx, display.bottom + H * 0.027, 9,
-            ui.HIFI_WHITE):setLocalZOrder(6)
+        sb:setScale(0.5)
+        cc.Menu:create(sb):move(bx, display.bottom + H * 0.055):addTo(self, 5)
+        ui.label(self, s[2], bx, display.bottom + H * 0.022, 11,
+            cc.c3b(200, 205, 220))
         local stoneLock = ui.safeSprite("ui_lock.png")
-        stoneLock:setPosition(bx, display.bottom + H * 0.052)
-        ui.fitNode(stoneLock, 15, 21)
+        stoneLock:setPosition(bx, display.bottom + H * 0.055)
+        ui.fitNode(stoneLock, 18, 25)
         self:addChild(stoneLock, 7)
         stoneLocks[s[1]] = stoneLock
     end
