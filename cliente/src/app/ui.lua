@@ -204,8 +204,13 @@ function M.mangaPanel(parent, x, y, w, h, opts)
             opts.accentWidth or 7, bandH)
         accent:setPosition(x + 4, y + h - bandH - 4)
         parent:addChild(accent, z + 4)
-        M.label(parent, string.upper(opts.title), x + 20, y + h - bandH / 2 - 4,
-            opts.titleSize or 12, M.HIFI_WHITE, "left", "semibold"):setLocalZOrder(z + 5)
+        -- A faixa e escura, portanto nao deve herdar a cor automatica das
+        -- regioes creme registradas pelo painel.
+        local title = Fonts.createBodyLabel(string.upper(opts.title), opts.titleSize or 12, true)
+        title:setAnchorPoint(0, 0.5)
+        title:setPosition(x + 20, y + h - bandH / 2 - 4)
+        title:setColor(opts.titleColor or M.HIFI_WHITE)
+        parent:addChild(title, z + 5)
     end
     return fill
 end
@@ -222,8 +227,11 @@ function M.sectionBand(parent, x, y, w, text, opts)
     local accent = cc.LayerColor:create(opts.accent or cc.c4b(255, 208, 0, 255), 6, h)
     accent:setPosition(x, y - h / 2)
     parent:addChild(accent, z + 1)
-    M.label(parent, string.upper(text or ""), x + 17, y, opts.size or 11,
-        opts.color or M.HIFI_WHITE, "left", "semibold"):setLocalZOrder(z + 2)
+    local title = Fonts.createBodyLabel(string.upper(text or ""), opts.size or 11, true)
+    title:setAnchorPoint(0, 0.5)
+    title:setPosition(x + 17, y)
+    title:setColor(opts.color or M.HIFI_WHITE)
+    parent:addChild(title, z + 2)
     return band
 end
 
@@ -248,9 +256,10 @@ function M.actionButton(parent, text, x, y, w, h, onClick, opts)
     end
     cc.Menu:create(button):move(x, y):addTo(parent, opts.z or 5)
     local color = opts.textColor or (opts.secondary and M.HIFI_WHITE or M.HIFI_BLACK)
-    local label = M.label(parent, string.upper(text or ""), x, y, opts.size or 12,
-        color, nil, "semibold")
-    label:setLocalZOrder((opts.z or 5) + 1)
+    local label = Fonts.createBodyLabel(string.upper(text or ""), opts.size or 12, true)
+    label:setPosition(x, y)
+    label:setColor(color)
+    parent:addChild(label, (opts.z or 5) + 1)
     return button, label
 end
 
