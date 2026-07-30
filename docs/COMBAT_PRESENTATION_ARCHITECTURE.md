@@ -36,12 +36,28 @@ na Oficina e no runtime sem depender de FPS.
 `animation` acumula `hold` e `hitstop`. `real` ignora essas pausas. Eventos no
 mesmo instante preservam a ordem escrita no JSON.
 
+## Contrato atomico de impacto
+
+O contato primario e o relogio mestre da apresentacao. No mesmo callback ele
+aciona reacao, VFX, flash, tremor, numero e commit do HP visual. A simulacao nao
+espera a animacao: o que fica retido e apenas a representacao do resultado.
+
+O atacante congela porque pose e movimento acumulam o hitstop no scheduler; o
+alvo congela pelo mesmo valor em `CombatReactionPlayer`. HUD e eventos no dominio
+`real` continuam ativos. A camera usa impulsos alternados amortecidos em vez de
+um deslocamento unico, mantendo o HUD estavel fora de `battlefieldRoot`.
+
 ## Interrupcao
 
 Nova acao e morte cancelam a timeline atual. O controlador restaura camera e
 tela; o diretor de VFX encerra efeitos ativos; o player invalida callbacks e
 devolve o personagem ao estado correto. Nenhum callback de uma acao antiga deve
 vazar para o turno seguinte.
+
+Sprites temporarios, posicao, escala, rotacao, opacidade e reacao do alvo tambem
+sao restaurados no cancelamento. O proximo turno respeita a duracao retornada
+pelo handle, portanto o cancelamento deixou de ser o fluxo normal do modo rapido
+e voltou a servir apenas para interrupcoes reais.
 
 ## Extensao segura
 

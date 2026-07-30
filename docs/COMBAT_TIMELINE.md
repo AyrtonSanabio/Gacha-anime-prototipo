@@ -48,6 +48,9 @@ python tools/export_combat_move_timelines.py
 Camera, reacao e hitstop aceitam presets centralizados em
 `CombatPresentationPresets.lua`. O compilador expande os presets, valida fases,
 dominios, contatos primarios e janelas antes de o Cocos receber a definicao.
+O preset composto `IMPACT` deriva do mesmo nivel (`light`, `medium`, `heavy` ou
+`ultimate`) o hitstop, o pulso de camera e o flash. Isso impede que cada camada
+do impacto seja afinada com intensidades contraditorias.
 
 Em `motion.x`, `0` e a marca inicial e `1` e a distancia total recebida pelo
 executor. O sinal e invertido automaticamente para o time inimigo.
@@ -58,12 +61,30 @@ dispara contato. O executor converte o tempo logico em tempo de reproducao. Um c
 com `primary: true` determina quando o dano total aparece; contatos secundarios
 causam reacao, FX e audio sem repetir o numero.
 
+O contato primario tambem e o unico ponto de commit visual do resultado:
+
+- a barra principal de HP cai ou sobe;
+- a barra residual acompanha com atraso curto;
+- o numero de dano, cura ou status aparece;
+- o contador de sobreviventes muda;
+- uma morte letal inicia sua saida depois do hitstop.
+
+O HP logico continua sendo resolvido antes pela simulacao. `BattleScene` mantem
+um `visualHp` separado durante a apresentacao para que a interface nunca revele
+o resultado antes da pose de contato. Dano em area confirma todas as barras
+alteradas no mesmo contato primario.
+
 ## Estados e interrupcao
 
 Cada acao percorre `startup`, `active`, `recovery` e `idle`. O executor devolve
 um handle cancelavel. Troca de acao e morte cancelam todos os eventos pendentes,
 evitando audio, FX ou retorno ao idle depois da interrupcao. A morte e uma
 reacao formal e remove a figura do palco.
+
+O agendador do turno usa a duracao real devolvida pela apresentacao como piso.
+Assim, o modo rapido nao inicia outra acao enquanto a timeline anterior ainda
+esta em `recovery`. O adaptador legado sintetiza um contato no instante do FX
+antigo para receber as mesmas garantias de HP, flash, tremor e morte.
 
 ## Personagens migrados
 
@@ -110,6 +131,9 @@ python tools/smoke_scenes.py BattleScene --save-novo
 - VFX reutilizam sprites por cue, com limite de pool e cancelamento explicito;
 - tomadas sempre retornam a camera ao enquadramento neutro;
 - efeitos de tela ficam abaixo do HUD e nao escondem a leitura das barras;
+- HP, numero, reacao, flash, camera e morte partem do mesmo contato primario;
+- a barra residual torna o tamanho do dano legivel sem atrasar a simulacao;
+- o intervalo entre turnos nunca e menor que a duracao real da apresentacao;
 - personagens nao migrados continuam no adaptador legado;
 - o time inimigo reutiliza a timeline com direcao invertida;
 - morte e nova acao cancelam callbacks pendentes.
