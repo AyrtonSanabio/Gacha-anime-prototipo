@@ -89,6 +89,21 @@ function M.primaryImpactTime(definition)
     return fallback
 end
 
+-- Evita que o primeiro ataque da batalha pague a leitura do JSON e a
+-- compilacao dos movimentos no instante em que o jogador acabou de tocar.
+-- Compila apenas as unidades presentes, nao o catalogo inteiro.
+function M.preloadForTeams(battleTeams)
+    local compiled = 0
+    for _, team in ipairs(battleTeams or {}) do
+        for _, unit in ipairs(team or {}) do
+            for _, action in ipairs({ "basic", "charged", "ultimate" }) do
+                if M.forUnit(unit, { action = action }) then compiled = compiled + 1 end
+            end
+        end
+    end
+    return compiled
+end
+
 function M.raw()
     return data()
 end

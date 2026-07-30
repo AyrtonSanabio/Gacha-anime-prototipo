@@ -122,6 +122,24 @@ python tools/validate_game.py
 python tools/smoke_scenes.py BattleScene --save-novo
 ```
 
+O ensaio de impacto executa a cena real com Sabo Boxe e percorre ataque basico,
+carregado e ultimate sobre uma copia isolada do save. Ele mede o preparo da
+apresentacao, confirma o contato primario e grava GIF, trace e capturas em
+`_test_output/combat_impact_sabo`:
+
+```powershell
+python tools/test_combat_impact.py --allow-visible-window
+```
+
+**Esse comando e invasivo:** abre o simulador e assume o foco para capturar o
+backbuffer OpenGL. Nunca deve ser executado sem autorizacao explicita de quem
+esta usando o computador. Sem `--allow-visible-window`, a ferramenta aborta.
+
+As definicoes das 12 unidades da batalha sao compiladas ao criar o controlador,
+antes da primeira escolha do jogador. No ensaio de Sabo, isso reduziu o preparo
+do primeiro ataque de aproximadamente 2,5 s para 17 ms; carregado e ultimate
+ficaram abaixo de 25 ms.
+
 ## Garantias
 
 - a timeline nao calcula dano;
@@ -131,6 +149,8 @@ python tools/smoke_scenes.py BattleScene --save-novo
 - VFX reutilizam sprites por cue, com limite de pool e cancelamento explicito;
 - tomadas sempre retornam a camera ao enquadramento neutro;
 - efeitos de tela ficam abaixo do HUD e nao escondem a leitura das barras;
+- flashes de contato cobrem o palco sem formar uma faixa retangular e possuem
+  opacidade limitada para preservar a leitura das poses;
 - HP, numero, reacao, flash, camera e morte partem do mesmo contato primario;
 - a barra residual torna o tamanho do dano legivel sem atrasar a simulacao;
 - o intervalo entre turnos nunca e menor que a duracao real da apresentacao;

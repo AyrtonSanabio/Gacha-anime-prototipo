@@ -623,6 +623,10 @@ function M.create(scene, ui, battleTeams)
     root:setVisible(false)
     scene:addChild(root, 55)
 
+    -- Compila antes da primeira escolha: o JSON de timelines e grande o
+    -- suficiente para causar uma pausa perceptivel se for lido no contato.
+    MoveDefinitions.preloadForTeams(battleTeams)
+
     -- Carrega somente as animacoes das unidades desta batalha. O catalogo
     -- completo ja passa de 100 quadros e nao deve penalizar combates que usam
     -- apenas personagens sem sequencia dedicada.
@@ -670,11 +674,30 @@ function M.create(scene, ui, battleTeams)
         local startX = display.cx - side * 165
         local targetX = display.cx + side * 145
         local groundY = display.cy - 145
-        local travel = ultimate and 205 or 170
+        -- As timelines usam deslocamento normalizado (0..1). A distancia
+        -- anterior parava o atacante no centro da tela e deixava um vao grande
+        -- ate o alvo, fazendo o golpe parecer um efeito disparado a distancia.
+        -- Mantemos uma pequena folga para que as silhuetas encostem sem se
+        -- sobrepor por completo.
+        local contactGap = ultimate and 35 or 45
+        local travel = math.abs(targetX - startX) - contactGap
 
-        local dim = cc.LayerColor:create(cc.c4b(5, 7, 12, ultimate and 205 or 155), W, 330)
-        dim:setPosition(display.left, display.cy - 175)
+        -- A tomada antiga clareava apenas uma faixa de 330 px; durante o flash
+        -- ela virava um retangulo cinza evidente. O veu agora cobre o palco
+        -- inteiro e as barras criam enquadramento sem parecer um painel de UI.
+        local dim = cc.LayerColor:create(
+            cc.c4b(5, 7, 12, ultimate and 148 or 108), W, H)
+        dim:setPosition(display.left, display.bottom)
         root:addChild(dim, 0)
+        if ultimate then
+            local barHeight = 34
+            local bottomBar = cc.LayerColor:create(cc.c4b(0, 0, 0, 225), W, barHeight)
+            bottomBar:setPosition(display.left, display.bottom)
+            root:addChild(bottomBar, 1)
+            local topBar = cc.LayerColor:create(cc.c4b(0, 0, 0, 225), W, barHeight)
+            topBar:setPosition(display.left, display.top - barHeight)
+            root:addChild(topBar, 1)
+        end
 
         local characterAnimation = M.animationFor(attacker, event)
         aura(root, startX, groundY + 125, profile, ultimate)
@@ -737,8 +760,8 @@ function M.create(scene, ui, battleTeams)
             local function timelineCamera(marker)
                 local strength = math.max(0, math.min(1, tonumber(marker.strength or 0)))
                 local flash = cc.LayerColor:create(
-                    cc.c4b(255, 255, 255, math.floor(22 + strength * 48)), W, 330)
-                flash:setPosition(display.left, display.cy - 175)
+                    cc.c4b(255, 255, 255, math.floor(16 + strength * 38)), W, H)
+                flash:setPosition(display.left, display.bottom)
                 root:addChild(flash, 12)
                 flash:runAction(cc.Sequence:create(
                     cc.FadeOut:create(tonumber(marker.duration or .14)),
@@ -757,13 +780,13 @@ function M.create(scene, ui, battleTeams)
                 local mode = marker.mode or "white_flash"
                 local color = mode == "dim" and cc.c4b(0, 0, 0, 0)
                     or cc.c4b(255, 255, 255, 0)
-                local flash = cc.LayerColor:create(color, W, 330)
-                flash:setPosition(display.left, display.cy - 175)
+                local flash = cc.LayerColor:create(color, W, H)
+                flash:setPosition(display.left, display.bottom)
                 flash:setOpacity(0)
                 root:addChild(flash, 13)
                 flash:runAction(cc.Sequence:create(
                     cc.FadeTo:create(tonumber(marker.inDuration or .025),
-                        tonumber(marker.opacity or 165)),
+                        math.min(96, tonumber(marker.opacity or 96))),
                     cc.DelayTime:create(tonumber(marker.duration or .045)),
                     cc.FadeOut:create(tonumber(marker.outDuration or .11)),
                     cc.RemoveSelf:create()))
