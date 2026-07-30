@@ -105,7 +105,7 @@ function ProfileScene:onCreate()
     local cx, cy = display.cx, display.cy
 
     ui.background(self, Music.currentBackground())
-    ui.dim(self, 160)
+    ui.dim(self, 188)
 
     local function avatarChar()
         local function ownedCharacter(id)
@@ -123,15 +123,30 @@ function ProfileScene:onCreate()
     -- painel pergaminho central-direito (o personagem-avatar fica à esquerda,
     -- como o boneco da referência)
     ----------------------------------------------------------------
-    local panelX = display.left + W * 0.32
-    local panelW = W * 0.60
-    local panelTop = display.top - H * 0.13
-    local panelH = H * 0.74
-    ui.creamPanel(self, panelX, panelTop - panelH, panelW, panelH)
+    local panelX = display.left + W * 0.31
+    local panelW = W * 0.64
+    local panelTop = display.top - H * 0.12
+    local panelH = H * 0.76
+    local panelBottom = panelTop - panelH
+
+    local shadow = cc.LayerColor:create(cc.c4b(0, 0, 0, 210), panelW + 10, panelH + 10)
+    shadow:setPosition(panelX - 5, panelBottom - 5)
+    self:addChild(shadow, 1)
+    ui.creamPanel(self, panelX, panelBottom, panelW, panelH, 2)
+    ui.blackBorder(self, panelX, panelBottom, panelW, panelH, 3)
 
     -- placa do título "Info"
-    ui.creamPanel(self, panelX + panelW / 2 - 75, panelTop - 26, 150, 34)
-    ui.label(self, "Info", panelX + panelW / 2, panelTop - 9, 20, cc.c3b(60, 42, 8))
+    local titleH = 48
+    local titleBg = cc.LayerColor:create(cc.c4b(16, 17, 20, 255), panelW - 8, titleH)
+    titleBg:setPosition(panelX + 4, panelTop - titleH - 4)
+    self:addChild(titleBg, 3)
+    local titleAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 255), 7, titleH)
+    titleAccent:setPosition(panelX + 4, panelTop - titleH - 4)
+    self:addChild(titleAccent, 4)
+    ui.label(self, "PERFIL DO CAPITAO", panelX + 24, panelTop - 28, 20,
+        ui.HIFI_WHITE, "left"):setLocalZOrder(5)
+    ui.label(self, "IDENTIDADE  /  CONTA  /  SISTEMA", panelX + panelW - 22,
+        panelTop - 28, 10, cc.c3b(186, 188, 192), "right"):setLocalZOrder(5)
 
     ----------------------------------------------------------------
     -- avatar em corpo inteiro à esquerda (o "boneco" da referência)
@@ -142,18 +157,32 @@ function ProfileScene:onCreate()
         local c = avatarChar()
         if c then
             figNode = ui.plantFigure(self, c.fullbody or c.portrait, display.left + W * 0.16,
-                display.bottom + H * 0.14, H * 0.58, { maxWidth = W * 0.28 })
+                display.bottom + H * 0.12, H * 0.62, { maxWidth = W * 0.28 })
             ui.breathe(figNode, figNode:getScale())
         end
     end
     renderFigure()
 
+    local stage = cc.DrawNode:create()
+    stage:drawSolidRect(cc.p(display.left + W * 0.055, display.bottom + H * 0.105),
+        cc.p(display.left + W * 0.265, display.bottom + H * 0.118), cc.c4f(0, 0, 0, 0.78))
+    stage:drawSegment(cc.p(display.left + W * 0.055, display.bottom + H * 0.118),
+        cc.p(display.left + W * 0.265, display.bottom + H * 0.118), 1.5,
+        cc.c4f(0.96, 0.76, 0.08, 0.9))
+    self:addChild(stage, 1)
+
     ----------------------------------------------------------------
     -- foto de perfil (retrato) + botão Trocar
     ----------------------------------------------------------------
-    local photoX = panelX + W * 0.105
-    local photoY = panelTop - H * 0.235
-    ui.creamPanel(self, photoX - 52, photoY - 52, 104, 104)
+    local photoX = panelX + W * 0.095
+    local photoY = panelTop - H * 0.205
+    local photoFrame = cc.LayerColor:create(cc.c4b(20, 21, 24, 255), 118, 118)
+    photoFrame:setPosition(photoX - 59, photoY - 59)
+    self:addChild(photoFrame, 4)
+    ui.blackBorder(self, photoX - 59, photoY - 59, 118, 118, 3)
+    local photoAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 255), 118, 5)
+    photoAccent:setPosition(photoX - 59, photoY + 54)
+    self:addChild(photoAccent, 5)
     local photo
     local function renderPhoto()
         if photo then photo:removeFromParent() end
@@ -161,12 +190,12 @@ function ProfileScene:onCreate()
         photo = ui.safeSprite(c and c.portrait or "placeholder_avatar.png")
         photo:setPosition(photoX, photoY)
         Layout.fitSprite(photo, 96, 96)
-        photo:addTo(self)
+        photo:addTo(self, 5)
     end
     renderPhoto()
 
     local dark = cc.c3b(80, 55, 25)
-    ui.label(self, "Trocar", photoX, photoY - 70, 14, dark)
+    ui.label(self, "ALTERAR RETRATO", photoX, photoY - 75, 11, dark):setLocalZOrder(5)
     local changeBtn = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
     changeBtn:setOpacity(0)
     changeBtn:setScaleX(0.9)
@@ -241,20 +270,28 @@ function ProfileScene:onCreate()
             :onClicked(function() ui.playClick(); root:removeFromParent() end)
         cc.Menu:create(closeB):move(display.left + 46, display.top - 28):addTo(root, 2)
     end)
-    cc.Menu:create(changeBtn):move(photoX, photoY - 70):addTo(self, 3)
+    cc.Menu:create(changeBtn):move(photoX, photoY - 75):addTo(self, 6)
 
     ----------------------------------------------------------------
     -- campos: Nome (editável) + ID da conta (só leitura) + slot atual
     ----------------------------------------------------------------
-    local fieldX = panelX + W * 0.22
-    local nameY = panelTop - H * 0.19
-    ui.label(self, "Nome:", fieldX, nameY, 15, dark, "left")
-    ui.creamPanel(self, fieldX + 62, nameY - 15, 220, 30)
-    local nameLabel = ui.label(self, shared.profile.name, fieldX + 72, nameY, 15, cc.c3b(60, 40, 15), "left")
-    ui.label(self, "editar", fieldX + 320, nameY, 12, cc.c3b(150, 90, 30))
+    local fieldX = panelX + W * 0.205
+    local fieldW = panelW - W * 0.235
+    local nameY = panelTop - H * 0.175
+    ui.label(self, "NOME DO CAPITAO", fieldX, nameY + 21, 10,
+        cc.c3b(118, 103, 78), "left"):setLocalZOrder(5)
+    local nameBg = cc.LayerColor:create(cc.c4b(238, 232, 216, 245), fieldW, 42)
+    nameBg:setPosition(fieldX, nameY - 21)
+    self:addChild(nameBg, 3)
+    ui.blackBorder(self, fieldX, nameY - 21, fieldW, 42, 2)
+    local nameLabel = ui.label(self, shared.profile.name, fieldX + 14, nameY, 18,
+        cc.c3b(30, 28, 24), "left")
+    nameLabel:setLocalZOrder(5)
+    ui.label(self, "EDITAR  >", fieldX + fieldW - 14, nameY, 11,
+        cc.c3b(132, 73, 28), "right"):setLocalZOrder(5)
     local nameBtn = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
     nameBtn:setOpacity(0)
-    nameBtn:setScaleX(2.4)
+    nameBtn:setScaleX(fieldW / 130)
     nameBtn:setScaleY(0.32)
     nameBtn:onClicked(function()
         ui.playClick()
@@ -267,16 +304,28 @@ function ProfileScene:onCreate()
             end
         end)
     end)
-    cc.Menu:create(nameBtn):move(fieldX + 160, nameY):addTo(self, 3)
+    cc.Menu:create(nameBtn):move(fieldX + fieldW / 2, nameY):addTo(self, 6)
 
-    local idY = nameY - H * 0.085
-    ui.label(self, "ID da conta:", fieldX, idY, 15, dark, "left")
-    ui.label(self, shared.profile.accountId or "?", fieldX + 105, idY, 15, cc.c3b(110, 80, 40), "left")
-
-    local slotY = idY - H * 0.085
-    ui.label(self, "Slot de save:", fieldX, slotY, 15, dark, "left")
-    ui.label(self, tostring(Persistence.currentSlot()) .. " de " .. Persistence.SLOT_COUNT, fieldX + 112, slotY, 15,
-        cc.c3b(110, 80, 40), "left")
+    local infoTop = nameY - H * 0.085
+    local rowH = 38
+    local infoRows = {
+        { "ID DA CONTA", shared.profile.accountId or "?" },
+        { "ARQUIVO DE SAVE", tostring(Persistence.currentSlot()) .. " / " .. Persistence.SLOT_COUNT },
+        { "COLECAO", tostring(#(shared.ownedCharacters or {})) .. " PERSONAGENS" },
+        { "FORMACAO", tostring(#(shared.formation.selectedIds or {})) .. " / 6" },
+    }
+    for i, row in ipairs(infoRows) do
+        local y = infoTop - (i - 1) * rowH
+        local rowBg = cc.LayerColor:create(
+            i % 2 == 1 and cc.c4b(28, 29, 32, 238) or cc.c4b(44, 45, 48, 238),
+            fieldW, rowH - 2)
+        rowBg:setPosition(fieldX, y - rowH / 2)
+        self:addChild(rowBg, 3)
+        ui.label(self, row[1], fieldX + 13, y, 11,
+            cc.c3b(190, 190, 188), "left"):setLocalZOrder(5)
+        ui.label(self, row[2], fieldX + fieldW - 13, y, 13,
+            ui.HIFI_WHITE, "right"):setLocalZOrder(5)
+    end
 
     ----------------------------------------------------------------
     -- botões: Configurações / Resgatar código / Trocar de conta
@@ -349,19 +398,29 @@ function ProfileScene:onCreate()
             cc.Menu:create(closeB):move(display.left + 46, display.top - 28):addTo(root, 2)
         end },
     }
+    local dockY = panelBottom + H * 0.075
+    local dockX = panelX + 16
+    local dockW = panelW - 32
+    local dockBg = cc.LayerColor:create(cc.c4b(22, 23, 26, 255), dockW, 60)
+    dockBg:setPosition(dockX, dockY - 30)
+    self:addChild(dockBg, 3)
     for i, b in ipairs(btnDefs) do
-        local x = panelX + panelW * (0.22 + (i - 1) * 0.28)
-        local y = panelTop - panelH + H * 0.075
-        local bg = cc.LayerColor:create(cc.c4b(70, 130, 190, 245), 150, 40)
-        bg:setPosition(x - 75, y - 20)
-        self:addChild(bg)
-        ui.label(self, b.cap, x, y, 13)
+        local slotW = dockW / #btnDefs
+        local x = dockX + slotW * (i - 0.5)
+        local y = dockY
+        local bg = cc.LayerColor:create(
+            i == 1 and cc.c4b(245, 194, 20, 255) or cc.c4b(238, 232, 216, 255),
+            slotW - 10, 40)
+        bg:setPosition(x - (slotW - 10) / 2, y - 20)
+        self:addChild(bg, 4)
+        ui.blackBorder(self, x - (slotW - 10) / 2, y - 20, slotW - 10, 40, 2)
+        ui.label(self, string.upper(b.cap), x, y, 12, ui.HIFI_BLACK):setLocalZOrder(6)
         local hit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
         hit:setOpacity(0)
-        hit:setScaleX(150 / 130)
+        hit:setScaleX((slotW - 10) / 130)
         hit:setScaleY(0.37)
         hit:onClicked(function() ui.playClick(); b.fn() end)
-        cc.Menu:create(hit):move(x, y):addTo(self, 3)
+        cc.Menu:create(hit):move(x, y):addTo(self, 7)
     end
 
     ui.backButton(self, function() self:getApp():enterScene("MainScene") end)

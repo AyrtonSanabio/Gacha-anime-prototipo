@@ -72,7 +72,27 @@ function ShopScene:onCreate()
     local cx, cy = display.cx, display.cy
 
     ui.background(self, "bg_ia_shop.png")
-    ui.topBar(self, 90, "SHOP")
+    ui.dim(self, 92)
+    ui.topBar(self, 90, "MERCADO")
+
+    local contentX = display.left + W * 0.16
+    local contentW = W * 0.78
+    local contentTop = display.top - 94
+    local contentBottom = display.bottom + 104
+    rect(self, contentX - 7, contentBottom - 7, contentW + 14,
+        contentTop - contentBottom + 14, cc.c4b(0, 0, 0, 205), 1)
+    rect(self, contentX, contentBottom, contentW,
+        contentTop - contentBottom, cc.c4b(238, 233, 220, 246), 2)
+    outline(self, contentX, contentBottom, contentW,
+        contentTop - contentBottom, cc.c4f(0.04, 0.04, 0.04, 1), 3)
+    rect(self, contentX, contentTop - 48, contentW, 48, cc.c4b(18, 19, 22, 255), 4)
+    rect(self, contentX, contentTop - 48, 7, 48, cc.c4b(245, 194, 20, 255), 5)
+    local stockTitle = label(self, "ESTOQUE DIARIO", contentX + 22,
+        contentTop - 25, 18, ui.HIFI_WHITE)
+    stockTitle:setAnchorPoint(0, 0.5)
+    local stockHint = label(self, "TOQUE EM UM ITEM PARA COMPRAR", contentX + contentW - 18,
+        contentTop - 25, 10, cc.c3b(190, 190, 190))
+    stockHint:setAnchorPoint(1, 0.5)
 
     -- moeda do jogador (mesmo ícone real usado no HUD, saldo real de shared_state)
     icon(self, "op_coin.png", display.right - 230, display.top - 28, 0.34)
@@ -90,12 +110,13 @@ function ShopScene:onCreate()
     local PAGE_SIZE = cols * rows
     local totalPages = math.max(1, math.ceil(#stock / PAGE_SIZE))
     local currentPage = 1
-    local spacingX, spacingY = 154, 132
-    local startX = cx - spacingX * (cols - 1) / 2
-    local startY = display.top - 225
+    local spacingX, spacingY = contentW * 0.185, H * 0.205
+    local startX = contentX + contentW * 0.13
+    local startY = contentTop - H * 0.19
     local pageContainer = cc.Node:create()
     self:addChild(pageContainer)
-    local pageLabel = label(self, "", cx, display.top - 132, 14, cc.c3b(225, 229, 238))
+    local pageLabel = label(self, "", contentX + contentW / 2,
+        contentTop - 70, 13, cc.c3b(52, 48, 42))
 
     local function renderPage(page)
         currentPage = page
@@ -111,11 +132,16 @@ function ShopScene:onCreate()
             local row = math.floor(posInPage / cols)
             local x = startX + col * spacingX
             local y = startY - row * spacingY
-            local cardW, cardH = 142, 118
+            local cardW, cardH = math.min(142, spacingX - 10), math.min(122, spacingY - 8)
             rect(pageContainer, x - cardW / 2, y - cardH / 2, cardW, cardH,
-                cc.c4b(255, 255, 255, 246), 1)
+                cc.c4b(250, 247, 238, 255), 1)
             outline(pageContainer, x - cardW / 2, y - cardH / 2, cardW, cardH,
                 cc.c4f(0, 0, 0, 1), 2)
+            rect(pageContainer, x - cardW / 2, y + cardH / 2 - 7, cardW, 7,
+                it.currency == "diamond" and cc.c4b(70, 170, 210, 255)
+                    or cc.c4b(245, 194, 20, 255), 3)
+            rect(pageContainer, x - cardW / 2 + 5, y - cardH / 2 + 5, cardW - 10, 25,
+                cc.c4b(24, 25, 28, 244), 3)
             local card = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
                 :onClicked(function()
                     playClick()
@@ -142,11 +168,11 @@ function ShopScene:onCreate()
             card:setScaleX(cardW / 130)
             card:setScaleY(cardH / 110)
             cc.Menu:create(card):move(x, y):addTo(pageContainer, 5)
-            safeItemIcon(pageContainer, it.img, x, y + 18, 68, 56)
-            label(pageContainer, it.name, x, y - 25, 12, ui.HIFI_BLACK):setLocalZOrder(4)
+            safeItemIcon(pageContainer, it.img, x, y + 20, 72, 60)
+            label(pageContainer, it.name, x, y - 21, 12, ui.HIFI_BLACK):setLocalZOrder(4)
             icon(pageContainer, it.currency == "diamond" and "op_diamond.png" or "op_coin.png",
                 x - 30, y - 47, 0.22):setLocalZOrder(4)
-            local price = label(pageContainer, ui.formatAmount(it.price), x - 14, y - 47, 12, ui.HIFI_BLACK)
+            local price = label(pageContainer, ui.formatAmount(it.price), x - 14, y - 47, 12, ui.HIFI_WHITE)
             price:setAnchorPoint(0, 0.5)
         end
     end
@@ -158,7 +184,8 @@ function ShopScene:onCreate()
         end)
     prevPageBtn:setScale(0.4)
     prevPageBtn:setRotation(0)
-    cc.Menu:create(prevPageBtn):move(cx - 130, display.top - 132):addTo(self)
+    cc.Menu:create(prevPageBtn):move(contentX + contentW / 2 - 110,
+        contentTop - 70):addTo(self, 6)
 
     local nextPageBtn = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
         :onClicked(function()
@@ -167,16 +194,24 @@ function ShopScene:onCreate()
         end)
     nextPageBtn:setScale(0.4)
     nextPageBtn:setRotation(180)
-    cc.Menu:create(nextPageBtn):move(cx + 130, display.top - 132):addTo(self)
+    cc.Menu:create(nextPageBtn):move(contentX + contentW / 2 + 110,
+        contentTop - 70):addTo(self, 6)
 
     renderPage(1)
 
     ----------------------------------------------------------------
     -- refresh de loja (custo real 20/30/50/50/80/80/100) + misteriosa + mineração
     ----------------------------------------------------------------
-    ui.creamPanel(self, cx - 220, display.bottom + 34, 440, 64, 1)
-    local refreshLabel = label(self, "", cx - 130, display.bottom + 66, 11, cc.c3b(245, 245, 248))
-    refreshLabel:setLocalZOrder(4)
+    local dockW = math.min(560, W * 0.54)
+    local dockY = display.bottom + 66
+    rect(self, cx - dockW / 2 - 5, dockY - 31, dockW + 10, 62,
+        cc.c4b(0, 0, 0, 215), 6)
+    rect(self, cx - dockW / 2, dockY - 26, dockW, 52,
+        cc.c4b(238, 233, 220, 255), 7)
+    outline(self, cx - dockW / 2, dockY - 26, dockW, 52,
+        cc.c4f(0, 0, 0, 1), 8)
+    local refreshLabel = label(self, "", cx - dockW * 0.31, dockY, 11, ui.HIFI_BLACK)
+    refreshLabel:setLocalZOrder(10)
     local function refreshRefreshLabel()
         local cost = ShopStock.refreshCost(shared.shopStock.count)
         refreshLabel:setString(cost and ("Atualizar " .. cost .. "d") or "Esgotado hoje")
@@ -198,7 +233,7 @@ function ShopScene:onCreate()
         end)
     refreshBtn:setScaleX(0.20)
     refreshBtn:setScaleY(0.22)
-    cc.Menu:create(refreshBtn):move(cx - 130, display.bottom + 66):addTo(self, 3)
+    cc.Menu:create(refreshBtn):move(cx - dockW * 0.31, dockY):addTo(self, 9)
 
     local mysteryBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function()
@@ -215,15 +250,15 @@ function ShopScene:onCreate()
         end)
     mysteryBtn:setScaleX(0.20)
     mysteryBtn:setScaleY(0.22)
-    cc.Menu:create(mysteryBtn):move(cx, display.bottom + 66):addTo(self, 3)
-    label(self, "Misteriosa 100d", cx, display.bottom + 66, 11):setLocalZOrder(4)
+    cc.Menu:create(mysteryBtn):move(cx, dockY):addTo(self, 9)
+    label(self, "CAIXA MISTERIOSA  100d", cx, dockY, 11, ui.HIFI_BLACK):setLocalZOrder(10)
 
     local miningBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function() playClick(); self:getApp():enterScene("MiningScene") end)
     miningBtn:setScaleX(0.20)
     miningBtn:setScaleY(0.22)
-    cc.Menu:create(miningBtn):move(cx + 130, display.bottom + 66):addTo(self, 3)
-    label(self, "Mineração", cx + 130, display.bottom + 66, 11):setLocalZOrder(4)
+    cc.Menu:create(miningBtn):move(cx + dockW * 0.31, dockY):addTo(self, 9)
+    label(self, "MINERACAO", cx + dockW * 0.31, dockY, 11, ui.HIFI_BLACK):setLocalZOrder(10)
 
     ----------------------------------------------------------------
     -- voltar pro hub
