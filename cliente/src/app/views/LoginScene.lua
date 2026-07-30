@@ -11,11 +11,8 @@ local ui = require("app.ui")
 -- título e botão de logo social genéricos no lugar.
 
 local function label(parent, text, x, y, size, color)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size or 18)
-    l:setPosition(x, y)
-    l:setColor(color or cc.c3b(255, 255, 255))
-    parent:addChild(l)
-    return l
+    return ui.label(parent, text, x, y, size or 18,
+        color or cc.c3b(255, 255, 255))
 end
 
 -- som real de clique extraído do jogo-fonte (referencia_visual/sons/button/button_02.mp3)
@@ -37,7 +34,7 @@ local function toast(parent, text)
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
     bg:setPosition(cx - 360/2, cy - 60/2)
     parent:addChild(bg, ui.LAYER.ETIQUETA)
-    local l = cc.Label:createWithSystemFont(text, "Arial", 18)
+    local l = require("app.fonts").createBodyLabel(text, 18, true)
     l:setPosition(cx, cy)
     parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
@@ -75,10 +72,14 @@ function LoginScene:onCreate()
     veil:setPosition(display.left, display.bottom)
     self:addChild(veil)
 
+    ui.mangaPanel(self, cx - 250, cy - 220, 500, 360,
+        { z = 1, title = "Acesso ao servidor", titleSize = 11,
+            shadowAlpha = 150 })
+
     ----------------------------------------------------------------
     -- "logo" (título do protótipo - genérico, sem marca do jogo-fonte)
     ----------------------------------------------------------------
-    label(self, "GACHA PROTOTYPE", cx, cy + 160, 42, cc.c3b(255, 215, 90))
+    ui.titleLabel(self, "GACHA PROTOTYPE", cx, cy + 168, 38, ui.HIFI_YELLOW)
     label(self, "engenharia reversa - Cocos2d-x 3.5 + Lua", cx, cy + 118, 14, cc.c3b(200, 200, 210))
 
     ----------------------------------------------------------------
@@ -128,7 +129,7 @@ function LoginScene:onCreate()
     cc.Menu:create(playButton)
         :move(cx, cy - 170)
         :addTo(self)
-    label(self, "PLAY", cx, cy - 170, 26, cc.c3b(255, 255, 255))
+    label(self, "PLAY", cx, cy - 170, 24, ui.HIFI_BLACK):setLocalZOrder(4)
 
     ----------------------------------------------------------------
     -- avisos/legal no rodapé (login.csb: Button_gonggao / Button_antiaddction)

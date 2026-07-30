@@ -70,19 +70,22 @@ function CampaignCutsceneScene:onCreate()
         cc.FadeTo:create(1.4, 120), cc.FadeTo:create(1.4, 60))))
 
     -- título/nome do vilão
-    ui.label(self, cutscene.title or (villain and villain.name) or "???",
-        display.left + W * 0.06, display.top - H * 0.16, 26, cc.c3b(255, 200, 90), "left")
+    ui.sectionBand(self, display.left + W * 0.05, display.top - H * 0.15,
+        W * 0.42, cutscene.title or (villain and villain.name) or "???",
+        { h = 34, size = 15, accent = cc.c4b(210, 52, 68, 255) })
     ui.label(self, stage.name .. "  ·  " .. stage.id,
         display.left + W * 0.06, display.top - H * 0.215, 13, cc.c3b(200, 205, 220), "left")
 
     -- caixa de diálogo
     local boxH = H * 0.20
-    ui.creamPanel(self, display.left + W * 0.06, display.bottom + H * 0.10, W * 0.62, boxH)
+    ui.mangaPanel(self, display.left + W * 0.06, display.bottom + H * 0.10,
+        W * 0.62, boxH, { z = 1, title = "Confronto", titleSize = 10,
+            accent = cc.c4b(210, 52, 68, 255) })
 
     local lineLabel = require("app.fonts").createBodyLabel("", 17)
     lineLabel:setAnchorPoint(0, 1)
     lineLabel:setDimensions(W * 0.56, 0)
-    lineLabel:setPosition(display.left + W * 0.09, display.bottom + H * 0.10 + boxH - H * 0.03)
+    lineLabel:setPosition(display.left + W * 0.09, display.bottom + H * 0.10 + boxH - H * 0.075)
     lineLabel:setColor(cc.c3b(45, 35, 20))
     self:addChild(lineLabel)
 

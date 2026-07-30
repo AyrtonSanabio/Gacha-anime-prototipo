@@ -14,7 +14,7 @@ end
 function PlayScene:onPlayerDead(event)
     -- add game over text
     local text = string.format("You killed %d bugs", self.gameView_:getKills())
-    cc.Label:createWithSystemFont(text, "Arial", 96)
+    require("app.fonts").createTitleLabel(text, 72)
         :align(display.CENTER, display.center)
         :addTo(self)
 

@@ -48,7 +48,8 @@ function WeeklyLoginScene:onCreate()
     ui.label(self, "Personagem novo toda semana!", display.left + W * 0.21, display.top - H * 0.26, 11, cc.c3b(170, 175, 190))
 
     -- atalho pra visão do 1º mês (4 semanas) -- espec §10
-    local monthBtn = cc.MenuItemLabel:create(cc.Label:createWithSystemFont("Ver mês (4 semanas) »", "Arial", 14))
+    local monthBtn = cc.MenuItemLabel:create(
+        require("app.fonts").createBodyLabel("Ver mês (4 semanas) »", 14, true))
         :onClicked(function() ui.playClick(); self:getApp():enterScene("MonthlyLoginScene") end)
     monthBtn:setColor(cc.c3b(255, 220, 130))
     cc.Menu:create(monthBtn):move(display.right - W * 0.15, display.top - H * 0.07):addTo(self, 8)

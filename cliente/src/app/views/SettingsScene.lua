@@ -10,11 +10,8 @@ local SettingsScene = class("SettingsScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
 
 local function label(parent, text, x, y, size, color)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size or 18)
-    l:setPosition(x, y)
-    l:setColor(color or cc.c3b(255, 255, 255))
-    parent:addChild(l)
-    return l
+    return ui.label(parent, text, x, y, size or 18,
+        color or cc.c3b(255, 255, 255))
 end
 
 local function icon(parent, file, x, y, scale)
@@ -39,7 +36,7 @@ local function toast(parent, text)
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
     bg:setPosition(cx - 360/2, cy - 60/2)
     parent:addChild(bg, ui.LAYER.ETIQUETA)
-    local l = cc.Label:createWithSystemFont(text, "Arial", 18)
+    local l = require("app.fonts").createBodyLabel(text, 18, true)
     l:setPosition(cx, cy)
     parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
@@ -99,14 +96,10 @@ function SettingsScene:onCreate()
     dim:setPosition(display.left, display.bottom)
     self:addChild(dim)
 
-    local topBar = display.newSprite("hud/bar_top_gradient.png")
-    topBar:setAnchorPoint(0.5, 1)
-    topBar:setPosition(cx, display.top)
-    local tbSize = topBar:getContentSize()
-    topBar:setScaleX(W / tbSize.width)
-    topBar:setScaleY(90 / tbSize.height)
-    self:addChild(topBar)
-    label(self, "SETTINGS", cx, display.top - 28, 28, ui.HIFI_YELLOW)
+    ui.topBar(self, 90, "CONFIGURAÇÕES")
+    ui.mangaPanel(self, cx - 285, cy - 190, 570, 390,
+        { z = 1, title = "Áudio e aparência", titleSize = 11,
+            shadowAlpha = 128 })
 
     ----------------------------------------------------------------
     -- faixa de música do hub (troca de verdade via audio.playMusic)
@@ -285,9 +278,10 @@ function SettingsScene:onCreate()
 
     -- salva volume/faixa de música/fundo no disco ao sair (única saída da tela
     -- é este botão) -- essas escolhas passam a sobreviver ao fechar o app
-    local backBtn = cc.MenuItemImage:create("hud/btn_back.png", "hud/btn_back.png")
-        :onClicked(function() playClick(); shared.save(); self:getApp():enterScene("MainScene") end)
-    cc.Menu:create(backBtn):move(display.left + 46, display.top - 28):addTo(self)
+    ui.backButton(self, function()
+        shared.save()
+        self:getApp():enterScene("MainScene")
+    end)
 end
 
 return SettingsScene
