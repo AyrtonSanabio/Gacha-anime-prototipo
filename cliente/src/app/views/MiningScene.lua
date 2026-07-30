@@ -18,10 +18,11 @@ function MiningScene:onCreate()
     ui.topBar(self, 90, "Mineração")
 
     local panelX, panelY, panelW, panelH = cx - 320, display.bottom + 92, 640, 430
-    ui.creamPanel(self, panelX, panelY, panelW, panelH, 1)
-    ui.label(self, "VEIO DE MINÉRIO", cx, panelY + panelH - 42, 21, cc.c3b(96, 66, 12)):setLocalZOrder(3)
+    ui.mangaPanel(self, panelX, panelY, panelW, panelH,
+        { z = 1, title = "Expedição de mineração", titleSize = 12 })
+    ui.label(self, "VEIO DE MINÉRIO", cx, panelY + panelH - 66, 21, cc.c3b(96, 66, 12)):setLocalZOrder(3)
     ui.label(self, "Escave para obter moedas e uma chance de materiais.", cx,
-        panelY + panelH - 76, 16, cc.c3b(70, 62, 45)):setLocalZOrder(3)
+        panelY + panelH - 94, 14, cc.c3b(70, 62, 45)):setLocalZOrder(3)
 
     -- reset diário
     local today = os.date("%Y-%m-%d")
@@ -43,12 +44,14 @@ function MiningScene:onCreate()
     }
     for index, reward in ipairs(rewardIcons) do
         local x = cx - 110 + (index - 1) * 110
+        ui.mangaPanel(self, x - 42, panelY + 236, 84, 86,
+            { z = 2, shadowAlpha = 62 })
         local icon = ui.safeSprite(reward.file)
         local size = icon:getContentSize()
         icon:setScale(math.min(68 / size.width, 68 / size.height))
         icon:setPosition(x, panelY + 282)
-        self:addChild(icon, 3)
-        ui.label(self, reward.label, x, panelY + 232, 15, cc.c3b(45, 35, 20)):setLocalZOrder(3)
+        self:addChild(icon, 4)
+        ui.label(self, reward.label, x, panelY + 246, 12, cc.c3b(45, 35, 20)):setLocalZOrder(4)
     end
 
     local chest = ui.safeSprite("chest_bronze.png")
@@ -56,8 +59,9 @@ function MiningScene:onCreate()
     chest:setScale(1.32)
     self:addChild(chest, 3)
 
-    local info = ui.label(self, "", cx, panelY + 82, 16, cc.c3b(50, 76, 112))
-    info:setLocalZOrder(3)
+    ui.sectionBand(self, panelX + 34, panelY + 92, panelW - 68, "Tentativas de hoje")
+    local info = ui.label(self, "", cx, panelY + 68, 14, cc.c3b(50, 76, 112))
+    info:setLocalZOrder(4)
     local function refreshInfo()
         local free = math.max(0, 10 - shared.mining.freeUsed)
         info:setString("Grátis hoje: " .. free .. "/10    ·    escavação paga: " .. paidCost() .. " diamantes")
@@ -108,12 +112,8 @@ function MiningScene:onCreate()
         refreshInfo()
     end
 
-    local digBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function() ui.playClick(); dig() end)
-    ui.fitNode(digBtn, 260, 52)
     local digY = panelY + 45
-    cc.Menu:create(digBtn):move(cx, digY):addTo(self, 5)
-    ui.label(self, "ESCAVAR", cx, digY, 19):setLocalZOrder(6)
+    ui.actionButton(self, "Escavar", cx, digY, 260, 52, dig, { size = 17 })
 
     ui.backButton(self, function() self:getApp():enterScene("ShopScene") end)
 end

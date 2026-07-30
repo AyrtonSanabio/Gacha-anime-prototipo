@@ -55,7 +55,9 @@ function EquipmentScene:onCreate()
 
     ui.background(self, "bg_home.png")
     ui.dim(self, 150)
-    ui.topBar(self, 90, "EQUIPMENT")
+    ui.topBar(self, 90, "EQUIPAMENTOS")
+    ui.mangaPanel(self, display.right - 196, display.top - 48, 168, 38,
+        { z = 2, shadowAlpha = 78 })
     icon(self, "op_coin.png", display.right - 142, display.top - 28, 0.32)
     local coinLabel = label(self, ui.formatAmount(shared.playerCurrency.coin), display.right - 118, display.top - 28, 15)
     coinLabel:setAnchorPoint(0, 0.5)
@@ -66,14 +68,15 @@ function EquipmentScene:onCreate()
     local activeIds = Formation.activeIds(shared)
     local character = CharacterData.getById(activeIds[1]) or CharacterData.sampleRoster[1]
     local leftX, leftY, leftW, leftH = display.left + 54, display.bottom + 92, 280, 454
-    ui.creamPanel(self, leftX, leftY, leftW, leftH, 1)
-    label(self, character.name, leftX + leftW / 2, leftY + leftH - 30, 19, cc.c3b(45, 35, 20)):setLocalZOrder(3)
+    ui.mangaPanel(self, leftX, leftY, leftW, leftH,
+        { z = 1, title = "Personagem ativo", titleSize = 11 })
+    label(self, character.name, leftX + leftW / 2, leftY + leftH - 62, 19, cc.c3b(45, 35, 20)):setLocalZOrder(3)
     local level = Progression.get(shared, character.id).level
     label(self, character.anime .. "  ·  Lv." .. level, leftX + leftW / 2,
-        leftY + leftH - 56, 13, cc.c3b(70, 62, 45)):setLocalZOrder(3)
-    local artClip = ui.rectClip(self, leftX + 12, leftY + 82, leftW - 24, leftH - 154, 2)
+        leftY + leftH - 86, 13, cc.c3b(70, 62, 45)):setLocalZOrder(3)
+    local artClip = ui.rectClip(self, leftX + 12, leftY + 82, leftW - 24, leftH - 184, 2)
     local portrait, portraitScale = ui.plantFigure(artClip, character.fullbody or character.portrait,
-        (leftW - 24) / 2, 0, leftH - 164)
+        (leftW - 24) / 2, 0, leftH - 194)
     breathe(portrait, portraitScale)
 
     ----------------------------------------------------------------
@@ -107,6 +110,8 @@ function EquipmentScene:onCreate()
     local startX = display.left + 430
     local spacingX, spacingY = 170, 198
     local cardW, cardH = 154, 170
+    ui.sectionBand(self, startX - cardW / 2, display.top - 104,
+        spacingX * 2 + cardW, "Arsenal da equipe")
 
     for i, slotName in ipairs(slotOrder) do
         local col = (i - 1) % cols
@@ -115,19 +120,19 @@ function EquipmentScene:onCreate()
         local y = display.top - 200 - row * spacingY
         local slot = shared.equipment[slotName]
 
-        ui.creamPanel(self, x - cardW / 2, y - cardH / 2, cardW, cardH, 1)
+        ui.mangaPanel(self, x - cardW / 2, y - cardH / 2, cardW, cardH,
+            { z = 1, title = slotLabels[slotName], titleSize = 10, titleHeight = 26 })
         local accent = cc.LayerColor:create(cc.c4b(200, 200, 200, 255), 5, cardH)
         accent:setPosition(x - cardW / 2, y - cardH / 2)
-        self:addChild(accent, 3)
-        label(self, slotLabels[slotName], x, y + 62, 15, cc.c3b(45, 35, 20)):setLocalZOrder(3)
+        self:addChild(accent, 4)
         local itemIcon = ui.safeSprite(slotIcons[slotName])
         Layout.fitSprite(itemIcon, 58, 58)
         itemIcon:setPosition(x, y + 12)
-        self:addChild(itemIcon, 3)
+        self:addChild(itemIcon, 4)
         local tierLabel = label(self, "", x, y - 34, 12, ui.INK_TEXT)
-        tierLabel:setLocalZOrder(3)
+        tierLabel:setLocalZOrder(4)
         local costLabel = label(self, "", x, y - 56, 11, cc.c3b(70, 62, 45))
-        costLabel:setLocalZOrder(3)
+        costLabel:setLocalZOrder(4)
         local upgradeBtn = cc.MenuItemImage:create("hud/btn_jia.png", "hud/btn_jia.png")
         upgradeBtn:setScale(0.23)
         cc.Menu:create(upgradeBtn):move(x + cardW / 2 - 20, y + cardH / 2 - 20):addTo(self, 5)

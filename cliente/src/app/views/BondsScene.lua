@@ -17,8 +17,8 @@ function BondsScene:onCreate()
     ui.background(self, "bg_home.png")
     ui.dim(self, 155)
     ui.topBar(self, 90, "Vínculos")
-    ui.label(self, "Possua todos os membros pra ativar o bônus (" .. Bonds.activeCount(shared) .. " ativos)",
-        cx, display.top - 58, 12, cc.c3b(200, 210, 230))
+    ui.sectionBand(self, cx - 280, display.top - 68, 560,
+        "Coleções completas: " .. Bonds.activeCount(shared))
 
     local function memberName(id)
         local c = CharacterData.getById(id)
@@ -51,7 +51,12 @@ function BondsScene:onCreate()
             local b = Bonds.BONDS[i]
             local active = Bonds.isActive(shared, b)
             local rowY = y0 - (i - first) * 76
-            ui.creamPanel(listNode, cx - 280, rowY - 58, 560, 72)
+            ui.mangaPanel(listNode, cx - 280, rowY - 58, 560, 72,
+                { z = 1, shadowAlpha = 65 })
+            local stateStrip = cc.LayerColor:create(active and cc.c4b(42, 168, 86, 255)
+                or cc.c4b(110, 110, 110, 255), 6, 64)
+            stateStrip:setPosition(cx - 276, rowY - 54)
+            listNode:addChild(stateStrip, 3)
             ui.label(listNode, b.name, cx - 265, rowY - 12, 15,
                 cc.c3b(60, 42, 8), "left")
             ui.label(listNode, active and "ATIVO" or "inativo", cx + 245, rowY - 12, 12,
@@ -65,6 +70,8 @@ function BondsScene:onCreate()
 
     local prev = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
         :onClicked(function() ui.playClick(); render(page > 1 and page - 1 or totalPages) end)
+    ui.mangaPanel(self, cx - 198, display.bottom + 18, 396, 44,
+        { z = 0, shadowAlpha = 72 })
     prev:setScale(0.4); prev:setRotation(0)
     cc.Menu:create(prev):move(cx - 150, display.bottom + 40):addTo(self)
     local nxt = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")

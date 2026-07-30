@@ -37,6 +37,7 @@ function BellyMarketScene:onCreate()
 
     ui.background(self, "bg_belly_market_tesouro.png")
     ui.dim(self, 150)
+    ui.topBar(self, 90, "BELLY MARKET")
 
     local panelX = display.left + W * 0.08
     local panelY = display.bottom + H * 0.13
