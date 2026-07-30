@@ -167,6 +167,93 @@ function M.creamPanel(parent, x, y, w, h, z)
     return fill
 end
 
+-- Painel editorial usado nas telas de menu. Mantem a caixa branca do projeto,
+-- mas acrescenta profundidade, dupla borda e um pequeno acento de cor sem
+-- depender de um PNG de tamanho fixo. `opts.title` cria uma faixa superior.
+function M.mangaPanel(parent, x, y, w, h, opts)
+    opts = opts or {}
+    local z = opts.z or 0
+    local shadow = cc.LayerColor:create(cc.c4b(0, 0, 0, opts.shadowAlpha or 118), w, h)
+    shadow:setPosition(x + (opts.shadowX or 6), y - (opts.shadowY or 6))
+    parent:addChild(shadow, z)
+
+    local fill = cc.LayerColor:create(opts.fill or M.CREAM, w, h)
+    fill:setPosition(x, y)
+    parent:addChild(fill, z + 1)
+    M.blackBorder(parent, x, y, w, h, z + 2)
+
+    local inner = cc.DrawNode:create()
+    inner:drawRect(cc.p(x + 4, y + 4), cc.p(x + w - 4, y + h - 4),
+        cc.c4f(0, 0, 0, opts.innerAlpha or 0.34))
+    parent:addChild(inner, z + 2)
+
+    local regions = CREAM_REGIONS[parent]
+    if not regions then
+        regions = {}
+        CREAM_REGIONS[parent] = regions
+    end
+    regions[#regions + 1] = { x = x, y = y, w = w, h = h }
+
+    if opts.title then
+        local bandH = opts.titleHeight or 30
+        local band = cc.LayerColor:create(opts.bandColor or cc.c4b(20, 20, 20, 248),
+            w - 8, bandH)
+        band:setPosition(x + 4, y + h - bandH - 4)
+        parent:addChild(band, z + 3)
+        local accent = cc.LayerColor:create(opts.accent or cc.c4b(255, 208, 0, 255),
+            opts.accentWidth or 7, bandH)
+        accent:setPosition(x + 4, y + h - bandH - 4)
+        parent:addChild(accent, z + 4)
+        M.label(parent, string.upper(opts.title), x + 20, y + h - bandH / 2 - 4,
+            opts.titleSize or 12, M.HIFI_WHITE, "left", "semibold"):setLocalZOrder(z + 5)
+    end
+    return fill
+end
+
+-- Faixa curta para separar secoes dentro de paineis longos. A linha amarela
+-- funciona como guia de leitura e evita titulos soltos sobre fundos detalhados.
+function M.sectionBand(parent, x, y, w, text, opts)
+    opts = opts or {}
+    local z = opts.z or 2
+    local h = opts.h or 28
+    local band = cc.LayerColor:create(opts.fill or cc.c4b(20, 20, 20, 238), w, h)
+    band:setPosition(x, y - h / 2)
+    parent:addChild(band, z)
+    local accent = cc.LayerColor:create(opts.accent or cc.c4b(255, 208, 0, 255), 6, h)
+    accent:setPosition(x, y - h / 2)
+    parent:addChild(accent, z + 1)
+    M.label(parent, string.upper(text or ""), x + 17, y, opts.size or 11,
+        opts.color or M.HIFI_WHITE, "left", "semibold"):setLocalZOrder(z + 2)
+    return band
+end
+
+-- Botao redimensionavel com hitbox e rotulo consistentes. O asset continua
+-- sendo o mesmo do prototipo; a funcao resolve escala, cor, texto e bloqueio.
+function M.actionButton(parent, text, x, y, w, h, onClick, opts)
+    opts = opts or {}
+    local asset = opts.asset or (opts.secondary and "ui_button_small.png"
+        or "ui_button_premium_wide.png")
+    local button = cc.MenuItemImage:create("hud/" .. asset, "hud/" .. asset)
+    if opts.tint then button:setColor(opts.tint) end
+    M.fitNode(button, w or 180, h or 44)
+    if opts.enabled == false then
+        button:setEnabled(false)
+        button:setColor(M.MANGA_DISABLED)
+        button:setOpacity(190)
+    else
+        button:onClicked(function()
+            M.playClick()
+            if onClick then onClick() end
+        end)
+    end
+    cc.Menu:create(button):move(x, y):addTo(parent, opts.z or 5)
+    local color = opts.textColor or (opts.secondary and M.HIFI_WHITE or M.HIFI_BLACK)
+    local label = M.label(parent, string.upper(text or ""), x, y, opts.size or 12,
+        color, nil, "semibold")
+    label:setLocalZOrder((opts.z or 5) + 1)
+    return button, label
+end
+
 function M.circleBackdrop(parent, x, y, radius, fillColor, borderColor, z)
     local d = cc.DrawNode:create()
     d:drawDot(cc.p(0, 0), radius, fillColor or cc.c4f(0.03, 0.03, 0.04, 0.86))
@@ -273,7 +360,7 @@ function M.toast(parent, text, opts)
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), w, h)
     bg:setPosition(cx - w / 2, cy - h / 2)
     parent:addChild(bg, M.LAYER.ETIQUETA)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size)
+    local l = Fonts.createBodyLabel(text, size, true)
     l:setPosition(cx, cy)
     parent:addChild(l, M.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
@@ -634,19 +721,39 @@ end
 
 function M.topBar(scene, heightPx, titleText)
     local W = display.width
+    local barH = heightPx or 90
     local topBar = display.newSprite("hud/bar_top_gradient.png")
     topBar:setAnchorPoint(0.5, 1)
     topBar:setPosition(display.cx, display.top)
     local sz = topBar:getContentSize()
     topBar:setScaleX(W / sz.width)
-    topBar:setScaleY((heightPx or 90) / sz.height)
+    topBar:setScaleY(barH / sz.height)
     -- o PNG é transparente no topo e preto opaco na base; sem o flip ele
     -- rendia uma faixa preta com corte seco na altura heightPx (visível em
     -- fundo claro). Invertido: escuro no topo (atrás do título) sumindo suave.
     topBar:setFlippedY(true)
     scene:addChild(topBar)
     if titleText then
-        M.titleLabel(scene, titleText, display.cx, display.top - 28, 28, M.HIFI_YELLOW)
+        local titleY = display.top - math.min(30, barH * 0.34)
+        local shadow = M.titleLabel(scene, titleText, display.cx + 2, titleY - 2, 28,
+            M.HIFI_BLACK)
+        shadow:setOpacity(210)
+        shadow:setLocalZOrder(2)
+        local title = M.titleLabel(scene, titleText, display.cx, titleY, 28, M.HIFI_YELLOW)
+        title:setLocalZOrder(3)
+
+        local accentW = math.min(W * 0.18, 180)
+        local line = cc.DrawNode:create()
+        line:drawSegment(cc.p(display.cx - accentW, titleY - 25),
+            cc.p(display.cx + accentW, titleY - 25), 1.2,
+            cc.c4f(1, 0.82, 0, 0.82))
+        line:drawSegment(cc.p(display.cx - accentW - 18, titleY - 25),
+            cc.p(display.cx - accentW - 5, titleY - 25), 2.2,
+            cc.c4f(1, 1, 1, 0.72))
+        line:drawSegment(cc.p(display.cx + accentW + 5, titleY - 25),
+            cc.p(display.cx + accentW + 18, titleY - 25), 2.2,
+            cc.c4f(1, 1, 1, 0.72))
+        scene:addChild(line, 2)
     end
     return topBar
 end
@@ -660,6 +767,8 @@ function M.backButton(scene, onClick)
     glyph:drawSegment(cc.p(8, 0), cc.p(-8, 0), 2.2, cc.c4f(1, 1, 1, 1))
     glyph:drawSegment(cc.p(-8, 0), cc.p(1, 9), 2.2, cc.c4f(1, 1, 1, 1))
     glyph:drawSegment(cc.p(-8, 0), cc.p(1, -9), 2.2, cc.c4f(1, 1, 1, 1))
+    glyph:drawSegment(cc.p(-17, -19), cc.p(17, -19), 1.4,
+        cc.c4f(1, 0.82, 0, 0.88))
     glyph:setPosition(x, y)
     scene:addChild(glyph, 90)
 
