@@ -24,7 +24,8 @@ function TrialTowerScene:onCreate()
     ui.topBar(self, 90, "Torre de Desafio")
 
     local panelX, panelY, panelW, panelH = display.left + 88, display.bottom + 116, 438, 404
-    ui.creamPanel(self, panelX, panelY, panelW, panelH, 1)
+    ui.mangaPanel(self, panelX, panelY, panelW, panelH,
+        { z = 1, title = "Progresso da torre", titleSize = 11 })
     ui.label(self, "ANDAR", panelX + 42, panelY + panelH - 42, 16, cc.c3b(96, 66, 12), "left"):setLocalZOrder(3)
     local floorLbl = ui.titleLabel(self, "", panelX + 112, panelY + panelH - 112, 72, cc.c3b(45, 35, 20))
     floorLbl:setLocalZOrder(3)
@@ -80,12 +81,9 @@ function TrialTowerScene:onCreate()
         refresh()
     end
 
-    local btn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function() ui.playClick(); challenge() end)
-    ui.fitNode(btn, 260, 50)
     local buttonX, buttonY = panelX + panelW / 2, panelY + 54
-    cc.Menu:create(btn):move(buttonX, buttonY):addTo(self, 5)
-    ui.label(self, "DESAFIAR ANDAR", buttonX, buttonY, 15):setLocalZOrder(6)
+    ui.actionButton(self, "Desafiar andar", buttonX, buttonY, 260, 50,
+        challenge, { size = 14 })
 
     ui.backButton(self, function() self:getApp():enterScene("ModesScene") end)
 end

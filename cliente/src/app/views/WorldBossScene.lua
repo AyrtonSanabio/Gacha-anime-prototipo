@@ -26,7 +26,8 @@ function WorldBossScene:onCreate()
     local BOSS_MAX = WorldBoss.BOSS_MAX
 
     local panelX, panelY, panelW, panelH = display.left + 74, display.bottom + 126, 456, 380
-    ui.creamPanel(self, panelX, panelY, panelW, panelH, 1)
+    ui.mangaPanel(self, panelX, panelY, panelW, panelH,
+        { z = 1, title = "Relatório de incursão", titleSize = 11 })
 
     local bossCharacter = CharacterData.getById(55) or CharacterData.sampleRoster[1]
     local glow = display.newSprite("hud/glow_sparkle.png", display.right - 210, cy + 24)
@@ -103,19 +104,11 @@ function WorldBossScene:onCreate()
         refresh()
     end
 
-    local btn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function() ui.playClick(); attack() end)
-    ui.fitNode(btn, 180, 46)
     local attackX, actionY = panelX + 132, panelY + 62
-    cc.Menu:create(btn):move(attackX, actionY):addTo(self, 5)
-    ui.label(self, "ATACAR", attackX, actionY, 15):setLocalZOrder(6)
-
-    local claimBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function() ui.playClick(); claimMilestones() end)
-    ui.fitNode(claimBtn, 180, 46)
+    ui.actionButton(self, "Atacar", attackX, actionY, 180, 46, attack, { size = 14 })
     local claimX = panelX + panelW - 132
-    cc.Menu:create(claimBtn):move(claimX, actionY):addTo(self, 5)
-    ui.label(self, "RESGATAR MARCOS", claimX, actionY, 13):setLocalZOrder(6)
+    ui.actionButton(self, "Resgatar marcos", claimX, actionY, 180, 46,
+        claimMilestones, { size = 11, secondary = true })
 
     ui.backButton(self, function() self:getApp():enterScene("ModesScene") end)
 end

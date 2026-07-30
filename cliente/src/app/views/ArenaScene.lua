@@ -24,7 +24,8 @@ function ArenaScene:onCreate()
     shared.save()
 
     local statusX, statusY, statusW, statusH = cx - 260, display.top - 126, 520, 44
-    ui.creamPanel(self, statusX, statusY, statusW, statusH, 1)
+    ui.mangaPanel(self, statusX, statusY, statusW, statusH,
+        { z = 1, shadowAlpha = 72 })
     local statLbl = ui.label(self, "", cx, statusY + statusH / 2, 16, ui.HIFI_BLACK)
     statLbl:setLocalZOrder(3)
     local function refresh()
@@ -70,12 +71,14 @@ function ArenaScene:onCreate()
         local rival = { character = character, power = math.floor(teamPower * risk.multiplier) }
         local centerX = cardCenters[index]
         local cardX = centerX - cardW / 2
-        ui.creamPanel(self, cardX, cardY, cardW, cardH, 1)
+        ui.mangaPanel(self, cardX, cardY, cardW, cardH,
+            { z = 1, title = risk.label, titleSize = 10, titleHeight = 26,
+                accent = riskColors[index] })
         local accent = cc.LayerColor:create(riskColors[index], 6, cardH)
         accent:setPosition(cardX, cardY)
         self:addChild(accent, 3)
 
-        ui.label(self, ui.compactCharacterName(character), centerX, cardY + cardH - 25, 17, ui.HIFI_BLACK)
+        ui.label(self, ui.compactCharacterName(character), centerX, cardY + cardH - 48, 17, ui.HIFI_BLACK)
             :setLocalZOrder(4)
         local artW, artH = cardW - 18, 184
         local artClip = ui.rectClip(self, cardX + 9, cardY + 92, artW, artH, 2)
@@ -84,14 +87,9 @@ function ArenaScene:onCreate()
 
         ui.label(self, "PWR " .. rival.power, centerX, cardY + 70, 14, ui.HIFI_BLACK)
             :setLocalZOrder(4)
-        ui.label(self, risk.label, centerX, cardY + 50, 13, ui.HIFI_BLACK):setLocalZOrder(4)
-
         local buttonY = cardY + 22
-        local btn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-            :onClicked(function() ui.playClick(); challenge(rival) end)
-        ui.fitNode(btn, 150, 38)
-        cc.Menu:create(btn):move(centerX, buttonY):addTo(self, 5)
-        ui.label(self, "DESAFIAR", centerX, buttonY, 13, ui.HIFI_BLACK):setLocalZOrder(6)
+        ui.actionButton(self, "Desafiar", centerX, buttonY, 150, 38,
+            function() challenge(rival) end, { size = 12 })
     end
 
     ui.backButton(self, function() self:getApp():enterScene("ModesScene") end)

@@ -20,7 +20,8 @@ function FactionWarScene:onCreate()
     ui.dim(self, 150)
     ui.topBar(self, 90, "Guerra de Facção")
     local panelX, panelY, panelW, panelH = display.left + 74, display.bottom + 126, 456, 380
-    ui.creamPanel(self, panelX, panelY, panelW, panelH, 1)
+    ui.mangaPanel(self, panelX, panelY, panelW, panelH,
+        { z = 1, title = "Painel de comando", titleSize = 11 })
     ui.label(self, "GUERRA DE SUPRIMENTO", panelX + 34, panelY + panelH - 42, 17,
         cc.c3b(96, 66, 12), "left"):setLocalZOrder(3)
     ui.label(self, "Cada ataque consome " .. FW.RESPAWN_COST .. " de suprimento.",
@@ -53,9 +54,7 @@ function FactionWarScene:onCreate()
     end
 
     -- atacar
-    local atkBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function()
-            ui.playClick()
+    local function attackGuardian()
             local ok, honor = FW.attack(shared.factionWar)
             if not ok then
                 ui.toast(self, "Sem suprimento -- compre mais (100 diamantes = +1000)")
@@ -66,16 +65,13 @@ function FactionWarScene:onCreate()
             shakeGuardian()
             ui.toast(self, "Abate! +" .. honor .. " honra")
             refresh()
-        end)
-    ui.fitNode(atkBtn, 180, 46)
+    end
     local attackX, actionY = panelX + 132, panelY + 64
-    cc.Menu:create(atkBtn):move(attackX, actionY):addTo(self, 5)
-    ui.label(self, "ATACAR", attackX, actionY, 15):setLocalZOrder(6)
+    ui.actionButton(self, "Atacar", attackX, actionY, 180, 46,
+        attackGuardian, { size = 14 })
 
     -- comprar suprimento
-    local buyBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
-        :onClicked(function()
-            ui.playClick()
+    local function buySupply()
             local ok, cost = FW.buySupply(shared.factionWar, shared.playerCurrency)
             if not ok then
                 ui.toast(self, "Precisa de " .. cost .. " diamantes")
@@ -85,11 +81,10 @@ function FactionWarScene:onCreate()
             audio.playSound("sounds/sfx_coin.mp3")
             ui.toast(self, "+" .. FW.SUPPLY_BUY_AMOUNT .. " suprimento (-" .. cost .. " diamantes)")
             refresh()
-        end)
-    ui.fitNode(buyBtn, 180, 46)
+    end
     local buyX = panelX + panelW - 132
-    cc.Menu:create(buyBtn):move(buyX, actionY):addTo(self, 5)
-    ui.label(self, "+1000  ·  100d", buyX, actionY, 13):setLocalZOrder(6)
+    ui.actionButton(self, "+1000 · 100d", buyX, actionY, 180, 46,
+        buySupply, { size = 12, secondary = true })
 
     ui.backButton(self, function() self:getApp():enterScene("GuildScene") end)
 end

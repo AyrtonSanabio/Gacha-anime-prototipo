@@ -29,8 +29,9 @@ function CampaignScene:onCreate()
     ui.topBar(self, 90, "Campanha")
 
     local playerPower = Progression.teamPower(shared, shared.formation.selectedIds)
-    ui.label(self, "Progresso: " .. math.floor(Campaign.progressPct(shared) * 100) .. "%   ·   Poder da equipe: "
-        .. playerPower, cx, display.top - 58, 13, cc.c3b(200, 210, 235))
+    ui.sectionBand(self, cx - 270, display.top - 66, 540,
+        "Progresso " .. math.floor(Campaign.progressPct(shared) * 100)
+            .. "%  ·  Poder " .. ui.formatAmount(playerPower))
 
     local STATE_COLOR = {
         cleared = cc.c4b(34, 70, 44, 235),
@@ -71,7 +72,9 @@ function CampaignScene:onCreate()
 
     for ci, ch in ipairs(chapters) do
         local hy = topY - (ci - 1) * chapterGap
-        ui.label(self, ch.title .. " — " .. ch.subtitle, safeL, hy, 17, cc.c3b(255, 210, 110), "left")
+        ui.sectionBand(self, safeL - 18, hy, safeR - safeL + 36,
+            ch.title .. " — " .. ch.subtitle,
+            { h = 26, size = 10, accent = cc.c4b(255, 196, 64, 255) })
 
         for si, stage in ipairs(ch.stages) do
             local gi = Campaign.indexOfStage(stage.id)
@@ -85,6 +88,7 @@ function CampaignScene:onCreate()
             local bg = cc.LayerColor:create(STATE_COLOR[st], nodeW, nodeH)
             bg:setPosition(x - nodeW / 2, y - nodeH / 2)
             self:addChild(bg)
+            ui.blackBorder(self, x - nodeW / 2, y - nodeH / 2, nodeW, nodeH, 2)
 
             -- moldura extra pro chefe
             if stage.boss then
