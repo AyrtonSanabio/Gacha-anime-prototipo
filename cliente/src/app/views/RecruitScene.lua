@@ -56,6 +56,31 @@ function RecruitScene:onCreate()
     end
     animeOptions[#animeOptions + 1] = { name = Recruit.ALL_ANIME_NAME, slug = Recruit.ALL_ANIME_SLUG, all = true }
 
+    local boardX = display.left + W * 0.13
+    local boardW = W * 0.78
+    local boardBottom = display.bottom + H * 0.13
+    local boardTop = display.top - H * 0.14
+    local boardShadow = cc.LayerColor:create(cc.c4b(0, 0, 0, 190),
+        boardW + 12, boardTop - boardBottom + 12)
+    boardShadow:setPosition(boardX - 6, boardBottom - 6)
+    self:addChild(boardShadow, 1)
+    local board = cc.LayerColor:create(cc.c4b(236, 231, 218, 226),
+        boardW, boardTop - boardBottom)
+    board:setPosition(boardX, boardBottom)
+    self:addChild(board, 2)
+    ui.blackBorder(self, boardX, boardBottom, boardW, boardTop - boardBottom, 3)
+    local boardHeader = cc.LayerColor:create(cc.c4b(18, 19, 22, 255), boardW - 8, 42)
+    boardHeader:setPosition(boardX + 4, boardTop - 46)
+    self:addChild(boardHeader, 3)
+    local headerAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 255), 7, 42)
+    headerAccent:setPosition(boardX + 4, boardTop - 46)
+    self:addChild(headerAccent, 4)
+    ui.label(self, "ESCOLHA O UNIVERSO", boardX + 22, boardTop - 25,
+        17, ui.HIFI_WHITE, "left", "semibold"):setLocalZOrder(5)
+    ui.label(self, "ELENCOS DISPONIVEIS  " .. #animeOptions,
+        boardX + boardW - 18, boardTop - 25, 10,
+        cc.c3b(184, 184, 180), "right", "semibold"):setLocalZOrder(5)
+
     local cardW = math.min(145, W * 0.15)
     local cardH = math.min(300, H * 0.47)
     local centerY = display.bottom + H * 0.51
@@ -74,7 +99,7 @@ function RecruitScene:onCreate()
         local card = cc.Node:create()
         card:setPosition(x, centerY)
         card:setRotation(0)
-        self:addChild(card, 8 - math.abs(i - middle))
+        self:addChild(card, 10 - math.abs(i - middle))
 
         local cardFrame = ui.safeSprite("ui_recruit_anime_card_manga.png")
         ui.fitNode(cardFrame, cardW, cardH)
@@ -129,6 +154,14 @@ function RecruitScene:onCreate()
         end)
         cc.Menu:create(hit):move(x, centerY):addTo(self, 30)
     end
+
+    local footerW = math.min(480, W * 0.45)
+    local footerY = display.bottom + H * 0.075
+    local footer = cc.LayerColor:create(cc.c4b(18, 19, 22, 238), footerW, 34)
+    footer:setPosition(cx - footerW / 2, footerY - 17)
+    self:addChild(footer, 12)
+    ui.label(self, "SELECIONE UM CARD PARA ABRIR OS BANNERS",
+        cx, footerY, 10, cc.c3b(226, 226, 222), nil, "semibold"):setLocalZOrder(13)
 
     ui.backButton(self, function() ui.enterPageScene(self, "MainScene") end)
 end

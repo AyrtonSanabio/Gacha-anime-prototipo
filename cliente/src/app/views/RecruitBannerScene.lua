@@ -309,6 +309,16 @@ function RecruitBannerScene:onCreate()
     ----------------------------------------------------------------
     local classFilter = nil -- nil = qualquer classe
 
+    local actionDockH = 74
+    local actionDock = cc.LayerColor:create(cc.c4b(12, 13, 16, 224),
+        W * 0.66, actionDockH)
+    actionDock:setPosition(cx - W * 0.33, display.bottom + 12)
+    self:addChild(actionDock, 1)
+    local actionDockLine = cc.LayerColor:create(cc.c4b(245, 194, 20, 235),
+        W * 0.66, 3)
+    actionDockLine:setPosition(cx - W * 0.33, display.bottom + 12 + actionDockH - 3)
+    self:addChild(actionDockLine, 2)
+
     local plaqueY = display.top - H * 0.285
     local sideDefs = {
         { pool = "normal",  labelX = 0.30, artX = 0.30, freeX = 0.24, x10X = 0.36, artH = 0.49, accent = ui.HIFI_SLATE },

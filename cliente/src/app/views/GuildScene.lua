@@ -6,11 +6,8 @@ local ui = require("app.ui")
 -- Banner + lista de membros genérica, sem dados reais de backend (mockado).
 
 local function label(parent, text, x, y, size, color)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size or 18)
-    l:setPosition(x, y)
-    l:setColor(color or cc.c3b(255, 255, 255))
-    parent:addChild(l)
-    return l
+    return ui.label(parent, text, x, y, size or 18,
+        color or cc.c3b(255, 255, 255))
 end
 
 local function icon(parent, file, x, y, scale)
@@ -72,18 +69,12 @@ function GuildScene:onCreate()
     dim:setPosition(display.left, display.bottom)
     self:addChild(dim)
 
-    local topBar = display.newSprite("hud/bar_top_gradient.png")
-    topBar:setAnchorPoint(0.5, 1)
-    topBar:setPosition(cx, display.top)
-    local tbSize = topBar:getContentSize()
-    topBar:setScaleX(W / tbSize.width)
-    topBar:setScaleY(90 / tbSize.height)
-    self:addChild(topBar)
-    label(self, "CLAN", cx, display.top - 28, 28, ui.HIFI_YELLOW)
+    ui.topBar(self, 90, "CLAN")
 
     icon(self, "icon_guild.png", cx - 310, display.top - 100, 1.1)
-    label(self, "Genesis Guild", cx - 195, display.top - 90, 20, cc.c3b(255, 230, 160))
-    label(self, "Members: 4/30   Power: 12.4M", cx - 195, display.top - 116, 13, cc.c3b(190, 190, 200))
+    label(self, "GENESIS GUILD", cx - 195, display.top - 90, 20, cc.c3b(255, 230, 160))
+    label(self, "MEMBROS  4/30   |   PODER  12.4M", cx - 195,
+        display.top - 116, 11, cc.c3b(190, 190, 200))
 
     local members = {
         { name = "SAM_S331 (você)", role = "Leader",  power = "3442K" },
@@ -97,7 +88,8 @@ function GuildScene:onCreate()
     ui.creamPanel(self, cx - 372, topY - (#members - 1) * rowH - 37, 744, outerH)
     for i, m in ipairs(members) do
         local y = topY - (i - 1) * rowH
-        local row = cc.LayerColor:create(cc.c4b(30, 35, 50, 190), 720, 50)
+        local row = cc.LayerColor:create(i == 1 and cc.c4b(117, 89, 20, 232)
+            or cc.c4b(30, 31, 34, 238), 720, 50)
         row:setPosition(cx - 360, y - 25)
         self:addChild(row)
         label(self, m.name, cx - 340, y, 15)

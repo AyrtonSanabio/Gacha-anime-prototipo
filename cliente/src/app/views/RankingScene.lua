@@ -7,11 +7,8 @@ local ui = require("app.ui")
 -- (mockado).
 
 local function label(parent, text, x, y, size, color)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size or 18)
-    l:setPosition(x, y)
-    l:setColor(color or cc.c3b(255, 255, 255))
-    parent:addChild(l)
-    return l
+    return ui.label(parent, text, x, y, size or 18,
+        color or cc.c3b(255, 255, 255))
 end
 
 local function icon(parent, file, x, y, scale)
@@ -42,7 +39,7 @@ function RankingScene:onCreate()
     dim:setPosition(display.left, display.bottom)
     self:addChild(dim)
 
-    icon(self, "img_ranking_title.png", cx, display.top - 28, 0.9)
+    ui.topBar(self, 90, "RANKING")
     icon(self, "op_ranking.png", display.right - 90, display.top - 28, 0.5)
 
     -- Poder dinamico da tripulacao ativa, sem nivel fixo ou valor ficticio.
@@ -71,13 +68,20 @@ function RankingScene:onCreate()
     local panelY = cy - outerH / 2
     local topY = panelY + outerH - 37
     ui.creamPanel(self, cx - 372, panelY, 744, outerH)
+    local tableHeader = cc.LayerColor:create(cc.c4b(18, 19, 22, 255), 720, 34)
+    tableHeader:setPosition(cx - 360, panelY + outerH - 34)
+    self:addChild(tableHeader, 2)
+    label(self, "POS.", cx - 330, panelY + outerH - 17, 10, cc.c3b(190, 190, 188)):setLocalZOrder(3)
+    label(self, "CAPITAO", cx - 240, panelY + outerH - 17, 10, cc.c3b(190, 190, 188)):setLocalZOrder(3)
+    label(self, "PODER", cx + 260, panelY + outerH - 17, 10, cc.c3b(190, 190, 188)):setLocalZOrder(3)
     local rankColor = { [1] = cc.c3b(255, 215, 60), [2] = cc.c3b(210, 210, 220), [3] = cc.c3b(210, 150, 90) }
     -- selos reais de 1/2/3 lugar (dump PiratesOfNewWorld) no lugar do "#1"/
     -- "#2"/"#3" em texto puro -- do 4º em diante continua só texto
     local RANK_BADGE = { [1] = "rank_badge_1.png", [2] = "rank_badge_2.png", [3] = "rank_badge_3.png" }
     for i, p in ipairs(players) do
-        local y = topY - (i - 1) * rowH
-        local row = cc.LayerColor:create(p.isPlayer and cc.c4b(60, 70, 45, 210) or cc.c4b(30, 35, 50, 190), 720, 50)
+        local y = topY - 18 - (i - 1) * rowH
+        local row = cc.LayerColor:create(p.isPlayer and cc.c4b(117, 89, 20, 230)
+            or cc.c4b(30, 31, 34, 238), 720, 50)
         row:setPosition(cx - 360, y - 25)
         self:addChild(row)
         if RANK_BADGE[i] then

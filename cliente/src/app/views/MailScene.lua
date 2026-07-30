@@ -8,11 +8,8 @@ local ui = require("app.ui")
 -- de mensagem do gênero (linha: ícone + assunto + ação).
 
 local function label(parent, text, x, y, size, color)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size or 18)
-    l:setPosition(x, y)
-    l:setColor(color or cc.c3b(255, 255, 255))
-    parent:addChild(l)
-    return l
+    return ui.label(parent, text, x, y, size or 18,
+        color or cc.c3b(255, 255, 255))
 end
 
 local function icon(parent, file, x, y, scale)
@@ -74,16 +71,7 @@ function MailScene:onCreate()
     dim:setPosition(display.left, display.bottom)
     self:addChild(dim)
 
-    local topBar = display.newSprite("hud/bar_top_gradient.png")
-    topBar:setAnchorPoint(0.5, 1)
-    topBar:setPosition(cx, display.top)
-    local tbSize = topBar:getContentSize()
-    topBar:setScaleX(W / tbSize.width)
-    topBar:setScaleY(90 / tbSize.height)
-    topBar:setFlippedY(true)
-    topBar:setOpacity(145)
-    self:addChild(topBar)
-    label(self, "MAIL", cx, display.top - 28, 28, ui.HIFI_YELLOW)
+    ui.topBar(self, 90, "CORREIO")
 
     local mails = {
         { subject = "Welcome Gift",        info = "From: System",  reward = 10000 },
@@ -99,13 +87,13 @@ function MailScene:onCreate()
     -- Painel centralizado e translucido: a arte do Luffy continua legivel por
     -- tras, sem perder a borda e a separacao visual da lista.
     local panelX = cx - 372
-    local panel = cc.LayerColor:create(cc.c4b(255, 255, 255, 108), 744, outerH)
+    local panel = cc.LayerColor:create(cc.c4b(238, 233, 220, 238), 744, outerH)
     panel:setPosition(panelX, panelY)
     self:addChild(panel)
     ui.blackBorder(self, panelX, panelY, 744, outerH)
     for i, m in ipairs(mails) do
         local y = topY - (i - 1) * rowH
-        local row = cc.LayerColor:create(cc.c4b(30, 35, 50, 142), 720, 64)
+        local row = cc.LayerColor:create(cc.c4b(30, 31, 34, 238), 720, 64)
         row:setPosition(cx - 360, y - 32)
         self:addChild(row)
         icon(self, "icon_mail.png", cx - 322, y, 0.42)

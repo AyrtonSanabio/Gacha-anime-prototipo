@@ -8,11 +8,8 @@ local ui = require("app.ui")
 -- backend real - conversa mockada.
 
 local function label(parent, text, x, y, size, color)
-    local l = cc.Label:createWithSystemFont(text, "Arial", size or 18)
-    l:setPosition(x, y)
-    l:setColor(color or cc.c3b(255, 255, 255))
-    parent:addChild(l)
-    return l
+    return ui.label(parent, text, x, y, size or 18,
+        color or cc.c3b(255, 255, 255))
 end
 
 local function playClick()
@@ -57,10 +54,11 @@ end
 local function bubble(parent, text, x, y, w, fromMe)
     local h = 40
     local bg = cc.LayerColor:create(
-        fromMe and cc.c4b(60, 120, 210, 220) or cc.c4b(45, 50, 65, 220), w, h)
+        fromMe and cc.c4b(235, 191, 38, 238) or cc.c4b(32, 33, 36, 238), w, h)
     bg:setPosition(x - w / 2, y - h / 2)
     parent:addChild(bg)
-    local l = label(parent, text, x, y, 14)
+    local l = label(parent, text, x, y, 14,
+        fromMe and cc.c3b(28, 27, 24) or cc.c3b(245, 245, 242))
     return bg, l
 end
 
@@ -90,14 +88,7 @@ function ChatScene:onCreate()
     dim:setPosition(display.left, display.bottom)
     self:addChild(dim)
 
-    local topBar = display.newSprite("hud/bar_top_gradient.png")
-    topBar:setAnchorPoint(0.5, 1)
-    topBar:setPosition(cx, display.top)
-    local tbSize = topBar:getContentSize()
-    topBar:setScaleX(W / tbSize.width)
-    topBar:setScaleY(90 / tbSize.height)
-    self:addChild(topBar)
-    label(self, "CHAT - World", cx, display.top - 28, 26, ui.HIFI_YELLOW)
+    ui.topBar(self, 90, "CHAT GLOBAL")
 
     ----------------------------------------------------------------
     -- lista de mensagens real (shared.chat.messages) - mostra as últimas 6,
@@ -171,7 +162,7 @@ function ChatScene:onCreate()
     sendBtn:setScaleX(0.17)
     sendBtn:setScaleY(0.18)
     cc.Menu:create(sendBtn):move(cx + 340, display.bottom + 40):addTo(self)
-    label(self, "Send", cx + 340, display.bottom + 40, 12)
+    label(self, "ENVIAR", cx + 340, display.bottom + 40, 11)
 
     local backBtn = cc.MenuItemImage:create("hud/btn_back.png", "hud/btn_back.png")
         :onClicked(function() playClick(); self:getApp():enterScene("MainScene") end)
