@@ -19,10 +19,11 @@ function M.new(options)
     end
 
     function controller:cancel(reason)
+        local activeTarget = self.activeTarget
         if self.timelineHandle then self.timelineHandle:cancel(reason or "presentation_cancelled") end
         self.timelineHandle = nil
-        if self.activeTarget and not self.activeTarget.dead then
-            ReactionPlayer.cancel(self.activeTarget)
+        if activeTarget and not activeTarget.dead then
+            ReactionPlayer.cancel(activeTarget)
         end
         self.activeTarget = nil
         if self.camera then self.camera:reset(.08) end

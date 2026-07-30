@@ -698,10 +698,10 @@ function BattleScene:onCreate()
         if delay and delay > 0 then actions[#actions + 1] = cc.DelayTime:create(delay) end
         local steps = 7
         for step = 1, steps do
+            local progress = step / steps
             actions[#actions + 1] = cc.DelayTime:create(duration / steps)
             actions[#actions + 1] = cc.CallFunc:create(function()
-                local t = step / steps
-                local eased = 1 - (1 - t) * (1 - t)
+                local eased = 1 - (1 - progress) * (1 - progress)
                 setHpWidth(card, fill, fromHp + (toHp - fromHp) * eased)
             end)
         end
