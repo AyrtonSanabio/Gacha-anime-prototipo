@@ -36,6 +36,7 @@ function EventRpsScene:onCreate()
     ui.background(self, "bg_home.png")
     ui.dim(self, 165)
     ui.topBar(self, 90, "Pedra Papel Tesoura")
+    ui.sectionBand(self, cx - 260, cy + 72, 520, "Escolha sua jogada")
 
     local infoLabel = ui.label(self, "", cx, display.bottom + 122, 14, cc.c3b(210, 220, 240))
     local resultLabel = ui.label(self, "Escolha uma jogada", cx, cy + 25, 20, cc.c3b(255, 230, 150))

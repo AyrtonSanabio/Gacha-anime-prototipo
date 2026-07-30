@@ -18,8 +18,10 @@ function EventFindPrizeScene:onCreate()
     ui.background(self, require("app.music").currentBackground())
     ui.dim(self, 150)
     ui.topBar(self, 90, "Ache o Prêmio")
+    ui.mangaPanel(self, cx - 280, display.top - 88, 560, 42,
+        { z = 1, shadowAlpha = 70 })
 
-    local statusLabel = ui.label(self, "Observe... as caixas vão embaralhar", cx, display.top - 62, 14, cc.c3b(220, 225, 240))
+    local statusLabel = ui.label(self, "Observe... as caixas vão embaralhar", cx, display.top - 67, 14, ui.HIFI_BLACK)
     local infoLabel = ui.label(self, "", cx, display.bottom + 120, 14, cc.c3b(210, 220, 240))
     local function refreshInfo()
         infoLabel:setString("Grátis hoje: " .. Events.freeLeft(shared, "find") .. "/" ..

@@ -18,7 +18,8 @@ function EventEggsScene:onCreate()
     ui.background(self, require("app.music").currentBackground())
     ui.dim(self, 150)
     ui.topBar(self, 90, "Quebra-Ovos")
-    ui.label(self, "Bata com o martelo pra quebrar e revelar o prêmio", cx, display.top - 60, 13, cc.c3b(200, 210, 230))
+    ui.sectionBand(self, cx - 260, display.top - 68, 520,
+        "Quebre um ovo e revele a recompensa")
 
     local infoLabel = ui.label(self, "", cx, display.bottom + 120, 14, cc.c3b(210, 220, 240))
     local function refreshInfo()

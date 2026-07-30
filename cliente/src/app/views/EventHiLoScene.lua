@@ -6,10 +6,11 @@ local EventHiLoScene = class("EventHiLoScene", cc.load("mvc").ViewBase)
 -- Sacar garante o pote. Config em app/logic/Events.lua.
 
 local ui = require("app.ui")
+local Fonts = require("app.fonts")
 
 local function cardNode(parent, x, y)
-    ui.creamPanel(parent, x - 45, y - 60, 90, 120)
-    local n = cc.Label:createWithSystemFont("?", "Arial", 56)
+    ui.mangaPanel(parent, x - 45, y - 60, 90, 120, { shadowAlpha = 80 })
+    local n = Fonts.createTitleLabel("?", 56)
     n:setPosition(x, y); n:setColor(cc.c3b(30, 30, 45)); parent:addChild(n)
     return n
 end
@@ -109,23 +110,25 @@ function EventHiLoScene:onCreate()
         setPlayButtons(true); refreshInfo(); refresh()
     end
 
+    ui.mangaPanel(self, cx - 270, display.bottom + 38, 540, 92,
+        { z = 0, shadowAlpha = 72 })
     startBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
         :onClicked(function() ui.playClick(); startRun() end)
     ui.fitNode(startBtn, 190, 46)
     cc.Menu:create(startBtn):move(cx, display.bottom + 104):addTo(self)
     ui.label(self, "JOGAR", cx, display.bottom + 104, 14):setLocalZOrder(3)
 
-    higherBtn = cc.MenuItemLabel:create(cc.Label:createWithSystemFont("▲ MAIOR", "Arial", 22))
+    higherBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("▲ MAIOR", 18, true))
         :onClicked(function() ui.playClick(); guess(true) end)
     higherBtn:setColor(cc.c3b(150, 230, 150)); higherBtn:setVisible(false)
     cc.Menu:create(higherBtn):move(cx - 120, display.bottom + 104):addTo(self)
 
-    lowerBtn = cc.MenuItemLabel:create(cc.Label:createWithSystemFont("▼ MENOR", "Arial", 22))
+    lowerBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("▼ MENOR", 18, true))
         :onClicked(function() ui.playClick(); guess(false) end)
     lowerBtn:setColor(cc.c3b(255, 170, 170)); lowerBtn:setVisible(false)
     cc.Menu:create(lowerBtn):move(cx + 120, display.bottom + 104):addTo(self)
 
-    bankBtn = cc.MenuItemLabel:create(cc.Label:createWithSystemFont("SACAR", "Arial", 20))
+    bankBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("SACAR", 17, true))
         :onClicked(function() ui.playClick(); endRun(true) end)
     bankBtn:setColor(cc.c3b(255, 225, 120)); bankBtn:setVisible(false)
     cc.Menu:create(bankBtn):move(cx, display.bottom + 62):addTo(self)

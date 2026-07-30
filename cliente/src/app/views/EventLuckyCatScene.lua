@@ -29,7 +29,8 @@ function EventLuckyCatScene:onCreate()
     cat:setPosition(cx, cy + 20); cat:setScale(1.4); self:addChild(cat)
     ui.breathe(cat, 1.4)
 
-    local resultLabel = ui.label(self, "Toque o gato para a sorte do dia", cx, cy - 120, 17, cc.c3b(255, 230, 150))
+    ui.mangaPanel(self, cx - 250, cy - 150, 500, 58, { z = 1, shadowAlpha = 72 })
+    local resultLabel = ui.label(self, "Toque o gato para a sorte do dia", cx, cy - 120, 17, ui.HIFI_BLACK)
     local infoLabel = ui.label(self, "", cx, display.bottom + 70, 14, cc.c3b(210, 220, 240))
     local function refreshInfo()
         infoLabel:setString("Bênçãos grátis hoje: " .. Events.freeLeft(shared, "luckycat") .. "/" ..

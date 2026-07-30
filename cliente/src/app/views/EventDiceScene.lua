@@ -38,6 +38,7 @@ function EventDiceScene:onCreate()
     ui.background(self, "bg_home.png")
     ui.dim(self, 165)
     ui.topBar(self, 90, "Dados da Sorte")
+    ui.sectionBand(self, cx - 250, cy + 128, 500, "Duelo de dados")
 
     ui.label(self, "VOCÊ", cx - 150, cy + 96, 15, cc.c3b(150, 220, 255))
     ui.label(self, "CASA", cx + 150, cy + 96, 15, cc.c3b(255, 170, 170))
@@ -47,8 +48,9 @@ function EventDiceScene:onCreate()
     local hd2 = die(self, cx + 185, cy + 40)
     ui.label(self, "x", cx, cy + 40, 24, cc.c3b(230, 230, 235))
 
-    local resultLabel = ui.label(self, "Role os dados!", cx, cy - 30, 22, cc.c3b(255, 230, 150))
-    local detailLabel = ui.label(self, "Maior soma vence · dupla dá bônus", cx, cy - 62, 13, cc.c3b(180, 200, 230))
+    ui.mangaPanel(self, cx - 250, cy - 82, 500, 82, { z = 1, shadowAlpha = 76 })
+    local resultLabel = ui.label(self, "Role os dados!", cx, cy - 30, 22, ui.HIFI_BLACK)
+    local detailLabel = ui.label(self, "Maior soma vence · dupla dá bônus", cx, cy - 62, 13, ui.HIFI_BLACK)
     local infoLabel = ui.label(self, "", cx, display.bottom + 118, 14, cc.c3b(210, 220, 240))
 
     local function refreshInfo()
@@ -98,11 +100,7 @@ function EventDiceScene:onCreate()
         self:runAction(shuffle)
     end
 
-    local btn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function() ui.playClick(); play() end)
-    ui.fitNode(btn, 190, 46)
-    cc.Menu:create(btn):move(cx, display.bottom + 74):addTo(self)
-    ui.label(self, "ROLAR", cx, display.bottom + 74, 16)
+    ui.actionButton(self, "Rolar", cx, display.bottom + 74, 190, 46, play, { size = 15 })
 
     ui.backButton(self, function()
         Events.cancelAttempt(shared)

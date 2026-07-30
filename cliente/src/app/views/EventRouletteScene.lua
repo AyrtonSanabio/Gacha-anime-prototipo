@@ -20,6 +20,7 @@ function EventRouletteScene:onCreate()
     ui.background(self, require("app.music").currentBackground())
     ui.dim(self, 150)
     ui.topBar(self, 90, "Roleta da Sorte")
+    ui.sectionBand(self, cx - 250, display.top - 68, 500, "Prêmios da rodada")
 
     local prizes = Events.ROULETTE_PRIZES
     local N = #prizes

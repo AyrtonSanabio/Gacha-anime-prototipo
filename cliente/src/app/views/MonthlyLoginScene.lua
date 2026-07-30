@@ -23,9 +23,9 @@ function MonthlyLoginScene:onCreate()
     ui.topBar(self, 90, "Missões do 1º Mês")
 
     local active = MonthlyLogin.firstMonthActive(shared)
-    ui.label(self, active and "4 semanas · 7 dias cada · prêmio maior a cada semana"
-        or "Seu 1º mês terminou -- agora o login semanal dá fragmentos",
-        cx, display.top - 58, 14, cc.c3b(210, 220, 235))
+    ui.sectionBand(self, cx - 300, display.top - 68, 600,
+        active and "4 semanas · 7 dias · prêmio maior por semana"
+            or "Primeiro mês concluído · ciclo semanal ativo")
 
     local plan = MonthlyLogin.plan(shared)
     local cardW, cardH = W * 0.205, H * 0.52
@@ -81,11 +81,8 @@ function MonthlyLoginScene:onCreate()
         cx, display.bottom + H * 0.14, 12, cc.c3b(180, 190, 210))
 
     -- botão pra abrir o calendário de 7 dias da semana atual
-    local btn = cc.MenuItemImage:create("hud/recruit_btn_x1.png", "hud/recruit_btn_x1.png")
-        :onClicked(function() ui.playClick(); self:getApp():enterScene("WeeklyLoginScene") end)
-    btn:setScale(1.0)
-    cc.Menu:create(btn):move(cx, display.bottom + H * 0.06):addTo(self)
-    ui.label(self, "ABRIR SEMANA ATUAL", cx, display.bottom + H * 0.06, 14):setLocalZOrder(3)
+    ui.actionButton(self, "Abrir semana atual", cx, display.bottom + H * 0.06,
+        250, 46, function() self:getApp():enterScene("WeeklyLoginScene") end, { size = 13 })
 
     ui.backButton(self, function() self:getApp():enterScene("EventsScene") end)
 end
