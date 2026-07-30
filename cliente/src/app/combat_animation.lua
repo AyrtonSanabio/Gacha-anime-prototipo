@@ -216,6 +216,12 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
     local definition = M.timelineFor(unit, event)
     local timelineDriven = definition ~= nil
     definition = definition or TimelinePlayer.fromLegacy(animation, M.STAGE_PLAYBACK_SPEED)
+    local cleaned = false
+    local function cleanupSprite()
+        if cleaned then return end
+        cleaned = true
+        if sprite:getParent() then sprite:removeFromParent() end
+    end
     local duration, handle = TimelinePlayer.play(definition, {
         sprite = sprite,
         motionNode = timelineDriven and options.motionNode or nil,
@@ -240,9 +246,12 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
         onCamera = options.onCamera,
         onScreenFx = options.onScreenFx,
         onStateChange = options.onStateChange,
-        onCancel = options.onCancel,
+        onCancel = function(reason)
+            cleanupSprite()
+            if options.onCancel then options.onCancel(reason) end
+        end,
         onComplete = function()
-            if sprite:getParent() then sprite:removeFromParent() end
+            cleanupSprite()
             if options.onComplete then options.onComplete() end
         end,
     })
@@ -609,7 +618,7 @@ function M.playStageChoreography(node, unit, event, travel)
 end
 
 function M.create(scene, ui, battleTeams)
-    local controller = {}
+    local controller = { activeHandle = nil }
     local root = cc.Node:create()
     root:setVisible(false)
     scene:addChild(root, 55)
@@ -636,9 +645,21 @@ function M.create(scene, ui, battleTeams)
     end
     CombatAudio.preload()
 
-    function controller:play(attacker, target, event)
+    function controller:cancel(reason)
+        if self.activeHandle then self.activeHandle:cancel(reason or "cinematic_cancelled") end
+        self.activeHandle = nil
+        root:stopAllActions()
+        root:removeAllChildren()
+        root:setPosition(0, 0)
+        root:setScale(1)
+        root:setVisible(false)
+    end
+
+    function controller:play(attacker, target, event, options)
         local profile = M.profileFor(attacker)
         if not profile or not attacker or not target then return false end
+        options = options or {}
+        self:cancel("new_cinematic")
         root:stopAllActions()
         root:removeAllChildren()
         root:setVisible(true)
@@ -695,6 +716,10 @@ function M.create(scene, ui, battleTeams)
                     playFx(root, "debuff", targetX, groundY + 145,
                         FX.debuff.size, 10, side > 0)
                 end
+                if marker.primary and options.onPrimaryContact then
+                    options.onPrimaryContact(marker)
+                end
+                if options.onContact then options.onContact(marker) end
             end
 
             local function timelineFx(marker)
@@ -718,6 +743,14 @@ function M.create(scene, ui, battleTeams)
                 flash:runAction(cc.Sequence:create(
                     cc.FadeOut:create(tonumber(marker.duration or .14)),
                     cc.RemoveSelf:create()))
+                if marker.mode == "impact" then
+                    local amplitude = 4 + strength * 11
+                    root:runAction(cc.Sequence:create(
+                        cc.MoveTo:create(.022, cc.p(-side * amplitude, 3 * strength)),
+                        cc.MoveTo:create(.024, cc.p(side * amplitude * .68, -2 * strength)),
+                        cc.MoveTo:create(.026, cc.p(-side * amplitude * .34, strength)),
+                        cc.EaseSineOut:create(cc.MoveTo:create(.045, cc.p(0, 0)))))
+                end
             end
 
             local function timelineScreenFx(marker)
@@ -736,7 +769,7 @@ function M.create(scene, ui, battleTeams)
                     cc.RemoveSelf:create()))
             end
 
-            local duration = TimelinePlayer.play(timeline, {
+            local duration, handle = TimelinePlayer.play(timeline, {
                 sprite = puppet.body,
                 motionNode = puppet,
                 eventNode = attackerRoot,
@@ -756,13 +789,27 @@ function M.create(scene, ui, battleTeams)
                 onFx = timelineFx,
                 onCamera = timelineCamera,
                 onScreenFx = timelineScreenFx,
-            })
-            root:runAction(cc.Sequence:create(
-                cc.DelayTime:create(duration + .42),
-                cc.CallFunc:create(function()
+                onCancel = function(reason)
+                    root:setPosition(0, 0)
+                    root:setScale(1)
                     root:removeAllChildren()
                     root:setVisible(false)
+                    self.activeHandle = nil
+                    if options.onCancel then options.onCancel(reason) end
+                end,
+            })
+            self.activeHandle = handle
+            local totalDuration = duration + .42
+            root:runAction(cc.Sequence:create(
+                cc.DelayTime:create(totalDuration),
+                cc.CallFunc:create(function()
+                    root:removeAllChildren()
+                    root:setPosition(0, 0)
+                    root:setVisible(false)
+                    self.activeHandle = nil
+                    if options.onComplete then options.onComplete() end
                 end)))
+            return true, totalDuration, handle
         else
             animateCharacterFrames(puppet.body, characterAnimation, attacker, event)
             animatePuppet(puppet, profile, side, travel, ultimate, characterAnimation)
@@ -791,6 +838,14 @@ function M.create(scene, ui, battleTeams)
             runSlow(root, cc.Sequence:create(
                 cc.DelayTime:create(profile.style == "elbaf" and .18 or .14),
                 cc.CallFunc:create(function()
+                    if options.onPrimaryContact then
+                        options.onPrimaryContact({
+                            primary = true,
+                            strength = ultimate and "ultimate" or "heavy",
+                            reaction = ultimate and "heavy" or "medium",
+                            hitstop = ultimate and .13 or .06,
+                        })
+                    end
                     if supportive then
                         local effect = supportFx(event)
                         CombatAudio.impact(effect, event, attacker)
@@ -821,9 +876,11 @@ function M.create(scene, ui, battleTeams)
                 cc.CallFunc:create(function()
                     root:removeAllChildren()
                     root:setVisible(false)
+                    if options.onComplete then options.onComplete() end
                 end)))
+            local impactDelay = profile.style == "elbaf" and .18 or .14
+            return true, impactDelay + (ultimate and .78 or .58)
         end
-        return true
     end
 
     return controller

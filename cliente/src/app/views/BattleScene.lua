@@ -282,7 +282,7 @@ function BattleScene:onCreate()
     -- do jogador esperando um toque, e nenhuma captura mostra o combate rolando.
     -- Desligado no jogo normal (a variavel simplesmente nao existe).
     local autoPlay = os.getenv and os.getenv("GACHA_TEST_AUTOPLAY") == "1"
-    local battleOver, paused, fast = false, false, false
+    local battleOver, resultPending, paused, fast = false, false, false, false
     local order, orderIndex = {}, 1
     local round = 1
     local cards = { player = {}, enemy = {} }
@@ -588,7 +588,14 @@ function BattleScene:onCreate()
             hudRoot:addChild(fill, 7)
             return fill
         end
-        local hpFill = hudBar(-hudCardH / 2 + 5, 4, tint.hp)
+        local hpY = -hudCardH / 2 + 5
+        local hpFill = hudBar(hpY, 4, tint.hp)
+        -- A faixa clara fica atras do HP atual e desce um pouco depois dele.
+        -- Essa memoria visual deixa o tamanho do golpe legivel sem texto extra.
+        local hpLagFill = cc.LayerColor:create(cc.c4b(255, 218, 112, 235), plateW, 4)
+        hpLagFill:setPosition(-plateW / 2, hpY)
+        hudRoot:addChild(hpLagFill, 6)
+        hpFill:setLocalZOrder(7)
         local spFill = hudBar(-hudCardH / 2 + 1, 3, cc.c4b(85, 145, 255, 255))
         local hudDeadShade = cc.LayerColor:create(cc.c4b(12, 8, 10, 190),
             hudCardW, hudCardH)
@@ -620,6 +627,7 @@ function BattleScene:onCreate()
             plateBg = hudBg,
             barFrames = barFrames,
             hpFill = hpFill,
+            hpLagFill = hpLagFill,
             spFill = spFill,
             portrait = portrait,
             hudRoot = hudRoot,
@@ -646,6 +654,7 @@ function BattleScene:onCreate()
             deathPending = false,
             combatState = "idle",
             timelineHandle = nil,
+            visualHp = unit.hp,
         }
     end
 
@@ -657,8 +666,12 @@ function BattleScene:onCreate()
     end
 
     local function floatNumber(card, text, color, big)
+        if card.feedbackLabel and card.feedbackLabel:getParent() then
+            card.feedbackLabel:removeFromParent()
+        end
         local label = ui.titleLabel(card.root, text, 0, card.figH * 0.62,
             big and 27 or 20, color)
+        card.feedbackLabel = label
         label:setLocalZOrder(45)
         label:setScale(0.45)
         label:runAction(cc.Sequence:create(
@@ -667,7 +680,43 @@ function BattleScene:onCreate()
                 cc.MoveBy:create(0.16, cc.p(0, 18))),
             cc.DelayTime:create(0.40),
             cc.Spawn:create(cc.MoveBy:create(0.30, cc.p(0, 28)), cc.FadeOut:create(0.30)),
+            cc.CallFunc:create(function()
+                if card.feedbackLabel == label then card.feedbackLabel = nil end
+            end),
             cc.RemoveSelf:create()))
+    end
+
+    local function setHpWidth(card, fill, hp)
+        local ratio = math.max(0, math.min(1, tonumber(hp or 0) / math.max(1, card.unit.maxHp)))
+        fill:setContentSize(cc.size(card.plateW * ratio, 4))
+    end
+
+    local function animateHpWidth(card, fill, fromHp, toHp, delay, duration)
+        fill:stopAllActions()
+        setHpWidth(card, fill, fromHp)
+        local actions = {}
+        if delay and delay > 0 then actions[#actions + 1] = cc.DelayTime:create(delay) end
+        local steps = 7
+        for step = 1, steps do
+            actions[#actions + 1] = cc.DelayTime:create(duration / steps)
+            actions[#actions + 1] = cc.CallFunc:create(function()
+                local t = step / steps
+                local eased = 1 - (1 - t) * (1 - t)
+                setHpWidth(card, fill, fromHp + (toHp - fromHp) * eased)
+            end)
+        end
+        fill:runAction(cc.Sequence:create(unpack(actions)))
+    end
+
+    local function presentHpChange(card, fromHp, toHp)
+        card.visualHp = toHp
+        if toHp >= fromHp then
+            animateHpWidth(card, card.hpLagFill, fromHp, toHp, 0, .18)
+            animateHpWidth(card, card.hpFill, fromHp, toHp, .03, .22)
+        else
+            animateHpWidth(card, card.hpFill, fromHp, toHp, 0, .16)
+            animateHpWidth(card, card.hpLagFill, fromHp, toHp, .12, .30)
+        end
     end
 
     local function killFighter(card)
@@ -698,6 +747,7 @@ function BattleScene:onCreate()
         card.hudDeadMark:setVisible(true)
         card.hudFrame:setColor(cc.c3b(86, 54, 58))
         card.hpFill:setContentSize(cc.size(0, 4))
+        card.hpLagFill:setContentSize(cc.size(0, 4))
         card.spFill:setVisible(false)
         card.hudHighlight:setVisible(false)
         card.hudTarget:setVisible(false)
@@ -707,8 +757,8 @@ function BattleScene:onCreate()
     local function refreshCard(card)
         local unit = card.unit
         local alive = Combat.isAlive(unit)
-        card.hpFill:setContentSize(cc.size(
-            card.plateW * math.max(0, Combat.hpPct(unit)), 4))
+        setHpWidth(card, card.hpFill, card.visualHp)
+        setHpWidth(card, card.hpLagFill, card.visualHp)
         card.spFill:setContentSize(cc.size(
             card.plateW * math.max(0, math.min(1, unit.sp / unit.maxSp)), 3))
 
@@ -772,12 +822,47 @@ function BattleScene:onCreate()
         addStatusBadges(card, unit)
     end
 
+    local function refreshAliveLabel()
+        local function count(team)
+            local alive = 0
+            for _, card in ipairs(team) do
+                if not card.dead and tonumber(card.visualHp or 0) > 0 then alive = alive + 1 end
+            end
+            return alive
+        end
+        aliveLabel:setString(string.format("%d  x  %d",
+            count(cards.player), count(cards.enemy)))
+    end
+
     local function refreshAll()
         for _, team in pairs(cards) do
             for _, card in ipairs(team) do refreshCard(card) end
         end
-        aliveLabel:setString(string.format("%d  x  %d",
-            #Combat.aliveMembers(playerUnits), #Combat.aliveMembers(enemyUnits)))
+        refreshAliveLabel()
+    end
+
+    local function captureVisualHp()
+        local snapshot = {}
+        for _, team in pairs(cards) do
+            for _, card in ipairs(team) do
+                snapshot[#snapshot + 1] = { card = card, hp = card.unit.hp }
+            end
+        end
+        return snapshot
+    end
+
+    local function holdResolvedHp(snapshot)
+        local changes = {}
+        for _, entry in ipairs(snapshot or {}) do
+            local card, before = entry.card, entry.hp
+            local after = card.unit.hp
+            if before ~= after then
+                card.visualHp = before
+                if after <= 0 and not card.dead then card.deathPending = true end
+                changes[#changes + 1] = { card = card, before = before, after = after }
+            end
+        end
+        return changes
     end
 
     local function addHistory(text, color)
@@ -880,8 +965,10 @@ function BattleScene:onCreate()
     -- do ataque dedicado e devolve a ocioso no fim. Sem isso, ataque basico e
     -- carregado -- que deixaram de ir pra cinematica -- ficariam sem animacao
     -- nenhuma, so com a investida.
-    local function playStageAttack(card, unit, event, targetCard, dir, travel)
+    local function playStageAttack(card, unit, event, targetCard, dir, travel,
+        impactCallbacks)
         presentation:cancel("new_action")
+        impactCallbacks = impactCallbacks or {}
         local callbacks = presentation:callbacks({
             actorCard = card,
             targetCard = targetCard,
@@ -889,6 +976,8 @@ function BattleScene:onCreate()
             effectFor = function()
                 return CombatAnimation.effectFor(unit, event)
             end,
+            onPrimaryContact = impactCallbacks.onPrimaryContact,
+            onHitstop = impactCallbacks.onHitstop,
             onStateChange = function(state)
                 if not card.dead then card.combatState = state end
             end,
@@ -902,6 +991,8 @@ function BattleScene:onCreate()
             onComplete = function()
                 if not card.dead then card.combatState = "idle" end
                 card.timelineHandle = nil
+                if not card.dead then card.idleNode:setVisible(true) end
+                if impactCallbacks.onComplete then impactCallbacks.onComplete() end
             end,
         })
 
@@ -912,6 +1003,7 @@ function BattleScene:onCreate()
                 side = dir,
                 travel = travel,
                 onContact = callbacks.onContact,
+                onHitstop = callbacks.onHitstop,
                 onFx = callbacks.onFx,
                 onFxWindow = callbacks.onFxWindow,
                 onCamera = callbacks.onCamera,
@@ -924,19 +1016,10 @@ function BattleScene:onCreate()
         presentation:track(handle)
         card.timelineHandle = handle
         card.idleNode:setVisible(false)
-        card.attackToken = (card.attackToken or 0) + 1
-        local token = card.attackToken
-        card.root:runAction(cc.Sequence:create(
-            cc.DelayTime:create(duration),
-            cc.CallFunc:create(function()
-                -- so o golpe mais recente devolve a ocioso: dois turnos rapidos
-                -- em sequencia nao podem reaparecer a figura no meio do segundo.
-                if card.attackToken == token then card.idleNode:setVisible(true) end
-            end)))
         return { framed = true, timelineDriven = timelineDriven, duration = duration }
     end
 
-    local function animateEvent(unit, event)
+    local function animateEvent(unit, event, hpChanges)
         local actorCard = cards[unit.team][unit.slot]
         local targetCard
         if event.targetSlot then
@@ -945,10 +1028,51 @@ function BattleScene:onCreate()
             targetCard = cards[targetTeam][event.targetSlot]
         end
 
+        local critical = false
+        for _, hit in ipairs(event.hits or {}) do critical = critical or hit.crit == true end
+        local impactCommitted = false
+        local function showFeedback()
+            if not targetCard then return end
+            if event.support then
+                local meta = Effects.KEYWORDS[event.support.keyword] or {}
+                floatNumber(targetCard,
+                    "+" .. string.upper(meta.label or event.support.keyword or "EFEITO"),
+                    cc.c3b(120, 245, 160), false)
+            elseif (event.damage or 0) > 0 then
+                floatNumber(targetCard, "-" .. formatCombatNumber(event.damage),
+                    critical and cc.c3b(255, 208, 60) or cc.c3b(255, 116, 96), critical)
+            elseif event.stunned then
+                floatNumber(targetCard, "ATORDOADO", cc.c3b(198, 180, 255), false)
+            end
+        end
+        local function commitImpact(marker)
+            if impactCommitted then return end
+            impactCommitted = true
+            for _, change in ipairs(hpChanges or {}) do
+                presentHpChange(change.card, change.before, change.after)
+                if change.after <= 0 and not change.card.dead then
+                    local deathDelay = math.max(.04, tonumber(marker and marker.hitstop or 0) + .035)
+                    change.card.root:runAction(cc.Sequence:create(
+                        cc.DelayTime:create(deathDelay),
+                        cc.CallFunc:create(function()
+                            if not change.card.dead then killFighter(change.card) end
+                        end)))
+                end
+            end
+            refreshAliveLabel()
+            showFeedback()
+        end
+
         local cinematicPlayed = false
         local stageAttack
+        local presentationDuration = 0
         if targetCard and Config.cinematicActions[event.action] then
-            cinematicPlayed = combatAnimation:play(unit, targetCard.unit, event)
+            local played, duration = combatAnimation:play(unit, targetCard.unit, event, {
+                onPrimaryContact = commitImpact,
+                onComplete = function() commitImpact({ primary = true }) end,
+            })
+            cinematicPlayed = played == true
+            presentationDuration = tonumber(duration or 0)
         end
 
         local dir = unit.team == "player" and 1 or -1
@@ -965,7 +1089,11 @@ function BattleScene:onCreate()
             -- A timeline dedicada ja move o corpo e sincroniza os contatos. O
             -- adaptador legado continua usando a coreografia por classe.
             stageAttack = acting and playStageAttack(actorCard, unit, event,
-                targetCard, dir, travel)
+                targetCard, dir, travel, {
+                    onPrimaryContact = commitImpact,
+                    onComplete = function() commitImpact({ primary = true }) end,
+                })
+            presentationDuration = stageAttack and stageAttack.duration or 0
             local framed = stageAttack and stageAttack.framed
             if acting and not (stageAttack and stageAttack.timelineDriven)
                 and not CombatAnimation.playStageChoreography(
@@ -982,7 +1110,7 @@ function BattleScene:onCreate()
         end
 
         local timelineDriven = stageAttack and stageAttack.timelineDriven
-        if targetCard and not targetCard.dead and not timelineDriven then
+        if targetCard and not targetCard.dead and not timelineDriven and not cinematicPlayed then
             if event.support then
                 targetCard.figure:runAction(cc.Sequence:create(
                     cc.DelayTime:create(0.14),
@@ -1018,49 +1146,41 @@ function BattleScene:onCreate()
             end
         end
 
-        -- numero flutuante sobre a cabeca de quem levou (ou recebeu o suporte)
-        if targetCard then
-            local critical = false
-            for _, hit in ipairs(event.hits or {}) do critical = critical or hit.crit == true end
-            local function showFeedback()
-                if event.support then
-                    local meta = Effects.KEYWORDS[event.support.keyword] or {}
-                    floatNumber(targetCard,
-                        "+" .. string.upper(meta.label or event.support.keyword or "EFEITO"),
-                        cc.c3b(120, 245, 160), false)
-                elseif (event.damage or 0) > 0 then
-                    floatNumber(targetCard, "-" .. formatCombatNumber(event.damage),
-                        critical and cc.c3b(255, 208, 60) or cc.c3b(255, 116, 96), critical)
-                elseif event.stunned then
-                    floatNumber(targetCard, "ATORDOADO", cc.c3b(198, 180, 255), false)
-                end
-            end
-            local feedbackDelay = (timelineDriven or cinematicPlayed)
-                and CombatAnimation.impactTime(unit, event) or nil
-            if feedbackDelay and feedbackDelay > 0 then
-                targetCard.root:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(feedbackDelay),
-                    cc.CallFunc:create(showFeedback)))
-            else
-                showFeedback()
-            end
-
-
-            -- O motor ja resolveu o HP, mas a apresentacao da morte espera o
-            -- contato principal. Assim o alvo nao desaparece antes do golpe.
-            if not Combat.isAlive(targetCard.unit) and not targetCard.dead then
-                targetCard.deathPending = true
-                targetCard.root:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(math.max(.02, tonumber(feedbackDelay or 0) + .04)),
-                    cc.CallFunc:create(function()
-                        if not targetCard.dead then killFighter(targetCard) end
-                    end)))
-            end
+        -- Personagens ainda no adaptador legado nao possuem marcador de
+        -- contato. Eles recebem um contato sintetico no exato instante em que
+        -- a reacao e o FX antigos ja acontecem. Timelines v4 e cinematicas
+        -- chamam commitImpact diretamente pelo marcador primario.
+        if targetCard and not timelineDriven and not cinematicPlayed then
+            local legacyDelay = event.support and .22 or .37
+            presentationDuration = math.max(presentationDuration, legacyDelay + .36)
+            targetCard.root:runAction(cc.Sequence:create(
+                cc.DelayTime:create(legacyDelay),
+                cc.CallFunc:create(function()
+                    local marker = {
+                        primary = true,
+                        strength = event.action == "ultimate" and "ultimate" or "heavy",
+                        reaction = event.support and "guard" or "medium",
+                        hitstop = event.action == "ultimate" and .13 or .06,
+                    }
+                    screenFxDirector:play({ mode = "white_flash", opacity = 96,
+                        inDuration = .012, duration = .025, outDuration = .085 })
+                    cameraDirector:play({ preset = "heavyHit", mode = "impact",
+                        strength = .62, zoom = 1.035, duration = .18 }, {
+                        direction = dir, actorCard = actorCard, targetCard = targetCard,
+                    })
+                    commitImpact(marker)
+                end)))
+        elseif not targetCard and not impactCommitted then
+            commitImpact({ primary = true })
         end
-        return cinematicPlayed
+        return {
+            cinematicPlayed = cinematicPlayed,
+            duration = math.max(.12, presentationDuration),
+        }
     end
 
     local function showResult(playerWon)
+        resultPending = false
         battleOver = true
         awaitingPlayerChoice, awaitingTargetChoice = false, false
         playerChoiceCallback, targetChoiceCallback = nil, nil
@@ -1110,7 +1230,8 @@ function BattleScene:onCreate()
     local scheduled = false
     local processNext
     local function scheduleNext(delay)
-        if battleOver or paused or scheduled or awaitingPlayerChoice or awaitingTargetChoice then return end
+        if battleOver or resultPending or paused or scheduled
+            or awaitingPlayerChoice or awaitingTargetChoice then return end
         scheduled = true
         self:runAction(cc.Sequence:create(
             cc.DelayTime:create(delay or (fast and Config.fastActionInterval or Config.actionInterval)),
@@ -1121,9 +1242,11 @@ function BattleScene:onCreate()
     end
 
     local function resolveTurn(unit, forcedTarget)
+        local hpSnapshot = captureVisualHp()
         local event = Combat.unitTurn(battle, unit, nil, forcedTarget)
-        local cinematicPlayed = false
+        local presentationResult = { cinematicPlayed = false, duration = 0 }
         if event then
+            local hpChanges = holdResolvedHp(hpSnapshot)
             local text = eventText(event)
             actionLabel:setString(text)
             addHistory(text, unit.team == "player" and cc.c3b(150, 205, 255) or cc.c3b(255, 155, 150))
@@ -1133,28 +1256,42 @@ function BattleScene:onCreate()
             end
             local acting = not event.stunned and not event.diedToDot
             if acting then CombatAudio.start(unit, event) end
-            cinematicPlayed = animateEvent(unit, event)
-            showCombatFeedback(event, cinematicPlayed and Config.cinematicFeedbackDuration or nil)
+            presentationResult = animateEvent(unit, event, hpChanges)
+            showCombatFeedback(event, presentationResult.cinematicPlayed
+                and Config.cinematicFeedbackDuration or nil)
         end
         refreshAll()
         if Combat.checkOver(battle) then
-            showResult(battle.winner == "player")
+            resultPending = true
+            awaitingPlayerChoice, awaitingTargetChoice = false, false
+            playerChoiceCallback, targetChoiceCallback = nil, nil
+            self:runAction(cc.Sequence:create(
+                cc.DelayTime:create(math.max(.30,
+                    tonumber(presentationResult.duration or 0) + .12)),
+                cc.CallFunc:create(function()
+                    showResult(battle.winner == "player")
+                end)))
             return
         end
         if orderIndex > #order then round = round + 1 end
         refreshQueue()
         -- so a acao que REALMENTE foi para a cinematica ganha o intervalo longo;
         -- o que resolve no palco mantem o ritmo normal do combate.
-        local cinematicDelay
-        if cinematicPlayed then
-            cinematicDelay = fast and Config.cinematicFastActionInterval
+        local baseDelay = fast and Config.fastActionInterval or Config.actionInterval
+        if presentationResult.cinematicPlayed then
+            baseDelay = fast and Config.cinematicFastActionInterval
                 or Config.cinematicActionInterval
         end
-        scheduleNext(cinematicDelay)
+        -- O proximo turno nunca pode cancelar uma timeline valida. O intervalo
+        -- de design continua sendo o piso, mas a duracao real da apresentacao
+        -- vence quando for maior.
+        scheduleNext(math.max(baseDelay,
+            tonumber(presentationResult.duration or 0) + .10))
     end
 
     processNext = function()
-        if battleOver or paused or awaitingPlayerChoice or awaitingTargetChoice then return end
+        if battleOver or resultPending or paused or awaitingPlayerChoice
+            or awaitingTargetChoice then return end
         if #order == 0 or orderIndex > #order then
             if round > Config.maxRounds then
                 showResult(Combat.teamHpPct(playerUnits) >= Combat.teamHpPct(enemyUnits))
