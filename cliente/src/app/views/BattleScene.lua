@@ -1085,13 +1085,18 @@ function BattleScene:onCreate()
             refreshAliveLabel()
             showFeedback()
         end
+        local function commitPrimary(marker, impact)
+            testTrace(event.action, "PRIMARY", "frame", marker and marker.frame or "?",
+                "logical", marker and marker.time or "?")
+            commitImpact(marker, impact)
+        end
 
         local cinematicPlayed = false
         local stageAttack
         local presentationDuration = 0
         if targetCard and Config.cinematicActions[event.action] then
             local played, duration = combatAnimation:play(unit, targetCard.unit, event, {
-                onPrimaryContact = commitImpact,
+                onPrimaryContact = commitPrimary,
                 onComplete = function() commitImpact({ primary = true }) end,
             })
             cinematicPlayed = played == true
@@ -1113,11 +1118,7 @@ function BattleScene:onCreate()
             -- adaptador legado continua usando a coreografia por classe.
             stageAttack = acting and playStageAttack(actorCard, unit, event,
                 targetCard, dir, travel, {
-                    onPrimaryContact = function(marker, impact)
-                        testTrace(event.action, "PRIMARY", "frame", marker and marker.frame or "?",
-                            "logical", marker and marker.time or "?")
-                        commitImpact(marker, impact)
-                    end,
+                    onPrimaryContact = commitPrimary,
                     onContact = function(marker)
                         testTrace(event.action, "CONTACT", "frame", marker and marker.frame or "?",
                             "logical", marker and marker.time or "?",
