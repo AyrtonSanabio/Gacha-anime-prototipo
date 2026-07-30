@@ -59,15 +59,15 @@ function CharacterDetailScene:onCreate()
     local FIG_H = H * 0.58
     -- Preferência: rig de recorte (movimento interpolado) > folha 03_HUD_MAIN já
     -- alinhada por hud_idle_data.lua > figura estática com respiro.
-    local fig, figW, figH, fromSheet
+    local fig, figScale, figW, figH, fromSheet
     local rigData = require("app.rig_data")[character.id]
     if rigData then
-        fig, _, figW, figH = ui.plantHudRig(self, rigData, FIG_X, FIG_FEET_Y, FIG_H,
+        fig, figScale, figW, figH = ui.plantHudRig(self, rigData, FIG_X, FIG_FEET_Y, FIG_H,
             { maxWidth = W * 0.30 })
     end
     local idleData = require("app.hud_idle_data")[character.id]
     if not fig and idleData then
-        fig, _, figW, figH = ui.plantHudIdle(self, idleData, FIG_X, FIG_FEET_Y, FIG_H,
+        fig, figScale, figW, figH = ui.plantHudIdle(self, idleData, FIG_X, FIG_FEET_Y, FIG_H,
             { maxWidth = W * 0.30 })
         fromSheet = fig ~= nil
     end

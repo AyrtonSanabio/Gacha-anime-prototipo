@@ -67,6 +67,25 @@ def compile_lua(lua) -> int:
     return len(paths)
 
 
+def validate_source_guards() -> str:
+    failures = []
+    # No quick-cocos2d-x, atribuir um retorno descartado a `_` sem declara-lo
+    # local tenta criar uma global e aborta a cena em runtime. `for _, value` e
+    # `local value, _` continuam validos; somente atribuicoes nuas sao barradas.
+    bare_discard = re.compile(r"^\s*(?!local\b)[A-Za-z][A-Za-z0-9_]*\s*,\s*_\s*[,=]")
+    for path in sorted(SRC.rglob("*.lua")):
+        for line_number, line in enumerate(
+            path.read_text(encoding="utf-8-sig").splitlines(), 1
+        ):
+            if bare_discard.search(line):
+                failures.append(f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}")
+    if failures:
+        raise AssertionError(
+            "Atribuicao a `_` global proibida pelo runtime:\n" + "\n".join(failures)
+        )
+    return "source_runtime_guards"
+
+
 def validate_persistence() -> str:
     source = (SRC / "app" / "persistence.lua").read_text(encoding="utf-8-sig")
     forced_dir = 'local FORCED_SAVE_DIR = "C:/Users/admin/AppData/Local/HelloLua/"'
@@ -1264,6 +1283,7 @@ def main() -> int:
     compiled = compile_lua(lua)
     assets = validate_assets(lua)
     logic = run_logic_tests(lua)
+    logic.append(validate_source_guards())
     logic.append(validate_persistence())
     print(f"Lua: {compiled} arquivos compilados")
     print(
