@@ -282,6 +282,27 @@ function BattleScene:onCreate()
     -- do jogador esperando um toque, e nenhuma captura mostra o combate rolando.
     -- Desligado no jogo normal (a variavel simplesmente nao existe).
     local autoPlay = os.getenv and os.getenv("GACHA_TEST_AUTOPLAY") == "1"
+    local testSequenceRaw = os.getenv and os.getenv("GACHA_TEST_COMBAT_SEQUENCE") or nil
+    local testCharacterId = tonumber(os.getenv and os.getenv("GACHA_TEST_COMBAT_CHARACTER") or "")
+    local testActions = {}
+    for action in tostring(testSequenceRaw or ""):gmatch("[^,%s]+") do
+        if action == "basic" or action == "charged" or action == "ultimate" then
+            testActions[#testActions + 1] = action
+        end
+    end
+    local testSequenceActive = testCharacterId ~= nil and #testActions > 0
+    local testStartedAt
+    local testNow = os.clock
+    pcall(function()
+        local socket = require("socket")
+        if socket and socket.gettime then testNow = socket.gettime end
+    end)
+    local function testTrace(...)
+        if not testSequenceActive then return end
+        local now = testNow()
+        testStartedAt = testStartedAt or now
+        require("app.log").write("COMBAT_TEST", string.format("%.3f", now - testStartedAt), ...)
+    end
     local battleOver, resultPending, paused, fast = false, false, false, false
     local order, orderIndex = {}, 1
     local round = 1
@@ -977,9 +998,11 @@ function BattleScene:onCreate()
                 return CombatAnimation.effectFor(unit, event)
             end,
             onPrimaryContact = impactCallbacks.onPrimaryContact,
+            onContact = impactCallbacks.onContact,
             onHitstop = impactCallbacks.onHitstop,
             onStateChange = function(state)
                 if not card.dead then card.combatState = state end
+                testTrace(event.action, "STATE", state)
             end,
             onCancel = function()
                 card.timelineHandle = nil
@@ -1090,7 +1113,16 @@ function BattleScene:onCreate()
             -- adaptador legado continua usando a coreografia por classe.
             stageAttack = acting and playStageAttack(actorCard, unit, event,
                 targetCard, dir, travel, {
-                    onPrimaryContact = commitImpact,
+                    onPrimaryContact = function(marker, impact)
+                        testTrace(event.action, "PRIMARY", "frame", marker and marker.frame or "?",
+                            "logical", marker and marker.time or "?")
+                        commitImpact(marker, impact)
+                    end,
+                    onContact = function(marker)
+                        testTrace(event.action, "CONTACT", "frame", marker and marker.frame or "?",
+                            "logical", marker and marker.time or "?",
+                            marker and marker.primary and "primary" or "secondary")
+                    end,
                     onComplete = function() commitImpact({ primary = true }) end,
                 })
             presentationDuration = stageAttack and stageAttack.duration or 0
@@ -1229,6 +1261,7 @@ function BattleScene:onCreate()
 
     local scheduled = false
     local processNext
+    local runTestAction
     local function scheduleNext(delay)
         if battleOver or resultPending or paused or scheduled
             or awaitingPlayerChoice or awaitingTargetChoice then return end
@@ -1241,11 +1274,12 @@ function BattleScene:onCreate()
             end)))
     end
 
-    local function resolveTurn(unit, forcedTarget)
+    local function resolveTurn(unit, forcedTarget, forcedAction)
         local hpSnapshot = captureVisualHp()
-        local event = Combat.unitTurn(battle, unit, nil, forcedTarget)
+        local event = Combat.unitTurn(battle, unit, forcedAction, forcedTarget)
         local presentationResult = { cinematicPlayed = false, duration = 0 }
         if event then
+            testTrace(event.action or forcedAction or "none", "ACTION_START", unit.name)
             local hpChanges = holdResolvedHp(hpSnapshot)
             local text = eventText(event)
             actionLabel:setString(text)
@@ -1270,6 +1304,15 @@ function BattleScene:onCreate()
                     tonumber(presentationResult.duration or 0) + .12)),
                 cc.CallFunc:create(function()
                     showResult(battle.winner == "player")
+                end)))
+            return
+        end
+        if testSequenceActive then
+            local delay = math.max(.35, tonumber(presentationResult.duration or 0) + .65)
+            self:runAction(cc.Sequence:create(
+                cc.DelayTime:create(delay),
+                cc.CallFunc:create(function()
+                    if runTestAction then runTestAction() end
                 end)))
             return
         end
@@ -1421,7 +1464,37 @@ function BattleScene:onCreate()
     end)
     refreshAll()
     addHistory("Toque no seu personagem e depois no alvo destacado.")
-    scheduleNext(0.8)
+    if testSequenceActive then
+        local testUnit
+        for _, unit in ipairs(playerUnits) do
+            if unit.id == testCharacterId then testUnit = unit; break end
+        end
+        local testTarget = Combat.aliveMembers(enemyUnits)[1]
+        if not testUnit or not testTarget then
+            testTrace("SETUP_FAIL", testUnit and "missing_target" or "missing_character")
+        else
+            -- O alvo reforcado impede o ensaio de encerrar antes da terceira acao.
+            -- Isto existe apenas no processo aberto pela ferramenta de teste.
+            testTarget.maxHp = math.max(testTarget.maxHp, testUnit.atk * 100)
+            testTarget.hp = testTarget.maxHp
+            local testIndex = 0
+            runTestAction = function()
+                testIndex = testIndex + 1
+                local action = testActions[testIndex]
+                if not action then
+                    testTrace("SEQUENCE_COMPLETE", testUnit.name)
+                    return
+                end
+                resolveTurn(testUnit, testTarget, action)
+            end
+            testTrace("SEQUENCE_START", testUnit.name, table.concat(testActions, ","))
+            self:runAction(cc.Sequence:create(
+                cc.DelayTime:create(.8),
+                cc.CallFunc:create(runTestAction)))
+        end
+    else
+        scheduleNext(0.8)
+    end
 end
 
 return BattleScene
