@@ -1290,8 +1290,15 @@ function BattleScene:onCreate()
                     cc.c3b(255, 190, 90))
             end
             local acting = not event.stunned and not event.diedToDot
-            if acting then CombatAudio.start(unit, event) end
+            if acting then
+                testTrace(event.action, "AUDIO_START_BEGIN")
+                CombatAudio.start(unit, event)
+                testTrace(event.action, "AUDIO_START_END")
+            end
+            testTrace(event.action or forcedAction or "none", "PRESENTATION_BEGIN")
             presentationResult = animateEvent(unit, event, hpChanges)
+            testTrace(event.action or forcedAction or "none", "PRESENTATION_READY",
+                string.format("%.3f", tonumber(presentationResult.duration or 0)))
             showCombatFeedback(event, presentationResult.cinematicPlayed
                 and Config.cinematicFeedbackDuration or nil)
         end
@@ -1310,6 +1317,7 @@ function BattleScene:onCreate()
         end
         if testSequenceActive then
             local delay = math.max(.35, tonumber(presentationResult.duration or 0) + .65)
+            testTrace(forcedAction or "none", "NEXT_SCHEDULED", string.format("%.3f", delay))
             self:runAction(cc.Sequence:create(
                 cc.DelayTime:create(delay),
                 cc.CallFunc:create(function()
@@ -1486,6 +1494,7 @@ function BattleScene:onCreate()
                     testTrace("SEQUENCE_COMPLETE", testUnit.name)
                     return
                 end
+                testTrace(action, "RUN_REQUEST", testIndex)
                 resolveTurn(testUnit, testTarget, action)
             end
             testTrace("SEQUENCE_START", testUnit.name, table.concat(testActions, ","))
