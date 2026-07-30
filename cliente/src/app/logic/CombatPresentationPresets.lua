@@ -45,6 +45,31 @@ M.REACTION = {
         color = { 255, 70, 70 } },
 }
 
+-- Um contato nao e apenas uma particula. Este preset composto garante que
+-- camera, flash e hitstop partam da mesma intensidade declarada no contato.
+M.IMPACT = {
+    light = {
+        camera = "lightHit",
+        screenFx = { mode = "white_flash", opacity = 52,
+            inDuration = .012, duration = .018, outDuration = .065 },
+    },
+    medium = {
+        camera = "lightHit",
+        screenFx = { mode = "white_flash", opacity = 76,
+            inDuration = .012, duration = .024, outDuration = .080 },
+    },
+    heavy = {
+        camera = "heavyHit",
+        screenFx = { mode = "white_flash", opacity = 112,
+            inDuration = .014, duration = .030, outDuration = .095 },
+    },
+    ultimate = {
+        camera = "execution",
+        screenFx = { mode = "white_flash", opacity = 172,
+            inDuration = .016, duration = .042, outDuration = .125 },
+    },
+}
+
 local function copy(value)
     if type(value) ~= "table" then return value end
     local result = {}
@@ -75,6 +100,18 @@ function M.resolveHitstop(marker)
     if marker and marker.hitstop ~= nil then return tonumber(marker.hitstop) or 0 end
     local name = marker and (marker.hitstopPreset or marker.strength) or "medium"
     return M.HITSTOP[name] or M.HITSTOP.medium
+end
+
+function M.resolveImpact(marker)
+    marker = marker or {}
+    local strength = marker.strength or marker.hitstopPreset or "medium"
+    local base = M.IMPACT[strength] or M.IMPACT.medium
+    return {
+        strength = strength,
+        hitstop = M.resolveHitstop(marker),
+        camera = M.resolveCamera({ preset = base.camera }),
+        screenFx = merge(base.screenFx, marker.screenFx),
+    }
 end
 
 return M

@@ -1160,6 +1160,7 @@ end)
 test("combat_timeline_scheduler_v4", function()
     local Compiler = require("app.logic.CombatMoveCompiler")
     local Scheduler = require("app.logic.CombatTimelineScheduler")
+    local Presets = require("app.logic.CombatPresentationPresets")
     local definition = {
         duration=1,
         phases={ startup={0,.2}, active={.2,.7}, recovery={.7,1} },
@@ -1190,6 +1191,11 @@ test("combat_timeline_scheduler_v4", function()
     local trace = Scheduler.trace(compiled, 1)
     assert(#trace == #compiled.events and trace[1].playbackTime <= trace[#trace].playbackTime)
     assert(trace[1].logicalTime == .2 and trace[1].type == "hold")
+    local light = Presets.resolveImpact({strength="light"})
+    local ultimate = Presets.resolveImpact({strength="ultimate"})
+    assert(light.hitstop < ultimate.hitstop)
+    assert(light.screenFx.opacity < ultimate.screenFx.opacity)
+    assert(ultimate.camera.zoom > light.camera.zoom)
 end)
 
 return results

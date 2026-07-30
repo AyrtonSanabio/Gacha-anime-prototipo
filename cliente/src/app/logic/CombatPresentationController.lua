@@ -1,5 +1,6 @@
 local ReactionPlayer = require("app.logic.CombatReactionPlayer")
 local VfxDirector = require("app.logic.CombatVfxDirector")
+local Presets = require("app.logic.CombatPresentationPresets")
 
 local M = {}
 
@@ -9,6 +10,7 @@ function M.new(options)
         camera = options.camera,
         screen = options.screen,
         timelineHandle = nil,
+        activeTarget = nil,
     }
 
     function controller:track(handle)
@@ -19,6 +21,10 @@ function M.new(options)
     function controller:cancel(reason)
         if self.timelineHandle then self.timelineHandle:cancel(reason or "presentation_cancelled") end
         self.timelineHandle = nil
+        if self.activeTarget and not self.activeTarget.dead then
+            ReactionPlayer.cancel(self.activeTarget)
+        end
+        self.activeTarget = nil
         if self.camera then self.camera:reset(.08) end
         if self.screen then self.screen:reset() end
         VfxDirector.cancelAll()
@@ -29,6 +35,8 @@ function M.new(options)
         local actor, target = context.actorCard, context.targetCard
         local direction = tonumber(context.direction or 1)
         local result = {}
+        local primaryCommitted = false
+        self.activeTarget = target
 
         result.onContact = function(marker)
             if target and not target.dead then
@@ -42,7 +50,16 @@ function M.new(options)
                     })
                 end
             end
+            if marker.primary and not primaryCommitted then
+                primaryCommitted = true
+                local impact = Presets.resolveImpact(marker)
+                if self.screen then self.screen:play(impact.screenFx) end
+                if context.onPrimaryContact then context.onPrimaryContact(marker, impact) end
+            end
             if context.onContact then context.onContact(marker) end
+        end
+        result.onHitstop = function(marker, duration)
+            if context.onHitstop then context.onHitstop(marker, duration) end
         end
 
         local function playTimelineFx(marker, windowDuration)
@@ -72,18 +89,25 @@ function M.new(options)
             if context.onCamera then context.onCamera(marker) end
         end
         result.onScreenFx = function(marker)
-            if self.screen then self.screen:play(marker) end
+            -- Ultimates antigas ja possuem um screen_fx no mesmo instante do
+            -- contato. O flash composto acima substitui esse duplicado.
+            if self.screen and not (primaryCommitted and marker.mode == "white_flash") then
+                self.screen:play(marker)
+            end
             if context.onScreenFx then context.onScreenFx(marker) end
         end
         result.onCancel = function(reason)
             self.timelineHandle = nil
+            self.activeTarget = nil
             if self.camera then self.camera:reset(.08) end
             if self.screen then self.screen:reset() end
             if context.onCancel then context.onCancel(reason) end
         end
         result.onComplete = function()
             self.timelineHandle = nil
+            self.activeTarget = nil
             if self.camera then self.camera:reset(.08) end
+            if self.screen then self.screen:reset() end
             if context.onComplete then context.onComplete() end
         end
         result.onStateChange = context.onStateChange

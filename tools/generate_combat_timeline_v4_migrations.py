@@ -122,7 +122,7 @@ def make_move(character: dict, action: str) -> dict:
                  anchor="actor" if character["family"] == "support" else "target",
                  layer="residue", scale=1.08, duration=.46),
             dict(time=primary_contact, type="screen_fx", mode="white_flash",
-                 opacity=185, duration=.05, outDuration=.13, timeDomain="real"),
+                 opacity=185, duration=.05, outDuration=.13, timeDomain="animation"),
         ])
 
     events.sort(key=lambda event: event["time"])

@@ -9,10 +9,21 @@ end
 
 local function runTimed(handle, node, entries, timeAt, callback)
     if not node or not entries or #entries == 0 then return end
-    local actions, cursor = {}, 0
-    for _, entry in ipairs(Scheduler.sorted(entries)) do
-        local timedEntry = entry
-        local wanted = timeAt(entry.time, false, entry.timeDomain)
+    local actions, cursor, scheduled = {}, 0, {}
+    for order, entry in ipairs(entries) do
+        scheduled[#scheduled + 1] = {
+            entry = entry,
+            wanted = timeAt(entry.time, false, entry.timeDomain),
+            order = order,
+        }
+    end
+    table.sort(scheduled, function(left, right)
+        if left.wanted == right.wanted then return left.order < right.order end
+        return left.wanted < right.wanted
+    end)
+    for _, item in ipairs(scheduled) do
+        local timedEntry = item.entry
+        local wanted = item.wanted
         if wanted > cursor then actions[#actions + 1] = cc.DelayTime:create(wanted - cursor) end
         actions[#actions + 1] = cc.CallFunc:create(function()
             if not handle.cancelled then callback(timedEntry) end
@@ -222,6 +233,17 @@ function M.play(definition, context)
         completed = false, duration = duration,
     }
 
+    local motionNode = context.motionNode
+    local motionBase
+    if motionNode then
+        local x, y = motionNode:getPosition()
+        motionBase = {
+            x = x, y = y,
+            scaleX = motionNode:getScaleX(), scaleY = motionNode:getScaleY(),
+            rotation = motionNode:getRotation(), opacity = motionNode:getOpacity(),
+        }
+    end
+
     function handle:addCleanup(callback)
         if callback then self.cleanups[#self.cleanups + 1] = callback end
     end
@@ -237,6 +259,13 @@ function M.play(definition, context)
         self.cancelled = true
         for _, tracked in ipairs(self.actions) do
             if tracked.node and tracked.action then tracked.node:stopAction(tracked.action) end
+        end
+        if motionNode and motionBase then
+            motionNode:setPosition(motionBase.x, motionBase.y)
+            motionNode:setScaleX(motionBase.scaleX)
+            motionNode:setScaleY(motionBase.scaleY)
+            motionNode:setRotation(motionBase.rotation)
+            motionNode:setOpacity(motionBase.opacity)
         end
         local previous = self.state
         self.state = "cancelled"

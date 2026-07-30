@@ -52,6 +52,22 @@ function M.new(root)
         self.root:stopAllActions()
         self.root:setPosition(0, 0)
         self.root:setScale(1)
+        if mode == "impact" then
+            local amplitudeX = direction * (3 + strength * 10)
+            local amplitudeY = 1 + strength * 4
+            local pulse = math.max(.018, duration * .14)
+            self.root:runAction(cc.Sequence:create(
+                cc.Spawn:create(
+                    cc.MoveTo:create(pulse, cc.p(-amplitudeX, amplitudeY)),
+                    cc.ScaleTo:create(pulse, zoom)),
+                cc.MoveTo:create(pulse, cc.p(amplitudeX * .72, -amplitudeY * .65)),
+                cc.MoveTo:create(pulse, cc.p(-amplitudeX * .42, amplitudeY * .35)),
+                cc.MoveTo:create(pulse, cc.p(amplitudeX * .18, 0)),
+                cc.Spawn:create(
+                    cc.EaseSineOut:create(cc.MoveTo:create(pulse * 1.5, cc.p(0, 0))),
+                    cc.EaseSineOut:create(cc.ScaleTo:create(pulse * 1.5, 1)))))
+            return
+        end
         self.root:runAction(cc.Sequence:create(
             cc.Spawn:create(
                 cc.EaseSineOut:create(cc.MoveTo:create(inDuration, cc.p(focusX, focusY))),

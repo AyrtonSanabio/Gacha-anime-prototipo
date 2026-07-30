@@ -91,12 +91,29 @@ function M.play(target, marker, options)
         cc.TintTo:create(.12, 255, 255, 255)))
 end
 
+function M.cancel(target)
+    if not target then return end
+    if target.body then
+        target.body:stopAllActions()
+        target.body:setPosition(0, 0)
+        target.body:setScale(1)
+        target.body:setRotation(0)
+        target.body:setOpacity(255)
+    end
+    if target.figure then
+        target.figure:stopAllActions()
+        target.figure:setColor(cc.c3b(255, 255, 255))
+        target.figure:setOpacity(255)
+    end
+end
+
 function M.playDeath(target, side, onComplete)
     if not target or not target.root then return end
     local direction = tonumber(side or 1)
     target.body:stopAllActions()
     target.hover:stopAllActions()
     target.root:stopAllActions()
+    target.figure:stopAllActions()
     target.figure:runAction(cc.Spawn:create(
         cc.TintTo:create(.20, 110, 110, 118),
         cc.FadeOut:create(.34)))
