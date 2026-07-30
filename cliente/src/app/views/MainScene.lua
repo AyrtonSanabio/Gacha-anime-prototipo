@@ -208,9 +208,9 @@ function MainScene:onCreate()
     topBar:setPosition(cx, display.top)
     local tbSize = topBar:getContentSize()
     topBar:setScaleX(W / tbSize.width)
-    topBar:setScaleY(150 / tbSize.height)
+    topBar:setScaleY(104 / tbSize.height)
     topBar:setFlippedY(true)
-    topBar:setOpacity(150)
+    topBar:setOpacity(220)
     self:addChild(topBar)
 
     ----------------------------------------------------------------
@@ -248,9 +248,16 @@ function MainScene:onCreate()
     profilePlate:setScaleX(190 / plateSize.width)
     profilePlate:setScaleY(64 / plateSize.height)
 
-    label(self, (shared.profile and shared.profile.name or "Capitão") .. "  Lv86", textX, display.top - 16, 16, nil, "left")
-    label(self, "Power " .. CharacterData.formatPower(computeAccountPower()), textX, display.top - 38, 15, ui.HIFI_YELLOW, "left")
-    label(self, "SW Time: 17:01:22", textX, display.top - 58, 12, cc.c3b(200, 200, 200), "left")
+    local formationCount = 0
+    for _, id in ipairs(shared.formation.selectedIds or {}) do
+        if id then formationCount = formationCount + 1 end
+    end
+    label(self, (shared.profile and shared.profile.name or "Capitão") .. "  Lv86",
+        textX, display.top - 16, 16, nil, "left")
+    label(self, "PODER " .. CharacterData.formatPower(computeAccountPower()),
+        textX, display.top - 38, 14, ui.HIFI_YELLOW, "left")
+    label(self, "EQUIPE " .. formationCount .. "/6", textX, display.top - 58,
+        11, cc.c3b(200, 200, 200), "left")
 
     ----------------------------------------------------------------
     -- recursos (topo-centro): moeda / energia / diamante
@@ -273,8 +280,17 @@ function MainScene:onCreate()
     local resourceX = display.right - 78 - resourceWidth
     local resourceY = display.top - 30
     for _, res in ipairs(resDefs) do
-        icon(self, res.img, resourceX + 18, resourceY, { target = 32 })
-        label(self, res.text, resourceX + 40, resourceY, 16, nil, "left")
+        local resourcePlate = cc.LayerColor:create(cc.c4b(18, 19, 22, 218),
+            res.width, 38)
+        resourcePlate:setPosition(resourceX, resourceY - 19)
+        self:addChild(resourcePlate, 2)
+        ui.blackBorder(self, resourceX, resourceY - 19, res.width, 38, 1)
+        local resourceAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 240), 3, 38)
+        resourceAccent:setPosition(resourceX, resourceY - 19)
+        self:addChild(resourceAccent, 3)
+        icon(self, res.img, resourceX + 18, resourceY, { target = 32 }):setLocalZOrder(4)
+        label(self, res.text, resourceX + 40, resourceY, 16, nil,
+            "left"):setLocalZOrder(4)
         navButton(self, "btn_jia.png", resourceX + res.width - 14, resourceY, "", function() toast(self, "Recarga - em construção") end,
             { target = 22, labelOffset = 0, labelSize = 1 }, 60)
         resourceX = resourceX + res.width + resourceGap
@@ -291,7 +307,10 @@ function MainScene:onCreate()
     -- de Personagem por engano)
     -- canto superior-direito: só o correio. A ENGRENAGEM SAIU (decisão do
     -- usuário 2026-07-10): Configurações agora abrem pelo Profile.
-    navButton(self, "icon_mail.png", display.right - 40, display.top - 32, "", function() self:getApp():enterScene("MailScene") end, { target = 40 }, 50)
+    ui.circleBackdrop(self, display.right - 40, display.top - 32, 24,
+        cc.c4f(0.07, 0.07, 0.08, 0.92), cc.c4f(0.95, 0.78, 0.12, 0.8), 48)
+    navButton(self, "icon_mail.png", display.right - 40, display.top - 32, "",
+        function() self:getApp():enterScene("MailScene") end, { target = 34 }, 50)
 
     ----------------------------------------------------------------
     -- atalho de eventos (abaixo da barra superior)
@@ -434,9 +453,14 @@ function MainScene:onCreate()
     local chatW = display.width * 0.29
     local chatH = display.height * 0.12
     local chatBottom = display.bottom + display.height * 0.14
-    local chatPanel = cc.LayerColor:create(cc.c4b(10, 14, 24, 168), chatW, chatH)
+    local chatPanel = cc.LayerColor:create(cc.c4b(18, 19, 22, 222), chatW, chatH)
     chatPanel:setPosition(display.left + 6, chatBottom)
     self:addChild(chatPanel, 40)
+    local chatAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 245), 5, chatH)
+    chatAccent:setPosition(display.left + 6, chatBottom)
+    self:addChild(chatAccent, 41)
+    label(self, "CHAT GLOBAL", display.left + 16, chatBottom + chatH - 13,
+        9, ui.HIFI_YELLOW, "left"):setLocalZOrder(42)
 
     local msgs = shared.chat.messages
     local shownCount = math.min(#msgs, 3)
@@ -445,8 +469,10 @@ function MainScene:onCreate()
         local prefix = m.me and "você: " or "jogador: "
         local text = prefix .. m.text
         if #text > 34 then text = string.sub(text, 1, 33) .. "..." end
-            label(self, text, display.left + 12, chatBottom + chatH - 16 - (k - 1) * 20, 13,
-            m.me and cc.c3b(150, 220, 150) or cc.c3b(200, 205, 215), "left")
+        label(self, text, display.left + 16,
+            chatBottom + chatH - 29 - (k - 1) * 18, 11,
+            m.me and cc.c3b(150, 220, 150) or cc.c3b(200, 205, 215),
+            "left"):setLocalZOrder(42)
     end
 
     local chatHit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
@@ -475,6 +501,12 @@ function MainScene:onCreate()
     local navSpacing = (navEndX - navStartX) / math.max(1, #nav - 1)
     local navIconTarget = math.min(52, navSpacing * 0.72, H * 0.082)
     local navY = display.bottom + 62
+    local navDock = cc.LayerColor:create(cc.c4b(13, 14, 17, 232), W, 98)
+    navDock:setPosition(display.left, display.bottom)
+    self:addChild(navDock, 2)
+    local navDockLine = cc.LayerColor:create(cc.c4b(245, 194, 20, 220), W, 3)
+    navDockLine:setPosition(display.left, display.bottom + 95)
+    self:addChild(navDockLine, 3)
     local navScale = { target = navIconTarget, labelOffset = navIconTarget * 0.5 + 13, labelSize = 12 }
     for i, n in ipairs(nav) do
         local nx = navStartX + (i - 1) * navSpacing
@@ -543,6 +575,16 @@ function MainScene:onCreate()
     local sideSceneMap = { Event = "EventsScene", ["Sign in"] = "WeeklyLoginScene", Friends = "FriendsScene", Ranking = "RankingScene" }
     local sideSpacing = 74
     local sideStartY = cy + 182
+    local sideRailTop = sideStartY + 48
+    local sideRailBottom = sideStartY - (#side - 1) * sideSpacing - 48
+    local sideRail = cc.LayerColor:create(cc.c4b(13, 14, 17, 220), 88,
+        sideRailTop - sideRailBottom)
+    sideRail:setPosition(display.right - 92, sideRailBottom)
+    self:addChild(sideRail, 2)
+    local sideRailAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 230), 3,
+        sideRailTop - sideRailBottom)
+    sideRailAccent:setPosition(display.right - 92, sideRailBottom)
+    self:addChild(sideRailAccent, 3)
     for i, s in ipairs(side) do
         local targetScene = sideSceneMap[s.cap]
         local onClick
@@ -567,9 +609,9 @@ function MainScene:onCreate()
     ----------------------------------------------------------------
     local sideBannerScale = { target = navIconTarget, labelOffset = navIconTarget * 0.5 + 13, labelSize = 12 }
     navButton(self, "icon_arena.png", display.right - 130, navY, "Arena",
-        function() self:getApp():enterScene("ModesScene") end, sideBannerScale)
+        function() self:getApp():enterScene("ModesScene") end, sideBannerScale, 4)
     navButton(self, "icon_adventure.png", display.right - 62, navY, "Adventure",
-        function() self:getApp():enterScene("ExploreScene") end, sideBannerScale)
+        function() self:getApp():enterScene("ExploreScene") end, sideBannerScale, 4)
 
     local bannerFiles = downloadBanners.ALL or { "download_banner_geral_001.png" }
     if #bannerFiles == 0 then bannerFiles = { "download_banner_geral_001.png" } end
