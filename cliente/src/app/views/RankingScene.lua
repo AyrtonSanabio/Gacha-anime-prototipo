@@ -93,9 +93,7 @@ function RankingScene:onCreate()
         label(self, CharacterData.formatPower(p.power), cx + 260, y, 14, cc.c3b(180, 200, 255))
     end
 
-    local backBtn = cc.MenuItemImage:create("hud/btn_back.png", "hud/btn_back.png")
-        :onClicked(function() playClick(); self:getApp():enterScene("MainScene") end)
-    cc.Menu:create(backBtn):move(display.left + 46, display.top - 28):addTo(self)
+    ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 
 return RankingScene

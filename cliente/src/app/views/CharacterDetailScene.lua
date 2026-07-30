@@ -373,7 +373,7 @@ function CharacterDetailScene:onCreate()
         ui.label(root, #details > 0 and table.concat(details, "  |  ") or "Efeito permanente",
             textX + 12, modalY + 69, 11, ui.HIFI_DARK, "left"):setLocalZOrder(4)
 
-        local closeLabel = cc.Label:createWithSystemFont("FECHAR", "Arial", 14)
+        local closeLabel = require("app.fonts").createBodyLabel("FECHAR", 14, true)
         closeLabel:setColor(cc.c3b(255, 255, 255))
         local close = cc.MenuItemLabel:create(closeLabel):onClicked(function()
             ui.playClick()

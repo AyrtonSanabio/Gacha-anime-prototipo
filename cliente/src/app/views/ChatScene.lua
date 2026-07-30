@@ -30,7 +30,7 @@ local function toast(parent, text)
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
     bg:setPosition(cx - 360/2, cy - 60/2)
     parent:addChild(bg, ui.LAYER.ETIQUETA)
-    local l = cc.Label:createWithSystemFont(text, "Arial", 18)
+    local l = require("app.fonts").createBodyLabel(text, 18, true)
     l:setPosition(cx, cy)
     parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
@@ -120,10 +120,11 @@ function ChatScene:onCreate()
     ----------------------------------------------------------------
     -- Campo de texto nativo: clique na area branca, digite e envie.
     ----------------------------------------------------------------
-    ui.creamPanel(self, cx - 310, display.bottom + 40 - 23, 620, 46)
+    ui.mangaPanel(self, cx - 310, display.bottom + 40 - 23, 620, 46,
+        { z = 1, shadowAlpha = 75 })
     local input = ccui.TextField:create()
     input:setTouchEnabled(true)
-    input:setFontName("Arial")
+    input:setFontName(require("app.fonts").BODY_TTF)
     input:setFontSize(15)
     input:setPlaceHolder("Digite uma mensagem...")
     input:setPlaceHolderColor(cc.c4b(115, 115, 115, 255))
@@ -164,9 +165,7 @@ function ChatScene:onCreate()
     cc.Menu:create(sendBtn):move(cx + 340, display.bottom + 40):addTo(self)
     label(self, "ENVIAR", cx + 340, display.bottom + 40, 11)
 
-    local backBtn = cc.MenuItemImage:create("hud/btn_back.png", "hud/btn_back.png")
-        :onClicked(function() playClick(); self:getApp():enterScene("MainScene") end)
-    cc.Menu:create(backBtn):move(display.left + 46, display.top - 28):addTo(self)
+    ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 
 return ChatScene

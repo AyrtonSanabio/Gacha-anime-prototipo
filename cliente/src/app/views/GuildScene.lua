@@ -34,7 +34,7 @@ local function toast(parent, text)
     local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
     bg:setPosition(cx - 360/2, cy - 60/2)
     parent:addChild(bg, ui.LAYER.ETIQUETA)
-    local l = cc.Label:createWithSystemFont(text, "Arial", 18)
+    local l = require("app.fonts").createBodyLabel(text, 18, true)
     l:setPosition(cx, cy)
     parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
     parent._activeToast = { bg = bg, label = l }
@@ -176,6 +176,7 @@ function GuildScene:onCreate()
             action = function() self:getApp():enterScene("FactionWarScene") end },
     }
     local advY = display.bottom + 90
+    ui.sectionBand(self, cx - 370, advY + 55, 740, "Operações da guilda")
     local advSpacing = 150
     local advStartX = cx - advSpacing * (#advanced - 1) / 2
     for i, a in ipairs(advanced) do
@@ -187,9 +188,7 @@ function GuildScene:onCreate()
         label(self, a.cap, x, advY, 11)
     end
 
-    local backBtn = cc.MenuItemImage:create("hud/btn_back.png", "hud/btn_back.png")
-        :onClicked(function() playClick(); self:getApp():enterScene("MainScene") end)
-    cc.Menu:create(backBtn):move(display.left + 46, display.top - 28):addTo(self)
+    ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 
 return GuildScene
