@@ -890,28 +890,73 @@ local function orbNode(parent, x, y, raio, z)
     no:setPosition(x, y)
     parent:addChild(no, z or 5)
 
+    local haloExterno = display.newSprite("hud/glow_sparkle.png")
+    haloExterno:setScale(raio / 18)
+    haloExterno:setColor(M.ORB_NEUTRO)
+    haloExterno:setOpacity(0)
+    haloExterno:setBlendFunc({ src = GL_SRC_ALPHA, dst = GL_ONE })
+    no:addChild(haloExterno, 0)
+
     local halo = display.newSprite("hud/glow_sparkle.png")
-    halo:setScale(raio / 26)
+    halo:setScale(raio / 27)
     halo:setColor(M.ORB_NEUTRO)
     halo:setOpacity(0)
     halo:setBlendFunc({ src = GL_SRC_ALPHA, dst = GL_ONE })
     no:addChild(halo, 1)
 
-    local nucleo = cc.DrawNode:create()
-    nucleo:drawDot(cc.p(0, 0), raio, cc.c4f(1, 1, 1, 0.95))
-    nucleo:setColor(M.ORB_NEUTRO)
-    no:addChild(nucleo, 2)
+    local borda = cc.DrawNode:create()
+    borda:drawDot(cc.p(0, 0), raio + 4, cc.c4f(0.12, 0.13, 0.18, 0.98))
+    no:addChild(borda, 2)
 
-    no.halo, no.nucleo, no.raio = halo, nucleo, raio
+    local nucleo = cc.DrawNode:create()
+    nucleo:drawDot(cc.p(0, 0), raio, cc.c4f(
+        M.ORB_NEUTRO.r / 255, M.ORB_NEUTRO.g / 255, M.ORB_NEUTRO.b / 255, 0.98))
+    no:addChild(nucleo, 3)
+
+    local reflexo = cc.DrawNode:create()
+    reflexo:drawDot(cc.p(-raio * 0.28, raio * 0.30), math.max(3, raio * 0.16),
+        cc.c4f(1, 1, 1, 0.78))
+    no:addChild(reflexo, 4)
+
+    no.haloExterno, no.halo, no.borda = haloExterno, halo, borda
+    no.nucleo, no.reflexo, no.raio = nucleo, reflexo, raio
     no:setScale(0)
     return no
 end
 
-local function pintarOrbe(no, cor, forca)
-    no.nucleo:setColor(cor)
+local function pintarOrbe(no, cor, forca, rarityCode)
+    rarityCode = rarityCode or 0
+
+    -- DrawNode grava a cor nos vertices no momento do drawDot. setColor apenas
+    -- tingia o node em algumas builds e deixava os orbes visualmente brancos.
+    no.nucleo:clear()
+    no.nucleo:drawDot(cc.p(0, 0), no.raio,
+        cc.c4f(cor.r / 255, cor.g / 255, cor.b / 255, 0.98))
     no.halo:setColor(cor)
+    no.haloExterno:setColor(rarityCode >= 3 and M.ORB_GOLD or cor)
     no.halo:stopAllActions()
-    no.halo:runAction(cc.FadeTo:create(0.18, forca or 170))
+    no.haloExterno:stopAllActions()
+
+    local intensidade = forca or (110 + rarityCode * 38)
+    no.halo:runAction(cc.FadeTo:create(0.18, intensidade))
+    no.haloExterno:runAction(cc.FadeTo:create(0.22,
+        rarityCode >= 3 and 205 or (rarityCode >= 2 and 112 or 38)))
+
+    if rarityCode >= 2 then
+        local lowScale = no.raio / (rarityCode >= 3 and 19 or 21)
+        local highScale = no.raio / (rarityCode >= 3 and 14 or 17)
+        no.haloExterno:setScale(lowScale)
+        no.haloExterno:runAction(cc.RepeatForever:create(cc.Sequence:create(
+            cc.Spawn:create(
+                cc.EaseSineInOut:create(cc.ScaleTo:create(0.44, highScale)),
+                cc.FadeTo:create(0.44, rarityCode >= 3 and 245 or 168)
+            ),
+            cc.Spawn:create(
+                cc.EaseSineInOut:create(cc.ScaleTo:create(0.58, lowScale)),
+                cc.FadeTo:create(0.58, rarityCode >= 3 and 155 or 88)
+            )
+        )))
+    end
 end
 
 function M.pullSuspense(scene, results, opts)
@@ -999,18 +1044,18 @@ function M.pullSuspense(scene, results, opts)
         if quaseGanhou[pos] then
             em(t, function()
                 audio.playSound("sounds/sfx_recruit_pull.mp3")
-                pintarOrbe(o, M.ORB_GOLD, 235)
+                pintarOrbe(o, M.ORB_GOLD, 235, 3)
                 o:runAction(cc.EaseSineOut:create(cc.ScaleTo:create(0.20, 1.45)))
             end)
             t = t + 0.55                       -- segura a esperanca
             em(t, function()                   -- ...e esfria pra cor real
-                pintarOrbe(o, cor, 150)
+                pintarOrbe(o, cor, 150, rc)
                 o:runAction(cc.EaseSineIn:create(cc.ScaleTo:create(0.28, 1.0)))
             end)
             t = t + 0.34
         else
             em(t, function()
-                pintarOrbe(o, cor, rc >= 2 and 225 or 150)
+                pintarOrbe(o, cor, rc >= 2 and 225 or 150, rc)
                 if rc >= 2 then
                     audio.playSound("sounds/sfx_recruit_rare.mp3")
                     o:runAction(cc.Sequence:create(
