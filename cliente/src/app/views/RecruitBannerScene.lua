@@ -36,6 +36,25 @@ local function panel(parent, x, y, w, h, _borderColor, z)
     return ui.creamPanel(parent, x, y, w, h, z or 1)
 end
 
+local function curatedFeatured(CharacterData, Recruit, animeName, poolKey)
+    local preferred = {
+        Naruto = {
+            normal = { "Itachi Uchiha (Anbu)", "Naruto Uzumaki (Seis Caminhos)" },
+            premium = { "Sasuke Uchiha (Muay Thai)", "Naruto Uzumaki (Valentine)" },
+        },
+    }
+    local choices = preferred[animeName] and preferred[animeName][poolKey]
+    if choices then
+        local roster = CharacterData.byAnime(animeName)
+        for _, wanted in ipairs(choices) do
+            for _, character in ipairs(roster) do
+                if character.name == wanted then return character end
+            end
+        end
+    end
+    return Recruit.featuredFor(animeName, poolKey)
+end
+
 -- grade de resultado da(s) puxada(s) -- versão compacta do popup antigo
 local function showPullResults(parent, results)
     local CharacterData = require("app.logic.CharacterData")
@@ -410,7 +429,7 @@ function RecruitBannerScene:onCreate()
             headerW, 4, ui.withAlpha(def.accent, 255), 4)
 
         -- arte em destaque do pool (plantada pelos pés)
-        local featured = Recruit.featuredFor(animeName, def.pool)
+        local featured = curatedFeatured(CharacterData, Recruit, animeName, def.pool)
         if featured then
             local fig, _, _, _, artClip = ui.plantFigure(self, featured.fullbody or featured.portrait,
                 display.left + W * def.artX, display.bottom + H * 0.18, H * def.artH,
