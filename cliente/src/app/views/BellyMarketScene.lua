@@ -51,9 +51,17 @@ function BellyMarketScene:onCreate()
     modalFrame:setPosition(panelX + panelW / 2, panelY + panelH / 2)
     self:addChild(modalFrame, 3)
 
-    local titleX = panelX + panelW * 0.60
-    ui.label(self, "Belly Market", titleX, panelY + panelH - 58, 34, cc.c3b(255, 242, 205)):setLocalZOrder(7)
-    local renewLabel = ui.label(self, "", titleX, panelY + panelH - 90, 13, cc.c3b(255, 210, 115))
+    local titleX = panelX + panelW * 0.67
+    local titleBandW = panelW * 0.56
+    rect(self, titleX - titleBandW / 2, panelY + panelH - 100,
+        titleBandW, 58, cc.c4b(42, 27, 66, 246), 6)
+    rect(self, titleX - titleBandW / 2, panelY + panelH - 46,
+        titleBandW, 4, cc.c4b(255, 204, 76, 255), 7)
+    ui.label(self, "BELLY MARKET", titleX, panelY + panelH - 62, 25,
+        cc.c3b(255, 238, 188), nil, "semibold"):setLocalZOrder(8)
+    local renewLabel = ui.label(self, "", titleX, panelY + panelH - 86, 12,
+        cc.c3b(212, 190, 255), nil, "semibold")
+    renewLabel:setLocalZOrder(8)
 
     -- Tesouro falso/temporario ate entrar arte definitiva.
     for i = 1, 8 do
@@ -62,6 +70,10 @@ function BellyMarketScene:onCreate()
         coin:setScale(0.35 + (i % 2) * 0.08)
         coin:setRotation(i * 17)
         self:addChild(coin, 8)
+        coin:runAction(cc.RepeatForever:create(cc.Sequence:create(
+            cc.EaseSineInOut:create(cc.MoveBy:create(0.7 + i * 0.03, cc.p(0, 3))),
+            cc.EaseSineInOut:create(cc.MoveBy:create(0.7 + i * 0.03, cc.p(0, -3)))
+        )))
     end
 
     -- Vitrine ANIMADA: Nami (Praia, id 20088) executando o ataque de voleibol
@@ -126,22 +138,43 @@ function BellyMarketScene:onCreate()
     local offerAreaX = panelX + panelW * 0.42
     local offerY = panelY + panelH * 0.47
     local cardW, cardH = panelW * 0.16, panelH * 0.43
+    local offerColors = {
+        cc.c3b(245, 184, 58),
+        cc.c3b(74, 164, 244),
+        cc.c3b(188, 92, 232),
+    }
     for i, offer in ipairs(BM.OFFERS) do
         local x = offerAreaX + (i - 1) * (cardW + 34)
+        local accent = offerColors[i]
         local cardFrame = ui.safeSprite("ui_hero_card_panel.png")
         local csz = cardFrame:getContentSize()
         cardFrame:setScaleX(cardW / csz.width)
         cardFrame:setScaleY(cardH / csz.height)
         cardFrame:setPosition(x + cardW / 2, offerY)
+        cardFrame:setColor(cc.c3b(
+            math.floor(214 + accent.r * 0.12),
+            math.floor(214 + accent.g * 0.12),
+            math.floor(214 + accent.b * 0.12)))
         self:addChild(cardFrame, 6)
-        rect(self, x + 8, offerY + cardH / 2 - 42, cardW - 16, 34, cc.c4b(242, 205, 112, 255), 8)
-        ui.label(self, ui.formatAmount(offer.coins), x + cardW / 2, offerY + cardH / 2 - 25, 15, cc.c3b(82, 48, 20)):setLocalZOrder(9)
+        rect(self, x + 8, offerY + cardH / 2 - 48, cardW - 16, 42,
+            cc.c4b(accent.r, accent.g, accent.b, 255), 8)
+        ui.label(self, "OFERTA " .. string.format("%02d", i), x + cardW / 2,
+            offerY + cardH / 2 - 17, 9, cc.c3b(38, 28, 48), nil,
+            "semibold"):setLocalZOrder(9)
+        ui.label(self, ui.formatAmount(offer.coins) .. " MOEDAS", x + cardW / 2,
+            offerY + cardH / 2 - 36, 13, cc.c3b(38, 28, 48), nil,
+            "semibold"):setLocalZOrder(9)
 
         local ic = ui.safeSprite(offer.icon)
         ic:setPosition(x + cardW / 2, offerY - 8)
         local isz = ic:getContentSize()
         ic:setScale(math.min((cardW * 0.72) / isz.width, (cardH * 0.48) / isz.height))
         self:addChild(ic, 9)
+        local iconScale = ic:getScale()
+        ic:runAction(cc.RepeatForever:create(cc.Sequence:create(
+            cc.EaseSineInOut:create(cc.ScaleTo:create(0.9 + i * 0.08, iconScale * 1.04)),
+            cc.EaseSineInOut:create(cc.ScaleTo:create(1.05 + i * 0.08, iconScale))
+        )))
         cardIcons[i] = ic
 
         local btnY = offerY - cardH / 2 - 34
@@ -150,6 +183,7 @@ function BellyMarketScene:onCreate()
         btnFrame:setScaleX((cardW - 8) / bsz.width)
         btnFrame:setScaleY(38 / bsz.height)
         btnFrame:setPosition(x + cardW / 2, btnY)
+        btnFrame:setColor(accent)
         self:addChild(btnFrame, 8)
         btnLabels[i] = ui.label(self, "", x + cardW / 2, btnY, 14, cc.c3b(250, 246, 235))
         btnLabels[i]:setLocalZOrder(10)
