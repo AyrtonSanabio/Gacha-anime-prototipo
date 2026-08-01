@@ -367,8 +367,10 @@ function RosterScene:onCreate()
             cardSprite(cardNode, "ui_crew_card_manga.png", cardLeft, cardFloor, CARD_W, CARD_H, 1)
 
             local artClip = ui.rectClip(cardNode, artX, artY, artW, artH, 2)
-            local pic = fullBodyFigure(artClip, c, artW / 2, artW, artH,
-                viewedId ~= c.id or not owned)
+            -- Personagens obtidos permanecem coloridos o tempo todo. O foco e
+            -- comunicado por escala, contorno e estrelas, nao por retirar cor
+            -- do restante do elenco. Apenas unidades bloqueadas ficam cinza.
+            local pic = fullBodyFigure(artClip, c, artW / 2, artW, artH, not owned)
             if not owned then
                 pic:setColor(cc.c3b(118, 118, 118))
                 pic:setOpacity(178)
