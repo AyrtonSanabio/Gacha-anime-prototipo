@@ -76,6 +76,25 @@ local function mixColor(base, accent, amount)
     )
 end
 
+local function animateItemIcon(icon, baseX, baseY, phase, emphasized)
+    local baseScale = icon:getScale()
+    local scalePeak = baseScale * (emphasized and 1.04 or 1.025)
+    local lift = emphasized and 3 or 2
+    local delay = ((phase or 0) % 5) * 0.11
+    icon:runAction(cc.RepeatForever:create(cc.Sequence:create(
+        cc.DelayTime:create(delay),
+        cc.Spawn:create(
+            cc.EaseSineInOut:create(cc.ScaleTo:create(0.82, scalePeak)),
+            cc.EaseSineInOut:create(cc.MoveTo:create(0.82, cc.p(baseX, baseY + lift)))
+        ),
+        cc.Spawn:create(
+            cc.EaseSineInOut:create(cc.ScaleTo:create(1.0, baseScale)),
+            cc.EaseSineInOut:create(cc.MoveTo:create(1.0, cc.p(baseX, baseY)))
+        ),
+        cc.DelayTime:create(0.35 + delay)
+    )))
+end
+
 -- flavor/descrição por item (gerada dos campos -- os 174 itens do catálogo
 -- não têm texto próprio; isto dá a linha de descrição da referência)
 local function flavorFor(it)
@@ -111,7 +130,7 @@ function InventoryScene:onCreate()
     local cx, cy = display.cx, display.cy
 
     ui.background(self, "background_mochila.png")
-    ui.dim(self, 112)
+    ui.dim(self, 84)
     ui.topBar(self, 76, "Mochila")
     ui.backButton(self, function()
         ui.enterPageScene(self, "MainScene", true)
@@ -205,13 +224,19 @@ function InventoryScene:onCreate()
                 pcx, panelTop - 100, 11, ui.HIFI_DARK)
             return
         end
-        ui.label(detailContainer, it.name, pcx, panelTop - 25, 18, ui.HIFI_BLACK)
+        local rarity = ui.rarityColor(it.rarity)
+        ui.label(detailContainer, it.name, pcx, panelTop - 25, 18, rarity)
 
         local artX, artY, artW, artH = panelX + 18, panelTop - 205, panelW - 36, 154
-        rect(detailContainer, artX, artY, artW, artH, cc.c4b(247, 244, 236, 245), 1)
-        outline(detailContainer, artX, artY, artW, artH, cc.c4f(0.06, 0.06, 0.06, 1), 2, 1)
-        safeItemIcon(detailContainer, it.img, pcx, artY + artH / 2 + 5,
-            { w = 138, h = 126 }):setLocalZOrder(2)
+        rect(detailContainer, artX, artY, artW, artH,
+            mixColor(ui.HIFI_WHITE, rarity, 0.10), 1)
+        outline(detailContainer, artX, artY, artW, artH,
+            cc.c4f(rarity.r / 255, rarity.g / 255, rarity.b / 255, 1), 2, 2)
+        local detailIconY = artY + artH / 2 + 5
+        local detailIcon = safeItemIcon(detailContainer, it.img, pcx, detailIconY,
+            { w = 138, h = 126 })
+        detailIcon:setLocalZOrder(2)
+        animateItemIcon(detailIcon, pcx, detailIconY, 0, true)
         local count = shared.inventory[it.key] or 0
         rect(detailContainer, artX + artW - 58, artY, 58, 24, cc.c4b(20, 20, 20, 235), 3)
         ui.label(detailContainer, "x" .. count, artX + artW - 8, artY + 12, 12,
@@ -222,7 +247,7 @@ function InventoryScene:onCreate()
         local rarityLine = cc.DrawNode:create()
         rarityLine:drawSegment(cc.p(panelX + 24, panelTop - 244),
             cc.p(panelX + panelW - 24, panelTop - 244), 2,
-            cc.c4f(0.08, 0.08, 0.08, 1))
+            cc.c4f(rarity.r / 255, rarity.g / 255, rarity.b / 255, 1))
         detailContainer:addChild(rarityLine, 2)
 
         local desc = flavorFor(it)
@@ -390,6 +415,8 @@ function InventoryScene:onCreate()
             local isSelected = info.key == selectedKey
             info.bg:setColor(isSelected and mixColor(ui.HIFI_WHITE, ui.HIFI_YELLOW, 0.24) or ui.HIFI_WHITE)
             configureGlow(info.glow, isSelected)
+            info.icon:stopAllActions()
+            animateItemIcon(info.icon, info.x, info.y + 5, info.phase, isSelected)
             info.node:clear()
             local color = isSelected and cc.c4f(1, 0.78, 0, 1) or INK
             info.node:drawRect(cc.p(info.x - cardW / 2, info.y - cardH / 2),
@@ -476,7 +503,10 @@ function InventoryScene:onCreate()
             end
             pageContainer:addChild(border)
             -- 84x72 ocupa cerca de 79% da largura e 82% da altura do slot.
-            safeItemIcon(pageContainer, it.img, x, y + 5, { w = 84, h = 72 })
+            local itemIconY = y + 5
+            local itemIcon = safeItemIcon(pageContainer, it.img, x, itemIconY,
+                { w = 84, h = 72 })
+            animateItemIcon(itemIcon, x, itemIconY, posInPage, isSelected)
 
             -- Reflexo desenhado sobre a arte, como uma estrela incidindo no item.
             local glow = display.newSprite("hud/glow_sparkle.png",
@@ -487,8 +517,10 @@ function InventoryScene:onCreate()
                 node = border,
                 bg = cardBg,
                 glow = glow,
+                icon = itemIcon,
                 x = x,
                 y = y,
+                phase = posInPage,
                 key = it.key,
             }
 
