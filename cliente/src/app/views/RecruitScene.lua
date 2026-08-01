@@ -5,6 +5,14 @@ local RecruitScene = class("RecruitScene", ViewBase)
 
 local ui = require("app.ui")
 
+local ANIME_ACCENT = {
+    ["One Piece"] = cc.c3b(245, 178, 48),
+    ["Naruto"] = cc.c3b(245, 112, 38),
+    ["Dragon Ball"] = cc.c3b(62, 155, 255),
+    ["Jujutsu Kaisen"] = cc.c3b(183, 92, 238),
+    ["Todos os Animes"] = cc.c3b(255, 210, 76),
+}
+
 function RecruitScene:showWithScene(transition, time, more)
     return ViewBase.showWithScene(self, transition or "PAGETURN", time or 0.46, more)
 end
@@ -16,7 +24,11 @@ local function pickRepresentative(CharacterData, Recruit, anime)
     local roster = CharacterData.byAnime(anime.name)
     local preferred = {
         ["One Piece"] = { "Luffy (Muay Thai)" },
-        ["Naruto"] = { "Naruto", "Sasuke" },
+        ["Naruto"] = {
+            "Naruto Uzumaki (Seis Caminhos)",
+            "Itachi Uchiha (Anbu)",
+            "Sasuke Uchiha (Muay Thai)",
+        },
         ["Dragon Ball"] = { "Goku", "Vegeta" },
         ["Jujutsu Kaisen"] = { "Satoru Gojo", "Gojo", "Sukuna" },
     }
@@ -41,8 +53,8 @@ function RecruitScene:onCreate()
     local W, H = display.width, display.height
     local cx = display.cx
 
-    ui.background(self, "bg_recruit_manga.png")
-    ui.dim(self, 118)
+    ui.background(self, "fundo_recruit_gacha.png")
+    ui.dim(self, 72)
     ui.topBar(self, 82, "RECRUIT")
 
     ui.icon(self, "op_coin.png", display.right - 256, display.top - 30, 0.48)
@@ -64,12 +76,12 @@ function RecruitScene:onCreate()
         boardW + 12, boardTop - boardBottom + 12)
     boardShadow:setPosition(boardX - 6, boardBottom - 6)
     self:addChild(boardShadow, 1)
-    local board = cc.LayerColor:create(cc.c4b(236, 231, 218, 226),
+    local board = cc.LayerColor:create(cc.c4b(24, 20, 46, 218),
         boardW, boardTop - boardBottom)
     board:setPosition(boardX, boardBottom)
     self:addChild(board, 2)
     ui.blackBorder(self, boardX, boardBottom, boardW, boardTop - boardBottom, 3)
-    local boardHeader = cc.LayerColor:create(cc.c4b(18, 19, 22, 255), boardW - 8, 42)
+    local boardHeader = cc.LayerColor:create(cc.c4b(39, 27, 70, 248), boardW - 8, 42)
     boardHeader:setPosition(boardX + 4, boardTop - 46)
     self:addChild(boardHeader, 3)
     local headerAccent = cc.LayerColor:create(cc.c4b(245, 194, 20, 255), 7, 42)
@@ -103,8 +115,25 @@ function RecruitScene:onCreate()
 
         local cardFrame = ui.safeSprite("ui_recruit_anime_card_manga.png")
         ui.fitNode(cardFrame, cardW, cardH)
+        local accent = ANIME_ACCENT[anime.name] or ANIME_ACCENT["Todos os Animes"]
+        cardFrame:setColor(hasCast and accent or cc.c3b(158, 158, 162))
+        cardFrame:setOpacity(hasCast and 238 or 170)
         if not hasCast then cardFrame:setColor(cc.c3b(158, 158, 162)) end
         card:addChild(cardFrame, 1)
+
+        local glow = ui.safeSprite("glow_sparkle.png")
+        glow:setPosition(0, 22)
+        glow:setColor(accent)
+        glow:setOpacity(hasCast and 58 or 0)
+        glow:setBlendFunc({ src = GL_SRC_ALPHA, dst = GL_ONE })
+        glow:setScale(2.1)
+        card:addChild(glow, 2)
+        if hasCast then
+            glow:runAction(cc.RepeatForever:create(cc.Sequence:create(
+                cc.Spawn:create(cc.FadeTo:create(0.9, 112), cc.ScaleTo:create(0.9, 2.45)),
+                cc.Spawn:create(cc.FadeTo:create(1.15, 48), cc.ScaleTo:create(1.15, 2.05))
+            )))
+        end
 
         if anime.all then
             local artW, artH = cardW - 26, cardH - 28

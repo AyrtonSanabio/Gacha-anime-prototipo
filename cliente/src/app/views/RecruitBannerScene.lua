@@ -167,11 +167,12 @@ function RecruitBannerScene:onCreate()
         end
     end
 
-    local sceneBackground = animeName == "Jujutsu Kaisen"
-        and "download_banner_jujutsu_kaisen_001.png"
-        or "bg_recruit_manga.png"
+    -- O salao de invocacao e neutro entre franquias e preserva uma paleta
+    -- luminosa. Os personagens e acentos identificam o anime sem depender de
+    -- uma capa gerada que possa representar o elenco errado.
+    local sceneBackground = "fundo_recruit_gacha.png"
     ui.background(self, sceneBackground)
-    ui.dim(self, 190)
+    ui.dim(self, 86)
 
     -- Os personagens ficam livres sobre o fundo, sem containers ao redor.
 
@@ -310,19 +311,19 @@ function RecruitBannerScene:onCreate()
     local classFilter = nil -- nil = qualquer classe
 
     local actionDockH = 74
-    local actionDock = cc.LayerColor:create(cc.c4b(12, 13, 16, 224),
+    local actionDock = cc.LayerColor:create(cc.c4b(30, 20, 54, 232),
         W * 0.66, actionDockH)
     actionDock:setPosition(cx - W * 0.33, display.bottom + 12)
     self:addChild(actionDock, 1)
-    local actionDockLine = cc.LayerColor:create(cc.c4b(245, 194, 20, 235),
+    local actionDockLine = cc.LayerColor:create(cc.c4b(255, 202, 74, 245),
         W * 0.66, 3)
     actionDockLine:setPosition(cx - W * 0.33, display.bottom + 12 + actionDockH - 3)
     self:addChild(actionDockLine, 2)
 
     local plaqueY = display.top - H * 0.285
     local sideDefs = {
-        { pool = "normal",  labelX = 0.30, artX = 0.30, freeX = 0.24, x10X = 0.36, artH = 0.49, accent = ui.HIFI_SLATE },
-        { pool = "premium", labelX = 0.70, artX = 0.70, freeX = 0.64, x10X = 0.76, artH = 0.50, accent = ui.HIFI_RED },
+        { pool = "normal",  labelX = 0.30, artX = 0.30, freeX = 0.24, x10X = 0.36, artH = 0.49, accent = cc.c3b(72, 166, 255) },
+        { pool = "premium", labelX = 0.70, artX = 0.70, freeX = 0.64, x10X = 0.76, artH = 0.50, accent = cc.c3b(204, 92, 255) },
     }
 
     local freeLabels = {}
