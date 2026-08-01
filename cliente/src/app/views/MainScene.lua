@@ -613,12 +613,30 @@ function MainScene:onCreate()
     navButton(self, "icon_adventure.png", display.right - 62, navY, "Adventure",
         function() self:getApp():enterScene("ExploreScene") end, sideBannerScale, 4)
 
-    local bannerFiles = downloadBanners.ALL or { "download_banner_geral_001.png" }
+    -- A vitrine usa uma capa principal por franquia. Variacoes antigas e artes
+    -- marcadas para revisao nao entram mais na rotacao do hub.
+    local bannerFiles = {
+        downloadBanners["One Piece"],
+        downloadBanners["Naruto"],
+        downloadBanners["Dragon Ball"],
+        downloadBanners["Jujutsu Kaisen"],
+        downloadBanners["Todos os Animes"],
+    }
+    for i = #bannerFiles, 1, -1 do
+        if not bannerFiles[i] then table.remove(bannerFiles, i) end
+    end
     if #bannerFiles == 0 then bannerFiles = { "download_banner_geral_001.png" } end
     local bannerIndex = (math.floor(os.time() / 15) % #bannerFiles) + 1
     local bannerModal
     local function currentBannerFile()
         return bannerFiles[bannerIndex] or bannerFiles[1] or "download_banner_geral_001.png"
+    end
+    local function bannerCategory(file)
+        if string.find(file, "naruto", 1, true) then return "NARUTO" end
+        if string.find(file, "dragon_ball", 1, true) then return "DRAGON BALL" end
+        if string.find(file, "jujutsu", 1, true) then return "JUJUTSU KAISEN" end
+        if string.find(file, "one_piece", 1, true) then return "ONE PIECE" end
+        return "TODOS OS ANIMES"
     end
     showBannerModal = function(auto)
         if bannerModal then bannerModal:removeFromParent() end
@@ -629,25 +647,68 @@ function MainScene:onCreate()
         dim:setPosition(display.left, display.bottom)
         bannerModal:addChild(dim, 1)
 
-        local modalW = math.min(W * 0.88, 900)
-        local modalH = math.min(H * 0.78, 500)
+        local modalW = math.min(W * 0.86, 900)
+        local modalH = math.min(H * 0.64, modalW * 0.43)
         local modalX = cx - modalW / 2
         local modalY = cy - modalH / 2
-        local modalFrame = ui.safeSprite("ui_recruit_result_container_x10.png")
+        local modalFrame = ui.safeSprite("ui_banner_frame.png")
         local fsz = modalFrame:getContentSize()
         modalFrame:setScaleX(modalW / fsz.width)
         modalFrame:setScaleY(modalH / fsz.height)
         modalFrame:setPosition(cx, cy)
-        bannerModal:addChild(modalFrame, 2)
+        bannerModal:addChild(modalFrame, 5)
 
-        label(bannerModal, "BANNER", cx, modalY + modalH - 28, 18, cc.c3b(255, 218, 105)):setLocalZOrder(4)
-        local artW, artH = modalW - 96, modalH - 112
-        local artClip = ui.rectClip(bannerModal, modalX + 48, modalY + 48, artW, artH, 3)
-        local art = ui.safeSprite(currentBannerFile())
-        local bsz = art:getContentSize()
-        art:setPosition(artW / 2, artH / 2)
-        art:setScale(math.min(artW / bsz.width, artH / bsz.height))
-        artClip:addChild(art)
+        local artW, artH = modalW - 112, modalH - 96
+        local artX, artY = modalX + 56, modalY + 48
+        local artClip = ui.rectClip(bannerModal, artX, artY, artW, artH, 2)
+        local categoryLabel = label(bannerModal, "", artX + 18, artY + 25,
+            14, cc.c3b(255, 241, 196))
+        categoryLabel:setAnchorPoint(0, 0.5)
+        categoryLabel:setLocalZOrder(8)
+        local pageText = label(bannerModal, "", artX + artW - 18, artY + 25,
+            11, cc.c3b(220, 225, 244))
+        pageText:setAnchorPoint(1, 0.5)
+        pageText:setLocalZOrder(8)
+        local captionBg = cc.LayerColor:create(cc.c4b(28, 18, 48, 218), artW, 50)
+        captionBg:setPosition(artX, artY)
+        bannerModal:addChild(captionBg, 6)
+
+        local function refreshBannerView()
+            artClip:removeAllChildren()
+            local file = currentBannerFile()
+            local art = ui.safeSprite(file)
+            local bsz = art:getContentSize()
+            art:setPosition(artW / 2, artH / 2)
+            art:setScale(math.max(artW / bsz.width, artH / bsz.height))
+            artClip:addChild(art)
+            categoryLabel:setString(bannerCategory(file))
+            pageText:setString(string.format("%02d / %02d", bannerIndex, #bannerFiles))
+        end
+        refreshBannerView()
+
+        label(bannerModal, "DESTAQUES DO DIA", cx, modalY + modalH - 23,
+            17, cc.c3b(62, 34, 22)):setLocalZOrder(8)
+
+        local function addBannerArrow(x, rotation, delta)
+            local arrow = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
+            arrow:setScale(0.34)
+            arrow:setRotation(rotation)
+            arrow:onClicked(function()
+                playClick()
+                bannerIndex = ((bannerIndex - 1 + delta) % #bannerFiles) + 1
+                refreshBannerView()
+            end)
+            cc.Menu:create(arrow):move(x, cy):addTo(bannerModal, 9)
+        end
+        addBannerArrow(modalX + 28, 0, -1)
+        addBannerArrow(modalX + modalW - 28, 180, 1)
+
+        ui.actionButton(bannerModal, "ABRIR RECRUIT", cx, modalY + 25,
+            180, 38, function()
+                bannerModal:removeFromParent()
+                bannerModal = nil
+                self:getApp():enterScene("RecruitScene")
+            end, { tint = cc.c3b(255, 204, 68), z = 9, size = 11 })
 
         local closeBg = cc.LayerColor:create(cc.c4b(180, 40, 32, 245), 40, 36)
         closeBg:setPosition(modalX + modalW - 48, modalY + modalH - 44)
