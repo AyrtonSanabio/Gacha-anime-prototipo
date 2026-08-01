@@ -33,6 +33,17 @@ local function outline(parent, x, y, w, h, color, z)
     return d
 end
 
+local SHOP_RARITY = {
+    Branco = cc.c3b(188, 196, 210),
+    Verde = cc.c3b(76, 198, 126),
+    Azul = cc.c3b(76, 156, 245),
+    Roxo = cc.c3b(188, 92, 238),
+}
+
+local function rarityColor(item)
+    return SHOP_RARITY[item.rarity] or SHOP_RARITY.Branco
+end
+
 -- ícone de item à prova de asset faltando/corrompido (mesmo motivo da mochila)
 local function safeItemIcon(parent, file, x, y, targetW, targetH)
     local s = ui.safeSprite(file, "roster_silhouette.png")
@@ -114,9 +125,12 @@ function ShopScene:onCreate()
     local startX = contentX + contentW * 0.13
     local startY = contentTop - H * 0.19
     local pageContainer = cc.Node:create()
-    self:addChild(pageContainer)
+    -- O painel principal ocupa z=2..5. A grade no z padrao (0) ficava atras
+    -- dele e parecia uma tela branca vazia, apesar de o estoque existir.
+    self:addChild(pageContainer, 6)
     local pageLabel = label(self, "", contentX + contentW / 2,
         contentTop - 70, 13, cc.c3b(52, 48, 42))
+    pageLabel:setLocalZOrder(7)
 
     local function renderPage(page)
         currentPage = page
@@ -125,6 +139,11 @@ function ShopScene:onCreate()
 
         local firstIdx = (page - 1) * PAGE_SIZE + 1
         local lastIdx = math.min(page * PAGE_SIZE, #stock)
+        if firstIdx > lastIdx then
+            label(pageContainer, "ESTOQUE ESGOTADO", contentX + contentW / 2,
+                contentBottom + (contentTop - contentBottom) * 0.48, 18,
+                cc.c3b(96, 92, 88)):setLocalZOrder(8)
+        end
         for i = firstIdx, lastIdx do
             local it = stock[i]
             local posInPage = i - firstIdx
@@ -133,13 +152,17 @@ function ShopScene:onCreate()
             local x = startX + col * spacingX
             local y = startY - row * spacingY
             local cardW, cardH = math.min(142, spacingX - 10), math.min(122, spacingY - 8)
+            local rarity = rarityColor(it)
+            local cardBase = cc.c4b(
+                math.floor(246 + rarity.r * 0.035),
+                math.floor(243 + rarity.g * 0.035),
+                math.floor(235 + rarity.b * 0.035), 255)
             rect(pageContainer, x - cardW / 2, y - cardH / 2, cardW, cardH,
-                cc.c4b(250, 247, 238, 255), 1)
+                cardBase, 1)
             outline(pageContainer, x - cardW / 2, y - cardH / 2, cardW, cardH,
-                cc.c4f(0, 0, 0, 1), 2)
+                cc.c4f(rarity.r / 255, rarity.g / 255, rarity.b / 255, 1), 2)
             rect(pageContainer, x - cardW / 2, y + cardH / 2 - 7, cardW, 7,
-                it.currency == "diamond" and cc.c4b(70, 170, 210, 255)
-                    or cc.c4b(245, 194, 20, 255), 3)
+                cc.c4b(rarity.r, rarity.g, rarity.b, 255), 3)
             rect(pageContainer, x - cardW / 2 + 5, y - cardH / 2 + 5, cardW - 10, 25,
                 cc.c4b(24, 25, 28, 244), 3)
             local card = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
@@ -174,6 +197,10 @@ function ShopScene:onCreate()
                 x - 30, y - 47, 0.22):setLocalZOrder(4)
             local price = label(pageContainer, ui.formatAmount(it.price), x - 14, y - 47, 12, ui.HIFI_WHITE)
             price:setAnchorPoint(0, 0.5)
+            local rarityName = label(pageContainer, string.upper(it.rarity or "COMUM"),
+                x + cardW / 2 - 7, y + cardH / 2 - 15, 8, rarity)
+            rarityName:setAnchorPoint(1, 0.5)
+            rarityName:setLocalZOrder(4)
         end
     end
 
