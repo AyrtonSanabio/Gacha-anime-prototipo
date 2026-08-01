@@ -86,6 +86,43 @@ def validate_source_guards() -> str:
     return "source_runtime_guards"
 
 
+def validate_ui_comfort_contract() -> str:
+    views = SRC / "app" / "views"
+    ui_source = (SRC / "app" / "ui.lua").read_text(encoding="utf-8-sig")
+    shop = (views / "ShopScene.lua").read_text(encoding="utf-8-sig")
+    roster = (views / "RosterScene.lua").read_text(encoding="utf-8-sig")
+    inventory = (views / "InventoryScene.lua").read_text(encoding="utf-8-sig")
+    recruit = (views / "RecruitScene.lua").read_text(encoding="utf-8-sig")
+    recruit_banner = (views / "RecruitBannerScene.lua").read_text(encoding="utf-8-sig")
+    main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
+
+    assert "no.nucleo:clear()" in ui_source and "rarityCode >= 3" in ui_source, (
+        "orbes do recruit devem redesenhar a cor e escalar brilho por raridade"
+    )
+    assert "self:addChild(pageContainer, 6)" in shop, (
+        "grade da loja deve ficar acima do painel branco"
+    )
+    assert "artW, artH, not owned" in roster, (
+        "tripulantes obtidos devem permanecer coloridos"
+    )
+    assert "animateItemIcon" in inventory and "glow_sparkle.png" in inventory, (
+        "itens da mochila devem manter movimento e brilho"
+    )
+    assert 'ui.background(self, "fundo_recruit_gacha.png")' in recruit, (
+        "seletor de recruit deve manter o fundo luminoso"
+    )
+    assert "Naruto Uzumaki (Seis Caminhos)" in recruit, (
+        "card de Naruto deve priorizar um representante curado"
+    )
+    assert "curatedFeatured" in recruit_banner and "Itachi Uchiha (Anbu)" in recruit_banner, (
+        "pools de Naruto devem usar destaques curados"
+    )
+    assert 'ui_banner_frame.png' in main and 'ABRIR RECRUIT' in main, (
+        "banner do hub deve manter moldura, navegacao e CTA"
+    )
+    return "ui_comfort_contract"
+
+
 def validate_persistence() -> str:
     source = (SRC / "app" / "persistence.lua").read_text(encoding="utf-8-sig")
     forced_dir = 'local FORCED_SAVE_DIR = "C:/Users/admin/AppData/Local/HelloLua/"'
@@ -1284,6 +1321,7 @@ def main() -> int:
     assets = validate_assets(lua)
     logic = run_logic_tests(lua)
     logic.append(validate_source_guards())
+    logic.append(validate_ui_comfort_contract())
     logic.append(validate_persistence())
     print(f"Lua: {compiled} arquivos compilados")
     print(
