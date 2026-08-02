@@ -49,6 +49,11 @@ def main() -> int:
         assert(Facing.shouldMirror({ id = 20057 }, false) == true)
         assert(Facing.shouldMirror({ id = 20057 }, true) == false)
         assert(Facing.shouldMirror({ id = 20050, sourceFacing = "left" }, false) == true)
+        -- A arte estatica do Muay Thai olha para a esquerda, mas os seis
+        -- quadros de ataque ja olham para a direita.
+        assert(Facing.shouldMirror({ id = 20112 }, false) == true)
+        assert(Facing.shouldMirrorAnimation({ id = 20112 }, false) == false)
+        assert(Facing.shouldMirrorAnimation({ id = 20112 }, true) == true)
         '''
     )
     print("OK battle_layout: 12 slots, corredor central, HUD livre e orientacao por time")

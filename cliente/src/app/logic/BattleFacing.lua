@@ -27,6 +27,13 @@ M.SOURCE_FACES_LEFT = {
     [20066] = true,    -- Luffy (Oriental)
 }
 
+-- Algumas folhas de animacao foram geradas numa direcao diferente da arte
+-- estatica do roster. A excecao precisa ficar separada: usar SOURCE_FACES_LEFT
+-- nos quadros fazia o Sasuke Muay Thai virar de costas durante o golpe.
+M.ANIMATION_SOURCE_FACES_LEFT = {
+    [20112] = false,   -- Sasuke (Muay Thai): quadros de ataque ja olham a direita
+}
+
 function M.sourceFacesLeft(unit)
     local explicit = unit and (unit.sourceFacing or unit.facing)
     if explicit == "left" then return true end
@@ -38,6 +45,19 @@ function M.shouldMirror(unit, enemy)
     -- sourceLeft XOR enemy: corrige a fonte para o jogador e inverte o resultado
     -- para o inimigo. Resultado final: jogador -> direita; inimigo -> esquerda.
     return M.sourceFacesLeft(unit) ~= (enemy == true)
+end
+
+function M.animationSourceFacesLeft(unit)
+    local explicit = unit and (unit.animationSourceFacing or unit.animationFacing)
+    if explicit == "left" then return true end
+    if explicit == "right" then return false end
+    local override = M.ANIMATION_SOURCE_FACES_LEFT[tonumber(unit and unit.id)]
+    if override ~= nil then return override end
+    return M.sourceFacesLeft(unit)
+end
+
+function M.shouldMirrorAnimation(unit, enemy)
+    return M.animationSourceFacesLeft(unit) ~= (enemy == true)
 end
 
 return M

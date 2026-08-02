@@ -206,6 +206,9 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
     if not ui.assetUsable(animation.frames[1]) then return nil end
     options = options or {}
 
+    -- A folha pode ter orientacao diferente da arte estatica do roster.
+    -- BattleFacing mantem essas duas fontes independentes.
+    mirrored = BattleFacing.shouldMirrorAnimation(unit, unit.team == "enemy")
     local sprite = ui.safeSprite(animation.frames[1])
     sprite:setAnchorPoint(0.5, 0)
     sprite:setPosition(0, 0)
@@ -703,7 +706,7 @@ function M.create(scene, ui, battleTeams)
 
         local characterAnimation = M.animationFor(attacker, event)
         aura(root, startX, groundY + 125, profile, ultimate)
-        local attackerMirrored = BattleFacing.shouldMirror(attacker,
+        local attackerMirrored = BattleFacing.shouldMirrorAnimation(attacker,
             attacker.team == "enemy")
         -- Sasuke usa teleporte, nao clones. O afterimage generico de assassino
         -- fazia parecer que uma copia dele recebia a ordem e atacava sozinha.

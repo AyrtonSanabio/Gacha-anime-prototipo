@@ -102,6 +102,7 @@ def validate_ui_comfort_contract() -> str:
     hilo = (views / "EventHiLoScene.lua").read_text(encoding="utf-8-sig")
     world_boss = (views / "WorldBossScene.lua").read_text(encoding="utf-8-sig")
     quests = (views / "QuestsScene.lua").read_text(encoding="utf-8-sig")
+    battle_scene = (views / "BattleScene.lua").read_text(encoding="utf-8-sig")
     combat_animation = (SRC / "app" / "combat_animation.lua").read_text(encoding="utf-8-sig")
     timeline_player = (SRC / "app" / "logic" / "CombatTimelinePlayer.lua").read_text(
         encoding="utf-8-sig"
@@ -125,6 +126,13 @@ def validate_ui_comfort_contract() -> str:
     )
     assert "Naruto Uzumaki (Seis Caminhos)" in recruit, (
         "card de Naruto deve priorizar um representante curado"
+    )
+    assert (
+        "setCinematicStageVisible(false)" in battle_scene
+        and "onCancel = function() setCinematicStageVisible(true) end" in battle_scene
+    ), "cinematica deve ocultar copias do palco e restaurar no cancelamento"
+    assert "shouldMirrorAnimation" in combat_animation and "[20112] = false" in battle_facing, (
+        "quadros do Sasuke Muay Thai devem ter orientacao independente do roster"
     )
     assert "curatedFeatured" in recruit_banner and "Itachi Uchiha (Anbu)" in recruit_banner, (
         "pools de Naruto devem usar destaques curados"
@@ -447,6 +455,25 @@ test("new_tank_kits", function()
         { battle=plateBattle, action="basic", actionToken=token })
     assert(kaido.special.plates.value == 5, "multi-hit consumiu mais de uma Placa")
     assert(first.damage > 0 and second.damage > 0, "reducao de Placas anulou dano indevidamente")
+end)
+
+test("sasuke_the_last_ultimate_is_offensive", function()
+    local Combat = require("app.logic.Combat")
+    local sasuke = Combat.makeRawUnit({ id=20115, name="Sasuke Uchiha (The Last)", slot=1,
+        team="player", type="suporte", hp=9000, atk=2300,
+        defPhysical=500, defMagical=520, damageType=2 })
+    local enemy = Combat.makeRawUnit({ id=99001, name="Alvo", slot=1,
+        team="enemy", type="tank", hp=18000, atk=1800,
+        defPhysical=650, defMagical=650 })
+    local battle = Combat.newBattle({ sasuke }, { enemy })
+    sasuke.sp = sasuke.maxSp
+    local before = enemy.hp
+    local event = Combat.resolveAction(battle, sasuke, "ultimate", enemy)
+    assert(sasuke.type == "assassino", "kit do Sasuke The Last nao corrigiu a classe")
+    assert(event and not event.support and event.targetSlot == enemy.slot,
+        "ultimate do Sasuke The Last nao escolheu o inimigo")
+    assert(event.damage > 0 and enemy.hp < before and #event.hits == 4,
+        "ultimate do Sasuke The Last ainda nao executa os quatro ataques")
 end)
 
 test("initial_sp_applied_to_both_teams", function()

@@ -1108,12 +1108,30 @@ function BattleScene:onCreate()
         local stageAttack
         local presentationDuration = 0
         if targetCard and Config.cinematicActions[event.action] then
+            -- A cinematica usa copias dedicadas do atacante e do alvo. Esconde
+            -- as figuras do palco durante a tomada para elas nao parecerem
+            -- clones, restaurando-as inclusive se a timeline for cancelada.
+            local cinematicCards = { actorCard }
+            if targetCard ~= actorCard then cinematicCards[#cinematicCards + 1] = targetCard end
+            local function setCinematicStageVisible(visible)
+                for _, card in ipairs(cinematicCards) do
+                    if card and card.idleNode and (not visible or not card.dead) then
+                        card.idleNode:setVisible(visible)
+                    end
+                end
+            end
+            setCinematicStageVisible(false)
             local played, duration = combatAnimation:play(unit, targetCard.unit, event, {
                 onPrimaryContact = commitPrimary,
-                onComplete = function() commitImpact({ primary = true }) end,
+                onCancel = function() setCinematicStageVisible(true) end,
+                onComplete = function()
+                    commitImpact({ primary = true })
+                    setCinematicStageVisible(true)
+                end,
             })
             cinematicPlayed = played == true
             presentationDuration = tonumber(duration or 0)
+            if not cinematicPlayed then setCinematicStageVisible(true) end
         end
 
         local dir = unit.team == "player" and 1 or -1

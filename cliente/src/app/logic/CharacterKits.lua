@@ -100,6 +100,15 @@ K[20075] = kit("assassino", skill("Saque", "Causa 100% do ATK ignorando escudos.
     skill("Ricochete Impossivel", "Ignora escudos e ricocheteia por 220%, 175%, 140%, 110%, 90% e 70%; depois volta ao alvo inicial por 180%.", 220, { bounce = {220,175,140,110,90,70}, returnHit = 180, bypassShield = true }),
     { "Bola Imparavel", "Todo dano deste personagem atravessa escudos." })
 
+-- Sasuke
+K[20115] = kit("assassino",
+    skill("Saque Instantaneo", "Teleporta ate o alvo e causa 100% do ATK.", 100),
+    skill("Cortes Dimensionais", "Dois cortes de 85% do ATK; cada golpe pode critar separadamente.", 85,
+        { hits = {85,85} }),
+    skill("Investida do Rinnegan", "Quatro ataques de 60%, 70%, 80% e 120% do ATK, ignorando 20% da defesa.", 60,
+        { hits = {60,70,80,120}, ignoreDef = .20 }),
+    { "Passo Dimensional", "Kit ofensivo: as acoes sempre procuram um inimigo valido e nunca usam cura em si mesmo." })
+
 -- Tanks especiais
 K[20130] = kit("tank",
     skill("Golpe de Interposicao", "Causa 75% do ATK. Ate a proxima acao, protege o aliado mais ferido: transfere 20% do dano e reduz a parcela transferida em 50%.", 75, { guardianBasic = true }),
