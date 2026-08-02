@@ -6,13 +6,10 @@ local EventHiLoScene = class("EventHiLoScene", cc.load("mvc").ViewBase)
 -- Sacar garante o pote. Config em app/logic/Events.lua.
 
 local ui = require("app.ui")
-local Fonts = require("app.fonts")
 
 local function cardNode(parent, x, y)
     ui.mangaPanel(parent, x - 45, y - 60, 90, 120, { shadowAlpha = 80 })
-    local n = Fonts.createTitleLabel("?", 56)
-    n:setPosition(x, y); n:setColor(cc.c3b(30, 30, 45)); parent:addChild(n)
-    return n
+    return ui.label(parent, "?", x, y, 56, cc.c3b(30, 30, 45), nil, "display")
 end
 
 function EventHiLoScene:onCreate()
@@ -49,16 +46,21 @@ function EventHiLoScene:onCreate()
     refreshInfo(); refresh()
 
     local higherBtn, lowerBtn, bankBtn, startBtn
+    local higherText, lowerText, bankText, startText
+
+    local function setControl(button, label, visible, enabled)
+        button:setVisible(visible)
+        button:setEnabled(enabled)
+        label:setVisible(visible)
+    end
 
     local function setPlayButtons(on)
-        higherBtn:setVisible(on); lowerBtn:setVisible(on)
-        higherBtn:setEnabled(on); lowerBtn:setEnabled(on)
+        setControl(higherBtn, higherText, on, on)
+        setControl(lowerBtn, lowerText, on, on)
         -- SACAR só libera depois do 1º acerto -- sem isso dava pra iniciar a
         -- rodada e sacar o pote inicial na hora, sem jogar nada
-        bankBtn:setVisible(on and streak > 0)
-        bankBtn:setEnabled(on and streak > 0)
-        startBtn:setVisible(not on)
-        startBtn:setEnabled(not on)
+        setControl(bankBtn, bankText, on and streak > 0, on and streak > 0)
+        setControl(startBtn, startText, not on, not on)
     end
 
     local function endRun(banked)
@@ -77,14 +79,7 @@ function EventHiLoScene:onCreate()
         if not running then return end
         local nextCard = Events.hiloCard()
         cardLabel:setString(tostring(nextCard))
-        local correct
-        if nextCard == current then
-            correct = true -- empate conta como acerto (casa generosa)
-        elseif higher then
-            correct = nextCard > current
-        else
-            correct = nextCard < current
-        end
+        local correct = Events.hiloGuess(current, nextCard, higher)
         current = nextCard
         if correct then
             streak = streak + 1
@@ -95,8 +90,7 @@ function EventHiLoScene:onCreate()
                 statusLabel:setString("Sequência máxima! Sacando " .. pot)
                 endRun(true)
             else
-                bankBtn:setVisible(true)
-                bankBtn:setEnabled(true)
+                setControl(bankBtn, bankText, true, true)
             end
         else
             audio.playSound("sounds/sfx_defeat.mp3")
@@ -121,26 +115,36 @@ function EventHiLoScene:onCreate()
     startBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
         :onClicked(function() ui.playClick(); startRun() end)
     ui.fitNode(startBtn, 190, 46)
-    cc.Menu:create(startBtn):move(cx, display.bottom + 104):addTo(self)
-    ui.label(self, "JOGAR", cx, display.bottom + 104, 14):setLocalZOrder(3)
+    startBtn:setPosition(cx, display.bottom + 104)
 
-    higherBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("▲ MAIOR", 18, true))
+    higherBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function() ui.playClick(); guess(true) end)
-    higherBtn:setColor(cc.c3b(150, 230, 150)); higherBtn:setVisible(false)
-    higherBtn:setEnabled(false)
-    cc.Menu:create(higherBtn):move(cx - 120, display.bottom + 104):addTo(self)
+    ui.fitNode(higherBtn, 190, 48)
+    higherBtn:setColor(cc.c3b(125, 205, 140))
+    higherBtn:setPosition(cx - 120, display.bottom + 104)
 
-    lowerBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("▼ MENOR", 18, true))
+    lowerBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function() ui.playClick(); guess(false) end)
-    lowerBtn:setColor(cc.c3b(255, 170, 170)); lowerBtn:setVisible(false)
-    lowerBtn:setEnabled(false)
-    cc.Menu:create(lowerBtn):move(cx + 120, display.bottom + 104):addTo(self)
+    ui.fitNode(lowerBtn, 190, 48)
+    lowerBtn:setColor(cc.c3b(220, 125, 125))
+    lowerBtn:setPosition(cx + 120, display.bottom + 104)
 
-    bankBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("SACAR", 17, true))
+    bankBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
         :onClicked(function() ui.playClick(); endRun(true) end)
-    bankBtn:setColor(cc.c3b(255, 225, 120)); bankBtn:setVisible(false)
-    bankBtn:setEnabled(false)
-    cc.Menu:create(bankBtn):move(cx, display.bottom + 62):addTo(self)
+    ui.fitNode(bankBtn, 156, 36)
+    bankBtn:setPosition(cx, display.bottom + 62)
+
+    -- Um unico menu controla todos os hitboxes. Menus sobrepostos com itens
+    -- invisiveis disputavam o mesmo toque no runtime antigo do Quick/Cocos.
+    cc.Menu:create(startBtn, higherBtn, lowerBtn, bankBtn):move(0, 0):addTo(self, 5)
+    startText = ui.label(self, "JOGAR", cx, display.bottom + 104, 14, cc.c3b(30, 25, 18))
+    higherText = ui.label(self, "MAIOR", cx - 120, display.bottom + 104, 16, cc.c3b(255, 255, 255))
+    lowerText = ui.label(self, "MENOR", cx + 120, display.bottom + 104, 16, cc.c3b(255, 255, 255))
+    bankText = ui.label(self, "SACAR", cx, display.bottom + 62, 14, cc.c3b(30, 25, 18))
+    for _, label in ipairs({ startText, higherText, lowerText, bankText }) do
+        label:setLocalZOrder(6)
+    end
+    setPlayButtons(false)
 
     ui.backButton(self, function()
         Events.cancelAttempt(shared)

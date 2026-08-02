@@ -264,4 +264,13 @@ function M.hiloCard()
     return math.random(M.HILO.cardMin, M.HILO.cardMax)
 end
 
+function M.hiloGuess(currentCard, nextCard, higher)
+    currentCard = tonumber(currentCard)
+    nextCard = tonumber(nextCard)
+    if not currentCard or not nextCard then return false end
+    if nextCard == currentCard then return true end
+    if higher then return nextCard > currentCard end
+    return nextCard < currentCard
+end
+
 return M

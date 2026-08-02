@@ -156,8 +156,16 @@ def validate_ui_comfort_contract() -> str:
     assert 'enterScene("ExploreScene")' in campaign, (
         "voltar da campanha deve retornar ao Adventure"
     )
-    assert 'Events.cancelAttempt(shared)' in hilo and 'setEnabled(on)' in hilo, (
-        "Maior ou Menor deve limpar tentativa antiga e habilitar os botoes"
+    assert all(token in hilo for token in (
+        'Events.cancelAttempt(shared)',
+        'cc.Menu:create(startBtn, higherBtn, lowerBtn, bankBtn)',
+        'setControl(higherBtn, higherText, on, on)',
+        'setControl(lowerBtn, lowerText, on, on)',
+    )) and 'cc.MenuItemLabel:create' not in hilo and 'createTitleLabel' not in hilo, (
+        "Maior ou Menor deve usar um unico menu com hitboxes grandes e sincronizados"
+    )
+    assert 'sigil:drawCircle(sigilCenter, radius, 0, 72, false,\n            cc.c4f(' in ui_source, (
+        "reveal do Recruit deve usar a assinatura compativel de DrawNode.drawCircle"
     )
     assert all(token in world_boss for token in (
         'ULTIMATE EM CADEIA', 'CombatAnimation.playStageAttack',
@@ -1163,6 +1171,12 @@ test("event_limits", function()
     Events.cancelAttempt(shared)
     assert(shared._pendingEventAttempt == nil)
     assert(Events.weightedPick({}) == nil)
+    assert(Events.hiloGuess(6, 9, true))
+    assert(not Events.hiloGuess(6, 4, true))
+    assert(Events.hiloGuess(6, 4, false))
+    assert(not Events.hiloGuess(6, 9, false))
+    assert(Events.hiloGuess(6, 6, true) and Events.hiloGuess(6, 6, false))
+    assert(not Events.hiloGuess(nil, 6, true))
 end)
 
 test("arena_and_disassemble_guards", function()

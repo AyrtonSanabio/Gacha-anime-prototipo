@@ -1132,7 +1132,7 @@ function M.revealCharacter(scene, character, opts)
     local sigil = cc.DrawNode:create()
     local sigilCenter = cc.p(display.left + W * 0.34, display.bottom + H * 0.42)
     for radius = 72, 250, 44 do
-        sigil:drawCircle(sigilCenter, radius, 0, 72, false, 1.5,
+        sigil:drawCircle(sigilCenter, radius, 0, 72, false,
             cc.c4f(rarityColor.r / 255, rarityColor.g / 255, rarityColor.b / 255, 0.34))
     end
     root:addChild(sigil, 3)
