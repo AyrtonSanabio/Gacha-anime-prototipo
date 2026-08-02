@@ -49,7 +49,6 @@ function ModesScene:onCreate()
         { name = "Arena PvP",       scene = "ArenaScene",      desc = "Duelo rapido contra rivais." },
         { name = "World Boss",      scene = "WorldBossScene",  desc = "Bata no chefe e acumule dano." },
         { name = "Torre de Desafio", scene = "TrialTowerScene", desc = "Andares com dificuldade crescente." },
-        { name = "Pedra Papel Tesoura", scene = "EventRpsScene", desc = "Evento leve com aposta de sorte." },
         { name = "Voltar",          scene = "MainScene",       desc = "Retornar ao hub principal." },
     }
 

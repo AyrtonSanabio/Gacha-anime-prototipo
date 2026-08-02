@@ -124,7 +124,7 @@ function CampaignScene:onCreate()
         end
     end
 
-    ui.backButton(self, function() self:getApp():enterScene("ModesScene") end)
+    ui.backButton(self, function() self:getApp():enterScene("ExploreScene") end)
 end
 
 return CampaignScene

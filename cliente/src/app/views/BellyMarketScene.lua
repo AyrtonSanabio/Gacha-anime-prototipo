@@ -63,6 +63,24 @@ function BellyMarketScene:onCreate()
         cc.c3b(212, 190, 255), nil, "semibold")
     renewLabel:setLocalZOrder(8)
 
+    local resourceLabels = {}
+    local resources = {
+        { key = "coin", icon = "op_coin.png", x = display.right - 316 },
+        { key = "energy", icon = "op_energy.png", x = display.right - 204 },
+        { key = "diamond", icon = "op_diamond.png", x = display.right - 92 },
+    }
+    for _, spec in ipairs(resources) do
+        rect(self, spec.x - 48, display.top - 74, 102, 30,
+            cc.c4b(16, 18, 28, 226), 18)
+        local icon = ui.safeSprite(spec.icon)
+        icon:setPosition(spec.x - 31, display.top - 59)
+        ui.fitNode(icon, 22, 22)
+        self:addChild(icon, 20)
+        resourceLabels[spec.key] = ui.label(self, "", spec.x - 13,
+            display.top - 59, 12, cc.c3b(255, 244, 202), "left", "semibold")
+        resourceLabels[spec.key]:setLocalZOrder(20)
+    end
+
     -- Tesouro falso/temporario ate entrar arte definitiva.
     for i = 1, 8 do
         local coin = ui.safeSprite("op_coin.png")
@@ -119,6 +137,9 @@ function BellyMarketScene:onCreate()
 
     local btnLabels, cardIcons = {}, {}
     local function refresh()
+        for key, label in pairs(resourceLabels) do
+            label:setString(ui.formatAmount(shared.playerCurrency[key] or 0))
+        end
         for i = 1, 3 do
             local claimed = BM.isClaimed(shared, i)
             local offer = BM.OFFERS[i]

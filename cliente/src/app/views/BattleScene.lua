@@ -229,6 +229,9 @@ function BattleScene:onCreate()
     for slot = 1, Config.teamSize do
         local character = playerChars[slot]
         local stats, level = Progression.effectiveStats(shared, character)
+        if pending.mode == "tower" then
+            require("app.logic.TrialTower").applyBlessings(shared, stats)
+        end
         playerLevels[slot] = level
         stats.hp = stats.hp + (equip.hp or 0) / Config.teamSize
         stats.atk = stats.atk + (equip.atk or 0) / Config.teamSize
@@ -277,6 +280,12 @@ function BattleScene:onCreate()
     end
 
     local battle = Combat.newBattle(playerUnits, enemyUnits)
+    if pending.mode == "tower" then
+        local bonus = require("app.logic.TrialTower").startingSpBonus(shared)
+        for _, unit in ipairs(playerUnits) do
+            unit.sp = math.min(unit.maxSp, unit.sp + bonus)
+        end
+    end
     -- Hook de captura, mesma familia de GACHA_TEST_SCENE/GACHA_TEST_SAVE_DIR que
     -- tools/capture_scenes.py ja usa. Sem ele a batalha congela no primeiro turno
     -- do jogador esperando um toque, e nenhuma captura mostra o combate rolando.
@@ -1227,7 +1236,22 @@ function BattleScene:onCreate()
             32, playerWon and cc.c3b(155, 105, 20) or cc.c3b(170, 45, 45)):setLocalZOrder(101)
         local nextScene = pending and pending.returnScene or "MainScene"
         local resultText
-        if pending.mode == "arena" then
+        if pending.mode == "tower" then
+            local towerResult = require("app.logic.TrialTower").resolveBattle(shared, playerWon)
+            if towerResult.won then
+                resultText = "Andar " .. towerResult.floor .. " concluido | +"
+                    .. towerResult.coin .. " moedas"
+                if towerResult.diamondBonus > 0 then
+                    resultText = resultText .. " | +" .. towerResult.diamondBonus .. " diamantes"
+                end
+                if towerResult.blessing then resultText = resultText .. " | novo poder liberado" end
+            else
+                resultText = "A escalada parou no andar " .. towerResult.floor
+            end
+        elseif pending.mode == "explore" then
+            resultText = require("app.logic.AdventureExplore")
+                .resolveBattle(shared, playerWon).message
+        elseif pending.mode == "arena" then
             local Arena = require("app.logic.Arena")
             local ok, arenaResult = Arena.resolveBattle(shared, pending.arena, playerWon, nil, true)
             if ok and arenaResult.won then

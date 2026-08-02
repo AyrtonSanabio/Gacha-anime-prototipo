@@ -17,6 +17,15 @@ M.BOSS_EVERY = 10  -- andares múltiplos de 10 são "chefes" (mais difíceis)
 M.DIAMOND_EVERY = 5
 M.DIAMOND_BONUS = 20
 
+M.BLESSING_EVERY = 3
+M.BLESSINGS = {
+    { id = "fury", name = "Furia", desc = "+15% ATK na Torre", atk = 0.15 },
+    { id = "precision", name = "Precisao", desc = "+8% de critico", crit = 0.08 },
+    { id = "bulwark", name = "Muralha", desc = "+18% de defesa", def = 0.18 },
+    { id = "vitality", name = "Vitalidade", desc = "+15% de vida", hp = 0.15 },
+    { id = "reserve", name = "Reserva", desc = "+15 de SP inicial", sp = 15 },
+}
+
 -- poder-alvo do andar (curva crescente). Chefe (múltiplo de 10) ganha +35%.
 function M.floorPower(floor)
     floor = math.max(1, math.floor(tonumber(floor) or 1))
@@ -52,7 +61,74 @@ function M.ensure(shared)
     t.floor = math.max(1, math.floor(tonumber(t.floor) or 1))
     t.best = math.max(t.best or 1, t.floor)
     t.milestonesClaimed = t.milestonesClaimed or {}
+    t.blessings = t.blessings or {}
+    t.pendingBlessing = t.pendingBlessing == true
     return t
+end
+
+function M.applyBlessings(shared, stats)
+    local t = M.ensure(shared)
+    for _, blessing in ipairs(M.BLESSINGS) do
+        local stacks = tonumber(t.blessings[blessing.id] or 0)
+        if stacks > 0 then
+            if blessing.atk then stats.atk = stats.atk * (1 + blessing.atk * stacks) end
+            if blessing.hp then stats.hp = stats.hp * (1 + blessing.hp * stacks) end
+            if blessing.def then
+                stats.defPhysical = stats.defPhysical * (1 + blessing.def * stacks)
+                stats.defMagical = stats.defMagical * (1 + blessing.def * stacks)
+            end
+            if blessing.crit then stats.critRate = math.min(0.85,
+                (stats.critRate or 0) + blessing.crit * stacks) end
+        end
+    end
+    return stats
+end
+
+function M.startingSpBonus(shared)
+    local t = M.ensure(shared)
+    return math.min(45, (t.blessings.reserve or 0) * 15)
+end
+
+function M.chooseBlessing(shared, id)
+    local t = M.ensure(shared)
+    if not t.pendingBlessing then return false end
+    for _, blessing in ipairs(M.BLESSINGS) do
+        if blessing.id == id then
+            t.blessings[id] = (t.blessings[id] or 0) + 1
+            t.pendingBlessing = false
+            shared.save()
+            return true, blessing
+        end
+    end
+    return false
+end
+
+function M.resolveBattle(shared, won)
+    local t = M.ensure(shared)
+    local floor = t.floor
+    if not won then
+        shared.save()
+        return { won = false, floor = floor }
+    end
+    t.floor = floor + 1
+    t.best = math.max(t.best or 1, floor + 1)
+    local coin = M.floorCoinReward(floor)
+    local diamondBonus = floor % M.DIAMOND_EVERY == 0 and M.DIAMOND_BONUS or 0
+    shared.playerCurrency.coin = shared.playerCurrency.coin + coin
+    shared.playerCurrency.diamond = shared.playerCurrency.diamond + diamondBonus
+    if floor % M.BLESSING_EVERY == 0 then t.pendingBlessing = true end
+    local milestoneIdx
+    for i, ms in ipairs(M.MILESTONES) do
+        if ms.floor == floor and not t.milestonesClaimed[i] then
+            require("app.logic.Events").applyReward(shared, ms.reward, true)
+            t.milestonesClaimed[i] = true
+            milestoneIdx = i
+        end
+    end
+    shared.save()
+    return { won = true, floor = floor, coin = coin, diamondBonus = diamondBonus,
+        isBoss = M.isBossFloor(floor), milestone = milestoneIdx,
+        blessing = t.pendingBlessing }
 end
 
 -- tenta subir o andar atual com o poder da equipe. Devolve

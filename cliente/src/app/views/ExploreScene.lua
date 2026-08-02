@@ -32,6 +32,9 @@ function ExploreScene:onCreate()
 
     local CharacterData = require("app.logic.CharacterData")
     local shared = require("app.shared_state")
+    local Progression = require("app.logic.Progression")
+    local Formation = require("app.logic.Formation")
+    local AdventureExplore = require("app.logic.AdventureExplore")
     local W, H = display.width, display.height
     local cx = display.cx
 
@@ -39,14 +42,9 @@ function ExploreScene:onCreate()
     ui.dim(self, 155)
     ui.topBar(self, 76, "Adventure")
 
-    local today = os.date("%Y-%m-%d")
-    if shared.explore.date ~= today then
-        shared.explore.date = today
-        shared.explore.searchesUsed = 0
-        shared.save()
-    end
-    local FREE = 10
-    local PAID_COST = 5
+    AdventureExplore.ensureDay(shared)
+    local FREE = AdventureExplore.FREE_PER_DAY
+    local PAID_COST = AdventureExplore.EXTRA_COST
     local function freeText()
         return math.max(0, FREE - shared.explore.searchesUsed) .. "/" .. FREE .. " grátis"
     end
@@ -63,51 +61,33 @@ function ExploreScene:onCreate()
     ui.label(self, "O mapa abriu. Para onde seguimos agora?", dialogX + 32, dialogY + 37, 15, cc.c3b(45, 42, 42), "left"):setLocalZOrder(11)
 
     local function doSearch(confirmedPaid)
-        if shared.explore.searchesUsed >= FREE then
-            if shared.playerCurrency.diamond < PAID_COST then
-                ui.toast(self, "Sem buscas gratis e diamantes insuficientes")
-                return
-            end
-            if confirmedPaid ~= true then
-                ui.confirm(self, "Gastar " .. PAID_COST .. " diamantes nesta busca?",
+        local ready, reason = Formation.validateForBattle(shared, CharacterData)
+        if not ready then ui.toast(self, reason, { w = 520 }); return end
+        local ok, why = AdventureExplore.begin(shared, confirmedPaid)
+        if not ok then
+            if why == "confirm" then
+                ui.confirm(self, "Gastar " .. PAID_COST .. " diamantes nesta expedicao?",
                     function() doSearch(true) end)
-                return
+            elseif why == "currency" then
+                ui.toast(self, "Diamantes insuficientes")
+            else
+                ui.toast(self, "Ja existe uma expedicao em andamento")
             end
-            shared.playerCurrency.diamond = shared.playerCurrency.diamond - PAID_COST
+            return
         end
-        shared.explore.searchesUsed = shared.explore.searchesUsed + 1
-        local r = math.random()
-        local msg
-        if r < 0.40 then
-            local coin = math.random(2000, 8000)
-            shared.playerCurrency.coin = shared.playerCurrency.coin + coin
-            msg = "Achou um bau: +" .. coin .. " moedas"
-        elseif r < 0.65 then
-            local colors = { "green", "blue", "purple", "yellow", "red" }
-            local key = "stone_" .. colors[math.random(#colors)] .. tostring(math.random(1, 3))
-            shared.inventory[key] = (shared.inventory[key] or 0) + 1
-            msg = "Achou uma pedra!"
-        elseif r < 0.82 then
-            -- comida tem TETO (Economy.RESOURCE_CAPS) -- antes acumulava sem fim
-            local got = require("app.logic.Economy").grantResource(shared.playerCurrency, "food", 15)
-            msg = got > 0 and ("Achou comida: +" .. got) or "Achou comida, mas a despensa esta cheia"
-        else
-            local coin = math.random(9000, 20000)
-            shared.playerCurrency.coin = shared.playerCurrency.coin + coin
-            msg = "Derrotou um monstro! +" .. coin .. " moedas"
-        end
+        local power = Progression.teamPower(shared, shared.formation.selectedIds)
+        shared.pendingBattle = {
+            mode = "explore",
+            returnScene = "ExploreScene",
+            enemy = { targetPower = AdventureExplore.targetPower(shared, power) },
+        }
         shared.save()
-        if exploreSubLabel then exploreSubLabel:setString(freeText()) end
-        audio.playSound("sounds/sfx_coin.mp3")
-        ui.toast(self, msg)
+        self:getApp():enterScene("BattleScene")
     end
 
     local cards = {
         { title = "Campanha", icon = "icon_adventure.png", scene = "CampaignScene", active = true },
-        { title = "Historia", icon = "icon_quest.png", scene = "CampaignScene", active = false },
         { title = "Explorar", icon = "icon_adventure.png", action = doSearch, active = true, sub = freeText() },
-        { title = "RPS", icon = "icon_contest.png", scene = "EventRpsScene", active = true },
-        { title = "Bau", icon = "icon_gift_box.png", scene = "EventTreasureScene", active = true },
     }
 
     -- O grupo inteiro fica centrado na viewport; antes, 62% da largura

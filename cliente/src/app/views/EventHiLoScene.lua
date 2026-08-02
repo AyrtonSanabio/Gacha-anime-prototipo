@@ -21,6 +21,8 @@ function EventHiLoScene:onCreate()
     local shared = require("app.shared_state")
     local Events = require("app.logic.Events")
     Events.ensureDay(shared)
+    -- Uma tentativa reservada em outra tela nao deve bloquear este evento.
+    Events.cancelAttempt(shared)
 
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_home.png")
@@ -50,10 +52,13 @@ function EventHiLoScene:onCreate()
 
     local function setPlayButtons(on)
         higherBtn:setVisible(on); lowerBtn:setVisible(on)
+        higherBtn:setEnabled(on); lowerBtn:setEnabled(on)
         -- SACAR só libera depois do 1º acerto -- sem isso dava pra iniciar a
         -- rodada e sacar o pote inicial na hora, sem jogar nada
         bankBtn:setVisible(on and streak > 0)
+        bankBtn:setEnabled(on and streak > 0)
         startBtn:setVisible(not on)
+        startBtn:setEnabled(not on)
     end
 
     local function endRun(banked)
@@ -91,6 +96,7 @@ function EventHiLoScene:onCreate()
                 endRun(true)
             else
                 bankBtn:setVisible(true)
+                bankBtn:setEnabled(true)
             end
         else
             audio.playSound("sounds/sfx_defeat.mp3")
@@ -121,16 +127,19 @@ function EventHiLoScene:onCreate()
     higherBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("▲ MAIOR", 18, true))
         :onClicked(function() ui.playClick(); guess(true) end)
     higherBtn:setColor(cc.c3b(150, 230, 150)); higherBtn:setVisible(false)
+    higherBtn:setEnabled(false)
     cc.Menu:create(higherBtn):move(cx - 120, display.bottom + 104):addTo(self)
 
     lowerBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("▼ MENOR", 18, true))
         :onClicked(function() ui.playClick(); guess(false) end)
     lowerBtn:setColor(cc.c3b(255, 170, 170)); lowerBtn:setVisible(false)
+    lowerBtn:setEnabled(false)
     cc.Menu:create(lowerBtn):move(cx + 120, display.bottom + 104):addTo(self)
 
     bankBtn = cc.MenuItemLabel:create(Fonts.createBodyLabel("SACAR", 17, true))
         :onClicked(function() ui.playClick(); endRun(true) end)
     bankBtn:setColor(cc.c3b(255, 225, 120)); bankBtn:setVisible(false)
+    bankBtn:setEnabled(false)
     cc.Menu:create(bankBtn):move(cx, display.bottom + 62):addTo(self)
 
     ui.backButton(self, function()
