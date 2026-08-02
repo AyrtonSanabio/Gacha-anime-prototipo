@@ -1112,41 +1112,60 @@ function M.revealCharacter(scene, character, opts)
     root:setCascadeOpacityEnabled(true)
     scene:addChild(root, M.LAYER.TOAST)
 
-    local dim = cc.LayerColor:create(cc.c4b(0, 0, 0, opts.mangaSplash and 90 or 235), W, H)
+    local dim = cc.LayerColor:create(cc.c4b(4, 5, 14, 255), W, H)
     dim:setPosition(display.left, display.bottom)
     root:addChild(dim)
 
-    -- Rare recruit gets a full manga impact page before its attributes appear.
+    local rarityColor = M.rarityColor(character.rarityName)
+    local hall = M.safeSprite("fundo_recruit_gacha.png")
+    hall:setPosition(display.cx, display.cy)
+    local hallSize = hall:getContentSize()
+    hall:setScale(math.max(W / math.max(1, hallSize.width), H / math.max(1, hallSize.height)))
+    root:addChild(hall, 1)
+
+    local rarityWash = cc.LayerColor:create(cc.c4b(rarityColor.r, rarityColor.g, rarityColor.b,
+        character.rarityName == "Roxo" and 76 or 48), W, H)
+    rarityWash:setPosition(display.left, display.bottom)
+    root:addChild(rarityWash, 2)
+
+    -- Concentric rings make the summon read as an event instead of a static card.
+    local sigil = cc.DrawNode:create()
+    local sigilCenter = cc.p(display.left + W * 0.34, display.bottom + H * 0.42)
+    for radius = 72, 250, 44 do
+        sigil:drawCircle(sigilCenter, radius, 0, 72, false, 1.5,
+            cc.c4f(rarityColor.r / 255, rarityColor.g / 255, rarityColor.b / 255, 0.34))
+    end
+    root:addChild(sigil, 3)
+    sigil:runAction(cc.RepeatForever:create(cc.RotateBy:create(9, 360)))
+
+    local floorBurst = M.safeSprite("chest_open_burst.png")
+    floorBurst:setPosition(sigilCenter)
+    floorBurst:setScale(character.rarityName == "Roxo" and 6.5 or 5.2)
+    floorBurst:setColor(rarityColor)
+    floorBurst:setOpacity(205)
+    floorBurst:setBlendFunc({ src = GL_SRC_ALPHA, dst = GL_ONE })
+    root:addChild(floorBurst, 4)
+    floorBurst:runAction(cc.RepeatForever:create(cc.Sequence:create(
+        cc.EaseSineInOut:create(cc.ScaleTo:create(0.7, 7.0)),
+        cc.EaseSineInOut:create(cc.ScaleTo:create(0.7, 5.2)))))
+
     if opts.mangaSplash then
-        local paper = cc.LayerColor:create(cc.c4b(248, 240, 214, 255), W, H)
-        paper:setPosition(display.left, display.bottom)
-        root:addChild(paper, 1)
+        local flash = cc.LayerColor:create(cc.c4b(255, 255, 255, 235), W, H)
+        flash:setPosition(display.left, display.bottom)
+        root:addChild(flash, 30)
+        flash:runAction(cc.Sequence:create(
+            cc.DelayTime:create(0.08), cc.FadeOut:create(0.34),
+            cc.CallFunc:create(function() flash:removeFromParent() end)))
 
-        local ink = cc.DrawNode:create()
-        local center = cc.p(display.left + W * 0.43, display.bottom + H * 0.52)
-        for i = -5, 5 do
-            local y = display.bottom + H * (0.10 + (i + 5) * 0.08)
-            ink:drawSegment(cc.p(display.left, y),
-                cc.p(center.x - W * 0.08, center.y + i * 24), 2.0, cc.c4f(0.08, 0.07, 0.06, 0.32))
-            ink:drawSegment(cc.p(display.right, y + H * 0.08),
-                cc.p(center.x + W * 0.08, center.y + i * 24), 2.0, cc.c4f(0.08, 0.07, 0.06, 0.32))
-        end
-        for x = display.left + 30, display.right - 30, 34 do
-            for y = display.bottom + 28, display.top - 28, 34 do
-                ink:drawDot(cc.p(x, y), 1.2, cc.c4f(0.10, 0.08, 0.06, 0.12))
-            end
-        end
-        root:addChild(ink, 2)
-
-        local impact = M.label(root, "RARE!", display.left + W * 0.72, display.bottom + H * 0.82,
-            62, M.HIFI_RED)
-        impact:setRotation(-9)
-        impact:setScale(2.4)
+        local impact = M.label(root, "NOVO HEROI", display.left + W * 0.72,
+            display.bottom + H * 0.82, 34, cc.c3b(255, 244, 210))
+        impact:setScale(1.8)
         impact:setOpacity(0)
+        impact:setLocalZOrder(12)
         impact:runAction(cc.Sequence:create(
-            cc.DelayTime:create(0.08),
-            cc.Spawn:create(cc.FadeIn:create(0.12), cc.EaseBackOut:create(cc.ScaleTo:create(0.32, 1)))
-        ))
+            cc.DelayTime:create(0.12),
+            cc.Spawn:create(cc.FadeIn:create(0.12),
+                cc.EaseBackOut:create(cc.ScaleTo:create(0.32, 1)))))
     end
 
     -- SOM: chamativo sempre; Roxo ganha uma camada extra de "vitória"
@@ -1178,7 +1197,7 @@ function M.revealCharacter(scene, character, opts)
     local letterX, letterY = display.left + W * 0.72, display.bottom + H * 0.53
     local burst = display.newSprite("hud/glow_sparkle.png", letterX, letterY):addTo(root)
     burst:setScale(9)
-    burst:setColor(cc.c3b(255, 210, 90))
+    burst:setColor(rarityColor)
     burst:setOpacity(0)
     burst:setBlendFunc({ src = GL_SRC_ALPHA, dst = GL_ONE })
     burst:runAction(cc.Sequence:create(cc.FadeTo:create(0.25, 190), cc.RepeatForever:create(cc.Sequence:create(
@@ -1188,7 +1207,7 @@ function M.revealCharacter(scene, character, opts)
         local sy = display.bottom + H * (0.25 + 0.55 * math.random())
         local spark = display.newSprite("hud/glow_sparkle.png", sx, sy):addTo(root)
         spark:setScale(0.8 + math.random() * 1.6)
-        spark:setColor(cc.c3b(255, 120 + math.random(100), 90))
+        spark:setColor(rarityColor)
         spark:setOpacity(0)
         spark:setBlendFunc({ src = GL_SRC_ALPHA, dst = GL_ONE })
         spark:runAction(cc.RepeatForever:create(cc.Sequence:create(
@@ -1203,7 +1222,7 @@ function M.revealCharacter(scene, character, opts)
     local letterSize = (#tierText > 1) and 128 or 150
     local letter = cc.Label:createWithSystemFont(tierText, "Arial", letterSize)
     letter:setPosition(letterX, letterY)
-    letter:setColor(cc.c3b(255, 208, 60))
+    letter:setColor(rarityColor)
     letter:setScale(3)
     letter:setOpacity(0)
     root:addChild(letter, 10)
@@ -1217,7 +1236,7 @@ function M.revealCharacter(scene, character, opts)
     -- placa com nome abaixo da arte.
     local plaqueW, plaqueH = W * 0.27, 36
     local plaqueX, plaqueY = artX, display.bottom + H * 0.16
-    local plaque = cc.LayerColor:create(cc.c4b(206, 84, 26, 240), plaqueW, plaqueH)
+    local plaque = cc.LayerColor:create(cc.c4b(rarityColor.r, rarityColor.g, rarityColor.b, 245), plaqueW, plaqueH)
     plaque:setPosition(plaqueX - plaqueW / 2, plaqueY - plaqueH / 2)
     root:addChild(plaque, 10)
     if opts.mangaSplash then plaque:setOpacity(0) end
@@ -1227,7 +1246,7 @@ function M.revealCharacter(scene, character, opts)
         plaqueIcon:setLocalZOrder(11)
     end
     local plaqueName = M.label(root, M.compactCharacterName(character), plaqueX + 12, plaqueY, 19,
-        cc.c3b(255, 250, 240))
+        character.rarityName == "Branco" and cc.c3b(30, 32, 38) or cc.c3b(255, 250, 240))
     plaqueName:setLocalZOrder(11)
 
     -- estrelas sob o nome.
