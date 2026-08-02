@@ -15,6 +15,10 @@ function WorldBossScene:onCreate()
     local Progression = require("app.logic.Progression")
     local WorldBoss = require("app.logic.WorldBoss")
     local CharacterData = require("app.logic.CharacterData")
+    local Formation = require("app.logic.Formation")
+    local CombatAnimation = require("app.combat_animation")
+    local CombatAudio = require("app.logic.CombatAudio")
+    local BattleFacing = require("app.logic.BattleFacing")
     WorldBoss.ensureDay(shared)
 
     local W, H = display.width, display.height
@@ -72,7 +76,8 @@ function WorldBossScene:onCreate()
     end
     refresh()
 
-    local function attack()
+    local raidBusy = false
+    local function resolveAttack()
         local pp = Progression.teamPower(shared, shared.formation.selectedIds)
         local res, err = WorldBoss.attack(shared, pp)
         if not res then
@@ -90,6 +95,108 @@ function WorldBossScene:onCreate()
             ui.toast(self, "Dano " .. res.dmg .. "  ·  +" .. res.coin .. " moedas")
         end
         refresh()
+    end
+
+    local function attack()
+        if raidBusy then return end
+        local ready, reason = Formation.validateForBattle(shared, CharacterData)
+        if not ready then ui.toast(self, reason, { w = 520 }); return end
+        if WorldBoss.attacksLeft(shared) <= 0 then
+            ui.toast(self, "Sem ataques gratis hoje")
+            return
+        end
+        if shared.worldBoss.bossHp <= 0 then
+            ui.toast(self, "Boss ja derrotado hoje")
+            return
+        end
+        raidBusy = true
+
+        local raid = cc.Node:create()
+        self:addChild(raid, 80)
+        local veil = cc.LayerColor:create(cc.c4b(4, 6, 13, 232), W, H)
+        veil:setPosition(display.left, display.bottom)
+        raid:addChild(veil, 0)
+        ui.titleLabel(raid, "ULTIMATE EM CADEIA", cx, display.top - 56, 25,
+            cc.c3b(255, 205, 82)):setLocalZOrder(4)
+        local raidBoss = ui.plantFigure(raid,
+            bossCharacter.fullbody or bossCharacter.portrait,
+            display.right - 150, display.bottom + 92, H * 0.62,
+            { maxWidth = W * 0.30, maxWidthMode = "clip" })
+
+        local units, figures = {}, {}
+        for slot, id in ipairs(Formation.slots(shared)) do
+            local character = id and id ~= 0 and CharacterData.getById(id) or nil
+            if character then
+                local unit = {}
+                for key, value in pairs(character) do unit[key] = value end
+                unit.team, unit.slot = "player", slot
+                units[#units + 1] = unit
+                local animation = CombatAnimation.animationFor(unit, { action = "ultimate" })
+                local file = animation and animation.frames[1]
+                    and ("hud/" .. animation.frames[1])
+                    or unit.fullbody or unit.portrait
+                local sprite = ui.safeSprite(file)
+                sprite:setAnchorPoint(0.5, 0)
+                local row = slot <= 3 and 1 or 0
+                local col = (slot - 1) % 3
+                sprite:setPosition(display.left + 105 + col * 105,
+                    display.bottom + 70 + row * 145)
+                local size = sprite:getContentSize()
+                local baseScale = math.min(132 / math.max(1, size.height),
+                    88 / math.max(1, size.width))
+                sprite:setScaleX(BattleFacing.shouldMirror(unit, false)
+                    and -baseScale or baseScale)
+                sprite:setScaleY(baseScale)
+                raid:addChild(sprite, row + 2)
+                figures[#figures + 1] = { sprite = sprite, unit = unit,
+                    animation = animation, scale = baseScale }
+            end
+        end
+        CombatAudio.preload({ units })
+
+        local sequence = {}
+        for _, entry in ipairs(figures) do
+            sequence[#sequence + 1] = cc.CallFunc:create(function()
+                local event = { action = "ultimate", actorId = entry.unit.id }
+                CombatAudio.start(entry.unit, event)
+                entry.sprite:setColor(cc.c3b(255, 224, 120))
+                entry.sprite:runAction(cc.Sequence:create(
+                    cc.MoveBy:create(0.16, cc.p(74, 8)),
+                    cc.MoveBy:create(0.22, cc.p(-74, -8))))
+                local animation = entry.animation
+                if animation then
+                    local frameActions = {}
+                    for _, index in ipairs(animation.sequence or { 1, 2, 3, 4, 5, 6 }) do
+                        local path = animation.frames[index]
+                        if path then
+                            frameActions[#frameActions + 1] = cc.CallFunc:create(function()
+                                entry.sprite:setTexture("hud/" .. path)
+                            end)
+                            frameActions[#frameActions + 1] = cc.DelayTime:create(0.055)
+                        end
+                    end
+                    entry.sprite:runAction(cc.Sequence:create(unpack(frameActions)))
+                end
+            end)
+            sequence[#sequence + 1] = cc.DelayTime:create(0.32)
+            sequence[#sequence + 1] = cc.CallFunc:create(function()
+                local event = { action = "ultimate", actorId = entry.unit.id }
+                CombatAudio.impact(CombatAnimation.effectFor(entry.unit, event),
+                    event, entry.unit)
+                entry.sprite:setColor(cc.c3b(255, 255, 255))
+                raidBoss:runAction(cc.Sequence:create(
+                    cc.MoveBy:create(0.035, cc.p(12, 0)),
+                    cc.MoveBy:create(0.035, cc.p(-24, 0)),
+                    cc.MoveBy:create(0.035, cc.p(12, 0))))
+            end)
+            sequence[#sequence + 1] = cc.DelayTime:create(0.42)
+        end
+        sequence[#sequence + 1] = cc.CallFunc:create(function()
+            raid:removeFromParent()
+            raidBusy = false
+            resolveAttack()
+        end)
+        raid:runAction(cc.Sequence:create(unpack(sequence)))
     end
 
     local function claimMilestones()
