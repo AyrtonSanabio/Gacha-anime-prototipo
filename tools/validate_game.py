@@ -103,6 +103,9 @@ def validate_ui_comfort_contract() -> str:
     world_boss = (views / "WorldBossScene.lua").read_text(encoding="utf-8-sig")
     quests = (views / "QuestsScene.lua").read_text(encoding="utf-8-sig")
     combat_animation = (SRC / "app" / "combat_animation.lua").read_text(encoding="utf-8-sig")
+    timeline_player = (SRC / "app" / "logic" / "CombatTimelinePlayer.lua").read_text(
+        encoding="utf-8-sig"
+    )
     battle_facing = (SRC / "app" / "logic" / "BattleFacing.lua").read_text(encoding="utf-8-sig")
 
     assert "no.nucleo:clear()" in ui_source and "rarityCode >= 3" in ui_source, (
@@ -148,8 +151,15 @@ def validate_ui_comfort_contract() -> str:
     assert 'Events.cancelAttempt(shared)' in hilo and 'setEnabled(on)' in hilo, (
         "Maior ou Menor deve limpar tentativa antiga e habilitar os botoes"
     )
-    assert 'ULTIMATE EM CADEIA' in world_boss and 'for _, entry in ipairs(figures)' in world_boss, (
-        "World Boss deve mostrar a equipe inteira usando ultimate"
+    assert all(token in world_boss for token in (
+        'ULTIMATE EM CADEIA', 'CombatAnimation.playStageAttack',
+        'playNext(index + 1)', 'fitActiveSprite(frameSprite)',
+    )) and 'entry.sprite:setTexture' not in world_boss, (
+        "World Boss deve tocar ultimates sequenciais, sonoras e confinadas ao palco"
+    )
+    assert 'if context.onPose then context.onPose(pose, path, context.sprite) end' in timeline_player \
+        and 'onPose = options.onPose' in combat_animation, (
+        "timeline deve permitir reajustar o enquadramento a cada troca de quadro"
     )
     assert 'PROGRESSO DIARIO' in quests and 'statePill' in quests, (
         "Missoes devem manter hierarquia visual e estado legivel"

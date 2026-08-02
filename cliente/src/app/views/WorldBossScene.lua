@@ -118,12 +118,21 @@ function WorldBossScene:onCreate()
         raid:addChild(veil, 0)
         ui.titleLabel(raid, "ULTIMATE EM CADEIA", cx, display.top - 56, 25,
             cc.c3b(255, 205, 82)):setLocalZOrder(4)
+        local bossX = display.right - math.min(160, W * 0.14)
+        local bossGroundY = display.bottom + math.max(78, H * 0.12)
         local raidBoss = ui.plantFigure(raid,
             bossCharacter.fullbody or bossCharacter.portrait,
-            display.right - 150, display.bottom + 92, H * 0.62,
-            { maxWidth = W * 0.30, maxWidthMode = "clip" })
+            bossX, bossGroundY, math.min(H * 0.54, 430),
+            { maxWidth = W * 0.27, maxWidthMode = "clip" })
 
+        -- A equipe permanece representada numa faixa compacta. Somente o
+        -- atacante atual entra na area de foco; assim quadros de tamanhos
+        -- diferentes nunca se acumulam nem empurram personagens para fora.
         local units, figures = {}, {}
+        local rosterWidth = math.min(W * 0.52, 520)
+        local rosterStep = rosterWidth / 6
+        local rosterStartX = display.left + math.max(38, W * 0.025) + rosterStep * 0.5
+        local rosterY = display.bottom + math.max(40, H * 0.055)
         for slot, id in ipairs(Formation.slots(shared)) do
             local character = id and id ~= 0 and CharacterData.getById(id) or nil
             if character then
@@ -131,72 +140,153 @@ function WorldBossScene:onCreate()
                 for key, value in pairs(character) do unit[key] = value end
                 unit.team, unit.slot = "player", slot
                 units[#units + 1] = unit
-                local animation = CombatAnimation.animationFor(unit, { action = "ultimate" })
-                local file = animation and animation.frames[1]
-                    and ("hud/" .. animation.frames[1])
-                    or unit.fullbody or unit.portrait
-                local sprite = ui.safeSprite(file)
-                sprite:setAnchorPoint(0.5, 0)
-                local row = slot <= 3 and 1 or 0
-                local col = (slot - 1) % 3
-                sprite:setPosition(display.left + 105 + col * 105,
-                    display.bottom + 70 + row * 145)
-                local size = sprite:getContentSize()
-                local baseScale = math.min(132 / math.max(1, size.height),
-                    88 / math.max(1, size.width))
-                sprite:setScaleX(BattleFacing.shouldMirror(unit, false)
-                    and -baseScale or baseScale)
-                sprite:setScaleY(baseScale)
-                raid:addChild(sprite, row + 2)
-                figures[#figures + 1] = { sprite = sprite, unit = unit,
-                    animation = animation, scale = baseScale }
+                local portraitRoot = cc.LayerColor:create(
+                    cc.c4b(18, 22, 34, 235), rosterStep - 8, 58)
+                portraitRoot:setPosition(rosterStartX + (slot - 1) * rosterStep
+                    - (rosterStep - 8) * 0.5, rosterY - 29)
+                raid:addChild(portraitRoot, 4)
+
+                local portrait = ui.safeSprite(unit.portrait or unit.fullbody)
+                portrait:setAnchorPoint(0.5, 0.5)
+                local portraitSize = portrait:getContentSize()
+                local portraitScale = math.min(48 / math.max(1, portraitSize.height),
+                    (rosterStep - 16) / math.max(1, portraitSize.width))
+                portrait:setScaleX(BattleFacing.shouldMirror(unit, false)
+                    and -portraitScale or portraitScale)
+                portrait:setScaleY(portraitScale)
+                portrait:setPosition((rosterStep - 8) * 0.5, 31)
+                portraitRoot:addChild(portrait, 1)
+
+                figures[#figures + 1] = {
+                    unit = unit,
+                    portrait = portrait,
+                    portraitRoot = portraitRoot,
+                }
             end
         end
         CombatAudio.preload({ units })
 
-        local sequence = {}
-        for _, entry in ipairs(figures) do
-            sequence[#sequence + 1] = cc.CallFunc:create(function()
-                local event = { action = "ultimate", actorId = entry.unit.id }
-                CombatAudio.start(entry.unit, event)
-                entry.sprite:setColor(cc.c3b(255, 224, 120))
-                entry.sprite:runAction(cc.Sequence:create(
-                    cc.MoveBy:create(0.16, cc.p(74, 8)),
-                    cc.MoveBy:create(0.22, cc.p(-74, -8))))
-                local animation = entry.animation
-                if animation then
-                    local frameActions = {}
-                    for _, index in ipairs(animation.sequence or { 1, 2, 3, 4, 5, 6 }) do
-                        local path = animation.frames[index]
-                        if path then
-                            frameActions[#frameActions + 1] = cc.CallFunc:create(function()
-                                entry.sprite:setTexture("hud/" .. path)
-                            end)
-                            frameActions[#frameActions + 1] = cc.DelayTime:create(0.055)
-                        end
-                    end
-                    entry.sprite:runAction(cc.Sequence:create(unpack(frameActions)))
-                end
-            end)
-            sequence[#sequence + 1] = cc.DelayTime:create(0.32)
-            sequence[#sequence + 1] = cc.CallFunc:create(function()
-                local event = { action = "ultimate", actorId = entry.unit.id }
-                CombatAudio.impact(CombatAnimation.effectFor(entry.unit, event),
-                    event, entry.unit)
-                entry.sprite:setColor(cc.c3b(255, 255, 255))
-                raidBoss:runAction(cc.Sequence:create(
-                    cc.MoveBy:create(0.035, cc.p(12, 0)),
-                    cc.MoveBy:create(0.035, cc.p(-24, 0)),
-                    cc.MoveBy:create(0.035, cc.p(12, 0))))
-            end)
-            sequence[#sequence + 1] = cc.DelayTime:create(0.42)
+        local focusX = display.left + math.min(W * 0.34, 390)
+        local focusY = display.bottom + math.max(95, H * 0.15)
+        local focusMaxW = math.min(W * 0.32, 360)
+        local focusMaxH = math.min(H * 0.48, 360)
+        local focusMotion = cc.Node:create()
+        focusMotion:setPosition(focusX, focusY)
+        raid:addChild(focusMotion, 8)
+
+        local function fitActiveSprite(sprite)
+            local size = sprite:getContentSize()
+            local renderedW = math.max(1, size.width * math.abs(sprite:getScaleX()))
+            local renderedH = math.max(1, size.height * math.abs(sprite:getScaleY()))
+            local shrink = math.min(1, focusMaxW / renderedW, focusMaxH / renderedH)
+            sprite:setScaleX(sprite:getScaleX() * shrink)
+            sprite:setScaleY(sprite:getScaleY() * shrink)
         end
-        sequence[#sequence + 1] = cc.CallFunc:create(function()
+
+        local function finishRaid()
             raid:removeFromParent()
             raidBusy = false
             resolveAttack()
-        end)
-        raid:runAction(cc.Sequence:create(unpack(sequence)))
+        end
+
+        local playNext
+        playNext = function(index)
+            local entry = figures[index]
+            if not entry then finishRaid(); return end
+
+            for position, item in ipairs(figures) do
+                local active = position == index
+                item.portraitRoot:setColor(active
+                    and cc.c3b(255, 188, 52) or cc.c3b(255, 255, 255))
+                item.portrait:setColor(active
+                    and cc.c3b(255, 235, 170) or cc.c3b(180, 188, 205))
+            end
+
+            focusMotion:stopAllActions()
+            focusMotion:setPosition(focusX, focusY)
+            focusMotion:setScale(1)
+            focusMotion:setRotation(0)
+            local event = {
+                action = "ultimate",
+                actor = entry.unit.name,
+                actorId = entry.unit.id,
+                target = bossCharacter.name,
+                targetSlot = 1,
+                hits = { { damage = 1 } },
+            }
+            local effect = CombatAnimation.effectFor(entry.unit, event)
+            local impacted, advancing = false, false
+
+            local function showImpact()
+                if impacted then return end
+                impacted = true
+                CombatAudio.impact(effect, event, entry.unit)
+                if effect then
+                    CombatAnimation.playFx(raid, effect, bossX,
+                        bossGroundY + math.min(H * 0.25, 190),
+                        math.min(H * 0.30, 250), 14, false)
+                end
+                raidBoss:runAction(cc.Sequence:create(
+                    cc.MoveBy:create(0.035, cc.p(10, 0)),
+                    cc.MoveBy:create(0.035, cc.p(-20, 0)),
+                    cc.MoveBy:create(0.035, cc.p(10, 0))))
+            end
+
+            local function advance()
+                if advancing then return end
+                advancing = true
+                showImpact()
+                raid:runAction(cc.Sequence:create(
+                    cc.DelayTime:create(0.16),
+                    cc.CallFunc:create(function() playNext(index + 1) end)))
+            end
+
+            CombatAudio.start(entry.unit, event)
+            local sprite = CombatAnimation.playStageAttack(
+                focusMotion, ui, entry.unit, event, focusMaxH,
+                BattleFacing.shouldMirror(entry.unit, false), {
+                    motionNode = focusMotion,
+                    eventNode = raid,
+                    side = 1,
+                    travel = math.min(82, W * 0.07),
+                    onPose = function(_, _, frameSprite)
+                        fitActiveSprite(frameSprite)
+                    end,
+                    onContact = function(marker)
+                        if (marker and marker.primary) or not impacted then showImpact() end
+                    end,
+                    onComplete = advance,
+                    onCancel = advance,
+                })
+
+            if sprite then
+                fitActiveSprite(sprite)
+                return
+            end
+
+            -- Personagem sem folha dedicada: ainda aparece, ataca e recebe o
+            -- plano sonoro generico, mas permanece preso ao mesmo retangulo.
+            local fallback = ui.safeSprite(entry.unit.fullbody or entry.unit.portrait)
+            fallback:setAnchorPoint(0.5, 0)
+            fallback:setPosition(0, 0)
+            local size = fallback:getContentSize()
+            local scale = math.min(focusMaxH / math.max(1, size.height),
+                focusMaxW / math.max(1, size.width))
+            fallback:setScaleX(BattleFacing.shouldMirror(entry.unit, false)
+                and -scale or scale)
+            fallback:setScaleY(scale)
+            focusMotion:addChild(fallback)
+            focusMotion:runAction(cc.Sequence:create(
+                cc.EaseSineOut:create(cc.MoveBy:create(0.18, cc.p(58, 8))),
+                cc.CallFunc:create(showImpact),
+                cc.EaseSineIn:create(cc.MoveBy:create(0.22, cc.p(-58, -8))),
+                cc.CallFunc:create(function()
+                    fallback:removeFromParent()
+                    advance()
+                end)))
+        end
+
+        playNext(1)
     end
 
     local function claimMilestones()

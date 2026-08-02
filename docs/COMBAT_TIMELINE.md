@@ -140,6 +140,18 @@ antes da primeira escolha do jogador. No ensaio de Sabo, isso reduziu o preparo
 do primeiro ataque de aproximadamente 2,5 s para 17 ms; carregado e ultimate
 ficaram abaixo de 25 ms.
 
+## World Boss
+
+A incursao reutiliza `CombatAnimation.playStageAttack` em vez de trocar texturas
+manualmente. As seis unidades ficam visiveis numa faixa de retratos, mas apenas
+o atacante atual ocupa a area de foco. A proxima ultimate so comeca quando a
+timeline anterior conclui, eliminando sobreposicao.
+
+O enquadramento e reaplicado pelo callback `onPose` depois de cada troca de
+quadro. Isso confina inclusive folhas geradas com canvases diferentes. Como o
+mesmo `CombatTimelinePlayer` da batalha e usado, voz, grupos sonoros por quadro,
+contato e FX tambem sao preservados no World Boss.
+
 ## Garantias
 
 - a timeline nao calcula dano;

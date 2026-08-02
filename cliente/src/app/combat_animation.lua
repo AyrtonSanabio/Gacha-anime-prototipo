@@ -234,6 +234,7 @@ function M.playStageAttack(parent, ui, unit, event, height, mirrored, options)
             local path = animation.frames[frame]
             return path and "hud/" .. path or nil
         end,
+        onPose = options.onPose,
         onAudioFrame = function(cue)
             CombatAudio.frame(unit, event, cue.sequence, cue.frame)
         end,

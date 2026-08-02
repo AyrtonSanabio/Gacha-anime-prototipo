@@ -37,7 +37,10 @@ local function playPoses(handle, definition, context, timeAt)
     if not context.sprite or not context.framePath then return end
     runTimed(handle, context.sprite, definition.poses, timeAt, function(pose)
         local path = context.framePath(tonumber(pose.frame))
-        if path then context.sprite:setTexture(path) end
+        if path then
+            context.sprite:setTexture(path)
+            if context.onPose then context.onPose(pose, path, context.sprite) end
+        end
     end)
 end
 

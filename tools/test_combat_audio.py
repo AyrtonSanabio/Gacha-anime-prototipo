@@ -281,10 +281,14 @@ assert lua_list(frame_audio.soundsAt(unit, event, 7, 5)) == [], \
 
 scene = (ROOT / "cliente/src/app/views/BattleScene.lua").read_text(encoding="utf-8")
 cinematic = (ROOT / "cliente/src/app/combat_animation.lua").read_text(encoding="utf-8")
+world_boss = (ROOT / "cliente/src/app/views/WorldBossScene.lua").read_text(encoding="utf-8")
 assert scene.count("CombatAudio.start(unit, event)") == 1
 assert "CombatAudio.impact(effect, event, unit)" in scene
 assert "CombatAudio.impact(effect, event, attacker)" in cinematic
-assert cinematic.count("CombatAudio.frame(") == 2
+assert cinematic.count("CombatAudio.frame(") >= 3
+assert cinematic.count("CombatAudio.group(") >= 2
+assert "CombatAudio.start(entry.unit, event)" in world_boss
+assert "CombatAnimation.playStageAttack" in world_boss
 assert "local function playHit" not in scene
 assert "CombatAudio.start(attacker, event)" not in cinematic
 
