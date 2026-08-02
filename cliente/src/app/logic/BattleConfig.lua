@@ -28,7 +28,8 @@ local M = {
     -- times soltavam ultimate já na rodada 2 e o combate virava só cinemática.
     -- Com 0, a ultimate chega por volta da 4ª ação (24 + 24 + 34 de spPerCharged).
     -- Pra voltar ao modo de teste rápido é só devolver 90 aqui.
-    initialSp = 0,
+    initialSp = 50,
+    initialSpRatio = 0.50,
 
     basicRatio = 100,
     chargedRatio = 165,

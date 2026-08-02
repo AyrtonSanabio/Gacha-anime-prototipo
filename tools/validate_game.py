@@ -413,9 +413,10 @@ test("initial_sp_applied_to_both_teams", function()
     assert(type(Config.initialSp) == "number"
         and Config.initialSp >= 0 and Config.initialSp <= 100,
         "SP inicial configurado incorretamente")
-    assert(battle.player[1].sp == Config.initialSp
-        and battle.enemy[1].sp == Config.initialSp,
-        "os dois times devem iniciar com Config.initialSp")
+    local expectedA = math.floor(a.maxSp * Config.initialSpRatio + 0.5)
+    local expectedB = math.floor(b.maxSp * Config.initialSpRatio + 0.5)
+    assert(battle.player[1].sp == expectedA and battle.enemy[1].sp == expectedB,
+        "os dois times devem iniciar com metade do custo da propria ultimate")
 end)
 
 test("combat_animation_profiles", function()
@@ -982,7 +983,9 @@ test("combat_6x6_boss_balance", function()
     local types = { "tank", "atk", "skill", "assassino", "suporte", "atk" }
     local wins, rounds, charged, ultimates = 0, 0, 0, 0
     local configuredInitialSp = Config.initialSp
+    local configuredInitialSpRatio = Config.initialSpRatio
     Config.initialSp = 0
+    Config.initialSpRatio = nil
     math.randomseed(20260714)
 
     for run = 1, 200 do
@@ -1014,6 +1017,7 @@ test("combat_6x6_boss_balance", function()
 
     local averageRounds = rounds / 200
     Config.initialSp = configuredInitialSp
+    Config.initialSpRatio = configuredInitialSpRatio
     assert(wins >= 60 and wins <= 150,
         "boss final 6x6 saiu da faixa jogavel: " .. wins .. "/200")
     assert(averageRounds >= 6 and averageRounds <= 14,

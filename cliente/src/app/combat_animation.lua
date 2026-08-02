@@ -5,6 +5,7 @@ local MoveDefinitions = require("app.logic.CombatMoveDefinitions")
 local TimelinePlayer = require("app.logic.CombatTimelinePlayer")
 local ReactionPlayer = require("app.logic.CombatReactionPlayer")
 local VfxDirector = require("app.logic.CombatVfxDirector")
+local BattleFacing = require("app.logic.BattleFacing")
 
 -- 0.20 executa as Actions em um quinto da velocidade original. A apresentacao
 -- completa passa a durar cerca de 4-5 segundos, sem reescrever cada keyframe.
@@ -463,12 +464,12 @@ local function aura(parent, x, y, profile, ultimate)
         cc.RemoveSelf:create()))
 end
 
-local function afterimages(ui, unit, parent, x, y, side, profile, animation)
+local function afterimages(ui, unit, parent, x, y, side, profile, animation, mirrored)
     for index = 1, 3 do
         local ghostRoot = cc.Node:create()
         ghostRoot:setPosition(x - side * index * 19, y)
         parent:addChild(ghostRoot, 2)
-        local ghost = createWhole(ui, unit, ghostRoot, 245, side < 0,
+        local ghost = createWhole(ui, unit, ghostRoot, 245, mirrored,
             75 - index * 12, animation)
         ghost:setColor(cc.c3b(profile.color[1], profile.color[2], profile.color[3]))
         runSlow(ghost, cc.Sequence:create(
@@ -701,8 +702,12 @@ function M.create(scene, ui, battleTeams)
 
         local characterAnimation = M.animationFor(attacker, event)
         aura(root, startX, groundY + 125, profile, ultimate)
-        afterimages(ui, attacker, root, startX, groundY, side, profile,
-            characterAnimation)
+        local attackerMirrored = BattleFacing.shouldMirror(attacker,
+            attacker.team == "enemy")
+        if profile.style == "assassin" or profile.style == "parkour" then
+            afterimages(ui, attacker, root, startX, groundY, side, profile,
+                characterAnimation, attackerMirrored)
+        end
         if profile.style == "assassin" or profile.style == "parkour" then
             playFx(root, "speed_trail", display.cx - side * 18, groundY + 122,
                 ultimate and 345 or 285, 4, side < 0)
@@ -711,13 +716,14 @@ function M.create(scene, ui, battleTeams)
         local targetRoot = cc.Node:create()
         targetRoot:setPosition(targetX, groundY)
         root:addChild(targetRoot, 3)
-        local targetSprite = createWhole(ui, target, targetRoot, 238, side > 0, 225)
+        local targetSprite = createWhole(ui, target, targetRoot, 238,
+            BattleFacing.shouldMirror(target, target.team == "enemy"), 225)
 
         local attackerRoot = cc.Node:create()
         attackerRoot:setPosition(startX, groundY)
         root:addChild(attackerRoot, 5)
         local puppet = createPuppet(ui, attacker, attackerRoot, ultimate and 285 or 258,
-            side < 0, profile, characterAnimation)
+            attackerMirrored, profile, characterAnimation)
         local timeline = M.timelineFor(attacker, event)
         if timeline then
             local function contact(marker)

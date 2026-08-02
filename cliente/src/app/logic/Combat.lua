@@ -225,7 +225,11 @@ function M.newBattle(playerUnits, enemyUnits)
     for _, unit in ipairs(enemyUnits) do unit._battle = battle end
     CharacterKits.prepareBattle(battle)
     for _, team in ipairs({ playerUnits, enemyUnits }) do
-        for _, unit in ipairs(team) do unit.sp = Config.initialSp end
+        for _, unit in ipairs(team) do
+            local ratio = tonumber(Config.initialSpRatio)
+            unit.sp = ratio and math.floor((unit.maxSp or 100) * ratio + 0.5)
+                or math.min(unit.maxSp or 100, tonumber(Config.initialSp) or 0)
+        end
     end
     return battle
 end

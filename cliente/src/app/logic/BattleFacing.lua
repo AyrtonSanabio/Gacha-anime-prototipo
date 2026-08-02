@@ -21,6 +21,7 @@ M.SOURCE_FACES_LEFT = {
     [11027] = true,    -- Jiraiya Senin
     [11070] = true,    -- Chunin Comum 10
     [11071] = true,    -- Chunin Comum 11
+    [20112] = true,    -- Sasuke (Muay Thai)
     [20027] = true,    -- Goku (Kamehameha)
     [20057] = true,    -- Luffy (Monge)
     [20066] = true,    -- Luffy (Oriental)

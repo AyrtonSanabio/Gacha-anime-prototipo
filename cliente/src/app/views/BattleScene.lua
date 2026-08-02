@@ -312,6 +312,7 @@ function BattleScene:onCreate()
     local awaitingPlayerChoice = false
     local awaitingTargetChoice = false
     local selectedAttacker
+    local validTargetSet = {}
     local playerChoiceCallback
     local targetChoiceCallback
     -- guardado separado de playerChoiceCallback: e o que o cancelamento devolve
@@ -522,7 +523,7 @@ function BattleScene:onCreate()
             if paused then return end
             if awaitingTargetChoice and targetChoiceCallback then
                 if enemy then
-                    targetChoiceCallback(unit)
+                    if validTargetSet[unit] then targetChoiceCallback(unit) end
                 else
                     -- tocar no proprio time durante a escolha de alvo CANCELA e
                     -- volta pra escolha do atacante. Sem isso, um toque errado
@@ -803,9 +804,7 @@ function BattleScene:onCreate()
         local isAttacker = selectedAttacker == unit
         local targetSelectable = false
         if card.enemy and awaitingTargetChoice and selectedAttacker and not paused then
-            for _, target in ipairs(Combat.validTargets(battle, selectedAttacker)) do
-                if target == unit then targetSelectable = true; break end
-            end
+            targetSelectable = validTargetSet[unit] == true
         end
 
         setGlow(card.glowUltimate, ultimateReady and not isAttacker, 0.42, 1.16)
@@ -823,6 +822,10 @@ function BattleScene:onCreate()
         card.hudUltimateGlow:setVisible(ultimateReady and not highlighted)
         card.plateBg:setColor(highlighted and cc.c3b(38, 34, 16) or cc.c3b(8, 11, 18))
         card.plateBg:setOpacity(highlighted and 250 or 246)
+        local choiceActive = awaitingPlayerChoice or awaitingTargetChoice
+        local interactive = not choiceActive or playerSelectable or targetSelectable or isAttacker
+        card.bodyHit:setEnabled(interactive)
+        card.hudHit:setEnabled(interactive)
 
         -- levitacao leve enquanto o personagem esta disponivel pra escolha.
         -- Com Stage.MOTION.selectionHover desligado o personagem fica parado e o
@@ -970,6 +973,7 @@ function BattleScene:onCreate()
         awaitingTargetChoice = false
         targetChoiceCallback = nil
         selectedAttacker = nil
+        validTargetSet = {}
         awaitingPlayerChoice = true
         playerChoiceCallback = activePlayerChoice
         actionLabel:setString("SUA VEZ: toque em quem vai atacar")
@@ -1377,6 +1381,10 @@ function BattleScene:onCreate()
                             awaitingPlayerChoice = false
                             awaitingTargetChoice = true
                             selectedAttacker = chosen
+                            validTargetSet = {}
+                            for _, candidate in ipairs(Combat.validTargets(battle, chosen)) do
+                                validTargetSet[candidate] = true
+                            end
                             playerChoiceCallback = nil
                             actionLabel:setString("ESCOLHA O ALVO DE " .. ui.compactCharacterName(chosen))
                             targetChoiceCallback = function(target)
@@ -1390,6 +1398,7 @@ function BattleScene:onCreate()
                                 awaitingTargetChoice = false
                                 targetChoiceCallback = nil
                                 selectedAttacker = nil
+                                validTargetSet = {}
                                 playerActed[chosen.slot] = true
                                 refreshAll()
                                 resolveTurn(chosen, target)
