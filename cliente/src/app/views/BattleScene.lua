@@ -29,6 +29,8 @@ local ScreenFxDirector = require("app.logic.CombatScreenFxDirector")
 local PresentationController = require("app.logic.CombatPresentationController")
 local Stage = require("app.logic.BattleStage")
 local BattleFacing = require("app.logic.BattleFacing")
+local BattleReport = require("app.logic.BattleReport")
+local BattleReportOverlay = require("app.views.BattleReportOverlay")
 local HudIdle = require("app.hud_idle_data")
 
 local STATUS_SHORT = {
@@ -280,6 +282,7 @@ function BattleScene:onCreate()
     end
 
     local battle = Combat.newBattle(playerUnits, enemyUnits)
+    local battleReport = BattleReport.new(playerUnits, enemyUnits)
     if pending.mode == "tower" then
         local bonus = require("app.logic.TrialTower").startingSpBonus(shared)
         for _, unit in ipairs(playerUnits) do
@@ -1249,9 +1252,6 @@ function BattleScene:onCreate()
         awaitingPlayerChoice, awaitingTargetChoice = false, false
         playerChoiceCallback, targetChoiceCallback = nil, nil
         audio.playSound(playerWon and "sounds/sfx_victory.mp3" or "sounds/sfx_defeat.mp3")
-        ui.creamPanel(self, cx - 210, display.cy - 78, 420, 156, 100)
-        ui.titleLabel(self, playerWon and "VITORIA" or "DERROTA", cx, display.cy + 42,
-            32, playerWon and cc.c3b(155, 105, 20) or cc.c3b(170, 45, 45)):setLocalZOrder(101)
         local nextScene = pending and pending.returnScene or "MainScene"
         local resultText
         if pending.mode == "tower" then
@@ -1298,12 +1298,14 @@ function BattleScene:onCreate()
         else
             resultText = "Ajuste a formacao ou fortaleca a equipe."
         end
-        ui.label(self, resultText, cx, display.cy, 14, cc.c3b(55, 55, 55)):setLocalZOrder(101)
         shared.events.taskProgress.battlesFought = shared.events.taskProgress.battlesFought + 1
         shared.save()
-        self:runAction(cc.Sequence:create(
-            cc.DelayTime:create(3.0),
-            cc.CallFunc:create(function() ui.enterPageScene(self, nextScene) end)))
+        BattleReportOverlay.show(self, ui, {
+            playerWon = playerWon,
+            resultText = resultText,
+            report = battleReport:snapshot(),
+            onContinue = function() ui.enterPageScene(self, nextScene) end,
+        })
     end
 
     local scheduled = false
@@ -1328,6 +1330,7 @@ function BattleScene:onCreate()
         if event then
             testTrace(event.action or forcedAction or "none", "ACTION_START", unit.name)
             local hpChanges = holdResolvedHp(hpSnapshot)
+            battleReport:record(unit, hpChanges)
             local text = eventText(event)
             actionLabel:setString(text)
             addHistory(text, unit.team == "player" and cc.c3b(150, 205, 255) or cc.c3b(255, 155, 150))
