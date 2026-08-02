@@ -95,6 +95,13 @@ def validate_ui_comfort_contract() -> str:
     recruit = (views / "RecruitScene.lua").read_text(encoding="utf-8-sig")
     recruit_banner = (views / "RecruitBannerScene.lua").read_text(encoding="utf-8-sig")
     main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
+    market = (views / "BellyMarketScene.lua").read_text(encoding="utf-8-sig")
+    modes = (views / "ModesScene.lua").read_text(encoding="utf-8-sig")
+    explore = (views / "ExploreScene.lua").read_text(encoding="utf-8-sig")
+    campaign = (views / "CampaignScene.lua").read_text(encoding="utf-8-sig")
+    hilo = (views / "EventHiLoScene.lua").read_text(encoding="utf-8-sig")
+    world_boss = (views / "WorldBossScene.lua").read_text(encoding="utf-8-sig")
+    quests = (views / "QuestsScene.lua").read_text(encoding="utf-8-sig")
 
     assert "no.nucleo:clear()" in ui_source and "rarityCode >= 3" in ui_source, (
         "orbes do recruit devem redesenhar a cor e escalar brilho por raridade"
@@ -119,6 +126,31 @@ def validate_ui_comfort_contract() -> str:
     )
     assert 'ui_banner_frame.png' in main and 'ABRIR RECRUIT' in main, (
         "banner do hub deve manter moldura, navegacao e CTA"
+    )
+    assert 'fundo_recruit_gacha.png' in ui_source and 'NOVO HEROI' in ui_source, (
+        "reveal de personagem deve usar palco colorido em vez da pagina branca"
+    )
+    assert all(token in market for token in ('key = "coin"', 'key = "energy"',
+        'key = "diamond"', 'resourceLabels', 'label:setString')), (
+        "Market deve exibir e atualizar moedas, stamina e diamantes"
+    )
+    assert 'EventRPSScene' not in modes and 'EventRPSScene' not in explore, (
+        "pedra-papel-tesoura deve existir apenas em Eventos"
+    )
+    assert 'Bau' not in explore and 'EventChestScene' not in explore, (
+        "Adventure nao deve restaurar a antiga opcao de bau"
+    )
+    assert 'enterScene("ExploreScene")' in campaign, (
+        "voltar da campanha deve retornar ao Adventure"
+    )
+    assert 'Events.cancelAttempt(shared)' in hilo and 'setEnabled(on)' in hilo, (
+        "Maior ou Menor deve limpar tentativa antiga e habilitar os botoes"
+    )
+    assert 'ULTIMATE EM CADEIA' in world_boss and 'for _, entry in ipairs(figures)' in world_boss, (
+        "World Boss deve mostrar a equipe inteira usando ultimate"
+    )
+    assert 'PROGRESSO DIARIO' in quests and 'statePill' in quests, (
+        "Missoes devem manter hierarquia visual e estado legivel"
     )
     return "ui_comfort_contract"
 
@@ -1215,6 +1247,46 @@ test("shop_tower_boss_campaign", function()
     assert(first and reward)
     local replay = Campaign.completeStage(shared, firstId)
     assert(replay == nil and saves > 0)
+end)
+
+test("tower_roguelike_and_explore_battles", function()
+    local Tower = require("app.logic.TrialTower")
+    local Explore = require("app.logic.AdventureExplore")
+    local saves = 0
+    local shared = {
+        playerCurrency={coin=0,diamond=20,energy=0,food=0}, inventory={},
+        trialTower={floor=3,best=3,milestonesClaimed={},blessings={}},
+        explore={date=os.date("%Y-%m-%d"),searchesUsed=0},
+        save=function() saves=saves+1 end,
+    }
+
+    local tower = Tower.resolveBattle(shared, true)
+    assert(tower.won and tower.floor == 3 and tower.blessing,
+        "andar 3 deve liberar uma escolha roguelike")
+    assert(shared.trialTower.floor == 4 and shared.trialTower.pendingBlessing)
+    local chosen, blessing = Tower.chooseBlessing(shared, "fury")
+    assert(chosen and blessing.id == "fury" and not shared.trialTower.pendingBlessing)
+    local stats = Tower.applyBlessings(shared,
+        {atk=100,hp=100,defPhysical=100,defMagical=100,critRate=0})
+    assert(math.floor(stats.atk + 0.5) == 115, "Furia da Torre nao foi aplicada")
+    shared.trialTower.pendingBlessing = true
+    assert(Tower.chooseBlessing(shared, "reserve"))
+    assert(Tower.startingSpBonus(shared) == 15, "Reserva deve carregar SP no proximo andar")
+
+    assert(Explore.begin(shared))
+    assert(shared.explore.pending and shared.explore.searchesUsed == 0,
+        "Explorar deve abrir batalha antes de consumir a tentativa")
+    local loss = Explore.resolveBattle(shared, false)
+    assert(not loss.won and shared.explore.searchesUsed == 1 and not shared.explore.pending)
+    shared.explore.searchesUsed = Explore.FREE_PER_DAY
+    local needsConfirm, reason = Explore.begin(shared)
+    assert(not needsConfirm and reason == "confirm")
+    local diamonds = shared.playerCurrency.diamond
+    assert(Explore.begin(shared, true))
+    Explore.resolveBattle(shared, false)
+    assert(shared.playerCurrency.diamond == diamonds - Explore.EXTRA_COST,
+        "expedicao extra deve descontar diamantes ao resolver a batalha")
+    assert(saves > 0)
 end)
 
 test("combat_timeline_scheduler_v4", function()
