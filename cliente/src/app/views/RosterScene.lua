@@ -159,6 +159,18 @@ function RosterScene:onCreate()
     end
 
     local renderPage
+    local cardViews = {}
+
+    local function setCardFocused(view, focused)
+        if not view then return end
+        view.node:setScale(focused and 1.015 or 1)
+        view.node:setLocalZOrder(focused and 2 or 1)
+        view.focusOutline:setVisible(focused)
+        for _, star in ipairs(view.stars) do
+            star:setColor(focused and view.owned and ui.HIFI_YELLOW
+                or (view.owned and cc.c3b(24, 24, 24) or cc.c3b(120, 120, 120)))
+        end
+    end
 
     local function refreshDetail(c)
         infoNode:removeAllChildren()
@@ -320,6 +332,7 @@ function RosterScene:onCreate()
 
     renderPage = function()
         gridNode:removeAllChildren()
+        cardViews = {}
         local list = filtered()
         totalPages = math.max(1, math.ceil(#list / PER_PAGE))
         currentPage = math.max(1, math.min(currentPage, totalPages))
@@ -378,10 +391,9 @@ function RosterScene:onCreate()
 
             cardSprite(cardNode, "ui_crew_card_manga_overlay.png", cardLeft, cardFloor, CARD_W, CARD_H, 4)
 
-            if focused then
-                outline(cardNode, cardLeft - 2, cardFloor - 2, CARD_W + 4, CARD_H + 4,
-                    cc.c4f(1, 0.816, 0, 1), 6)
-            end
+            local focusOutline = outline(cardNode, cardLeft - 2, cardFloor - 2,
+                CARD_W + 4, CARD_H + 4, cc.c4f(1, 0.816, 0, 1), 6)
+            focusOutline:setVisible(focused)
 
             ui.label(cardNode, ui.compactCharacterName(c), 0,
                 cardFloor + footerH - 14, 11,
@@ -389,6 +401,7 @@ function RosterScene:onCreate()
             local starCount = math.min(c.stars or 3, 5)
             local starSpacing = math.max(15, math.floor(CARD_W * 0.125))
             local starStartX = -(starCount - 1) * starSpacing / 2
+            local stars = {}
             for s = 1, starCount do
                 local star = ui.icon(cardNode, "roster_star_small.png", starStartX + (s - 1) * starSpacing,
                     cardFloor + 15, 0.52)
@@ -396,6 +409,7 @@ function RosterScene:onCreate()
                     or (owned and cc.c3b(24, 24, 24) or cc.c3b(120, 120, 120)))
                 if not owned then star:setOpacity(62) end
                 star:setLocalZOrder(5)
+                stars[#stars + 1] = star
             end
 
             rect(cardNode, cardLeft + 6, cardTop - 29, 25, 23, cc.c4b(8, 8, 8, 245), 5)
@@ -423,11 +437,19 @@ function RosterScene:onCreate()
             hit:onClicked(function()
                 ui.playClick()
                 require("app.logic.CharacterAudio").playFor(c)
+                local previousId = viewedId
                 viewedId = c.id
                 refreshDetail(c)
-                renderPage()
+                setCardFocused(cardViews[previousId], false)
+                setCardFocused(cardViews[viewedId], true)
             end)
             cc.Menu:create(hit):move(0, 0):addTo(cardNode, 8)
+            cardViews[c.id] = {
+                node = cardNode,
+                focusOutline = focusOutline,
+                stars = stars,
+                owned = owned,
+            }
         end
 
     end

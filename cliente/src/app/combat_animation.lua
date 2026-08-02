@@ -647,7 +647,7 @@ function M.create(scene, ui, battleTeams)
             end
         end
     end
-    CombatAudio.preload()
+    CombatAudio.preload(battleTeams)
 
     function controller:cancel(reason)
         if self.activeHandle then self.activeHandle:cancel(reason or "cinematic_cancelled") end

@@ -83,7 +83,7 @@ function M.hitCount(event)
     return math.max(1, math.min(4, count))
 end
 
-function M.preload()
+function M.preload(battleTeams)
     if not audio then return end
     local seen = {}
     local function preload(sound)
@@ -92,9 +92,25 @@ function M.preload()
             audio.preloadSound(sound)
         end
     end
-    for _, sound in ipairs(Profiles.allSounds()) do preload(sound) end
-    for _, sound in ipairs(FrameAudio.allSounds()) do preload(sound) end
-    CharacterAudio.preloadBattle()
+    local units = {}
+    for _, team in ipairs(battleTeams or {}) do
+        for _, unit in ipairs(team or {}) do
+            units[#units + 1] = unit
+            for _, action in ipairs({ "basic", "charged", "ultimate" }) do
+                local event = { action = action, actorId = unit.id }
+                for _, sound in ipairs(M.startPlan(event, unit)) do preload(sound) end
+                for _, sound in ipairs(M.impactPlan(nil, event, unit)) do preload(sound) end
+                for _, entry in ipairs(FrameAudio.timelineFor(unit, event) or {}) do
+                    for _, sound in ipairs(entry.sounds or {}) do preload(sound) end
+                end
+            end
+        end
+    end
+    if #units == 0 then
+        for _, sound in ipairs(Profiles.allSounds()) do preload(sound) end
+        for _, sound in ipairs(FrameAudio.allSounds()) do preload(sound) end
+    end
+    CharacterAudio.preloadBattle(#units > 0 and units or nil)
 end
 
 return M

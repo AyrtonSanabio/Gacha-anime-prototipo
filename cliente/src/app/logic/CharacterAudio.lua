@@ -129,7 +129,7 @@ function M.playFor(char, opts)
 end
 
 -- Preload das falas usadas no combate para não engasgar no primeiro turno.
-function M.preloadBattle()
+function M.preloadBattle(units)
     if not audio then return end
     local seen = {}
     local function preload(rel)
@@ -137,6 +137,15 @@ function M.preloadBattle()
             seen[rel] = true
             audio.preloadSound("sounds/" .. rel)
         end
+    end
+    if type(units) == "table" then
+        for _, unit in ipairs(units) do
+            preload(M.voiceFile(unit))
+            for _, action in ipairs({ "basic", "charged", "ultimate" }) do
+                preload(M.actionVoiceFile(unit, action))
+            end
+        end
+        return
     end
     for _, rel in pairs(M.VOICES) do preload(rel) end
     for _, rel in pairs(M.VOICES_BY_BASE) do preload(rel) end
