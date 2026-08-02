@@ -108,7 +108,7 @@ function BattleReportOverlay.show(scene, ui, options)
         COLORS.muted):setLocalZOrder(4)
 
     local reward = tostring(options.resultText or "")
-    ui.label(root, reward, cx, panelY + 35, 12, COLORS.cream):setLocalZOrder(4)
+    ui.label(root, reward, cx, panelY + 65, 12, COLORS.cream):setLocalZOrder(4)
 
     local report = options.report or { player = {}, enemy = {}, maxValue = 1 }
     local gap = 18
@@ -116,7 +116,7 @@ function BattleReportOverlay.show(scene, ui, options)
     local leftX = panelX + 14
     local rightX = leftX + colWidth + gap
     local listTop = panelY + panelH - 92
-    local listBottom = panelY + 75
+    local listBottom = panelY + 92
     local rowHeight = math.max(50, math.min(61, (listTop - listBottom) / 6))
     addTeamColumn(root, ui, "SUA EQUIPE", report.player, leftX, listTop,
         colWidth, rowHeight, report.maxValue or 1, cc.c3b(112, 190, 255))

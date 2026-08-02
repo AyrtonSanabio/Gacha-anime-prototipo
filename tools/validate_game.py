@@ -103,6 +103,12 @@ def validate_ui_comfort_contract() -> str:
     world_boss = (views / "WorldBossScene.lua").read_text(encoding="utf-8-sig")
     quests = (views / "QuestsScene.lua").read_text(encoding="utf-8-sig")
     battle_scene = (views / "BattleScene.lua").read_text(encoding="utf-8-sig")
+    battle_report = (SRC / "app" / "logic" / "BattleReport.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    battle_report_overlay = (views / "BattleReportOverlay.lua").read_text(
+        encoding="utf-8-sig"
+    )
     combat_animation = (SRC / "app" / "combat_animation.lua").read_text(encoding="utf-8-sig")
     timeline_player = (SRC / "app" / "logic" / "CombatTimelinePlayer.lua").read_text(
         encoding="utf-8-sig"
@@ -131,6 +137,16 @@ def validate_ui_comfort_contract() -> str:
         "setCinematicStageVisible(false)" in battle_scene
         and "onCancel = function() setCinematicStageVisible(true) end" in battle_scene
     ), "cinematica deve ocultar copias do palco e restaurar no cancelamento"
+    assert (
+        "battleReport:record(unit, hpChanges)" in battle_scene
+        and "BattleReportOverlay.show" in battle_scene
+        and "DelayTime:create(3.0)" not in battle_scene
+        and "damageDealt" in battle_report
+        and "damageReceived" in battle_report
+        and '"CAUSADO"' in battle_report_overlay
+        and '"RECEBIDO"' in battle_report_overlay
+        and '"CONTINUAR"' in battle_report_overlay
+    ), "resultado deve manter relatorio numerico ate o jogador continuar"
     assert "shouldMirrorAnimation" in combat_animation and "[20112] = false" in battle_facing, (
         "quadros do Sasuke Muay Thai devem ter orientacao independente do roster"
     )
@@ -1387,6 +1403,34 @@ test("combat_timeline_scheduler_v4", function()
     assert(light.hitstop < ultimate.hitstop)
     assert(light.screenFx.opacity < ultimate.screenFx.opacity)
     assert(ultimate.camera.zoom > light.camera.zoom)
+end)
+
+test("battle_report_stats", function()
+    local BattleReport = require("app.logic.BattleReport")
+    local player = {
+        id=1, name="Jogador", team="player", slot=1,
+        hp=1000, maxHp=1000, portrait="roster_silhouette.png",
+    }
+    local enemy = {
+        id=2, name="Inimigo", team="enemy", slot=1,
+        hp=1000, maxHp=1000, portrait="roster_silhouette.png",
+    }
+    local report = BattleReport.new({player}, {enemy})
+    report:record(player, {
+        {unit=enemy, before=1000, after=740},
+        {unit=player, before=1000, after=920},
+    })
+    report:record(enemy, {
+        {unit=player, before=920, after=700},
+    })
+    local snapshot = report:snapshot()
+    assert(snapshot.player[1].damageDealt == 260)
+    assert(snapshot.player[1].damageReceived == 300)
+    assert(snapshot.player[1].remainingHp == 700)
+    assert(snapshot.enemy[1].damageDealt == 220)
+    assert(snapshot.enemy[1].damageReceived == 260)
+    assert(snapshot.enemy[1].remainingHp == 740)
+    assert(snapshot.maxValue == 300)
 end)
 
 return results
