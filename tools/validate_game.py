@@ -102,6 +102,8 @@ def validate_ui_comfort_contract() -> str:
     hilo = (views / "EventHiLoScene.lua").read_text(encoding="utf-8-sig")
     world_boss = (views / "WorldBossScene.lua").read_text(encoding="utf-8-sig")
     quests = (views / "QuestsScene.lua").read_text(encoding="utf-8-sig")
+    combat_animation = (SRC / "app" / "combat_animation.lua").read_text(encoding="utf-8-sig")
+    battle_facing = (SRC / "app" / "logic" / "BattleFacing.lua").read_text(encoding="utf-8-sig")
 
     assert "no.nucleo:clear()" in ui_source and "rarityCode >= 3" in ui_source, (
         "orbes do recruit devem redesenhar a cor e escalar brilho por raridade"
@@ -151,6 +153,12 @@ def validate_ui_comfort_contract() -> str:
     )
     assert 'PROGRESSO DIARIO' in quests and 'statePill' in quests, (
         "Missoes devem manter hierarquia visual e estado legivel"
+    )
+    assert 'not string.find(attackerName, "sasuke"' in combat_animation, (
+        "Sasuke deve teleportar sem criar clone atacante"
+    )
+    assert '[20112] = true' in battle_facing, (
+        "Sasuke Muay Thai deve olhar para a direita no time do jogador"
     )
     return "ui_comfort_contract"
 

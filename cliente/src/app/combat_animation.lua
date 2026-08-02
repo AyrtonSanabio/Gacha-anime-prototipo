@@ -704,11 +704,16 @@ function M.create(scene, ui, battleTeams)
         aura(root, startX, groundY + 125, profile, ultimate)
         local attackerMirrored = BattleFacing.shouldMirror(attacker,
             attacker.team == "enemy")
-        if profile.style == "assassin" or profile.style == "parkour" then
+        -- Sasuke usa teleporte, nao clones. O afterimage generico de assassino
+        -- fazia parecer que uma copia dele recebia a ordem e atacava sozinha.
+        local attackerName = string.lower(attacker.name or "")
+        local useAfterimages = (profile.style == "assassin" or profile.style == "parkour")
+            and not string.find(attackerName, "sasuke", 1, true)
+        if useAfterimages then
             afterimages(ui, attacker, root, startX, groundY, side, profile,
                 characterAnimation, attackerMirrored)
         end
-        if profile.style == "assassin" or profile.style == "parkour" then
+        if useAfterimages then
             playFx(root, "speed_trail", display.cx - side * 18, groundY + 122,
                 ultimate and 345 or 285, 4, side < 0)
         end
