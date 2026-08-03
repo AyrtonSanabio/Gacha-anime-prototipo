@@ -253,25 +253,63 @@ function FormationScene:onCreate()
             cx, display.top - 70, 16, ui.HIFI_YELLOW)
 
         -- possuídos que ainda não estão na formação
-        local pool = {}
-        for _, id in ipairs(shared.ownedCharacters) do
-            if not Formation.isPlaced(shared, id) then
-                local c = CharacterRegistry.identity(id)
-                if c then pool[#pool + 1] = c end
-            end
+        local excludedIds = {}
+        for _, id in ipairs(Formation.slots(shared)) do
+            if id ~= 0 then excludedIds[id] = true end
         end
 
+        local pool = CharacterCollectionService.searchOwned(shared, "", excludedIds)
         local perPage, cols = 6, 3
         local totalPages = math.max(1, math.ceil(#pool / perPage))
         local page = 1
+        local activeQuery = ""
         local listNode = cc.Node:create()
         pickerNode:addChild(listNode)
         local controlsY = cy - 205
         local pageLbl = ui.label(pickerNode, "", cx, controlsY, 13, cc.c3b(220, 220, 225))
 
-        local function renderPool(p)
+        local resultLbl = ui.label(pickerNode, "", cx, display.top - 139, 11,
+            cc.c3b(225, 225, 225))
+        local searchY = display.top - 111
+        ui.mangaPanel(pickerNode, cx - 290, searchY - 18, 350, 36,
+            { z = 2, shadowAlpha = 65 })
+        local searchInput = ccui.TextField:create()
+        searchInput:setTouchEnabled(true)
+        searchInput:setFontName(require("app.fonts").BODY_TTF)
+        searchInput:setFontSize(15)
+        searchInput:setPlaceHolder("Pesquisar por nome...")
+        searchInput:setPlaceHolderColor(cc.c4b(105, 105, 105, 255))
+        searchInput:setTextColor(cc.c4b(0, 0, 0, 255))
+        searchInput:setMaxLengthEnabled(true)
+        searchInput:setMaxLength(40)
+        searchInput:setAnchorPoint(0, 0.5)
+        searchInput:setPosition(cc.p(cx - 274, searchY))
+        searchInput:setContentSize(cc.size(318, 34))
+        pickerNode:addChild(searchInput, 5)
+
+        local renderPool
+        local function applySearch(query)
+            activeQuery = tostring(query or ""):gsub("^%s+", ""):gsub("%s+$", "")
+            pool = CharacterCollectionService.searchOwned(shared, activeQuery, excludedIds)
+            totalPages = math.max(1, math.ceil(#pool / perPage))
+            renderPool(1)
+        end
+
+        mangaButton(pickerNode, "Buscar", cx + 115, searchY, 100, 34, function()
+            ui.playClick()
+            applySearch(searchInput:getString())
+        end, 6)
+        mangaButton(pickerNode, "Limpar", cx + 225, searchY, 100, 34, function()
+            ui.playClick()
+            searchInput:setString("")
+            applySearch("")
+        end, 6)
+
+        renderPool = function(p)
             page = math.max(1, math.min(p, totalPages))
             listNode:removeAllChildren()
+            resultLbl:setString(#pool .. (#pool == 1 and " personagem livre" or " personagens livres")
+                .. (activeQuery ~= "" and (" para '" .. activeQuery .. "'") or ""))
             pageLbl:setString("Página " .. page .. "/" .. totalPages)
             if #pool == 0 then
                 local lock = ui.safeSprite("ui_lock.png")
