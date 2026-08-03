@@ -43,7 +43,20 @@ function M.outgoingMultiplier(attacker, target)
     if attacker.id == 20134 and attacker.special then
         mult = mult * (target.slot == attacker.special.rivalSlot and 1.50 or .80)
     end
-    if attacker.id == 20116 and active(target, "hateMark") then mult = mult * 1.15 end
+    -- Marca Coletiva: o Alvo do Odio sofre mais de TODA a equipe do Sasuke,
+    -- nao so dele. O proprio Sasuke soma o bonus de odio acumulado por cima.
+    if active(target, "hateMark") and attacker._battle then
+        local allies = attacker.team == "player" and attacker._battle.player or attacker._battle.enemy
+        for _, ally in ipairs(allies) do
+            if ally.id == 20116 and ally.hp > 0 then
+                mult = mult * 1.20
+                if attacker.id == 20116 then
+                    mult = mult * (1 + stackValue(attacker, "hate") * .25)
+                end
+                break
+            end
+        end
+    end
     if attacker.id == 20099 and active(attacker, "sageMode") then mult = mult * 1.25 end
     if attacker.id == 20099 then mult = mult * ((target._shield or 0) > 0 and 1.35 or 1.12) end
     if active(attacker, "concentrate") then

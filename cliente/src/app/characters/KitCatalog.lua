@@ -557,7 +557,7 @@ K[20116] = kit("assassino",
     skill("Marca do Odio", "Causa 100% do ATK e marca o alvo como Alvo do Odio.", 100, { hateMark = true }),
     skill("Cortes Encadeados", "Dois golpes de 90% do ATK e renova a marca.", 90, { hits = { 90, 90 }, hateMark = true }),
     skill("Vinganca", "Causa 330% do ATK contra o Alvo do Odio; contra qualquer outro, causa 220%.", 220, { hateStrike = 330 }),
-    { "Laco de Odio", "Todo golpe contra o Alvo do Odio e critico garantido. Quando ele morre, Sasuke recupera toda a vida e todo o SP." })
+    { "Laco de Odio", "O Alvo do Odio sofre +20% de dano de TODA a equipe, e todo golpe do Sasuke nele e critico garantido. Quando ele morre, Sasuke recupera vida e SP totais, ganha +25% de dano permanente contra marcados e marca sozinho o proximo inimigo mais ferido." })
 K[20095] = kit("atk",
     skill("Soco Direto", "Causa 130% do ATK.", 130),
     skill("Rasengan", "Causa 230% do ATK.", 230),

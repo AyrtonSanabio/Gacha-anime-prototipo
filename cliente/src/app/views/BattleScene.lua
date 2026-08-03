@@ -837,6 +837,24 @@ function BattleScene:onCreate()
             event.target or "?", event.damage or 0, defense, suffix)
     end
 
+    -- Golpe integralmente anulado (Instinto Superior, Infinito, Sans, Guarda-Sol,
+    -- contra-ataque). Combat propaga `reason` em cada hit; se TODOS vieram
+    -- anulados, nada encostou no alvo e a apresentacao precisa dizer isso em vez
+    -- de tocar impacto num acerto que nao existiu.
+    local DODGE_LABEL = {
+        instinto = "ESQUIVOU", infinity = "INFINITO", sans = "NAO VALE A PENA",
+        parasol = "GUARDA-SOL", dodge = "ESQUIVOU", counter = "CONTRA-ATAQUE",
+    }
+
+    local function dodgedReason(event)
+        local hits = event and event.hits
+        if not hits or #hits == 0 then return nil end
+        for _, hit in ipairs(hits) do
+            if not hit.prevented then return nil end
+        end
+        return hits[1].reason or "dodge"
+    end
+
     local function showCombatFeedback(event, duration)
         feedbackRoot:stopAllActions()
         feedbackRoot:setVisible(true)
@@ -849,7 +867,10 @@ function BattleScene:onCreate()
         end
         local details = {}
         if event.target then details[#details + 1] = "Alvo: " .. event.target end
-        if hitCount > 1 then details[#details + 1] = tostring(hitCount) .. " acertos" end
+        local esquiva = dodgedReason(event)
+        if esquiva then
+            details[#details + 1] = DODGE_LABEL[esquiva] or "ESQUIVOU"
+        elseif hitCount > 1 then details[#details + 1] = tostring(hitCount) .. " acertos" end
         if absorbed > 0 then details[#details + 1] = "Escudo absorveu " .. formatCombatNumber(absorbed) end
         if event.executed then details[#details + 1] = "EXECUCAO" end
         if event.revived then details[#details + 1] = event.revived .. " reviveu" end
@@ -1097,6 +1118,19 @@ function BattleScene:onCreate()
                 targetCard.figure:runAction(cc.Sequence:create(
                     cc.DelayTime:create(0.14),
                     cc.TintTo:create(.08, 120, 255, 170), cc.TintTo:create(.26, 255, 255, 255)))
+            elseif dodgedReason(event) then
+                -- Esquiva: em vez de apanhar (recuo + clarao vermelho), o alvo
+                -- desliza para tras e volta, e clareia em azul. A leitura tem
+                -- que ser oposta a de quem levou o golpe.
+                targetCard.body:stopAllActions()
+                targetCard.body:setPosition(0, 0)
+                targetCard.body:runAction(cc.Sequence:create(
+                    cc.DelayTime:create(0.30),
+                    cc.EaseSineOut:create(cc.MoveBy:create(0.10, cc.p(-dir * 34, 0))),
+                    cc.EaseSineIn:create(cc.MoveTo:create(0.20, cc.p(0, 0)))))
+                targetCard.figure:runAction(cc.Sequence:create(
+                    cc.DelayTime:create(0.30),
+                    cc.TintTo:create(.06, 165, 225, 255), cc.TintTo:create(.22, 255, 255, 255)))
             else
                 targetCard.body:stopAllActions()
                 targetCard.body:setPosition(0, 0)
@@ -1113,13 +1147,16 @@ function BattleScene:onCreate()
             -- posicao do alvo e dimensionada pela altura dele (a profundidade
             -- reduz o personagem, o efeito tem que acompanhar).
             if not cinematicPlayed then
-                local effect = event.support and "healing"
+                local esquivaFx = dodgedReason(event)
+                local effect = esquivaFx and "speed_trail"
+                    or (event.support and "healing")
                     or CombatAnimation.effectFor(unit, event)
                 local fxSize = targetCard.figH * (event.action == "charged" and 1.35 or 1.15)
                 targetCard.root:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(event.support and 0.22 or 0.37),
+                    cc.DelayTime:create(esquivaFx and 0.30 or (event.support and 0.22 or 0.37)),
                     cc.CallFunc:create(function()
-                        CombatAudio.impact(effect, event, unit)
+                        if esquivaFx then CombatAudio.dodge(esquivaFx)
+                        else CombatAudio.impact(effect, event, unit) end
                         if effect then
                             CombatAnimation.playFx(targetCard.root, effect, 0,
                                 targetCard.figH * 0.52, fxSize, 30, dir > 0)

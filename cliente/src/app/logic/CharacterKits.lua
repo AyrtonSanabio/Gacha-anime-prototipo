@@ -534,9 +534,22 @@ local function afterActionNewKits(battle)
                 local foes = unit.team == "player" and battle.enemy or battle.player
                 for _, foe in ipairs(foes) do
                     if foe.slot == unit.special.hateSlot and foe.hp <= 0 then
+                        -- Odio que Encadeia: a queda do alvo alimenta o proximo.
                         unit.special.hateSlot = nil
                         unit.hp = unit.maxHp
                         unit.sp = unit.maxSp or 100
+                        addStack(unit, "hate", 1)
+                        local proximo
+                        for _, outro in ipairs(foes) do
+                            if outro.hp > 0 and (not proximo or outro.hp / outro.maxHp < proximo.hp / proximo.maxHp) then
+                                proximo = outro
+                            end
+                        end
+                        if proximo then
+                            effect(proximo, "hateMark", true, 99)
+                            unit.special.hateSlot = proximo.slot
+                        end
+                        break
                     end
                 end
             end

@@ -55,6 +55,7 @@ local SPECIAL_STATUS = {
     homework = { label="Licao de Casa", short="LIC", polarity="negative", color={230,170,90} },
     parasol = { label="Guarda-Sol", short="SOL", polarity="positive", color={255,220,120} },
     shrine = { label="Santuario", short="SAN", polarity="negative", color={190,60,70} },
+    hate = { label="Odio Acumulado", short="ODI+", polarity="positive", color={200,70,90} },
     hateMark = { label="Alvo do Odio", short="ODI", polarity="negative", color={200,70,90} },
 }
 

@@ -44,6 +44,13 @@ function M.impact(fxKey, event, unit)
     for _, sound in ipairs(M.impactPlan(fxKey, event, unit)) do play(sound) end
 end
 
+-- Esquiva/anulacao: toca o assobio do golpe que passou reto. Nao consulta
+-- FrameAudio porque nao houve contato -- nenhum quadro de impacto aconteceu.
+function M.dodge(reason)
+    if not audio then return end
+    for _, sound in ipairs(Profiles.dodgePlan(reason)) do play(sound) end
+end
+
 function M.hasFramePlan(unit, event)
     return FrameAudio.has(unit, event)
 end

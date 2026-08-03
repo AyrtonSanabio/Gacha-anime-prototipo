@@ -404,6 +404,13 @@ function M.impactPlan(fxKey, event, unit)
     return somar(base, doSite(unit, event, "impact"))
 end
 
+-- Golpe anulado nao tem contato, entao nao pode usar a familia de impacto:
+-- o som certo e o do golpe cortando o ar. `reason` fica disponivel para dar
+-- timbres diferentes a cada defesa no futuro (Infinito, Guarda-Sol, Sans...).
+function M.dodgePlan(reason)
+    return { S.swing }
+end
+
 function M.allSounds()
     local out, seen = {}, {}
     local function add(sound)
