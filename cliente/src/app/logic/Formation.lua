@@ -89,14 +89,16 @@ function M.count(shared)
     return #M.activeIds(shared)
 end
 
-function M.validateForBattle(shared, CharacterData)
+function M.validateForBattle(shared, characterSource)
     local slots = M.slots(shared)
+    local resolveCharacter = characterSource and
+        (characterSource.identity or characterSource.getById)
     for i = 1, M.MAX do
         local id = slots[i]
         if not id or id == 0 then
             return false, "Preencha os 6 slots da formacao antes de lutar"
         end
-        if CharacterData and not CharacterData.getById(id) then
+        if resolveCharacter and not resolveCharacter(id) then
             return false, "A formacao possui um personagem invalido no slot " .. i
         end
     end

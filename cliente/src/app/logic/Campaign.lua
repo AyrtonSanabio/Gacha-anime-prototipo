@@ -78,8 +78,8 @@ end
 -- ============================================================
 function M.villainOf(stage)
     if not stage.villainId then return nil end
-    local CharacterData = require("app.logic.CharacterData")
-    return CharacterData.getById(stage.villainId)
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
+    return CharacterRegistry.identity(stage.villainId)
 end
 
 -- Dificuldade relativa mantida para telemetria e apresentacao. A batalha usa

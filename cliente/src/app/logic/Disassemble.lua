@@ -136,10 +136,10 @@ end
 
 -- Quick select (padrão E4): os de MENOR raridade fora da formação, até 8
 function M.quickSelect(shared)
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local cands = {}
     for _, id in ipairs(shared.ownedCharacters) do
-        local c = CharacterData.getById(id)
+        local c = CharacterRegistry.identity(id)
         if c and not M.inFormation(shared, id) and not M.isLocked(shared, id) then
             cands[#cands + 1] = c
         end

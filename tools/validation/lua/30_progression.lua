@@ -78,6 +78,15 @@ test("formation", function()
     assert(Formation.count(variants) == 2 and Formation.isPlaced(variants, 9))
     assert(Formation.addFirstEmpty(variants, 10))
     assert(Formation.count(variants) == 2 and Formation.isPlaced(variants, 10))
+    local registry = require("app.characters.CharacterRegistry")
+    local canonicalIds = {}
+    for i = 1, 6 do canonicalIds[i] = registry.roster()[i].id end
+    local canonical = { formation={selectedIds=canonicalIds}, ownedCharacters=canonicalIds }
+    assert(Formation.validateForBattle(canonical, registry),
+        "registro canonico nao validou formacao completa")
+    local invalid = { formation={selectedIds={999999,1,2,3,4,5}} }
+    assert(not Formation.validateForBattle(invalid, registry),
+        "registro canonico aceitou personagem inexistente")
 end)
 
 test("lookup_indexes_and_formatting", function()
@@ -119,4 +128,3 @@ test("lookup_indexes_and_formatting", function()
     assert(CharacterData.formatPower(1500) == "1K", CharacterData.formatPower(1500))
     assert(CharacterData.formatPower(2500000) == "2.5M", CharacterData.formatPower(2500000))
 end)
-

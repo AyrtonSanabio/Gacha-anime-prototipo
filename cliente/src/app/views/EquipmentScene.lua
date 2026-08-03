@@ -47,7 +47,7 @@ function EquipmentScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local Equipment = require("app.logic.Equipment")
     local shared = require("app.shared_state")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
     local Formation = require("app.logic.Formation")
 
@@ -67,7 +67,7 @@ function EquipmentScene:onCreate()
     -- personagem à esquerda
     ----------------------------------------------------------------
     local activeIds = Formation.activeIds(shared)
-    local character = CharacterData.getById(activeIds[1]) or CharacterData.sampleRoster[1]
+    local character = CharacterRegistry.identity(activeIds[1]) or CharacterRegistry.roster()[1]
     local leftX, leftY, leftW, leftH = display.left + 54, display.bottom + 92, 280, 454
     ui.mangaPanel(self, leftX, leftY, leftW, leftH,
         { z = 1, title = "Personagem ativo", titleSize = 11 })

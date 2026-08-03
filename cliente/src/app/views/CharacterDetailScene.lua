@@ -64,7 +64,6 @@ function CharacterDetailScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playSound("sounds/sfx_upgrade_menu.mp3")
     audio.playMusic(require("app.music").currentHubTrack(), true)
-    local CharacterData = require("app.logic.CharacterData")
     local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
     local ITEMS = require("app.items")
@@ -74,7 +73,7 @@ function CharacterDetailScene:onCreate()
     local definition = CharacterRegistry.get(params.id)
     local character = definition and definition.identity or nil
     if not character then
-        for _, c in ipairs(CharacterData.sampleRoster) do
+        for _, c in ipairs(CharacterRegistry.roster()) do
             if c.recruitable then character = c break end
         end
     end
@@ -280,7 +279,7 @@ function CharacterDetailScene:onCreate()
 
     -- Linha secundaria compacta: a classe fica legivel sem disputar espaco com
     -- nome/level e repete a classificacao mostrada na placa do personagem.
-    ui.label(self, string.upper(CharacterData.CLASS_LABEL[character.charType] or "?"),
+    ui.label(self, string.upper(CharacterRegistry.classLabel(character.charType) or "?"),
         panelX + 16, headerY - 11, 9, ui.HIFI_DARK, "left")
     local starsNode = cc.Node:create()
     self:addChild(starsNode)

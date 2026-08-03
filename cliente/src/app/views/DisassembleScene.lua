@@ -15,7 +15,7 @@ function DisassembleScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local shared = require("app.shared_state")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Dis = require("app.logic.Disassemble")
     local Progression = require("app.logic.Progression")
     local W, H = display.width, display.height
@@ -39,7 +39,7 @@ function DisassembleScene:onCreate()
     local function ownedList()
         local out = {}
         for _, id in ipairs(shared.ownedCharacters) do
-            local c = CharacterData.getById(id)
+            local c = CharacterRegistry.identity(id)
             if c
                 and (starFilter == nil
                     or Progression.totalStars(shared, c.id, c.stars) == starFilter)
@@ -312,7 +312,7 @@ function DisassembleScene:onCreate()
         cc.Menu:create(sb):move(x, filterY):addTo(self, 4)
         ui.label(self, tostring(s), x, filterY - 16, 11, ui.INK_TEXT)
     end
-    for i, cl in ipairs(CharacterData.CLASSES) do
+    for i, cl in ipairs(CharacterRegistry.classes()) do
         local x = gridX0 + W * 0.25 + (i - 1) * 42
         ui.circleBackdrop(self, x, filterY, 15,
             cc.c4f(0.07, 0.07, 0.08, 0.94), cc.c4f(0.15, 0.15, 0.17, 1), 3)

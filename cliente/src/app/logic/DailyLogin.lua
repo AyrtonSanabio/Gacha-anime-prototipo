@@ -73,7 +73,7 @@ end
 -- prêmio do dia 7 desta semana: { character, full, shards }
 -- Determinístico pela semana do ano (todo jogador vê o mesmo personagem).
 function M.weekPrize(state, now)
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local aw = M.accountWeek(state, now)
     local full = aw <= 3 -- primeiro mês da conta (4 semanas)
     local targetRarity
@@ -86,11 +86,11 @@ function M.weekPrize(state, now)
         targetRarity = (M.weekNumber() % 2 == 0) and 2 or 3
     end
     local pool = {}
-    for _, c in ipairs(CharacterData.sampleRoster) do
+    for _, c in ipairs(CharacterRegistry.roster()) do
         if c.recruitable and c.rarityCode == targetRarity then pool[#pool + 1] = c end
     end
     if #pool == 0 then
-        for _, c in ipairs(CharacterData.sampleRoster) do
+        for _, c in ipairs(CharacterRegistry.roster()) do
             if c.recruitable then pool[#pool + 1] = c end
         end
     end

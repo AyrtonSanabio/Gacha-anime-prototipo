@@ -13,7 +13,7 @@ function FactionWarScene:onCreate()
     audio.playMusic("sounds/bgm_battle.mp3", true)
     local shared = require("app.shared_state")
     local FW = require("app.logic.FactionWar")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
 
     local W, H = display.width, display.height
     local cx, cy = display.cx, display.cy
@@ -28,7 +28,7 @@ function FactionWarScene:onCreate()
     ui.label(self, "Cada ataque consome " .. FW.RESPAWN_COST .. " de suprimento.",
         panelX + 34, panelY + panelH - 74, 14, cc.c3b(70, 62, 45), "left"):setLocalZOrder(3)
 
-    local guardianCharacter = CharacterData.getById(30) or CharacterData.sampleRoster[1]
+    local guardianCharacter = CharacterRegistry.identity(30) or CharacterRegistry.roster()[1]
     local guardian, guardianScale = ui.plantFigure(self,
         guardianCharacter.fullbody or guardianCharacter.portrait,
         display.right - 210, display.bottom + 112, H * 0.58,

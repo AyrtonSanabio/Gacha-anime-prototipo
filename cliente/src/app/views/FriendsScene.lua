@@ -59,7 +59,7 @@ function FriendsScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").sectionTrack("social"), true)
     local shared = require("app.shared_state")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local W, H = display.width, display.height
     local cx, cy = display.cx, display.cy
 
@@ -81,7 +81,7 @@ function FriendsScene:onCreate()
 
     ui.topBar(self, 90, "AMIGOS")
 
-    local roster = CharacterData.sampleRoster
+    local roster = CharacterRegistry.roster()
     local friends = {
         { name = "Ryan",   lv = 62, online = true,  portrait = roster[1] and roster[1].portrait },
         { name = "Ana",    lv = 47, online = true,  portrait = roster[2] and roster[2].portrait },

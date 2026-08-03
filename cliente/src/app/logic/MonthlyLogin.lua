@@ -32,12 +32,12 @@ end
 -- representante de um tier (personagem recrutável daquela raridade), escolhido
 -- de forma distinta por semana pra não repetir a mesma arte nas 4 células
 local function representative(rarityCode, weekIndex)
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local pool = {}
-    for _, c in ipairs(CharacterData.sampleRoster) do
+    for _, c in ipairs(CharacterRegistry.roster()) do
         if c.recruitable and c.rarityCode == rarityCode then pool[#pool + 1] = c end
     end
-    if #pool == 0 then return CharacterData.sampleRoster[1] end
+    if #pool == 0 then return CharacterRegistry.roster()[1] end
     return pool[((weekIndex - 1) % #pool) + 1]
 end
 

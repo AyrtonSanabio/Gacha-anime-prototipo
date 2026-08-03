@@ -9,7 +9,7 @@ function TrialTowerScene:onCreate()
     local shared = require("app.shared_state")
     local Progression = require("app.logic.Progression")
     local TrialTower = require("app.logic.TrialTower")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Formation = require("app.logic.Formation")
     TrialTower.ensure(shared)
 
@@ -39,7 +39,7 @@ function TrialTowerScene:onCreate()
         node:setLocalZOrder(3)
     end
 
-    local guardianCharacter = CharacterData.getById(30) or CharacterData.sampleRoster[1]
+    local guardianCharacter = CharacterRegistry.identity(30) or CharacterRegistry.roster()[1]
     local guardian, guardianScale = ui.plantFigure(self,
         guardianCharacter.fullbody or guardianCharacter.portrait,
         display.right - 205, display.bottom + 112, H * 0.58,
@@ -69,7 +69,7 @@ function TrialTowerScene:onCreate()
             ui.toast(self, "Escolha primeiro um poder para continuar")
             return
         end
-        local ready, reason = Formation.validateForBattle(shared, CharacterData)
+        local ready, reason = Formation.validateForBattle(shared, CharacterRegistry)
         if not ready then ui.toast(self, reason, { w = 520 }); return end
         local floor = shared.trialTower.floor
         shared.pendingBattle = {

@@ -12,7 +12,7 @@ function ArenaScene:onCreate()
     audio.playMusic(require("app.music").sectionTrack("arena"), true)
     local shared = require("app.shared_state")
     local Progression = require("app.logic.Progression")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Formation = require("app.logic.Formation")
     local Arena = require("app.logic.Arena")
 
@@ -36,7 +36,7 @@ function ArenaScene:onCreate()
     refresh()
 
     local function challenge(rival)
-        local ready, reason = Formation.validateForBattle(shared, CharacterData)
+        local ready, reason = Formation.validateForBattle(shared, CharacterRegistry)
         if not ready then ui.toast(self, reason, { w = 520 }); return end
         if not Arena.canChallenge(shared) then ui.toast(self, "Sem desafios gratis hoje"); return end
         shared.pendingBattle = {
@@ -59,7 +59,7 @@ function ArenaScene:onCreate()
 
     local teamPower = math.max(1, Progression.teamPower(shared, shared.formation.selectedIds))
     local candidates = {}
-    for _, character in ipairs(CharacterData.sampleRoster) do
+    for _, character in ipairs(CharacterRegistry.roster()) do
         if character.recruitable then candidates[#candidates + 1] = character end
     end
     local seed = (tonumber(os.date("%j")) or 1) + (shared.arena.rank or 1)

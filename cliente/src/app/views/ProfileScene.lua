@@ -98,7 +98,7 @@ function ProfileScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local shared = require("app.shared_state")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Events = require("app.logic.Events")
     local Persistence = require("app.persistence")
     local Music = require("app.music")
@@ -112,7 +112,7 @@ function ProfileScene:onCreate()
         local function ownedCharacter(id)
             if not id then return nil end
             for _, ownedId in ipairs(shared.ownedCharacters or {}) do
-                if ownedId == id then return CharacterData.getById(id) end
+                if ownedId == id then return CharacterRegistry.identity(id) end
             end
         end
         return ownedCharacter(shared.profile.avatarId)
@@ -212,7 +212,7 @@ function ProfileScene:onCreate()
         ui.label(root, "Escolha sua foto de perfil (personagens que você tem)", cx, display.top - 60, 17, ui.HIFI_YELLOW)
         local owned = {}
         for _, id in ipairs(shared.ownedCharacters) do
-            local c = CharacterData.getById(id)
+            local c = CharacterRegistry.identity(id)
             if c then owned[#owned + 1] = c end
         end
         local cols, perPage = 8, 24

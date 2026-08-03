@@ -74,13 +74,26 @@ def validate_source_guards() -> str:
     character_catalog_leaks = []
     canonical_character_consumers = {
         "app/logic/Recruit.lua",
+        "app/logic/Campaign.lua",
+        "app/logic/DailyLogin.lua",
+        "app/logic/Disassemble.lua",
+        "app/logic/MonthlyLogin.lua",
         "app/views/BondsScene.lua",
+        "app/views/ArenaScene.lua",
+        "app/views/CharacterDetailScene.lua",
+        "app/views/DisassembleScene.lua",
+        "app/views/EquipmentScene.lua",
+        "app/views/FactionWarScene.lua",
         "app/views/FormationScene.lua",
+        "app/views/FriendsScene.lua",
         "app/views/GalleryScene.lua",
+        "app/views/ProfileScene.lua",
         "app/views/RecruitBannerScene.lua",
         "app/views/RecruitScene.lua",
         "app/views/RosterScene.lua",
+        "app/views/TrialTowerScene.lua",
         "app/views/WeeklyLoginScene.lua",
+        "app/views/WorldBossScene.lua",
     }
     legacy_character_access = re.compile(
         r"CharacterData\.(sampleRoster|ANIMES|CLASSES|byAnime|getById|"

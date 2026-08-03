@@ -14,7 +14,7 @@ function WorldBossScene:onCreate()
     local shared = require("app.shared_state")
     local Progression = require("app.logic.Progression")
     local WorldBoss = require("app.logic.WorldBoss")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Formation = require("app.logic.Formation")
     local CombatAnimation = require("app.combat_animation")
     local CombatAudio = require("app.logic.CombatAudio")
@@ -33,7 +33,7 @@ function WorldBossScene:onCreate()
     ui.mangaPanel(self, panelX, panelY, panelW, panelH,
         { z = 1, title = "Relatório de incursão", titleSize = 11 })
 
-    local bossCharacter = CharacterData.getById(55) or CharacterData.sampleRoster[1]
+    local bossCharacter = CharacterRegistry.identity(55) or CharacterRegistry.roster()[1]
     local glow = display.newSprite("hud/glow_sparkle.png", display.right - 210, cy + 24)
     glow:setScale(8)
     glow:setColor(cc.c3b(220, 64, 74))
@@ -99,7 +99,7 @@ function WorldBossScene:onCreate()
 
     local function attack()
         if raidBusy then return end
-        local ready, reason = Formation.validateForBattle(shared, CharacterData)
+        local ready, reason = Formation.validateForBattle(shared, CharacterRegistry)
         if not ready then ui.toast(self, reason, { w = 520 }); return end
         if WorldBoss.attacksLeft(shared) <= 0 then
             ui.toast(self, "Sem ataques gratis hoje")
@@ -134,7 +134,7 @@ function WorldBossScene:onCreate()
         local rosterStartX = display.left + math.max(38, W * 0.025) + rosterStep * 0.5
         local rosterY = display.bottom + math.max(40, H * 0.055)
         for slot, id in ipairs(Formation.slots(shared)) do
-            local character = id and id ~= 0 and CharacterData.getById(id) or nil
+            local character = id and id ~= 0 and CharacterRegistry.identity(id) or nil
             if character then
                 local unit = {}
                 for key, value in pairs(character) do unit[key] = value end

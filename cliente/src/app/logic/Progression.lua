@@ -299,9 +299,10 @@ end
 -- Ranking, Formação, Arena, Torre, WorldBoss e Campanha leem o mesmo número.
 function M.teamPower(shared, ids)
     local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local total = 0
     for _, id in ipairs(ids) do
-        local c = CharacterData.getById(id)
+        local c = CharacterRegistry.identity(id)
         if c then total = total + M.charPower(shared, c) end
     end
     if total > 0 and shared.equipment then

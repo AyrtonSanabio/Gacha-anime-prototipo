@@ -97,6 +97,10 @@ function M.classes()
     return CharacterData.CLASSES
 end
 
+function M.classLabel(classKey)
+    return CharacterData.CLASS_LABEL[classKey]
+end
+
 function M.rarityLetters()
     return CharacterData.RARITY_LETTER
 end
