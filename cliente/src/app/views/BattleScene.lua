@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 --[[
 BattleScene.lua
 
@@ -1290,7 +1291,7 @@ function BattleScene:onCreate()
         elseif playerWon then
             local coinReward = 500 + round * 50
             local xpReward = 300 + round * 40
-            shared.playerCurrency.coin = shared.playerCurrency.coin + coinReward
+            StateService.addCurrency(shared, "coin", coinReward)
             for _, character in ipairs(playerChars) do
                 Progression.addXp(shared, character.id, xpReward)
             end
@@ -1299,7 +1300,7 @@ function BattleScene:onCreate()
             resultText = "Ajuste a formacao ou fortaleca a equipe."
         end
         shared.events.taskProgress.battlesFought = shared.events.taskProgress.battlesFought + 1
-        shared.save()
+        StateService.commit(shared)
         BattleReportOverlay.show(self, ui, {
             playerWon = playerWon,
             resultText = resultText,
@@ -1518,7 +1519,7 @@ function BattleScene:onCreate()
             ui.confirm(self, "Desistir conta como DERROTA na Arena. Sair?", function()
                 local Arena = require("app.logic.Arena")
                 Arena.resolveBattle(shared, pending.arena, false, nil, true)
-                shared.save()
+                StateService.commit(shared)
                 ui.enterPageScene(self, returnScene)
             end)
             return

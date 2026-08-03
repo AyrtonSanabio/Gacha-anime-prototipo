@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local SettingsScene = class("SettingsScene", cc.load("mvc").ViewBase)
 
@@ -113,7 +114,7 @@ function SettingsScene:onCreate()
             audio.playMusic(Music.currentHubTrack(), true)
             audio.setMusicVolume(shared.settings.musicVolume)
         end
-        shared.save()
+        StateService.commit(shared)
     end
 
     local prevBtn = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
@@ -165,7 +166,7 @@ function SettingsScene:onCreate()
             audio.playMusic(Music.currentHubTrack(), true)
         end
         refreshMuteIcon()
-        shared.save()
+        StateService.commit(shared)
     end
     muteOffBtn:onClicked(toggleMute)
     muteOnBtn:onClicked(toggleMute)
@@ -185,7 +186,7 @@ function SettingsScene:onCreate()
         bgLabel:setString(Music.BACKGROUNDS[shared.settings.backgroundIndex].name)
         bg:setTexture("hud/" .. Music.currentBackground())
         refreshBgSize()
-        shared.save()
+        StateService.commit(shared)
     end
 
     local bgPrevBtn = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
@@ -259,7 +260,7 @@ function SettingsScene:onCreate()
                 audio.playMusic(Music.currentHubTrack(), true)
             end
             audio.setMusicVolume(shared.settings.musicMuted and 0 or v)
-            shared.save()
+            StateService.commit(shared)
         end)
 
     makeVolumeRow(cy - 90, "Volume dos Efeitos",
@@ -267,7 +268,7 @@ function SettingsScene:onCreate()
         function(v)
             shared.settings.soundVolume = v
             audio.setSoundsVolume(v)
-            shared.save()
+            StateService.commit(shared)
         end)
 
     -- aplica o volume salvo assim que a tela abre (garante que o motor está
@@ -279,7 +280,7 @@ function SettingsScene:onCreate()
     -- salva volume/faixa de música/fundo no disco ao sair (única saída da tela
     -- é este botão) -- essas escolhas passam a sobreviver ao fechar o app
     ui.backButton(self, function()
-        shared.save()
+        StateService.commit(shared)
         self:getApp():enterScene("MainScene")
     end)
 end

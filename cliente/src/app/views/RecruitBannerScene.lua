@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local ViewBase = cc.load("mvc").ViewBase
 local RecruitBannerScene = class("RecruitBannerScene", ViewBase)
@@ -382,7 +383,7 @@ function RecruitBannerScene:onCreate()
         if isFree then Recruit.markFreeUsed(shared, animeSlug, poolKey) end
         -- conta cada PUXADA, não cada clique: um x10 valia 1 na missão diária
         shared.events.taskProgress.recruitsDone = shared.events.taskProgress.recruitsDone + n
-        shared.save()
+        StateService.commit(shared)
         refreshPity()
         -- os dois contadores usam ui.formatAmount (igual à criação, lá em cima):
         -- com tostring o diamante pulava de "100M" pra "99999850" na 1ª puxada

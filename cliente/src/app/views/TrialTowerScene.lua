@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 local TrialTowerScene = class("TrialTowerScene", cc.load("mvc").ViewBase)
 
 local ui = require("app.ui")
@@ -78,7 +79,7 @@ function TrialTowerScene:onCreate()
                 boss = TrialTower.isBossFloor(floor),
             },
         }
-        shared.save()
+        StateService.commit(shared)
         self:getApp():enterScene("BattleScene")
     end
 

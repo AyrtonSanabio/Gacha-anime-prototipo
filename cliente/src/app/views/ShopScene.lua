@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local ShopScene = class("ShopScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -184,7 +185,7 @@ function ShopScene:onCreate()
                     -- moeda que já existia
                     audio.playSound("sounds/sfx_coin.mp3")
                     audio.playSound("sounds/sfx_purchase.mp3")
-                    shared.save()
+                    StateService.commit(shared)
                     toast(self, "Comprou " .. it.name .. "! (" .. shared.inventory[it.key] .. " no inventário)")
                 end)
             card:setOpacity(0)
@@ -267,11 +268,11 @@ function ShopScene:onCreate()
             playClick()
             local COST = 100
             if shared.playerCurrency.diamond < COST then toast(self, "Precisa de 100 diamantes"); return end
-            shared.playerCurrency.diamond = shared.playerCurrency.diamond - COST
+            StateService.spendCurrency(shared, "diamond", COST)
             local it = ITEMS[math.random(#ITEMS)]
             shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
             diamondLabel:setString(ui.formatAmount(shared.playerCurrency.diamond))
-            shared.save()
+            StateService.commit(shared)
             audio.playSound("sounds/sfx_purchase.mp3")
             toast(self, "Misteriosa: " .. it.name .. "!")
         end)

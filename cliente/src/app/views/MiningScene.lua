@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local MiningScene = class("MiningScene", cc.load("mvc").ViewBase)
 
@@ -30,7 +31,7 @@ function MiningScene:onCreate()
         shared.mining.date = today
         shared.mining.freeUsed = 0
         shared.mining.paidUsed = 0
-        shared.save()
+        StateService.commit(shared)
     end
 
     local function paidCost()
@@ -80,13 +81,13 @@ function MiningScene:onCreate()
                     function() dig(true) end)
                 return
             end
-            shared.playerCurrency.diamond = shared.playerCurrency.diamond - cost
+            StateService.spendCurrency(shared, "diamond", cost)
             shared.mining.paidUsed = shared.mining.paidUsed + 1
         else
             shared.mining.freeUsed = shared.mining.freeUsed + 1
         end
         local coin = math.random(1500, 9000)
-        shared.playerCurrency.coin = shared.playerCurrency.coin + coin
+        StateService.addCurrency(shared, "coin", coin)
         local extra = ""
         local r = math.random()
         if r < 0.30 then
@@ -100,7 +101,7 @@ function MiningScene:onCreate()
             local got = require("app.logic.Economy").grantResource(shared.playerCurrency, "food", 10)
             extra = got > 0 and "  + comida" or "  (despensa cheia)"
         end
-        shared.save()
+        StateService.commit(shared)
         audio.playSound("sounds/sfx_coin.mp3")
         chest:stopAllActions()
         chest:setScale(1.05)

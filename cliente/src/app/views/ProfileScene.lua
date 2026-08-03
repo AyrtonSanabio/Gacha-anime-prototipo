@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local ProfileScene = class("ProfileScene", cc.load("mvc").ViewBase)
 
@@ -244,7 +245,7 @@ function ProfileScene:onCreate()
                 hit:onClicked(function()
                     ui.playClick()
                     shared.profile.avatarId = c.id
-                    shared.save()
+                    StateService.commit(shared)
                     renderPhoto()
                     renderFigure()
                     root:removeFromParent()
@@ -298,7 +299,7 @@ function ProfileScene:onCreate()
         textInputOverlay(self, "Digite o novo nome (até 16)", shared.profile.name, 16, function(t)
             if t and #t > 0 then
                 shared.profile.name = t
-                shared.save()
+                StateService.commit(shared)
                 nameLabel:setString(t)
                 ui.toast(self, "Nome alterado pra " .. t)
             end
@@ -351,7 +352,7 @@ function ProfileScene:onCreate()
                     return
                 end
                 shared.profile.redeemed[t:upper()] = true
-                shared.save()
+                StateService.commit(shared)
                 audio.playSound("sounds/sfx_purchase.mp3")
                 ui.toast(self, "Resgatado: " .. entry.label, { w = 480, duration = 2.2 })
             end)

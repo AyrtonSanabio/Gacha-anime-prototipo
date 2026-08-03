@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local ChatScene = class("ChatScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -147,14 +148,14 @@ function ChatScene:onCreate()
             end
             table.insert(shared.chat.messages, { text = message, me = true })
             input:setString("")
-            shared.save()
+            StateService.commit(shared)
             renderMessages()
             self:runAction(cc.Sequence:create(
                 cc.DelayTime:create(0.6),
                 cc.CallFunc:create(function()
                     local reply = AUTO_REPLIES[math.random(#AUTO_REPLIES)]
                     table.insert(shared.chat.messages, { text = reply, me = false })
-                    shared.save()
+                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_notify.mp3")
                     renderMessages()
                 end)

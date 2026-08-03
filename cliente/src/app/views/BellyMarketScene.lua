@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 local BellyMarketScene = class("BellyMarketScene", cc.load("mvc").ViewBase)
 
 -- Belly Market: modal alegre com personagem/tesouros escapando da moldura.
@@ -220,7 +221,7 @@ function BellyMarketScene:onCreate()
                 ui.toast(self, res)
                 return
             end
-            shared.save()
+            StateService.commit(shared)
             audio.playSound("sounds/sfx_purchase.mp3")
             ui.toast(self, "+" .. ui.formatAmount(res) .. " moedas")
             refresh()

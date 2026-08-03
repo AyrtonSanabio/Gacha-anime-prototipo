@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local CharacterDetailScene = class("CharacterDetailScene", cc.load("mvc").ViewBase)
 
@@ -205,7 +206,7 @@ function CharacterDetailScene:onCreate()
                 ui.playClick()
                 shared.inventory[it.key] = shared.inventory[it.key] - 1
                 setEquipped(idx, it.key)
-                shared.save()
+                StateService.commit(shared)
                 audio.playSound("sounds/sfx_equip.mp3")
                 root:removeFromParent()
                 refresh(true)
@@ -237,7 +238,7 @@ function CharacterDetailScene:onCreate()
                 -- desequipa: devolve pro inventário
                 shared.inventory[key] = (shared.inventory[key] or 0) + 1
                 setEquipped(sd.idx, nil)
-                shared.save()
+                StateService.commit(shared)
                 refresh(true)
                 ui.toast(self, gear.label .. " removido (voltou pro inventário)")
             else
@@ -539,7 +540,7 @@ function CharacterDetailScene:onCreate()
             if (shared.inventory[key] or 0) > 0 then
                 shared.inventory[key] = shared.inventory[key] - 1
                 local gained = Progression.addXp(shared, character.id, XP_VALUE[key])
-                shared.save()
+                StateService.commit(shared)
                 audio.playSound("sounds/sfx_level_ding.mp3")
                 ui.toast(self, gained > 0 and ("Subiu " .. gained .. " nível(is)!") or "XP adicionado")
                 refresh(true)
@@ -554,7 +555,7 @@ function CharacterDetailScene:onCreate()
             if (shared.inventory[key] or 0) > 0 then
                 shared.inventory[key] = shared.inventory[key] - 1
                 Progression.useStone(shared, character.id, color, lvl)
-                shared.save()
+                StateService.commit(shared)
                 audio.playSound("sounds/sfx_upgrade.mp3")
                 ui.toast(self, "Pedra " .. color .. " usada")
                 refresh(true)
@@ -587,7 +588,7 @@ function CharacterDetailScene:onCreate()
             ui.playClick()
             local ok, cost, reason = Progression.starUp(shared, character)
             if ok then
-                shared.save()
+                StateService.commit(shared)
                 audio.playSound("sounds/sfx_star_up.mp3")
                 ui.toast(self, "Estrela +1!")
                 refresh(true)

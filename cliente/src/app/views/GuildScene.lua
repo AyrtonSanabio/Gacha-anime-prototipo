@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local GuildScene = class("GuildScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -104,15 +105,15 @@ function GuildScene:onCreate()
     ----------------------------------------------------------------
     local Guild = require("app.logic.Guild")
     local Progression = require("app.logic.Progression")
-    if Guild.ensureDay(shared.guild) then shared.save() end
+    if Guild.ensureDay(shared.guild) then StateService.commit(shared) end
 
     local advanced = {
         { cap = "Dungeon",
             action = function()
                 local ok, reward = Guild.attemptDungeon(shared.guild)
                 if ok then
-                    shared.playerCurrency.coin = shared.playerCurrency.coin + reward
-                    shared.save()
+                    StateService.addCurrency(shared, "coin", reward)
+                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_coin.mp3")
                     toast(self, "Masmorra: vitória! +" .. reward .. " moeda (" ..
                         (Guild.DUNGEON_FREE_ATTEMPTS_PER_DAY - shared.guild.dungeonAttemptsUsed) .. " restantes hoje)")
@@ -124,12 +125,12 @@ function GuildScene:onCreate()
             action = function()
                 local income, changed = Guild.collectEnergyIncome(shared.guild)
                 if income > 0 then
-                    shared.playerCurrency.coin = shared.playerCurrency.coin + income
-                    shared.save()
+                    StateService.addCurrency(shared, "coin", income)
+                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_coin.mp3")
                     toast(self, "Casa de Energia: +" .. income .. " moeda (" .. shared.guild.energySlotsUnlocked .. " slots)")
                 else
-                    if changed then shared.save() end
+                    if changed then StateService.commit(shared) end
                     toast(self, "Casa de Energia: sem renda ainda (aguarde " .. Guild.ENERGY_TICK_SECONDS .. "s)")
                 end
             end },
@@ -137,7 +138,7 @@ function GuildScene:onCreate()
             action = function()
                 local ok, cost = Guild.unlockEnergySlot(shared.guild, shared.playerCurrency)
                 if ok then
-                    shared.save()
+                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_coin.mp3")
                     toast(self, "Slot desbloqueado! (" .. shared.guild.energySlotsUnlocked .. "/8, -" .. cost .. " diam.)")
                 elseif type(cost) == "string" then
@@ -150,8 +151,8 @@ function GuildScene:onCreate()
             action = function()
                 local ok, result = Guild.claimRedEnvelope(shared.guild)
                 if ok then
-                    shared.playerCurrency.diamond = shared.playerCurrency.diamond + result
-                    shared.save()
+                    StateService.addCurrency(shared, "diamond", result)
+                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_coin.mp3")
                     toast(self, "Envelope Vermelho: +" .. result .. " diamantes!")
                 else
@@ -167,7 +168,7 @@ function GuildScene:onCreate()
                     toast(self, "Guerra: " .. won .. " (limite de " .. Guild.WAR_MAX_ROUNDS .. "/dia)")
                     return
                 end
-                shared.save()
+                StateService.commit(shared)
                 toast(self, "Guerra: " .. (won and "VITÓRIA" or "derrota") .. " (poder " .. playerPower ..
                     " vs " .. rivalPower .. ") +" .. points .. "pts, total " .. shared.guild.warPoints ..
                     " (" .. remaining .. " rodadas restantes)")

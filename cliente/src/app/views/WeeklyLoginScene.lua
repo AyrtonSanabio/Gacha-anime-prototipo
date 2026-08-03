@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local WeeklyLoginScene = class("WeeklyLoginScene", cc.load("mvc").ViewBase)
 
@@ -124,7 +125,7 @@ function WeeklyLoginScene:onCreate()
         if rw.kind == "character" then
             if rw.full then
                 local status = CharacterData.grant(shared, rw.character.id)
-                shared.save()
+                StateService.commit(shared)
                 refresh()
                 -- REVEAL chamativo (mesmo do recruit) -- prêmio máximo da semana
                 ui.revealCharacter(self, rw.character, { onClose = function()
@@ -134,7 +135,7 @@ function WeeklyLoginScene:onCreate()
                 end })
             else
                 shared.characterShards[rw.character.id] = (shared.characterShards[rw.character.id] or 0) + rw.shards
-                shared.save()
+                StateService.commit(shared)
                 refresh()
                 audio.playSound("sounds/sfx_star_up.mp3")
                 ui.toast(self, "+" .. rw.shards .. " fragmentos de " .. rw.character.name)

@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local FactionWarScene = class("FactionWarScene", cc.load("mvc").ViewBase)
 
@@ -60,7 +61,7 @@ function FactionWarScene:onCreate()
                 ui.toast(self, "Sem suprimento -- compre mais (100 diamantes = +1000)")
                 return
             end
-            shared.save()
+            StateService.commit(shared)
             audio.playSound("sounds/sfx_attack.mp3")
             shakeGuardian()
             ui.toast(self, "Abate! +" .. honor .. " honra")
@@ -77,7 +78,7 @@ function FactionWarScene:onCreate()
                 ui.toast(self, "Precisa de " .. cost .. " diamantes")
                 return
             end
-            shared.save()
+            StateService.commit(shared)
             audio.playSound("sounds/sfx_coin.mp3")
             ui.toast(self, "+" .. FW.SUPPLY_BUY_AMOUNT .. " suprimento (-" .. cost .. " diamantes)")
             refresh()

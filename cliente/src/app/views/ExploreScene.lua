@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 local ExploreScene = class("ExploreScene", cc.load("mvc").ViewBase)
 
 -- Adventure: hub visual com opcoes verticais e caixa de dialogo.
@@ -81,7 +82,7 @@ function ExploreScene:onCreate()
             returnScene = "ExploreScene",
             enemy = { targetPower = AdventureExplore.targetPower(shared, power) },
         }
-        shared.save()
+        StateService.commit(shared)
         self:getApp():enterScene("BattleScene")
     end
 

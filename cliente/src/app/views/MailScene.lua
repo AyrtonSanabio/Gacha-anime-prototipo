@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local MailScene = class("MailScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -113,8 +114,8 @@ function MailScene:onCreate()
                         return
                     end
                     shared.mail.claimed[i] = true
-                    shared.playerCurrency.coin = shared.playerCurrency.coin + m.reward
-                    shared.save()
+                    StateService.addCurrency(shared, "coin", m.reward)
+                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_notify.mp3")
                     toast(self, "Recompensa resgatada! +" .. m.reward .. " moeda")
                     claimLabel:setString("Claimed")

@@ -69,6 +69,7 @@ def compile_lua(lua) -> int:
 
 def validate_source_guards() -> str:
     failures = []
+    state_leaks = []
     # No quick-cocos2d-x, atribuir um retorno descartado a `_` sem declara-lo
     # local tenta criar uma global e aborta a cena em runtime. `for _, value` e
     # `local value, _` continuam validos; somente atribuicoes nuas sao barradas.
@@ -79,9 +80,21 @@ def validate_source_guards() -> str:
         ):
             if bare_discard.search(line):
                 failures.append(f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}")
+            if "app/views" in path.as_posix():
+                if "shared.save()" in line or re.search(
+                    r"shared\.playerCurrency\.[A-Za-z_]+\s*=", line
+                ):
+                    state_leaks.append(
+                        f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}"
+                    )
     if failures:
         raise AssertionError(
             "Atribuicao a `_` global proibida pelo runtime:\n" + "\n".join(failures)
+        )
+    if state_leaks:
+        raise AssertionError(
+            "Tela alterando persistencia/moeda sem StateService:\n"
+            + "\n".join(state_leaks)
         )
     return "source_runtime_guards"
 
@@ -492,6 +505,10 @@ test("character_registry", function()
         assert(validClass[definition.combat.class])
         assert(definition.presentation.fullbody == character.fullbody)
     end
+end)
+
+test("state_service", function()
+    assert(require("app.services.StateService").selfTest())
 end)
 
 test("sasuke_the_last_ultimate_is_offensive", function()

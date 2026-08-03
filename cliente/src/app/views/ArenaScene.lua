@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local ArenaScene = class("ArenaScene", cc.load("mvc").ViewBase)
 
@@ -21,7 +22,7 @@ function ArenaScene:onCreate()
     ui.topBar(self, 90, "Arena PvP")
 
     Arena.ensureDay(shared)
-    shared.save()
+    StateService.commit(shared)
 
     local statusX, statusY, statusW, statusH = cx - 260, display.top - 126, 520, 44
     ui.mangaPanel(self, statusX, statusY, statusW, statusH,

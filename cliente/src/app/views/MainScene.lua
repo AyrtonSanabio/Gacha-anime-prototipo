@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local MainScene = class("MainScene", cc.load("mvc").ViewBase)
 local Layout = require("app.layout")
@@ -530,14 +531,14 @@ function MainScene:onCreate()
                     toast(self, "Energia insuficiente (precisa de " .. ENERGY_COST .. ")")
                     return
                 end
-                shared.playerCurrency.energy = shared.playerCurrency.energy - ENERGY_COST
+                StateService.spendCurrency(shared, "energy", ENERGY_COST)
                 shared.events.taskProgress.energySpent = shared.events.taskProgress.energySpent + ENERGY_COST
                 shared.pendingBattle = {
                     mode = "quick",
                     returnScene = "MainScene",
                     enemy = { targetPower = require("app.logic.BattleConfig").quickFightPower },
                 }
-                shared.save()
+                StateService.commit(shared)
                 self:getApp():enterScene("BattleScene")
             end
         elseif n.cap == "Recruit" then

@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local DisassembleScene = class("DisassembleScene", cc.load("mvc").ViewBase)
 
@@ -272,7 +273,7 @@ function DisassembleScene:onCreate()
                 shared.characterLocks[c.id] = not locked or nil
                 local selectedIndex = isSelected(c.id)
                 if selectedIndex then table.remove(selected, selectedIndex) end
-                shared.save()
+                StateService.commit(shared)
                 refreshLeft()
                 renderGrid()
             end)

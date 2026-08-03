@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local FriendsScene = class("FriendsScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -66,7 +67,7 @@ function FriendsScene:onCreate()
     if shared.friends.giftDate ~= today then
         shared.friends.giftDate = today
         shared.friends.giftClaimed = {}
-        shared.save()
+        StateService.commit(shared)
     end
 
     local bg = display.newSprite("hud/bg_friends_luffy_naruto.png"):addTo(self)
@@ -120,8 +121,8 @@ function FriendsScene:onCreate()
                     return
                 end
                 shared.friends.giftClaimed[i] = true
-                shared.playerCurrency.coin = shared.playerCurrency.coin + GIFT_REWARD_COIN
-                shared.save()
+                StateService.addCurrency(shared, "coin", GIFT_REWARD_COIN)
+                StateService.commit(shared)
                 audio.playSound("sounds/sfx_coin.mp3")
                 toast(self, "Presente de " .. f.name .. "! +" .. GIFT_REWARD_COIN .. " moeda")
                 visitLabel:setString("Claimed")

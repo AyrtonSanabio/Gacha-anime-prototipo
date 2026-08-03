@@ -1,3 +1,4 @@
+local StateService = require("app.services.StateService")
 
 local EquipmentScene = class("EquipmentScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -165,7 +166,7 @@ function EquipmentScene:onCreate()
                 toast(self, "Moeda insuficiente (custa " .. cost .. ")")
                 return
             end
-            shared.playerCurrency.coin = shared.playerCurrency.coin - cost
+            StateService.spendCurrency(shared, "coin", cost)
             coinLabel:setString(ui.formatAmount(shared.playerCurrency.coin))
             -- sons reais distintos pra cada sub-ação: subir tier (effect_9980)
             -- vs despertar quando o tier já tá no máximo (effect_9983)
@@ -176,7 +177,7 @@ function EquipmentScene:onCreate()
                 slot.awaken = slot.awaken + 1
                 audio.playSound("sounds/sfx_gear_awaken.mp3")
             end
-            shared.save()
+            StateService.commit(shared)
             refreshSlotVisual()
             refreshBonusLabel()
             toast(self, slotName .. " upgradado! (-" .. cost .. " moeda)")
