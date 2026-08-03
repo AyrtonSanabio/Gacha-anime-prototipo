@@ -212,6 +212,11 @@ sem alteração de código.
 
 ## B5. MailScene — sistema de e-mail
 
+**Status 2026-08-03:** concluido em quatro entregas independentes. O modelo
+versionado migra as quatro mensagens legadas, a tela possui leitura real e
+pastas, o ciclo de vida remove expiradas e os modelos/gatilhos vivem fora da
+MailScene. Contrato tecnico em `docs/MAIL_SYSTEM.md`.
+
 O maior item deste passe. É sistema, não tela, e deve ser entregue em quatro
 partes independentes.
 
