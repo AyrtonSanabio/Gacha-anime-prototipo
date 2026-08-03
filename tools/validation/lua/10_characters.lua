@@ -70,6 +70,16 @@ test("character_registry", function()
     end
 end)
 
+test("character_kit_utils", function()
+    assert(require("app.characters.CharacterKitUtils").selfTest())
+    local StatusCatalog = require("app.characters.CharacterStatusCatalog")
+    local statuses = StatusCatalog.statusList({ special = {
+        graceMark = { turns = 2 },
+        dodgeNext = { turns = 1 },
+    } })
+    assert(#statuses == 2 and statuses[1].label < statuses[2].label)
+end)
+
 test("sasuke_the_last_ultimate_is_offensive", function()
     local Combat = require("app.logic.Combat")
     local sasuke = Combat.makeRawUnit({ id=20115, name="Sasuke Uchiha (The Last)", slot=1,
@@ -158,4 +168,3 @@ test("combat_animation_profiles", function()
         assert(Animation.hasProfile(mock), "classe sem animacao: " .. class)
     end
 end)
-

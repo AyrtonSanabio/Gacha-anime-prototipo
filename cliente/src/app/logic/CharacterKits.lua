@@ -11,162 +11,23 @@ local ANY_ROW = { [20033] = "any", [20121] = "back", [20009] = "any", [20112] = 
 function M.rowRule(unit) return unit and ANY_ROW[unit.id] or nil end
 function M.has(id) return K[tonumber(id)] ~= nil end
 
-local SPECIAL_STATUS = {
-    graceMark = { label="Marcado", short="MAR", polarity="negative", color={235,105,90} },
-    wetMark = { label="Molhado", short="MOL", polarity="negative", color={90,175,245} },
-    damageDown = { label="Dano reduzido", short="DAN", polarity="negative", color={225,105,105} },
-    weakenIncoming = { label="Ataque enfraquecido", short="FRA", polarity="negative", color={220,125,125} },
-    ultTax = { label="Ultimate mais cara", short="SP+", polarity="negative", color={220,120,120} },
-    basicOnly = { label="Somente básico", short="BAS", polarity="negative", color={215,125,100} },
-    confused = { label="Confusão", short="CON", polarity="negative", color={210,115,220} },
-    devilContract = { label="Contrato", short="CTR", polarity="negative", color={195,80,105} },
-    spGainDown = { label="Ganho de SP reduzido", short="SP-", polarity="negative", color={215,115,115} },
-    noResource = { label="Sem SP/carga", short="0SP", polarity="negative", color={225,95,95} },
-    healDown = { label="Cura reduzida", short="CUR", polarity="negative", color={215,105,105} },
-    shieldDown = { label="Escudo reduzido", short="ESC", polarity="negative", color={215,105,105} },
-    invertBuff = { label="Próximo buff invertido", short="INV", polarity="negative", color={205,105,190} },
-    dodgeNext = { label="Esquiva preparada", short="ESQ", polarity="positive", color={110,205,165} },
-    counterGuard = { label="Contra-ataque preparado", short="REV", polarity="positive", color={110,205,165} },
-    teamCounter = { label="Proteção por contra-ataque", short="PRO", polarity="positive", color={105,195,225} },
-    meditate = { label="Meditação", short="MED", polarity="positive", color={115,205,180} },
-    damageBuff = { label="Dano aumentado", short="ATK", polarity="positive", color={120,220,145} },
-    amplifyBuff = { label="Buffs ampliados", short="AMP", polarity="positive", color={120,215,155} },
-    stealHealing = { label="Roubo de cura", short="RCR", polarity="positive", color={115,215,155} },
-    guardianBasic = { label="Interposicao", short="20%", polarity="positive", color={105,195,225} },
-    guardianWall = { label="Muralha", short="50%", polarity="positive", color={105,195,225} },
-    guardianFortress = { label="Fortaleza", short="100%", polarity="positive", color={95,185,235} },
-    plates = { label="Placas", short="PLC", polarity="positive", color={150,195,220} },
-    warMachine = { label="Maquina de Guerra", short="80%", polarity="positive", color={225,155,90} },
-    bluePressure = { label="Pressao Azul", short="AZL", polarity="positive", color={95,165,240} },
-    blueTaunt = { label="Orgulho Blue", short="ATR", polarity="positive", color={95,165,240} },
-    -- lote 2026-08-02
-    contract = { label="Contrato", short="CTT", polarity="negative", color={120,150,255} },
-    temperature = { label="Temperatura", short="TMP", polarity="negative", color={255,140,80} },
-    amaterasu = { label="Chama Negra", short="AMT", polarity="negative", color={80,60,90} },
-    pacified = { label="Pacificado", short="PAZ", polarity="negative", color={255,180,90} },
-    healBlock = { label="Cura bloqueada", short="XCU", polarity="negative", color={215,105,105} },
-    shadows = { label="Sombras", short="SMB", polarity="positive", color={110,95,160} },
-    mahoraga = { label="Adaptacao", short="ADP", polarity="positive", color={150,130,200} },
-    fury = { label="Furia", short="FUR", polarity="positive", color={255,215,80} },
-    hype = { label="Empolgacao", short="EMP", polarity="positive", color={255,150,200} },
-    sage = { label="Energia Natural", short="NAT", polarity="positive", color={140,220,140} },
-    sageMode = { label="Modo Sabio", short="SAB", polarity="positive", color={255,180,90} },
-    moons = { label="Luas", short="LUA", polarity="positive", color={190,210,255} },
-    dodges = { label="Instinto", short="INS", polarity="positive", color={200,225,255} },
-    ssjForm = { label="Super Saiyajin", short="SSJ", polarity="positive", color={255,215,80} },
-    concentrate = { label="Concentracao", short="KI+", polarity="positive", color={120,190,255} },
-    disguised = { label="Disfarcado", short="DSF", polarity="positive", color={150,200,255} },
-    knockdown = { label="Quedas", short="KO", polarity="negative", color={235,120,90} },
-    debt = { label="Divida", short="DIV", polarity="negative", color={200,170,90} },
-    debtForced = { label="Cobrado", short="COB", polarity="negative", color={200,150,80} },
-    cityBoss = { label="Dono da Cidade", short="DON", polarity="positive", color={210,180,100} },
-    frankyRebuild = { label="Escudo reserva", short="RES", polarity="positive", color={120,200,230} },
-    ember = { label="Brasa", short="BRA", polarity="negative", color={255,130,60} },
-    parasite = { label="Parasita", short="PAR", polarity="negative", color={225,120,220} },
-    homework = { label="Licao de Casa", short="LIC", polarity="negative", color={230,170,90} },
-    parasol = { label="Guarda-Sol", short="SOL", polarity="positive", color={255,220,120} },
-    shrine = { label="Santuario", short="SAN", polarity="negative", color={190,60,70} },
-    hateMark = { label="Alvo do Odio", short="ODI", polarity="negative", color={200,70,90} },
-}
-
-function M.statusList(unit)
-    local out = {}
-    for key, state in pairs(unit.special or {}) do
-        local meta = SPECIAL_STATUS[key]
-        if meta and type(state) == "table" and (state.turns == nil or state.turns > 0) then
-            out[#out + 1] = {
-                key = key, label = meta.label, short = meta.short,
-                polarity = meta.polarity, color = meta.color, dur = state.turns,
-            }
-        end
-    end
-    table.sort(out, function(a, b) return a.label < b.label end)
-    return out
-end
-
-local function alive(combat, list) return combat.aliveMembers(list or {}) end
-
-local function lowest(list, score)
-    local best, value
-    for _, unit in ipairs(list) do
-        local current = score(unit)
-        if best == nil or current < value then best, value = unit, current end
-    end
-    return best
-end
-
-local function addSp(unit, amount)
-    unit.sp = math.max(0, math.min(unit.maxSp or 100, (unit.sp or 0) + amount))
-end
-
+local StatusCatalog = require("app.characters.CharacterStatusCatalog")
+local KitUtils = require("app.characters.CharacterKitUtils")
+M.statusList = StatusCatalog.statusList
+local alive = KitUtils.alive
+local lowest = KitUtils.lowest
+local addSp = KitUtils.addSp
 local function heal(unit, pct)
-    local amount = math.floor((unit.maxHp or 0) * pct)
-    if M.adjustHealing then amount = M.adjustHealing(unit, amount) end
-    unit.hp = math.min(unit.maxHp, unit.hp + amount)
-    return amount
+    return KitUtils.heal(unit, pct, M.adjustHealing)
 end
-
-local function applyShield(Effects, unit, pct)
-    return Effects.apply(unit, "shield", { mag = pct, dur = 2 })
-end
-
-local function effect(unit, key, value, turns)
-    unit.special = unit.special or {}
-    unit.special[key] = { value = value, turns = turns or 1 }
-end
-
-local function active(unit, key)
-    local value = unit.special and unit.special[key]
-    return value and (value.turns == nil or value.turns > 0) and value or nil
-end
-
-local NEGATIVE_FX = { stun = true, silence = true, control = true, burn = true,
-    poison = true, bleed = true, debuff = true }
-
--- remove efeitos negativos do alvo; `limit` nil = todos
-local function removeNegatives(unit, limit)
-    local removed = 0
-    for index = #(unit._fx or {}), 1, -1 do
-        if NEGATIVE_FX[unit._fx[index].key] then
-            table.remove(unit._fx, index)
-            removed = removed + 1
-            if limit and removed >= limit then break end
-        end
-    end
-    return removed
-end
-
--- Recursos acumulaveis genericos (Sombras, Furia, Empolgacao, Luas, Esquivas...).
--- Guardados como { value = n } sem `turns`, entao nao expiram no tickUnit.
-local function stackValue(unit, key)
-    local state = unit.special and unit.special[key]
-    return state and state.value or 0
-end
-
-local function addStack(unit, key, amount, cap)
-    if not amount or amount == 0 then return end
-    unit.special = unit.special or {}
-    local state = unit.special[key]
-    if not state then state = { value = 0 }; unit.special[key] = state end
-    state.value = state.value + amount
-    if cap then state.value = math.min(cap, state.value) end
-    if state.value < 0 then state.value = 0 end
-end
-
-local function clearStack(unit, key)
-    if unit.special then unit.special[key] = nil end
-end
-
--- quantos inimigos do time adversario ja cairam (Hinata Rainha do Xadrez)
-local function fallenEnemies(unit)
-    local battle = unit._battle
-    if not battle then return 0 end
-    local foes = unit.team == "player" and battle.enemy or battle.player
-    local count = 0
-    for _, foe in ipairs(foes) do if foe.hp <= 0 then count = count + 1 end end
-    return count
-end
-
+local applyShield = KitUtils.applyShield
+local effect = KitUtils.effect
+local active = KitUtils.active
+local removeNegatives = KitUtils.removeNegatives
+local stackValue = KitUtils.stackValue
+local addStack = KitUtils.addStack
+local clearStack = KitUtils.clearStack
+local fallenEnemies = KitUtils.fallenEnemies
 -- Pressao Azul (Vegeta SSJ Blue): cargas permanentes, teto de 5
 local BLUE_MAX = 5
 
@@ -188,7 +49,7 @@ local MIND_FX = { confused = true, stun = true, silence = true, control = true }
 -- Mente Inabalavel (Luffy Monge): nenhum efeito negativo cola nele, e cada um
 -- impedido vira SP e cura -- no maximo uma vez por acao inimiga.
 local function monkWard(target, key)
-    if target.id ~= 20057 or not NEGATIVE_FX[key] then return false end
+    if target.id ~= 20057 or not KitUtils.isNegative(key) then return false end
     target.special = target.special or {}
     if not target.special.wardUsed then
         target.special.wardUsed = true

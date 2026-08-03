@@ -1,0 +1,76 @@
+local M = {}
+
+local SPECIAL_STATUS = {
+    graceMark = { label="Marcado", short="MAR", polarity="negative", color={235,105,90} },
+    wetMark = { label="Molhado", short="MOL", polarity="negative", color={90,175,245} },
+    damageDown = { label="Dano reduzido", short="DAN", polarity="negative", color={225,105,105} },
+    weakenIncoming = { label="Ataque enfraquecido", short="FRA", polarity="negative", color={220,125,125} },
+    ultTax = { label="Ultimate mais cara", short="SP+", polarity="negative", color={220,120,120} },
+    basicOnly = { label="Somente básico", short="BAS", polarity="negative", color={215,125,100} },
+    confused = { label="Confusão", short="CON", polarity="negative", color={210,115,220} },
+    devilContract = { label="Contrato", short="CTR", polarity="negative", color={195,80,105} },
+    spGainDown = { label="Ganho de SP reduzido", short="SP-", polarity="negative", color={215,115,115} },
+    noResource = { label="Sem SP/carga", short="0SP", polarity="negative", color={225,95,95} },
+    healDown = { label="Cura reduzida", short="CUR", polarity="negative", color={215,105,105} },
+    shieldDown = { label="Escudo reduzido", short="ESC", polarity="negative", color={215,105,105} },
+    invertBuff = { label="Próximo buff invertido", short="INV", polarity="negative", color={205,105,190} },
+    dodgeNext = { label="Esquiva preparada", short="ESQ", polarity="positive", color={110,205,165} },
+    counterGuard = { label="Contra-ataque preparado", short="REV", polarity="positive", color={110,205,165} },
+    teamCounter = { label="Proteção por contra-ataque", short="PRO", polarity="positive", color={105,195,225} },
+    meditate = { label="Meditação", short="MED", polarity="positive", color={115,205,180} },
+    damageBuff = { label="Dano aumentado", short="ATK", polarity="positive", color={120,220,145} },
+    amplifyBuff = { label="Buffs ampliados", short="AMP", polarity="positive", color={120,215,155} },
+    stealHealing = { label="Roubo de cura", short="RCR", polarity="positive", color={115,215,155} },
+    guardianBasic = { label="Interposicao", short="20%", polarity="positive", color={105,195,225} },
+    guardianWall = { label="Muralha", short="50%", polarity="positive", color={105,195,225} },
+    guardianFortress = { label="Fortaleza", short="100%", polarity="positive", color={95,185,235} },
+    plates = { label="Placas", short="PLC", polarity="positive", color={150,195,220} },
+    warMachine = { label="Maquina de Guerra", short="80%", polarity="positive", color={225,155,90} },
+    bluePressure = { label="Pressao Azul", short="AZL", polarity="positive", color={95,165,240} },
+    blueTaunt = { label="Orgulho Blue", short="ATR", polarity="positive", color={95,165,240} },
+    -- lote 2026-08-02
+    contract = { label="Contrato", short="CTT", polarity="negative", color={120,150,255} },
+    temperature = { label="Temperatura", short="TMP", polarity="negative", color={255,140,80} },
+    amaterasu = { label="Chama Negra", short="AMT", polarity="negative", color={80,60,90} },
+    pacified = { label="Pacificado", short="PAZ", polarity="negative", color={255,180,90} },
+    healBlock = { label="Cura bloqueada", short="XCU", polarity="negative", color={215,105,105} },
+    shadows = { label="Sombras", short="SMB", polarity="positive", color={110,95,160} },
+    mahoraga = { label="Adaptacao", short="ADP", polarity="positive", color={150,130,200} },
+    fury = { label="Furia", short="FUR", polarity="positive", color={255,215,80} },
+    hype = { label="Empolgacao", short="EMP", polarity="positive", color={255,150,200} },
+    sage = { label="Energia Natural", short="NAT", polarity="positive", color={140,220,140} },
+    sageMode = { label="Modo Sabio", short="SAB", polarity="positive", color={255,180,90} },
+    moons = { label="Luas", short="LUA", polarity="positive", color={190,210,255} },
+    dodges = { label="Instinto", short="INS", polarity="positive", color={200,225,255} },
+    ssjForm = { label="Super Saiyajin", short="SSJ", polarity="positive", color={255,215,80} },
+    concentrate = { label="Concentracao", short="KI+", polarity="positive", color={120,190,255} },
+    disguised = { label="Disfarcado", short="DSF", polarity="positive", color={150,200,255} },
+    knockdown = { label="Quedas", short="KO", polarity="negative", color={235,120,90} },
+    debt = { label="Divida", short="DIV", polarity="negative", color={200,170,90} },
+    debtForced = { label="Cobrado", short="COB", polarity="negative", color={200,150,80} },
+    cityBoss = { label="Dono da Cidade", short="DON", polarity="positive", color={210,180,100} },
+    frankyRebuild = { label="Escudo reserva", short="RES", polarity="positive", color={120,200,230} },
+    ember = { label="Brasa", short="BRA", polarity="negative", color={255,130,60} },
+    parasite = { label="Parasita", short="PAR", polarity="negative", color={225,120,220} },
+    homework = { label="Licao de Casa", short="LIC", polarity="negative", color={230,170,90} },
+    parasol = { label="Guarda-Sol", short="SOL", polarity="positive", color={255,220,120} },
+    shrine = { label="Santuario", short="SAN", polarity="negative", color={190,60,70} },
+    hateMark = { label="Alvo do Odio", short="ODI", polarity="negative", color={200,70,90} },
+}
+
+function M.statusList(unit)
+    local out = {}
+    for key, state in pairs(unit.special or {}) do
+        local meta = SPECIAL_STATUS[key]
+        if meta and type(state) == "table" and (state.turns == nil or state.turns > 0) then
+            out[#out + 1] = {
+                key = key, label = meta.label, short = meta.short,
+                polarity = meta.polarity, color = meta.color, dur = state.turns,
+            }
+        end
+    end
+    table.sort(out, function(a, b) return a.label < b.label end)
+    return out
+end
+
+return M
