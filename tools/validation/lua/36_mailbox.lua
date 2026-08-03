@@ -17,3 +17,16 @@ end)
 test("mailbox_lifecycle_and_rewards", function()
     assert(require("app.services.MailService").selfTest())
 end)
+
+test("mailbox_data_driven_triggers", function()
+    assert(require("app.logic.MailTriggers").selfTest())
+    local templates = require("app.mail_templates_data")
+    assert(#templates >= 5)
+    for _, template in ipairs(templates) do
+        assert(type(template.sender) == "string" and template.sender ~= "")
+        assert(type(template.subject) == "string" and template.subject ~= "")
+        assert(type(template.body) == "string" and template.body ~= "")
+        assert(type(template.trigger) == "table" and template.trigger.type)
+        assert(template.trigger.dedupeKey, "gatilho sem deduplicacao")
+    end
+end)

@@ -120,6 +120,10 @@ function M.migrate(state, options)
         mail.messages = {}
         changed = true
     end
+    if type(mail.delivered) ~= "table" then
+        mail.delivered = {}
+        changed = true
+    end
     if options.seedDefaults and #mail.messages == 0 then
         for index, definition in ipairs(LEGACY_MESSAGES) do
             mail.messages[index] = legacyMessage(definition, index, legacyClaimed, now)
