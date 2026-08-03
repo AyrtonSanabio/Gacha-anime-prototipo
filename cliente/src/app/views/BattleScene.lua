@@ -21,7 +21,6 @@ local Combat = require("app.logic.Combat")
 local Config = require("app.logic.BattleConfig")
 local Effects = require("app.logic.Effects")
 local Skills = require("app.logic.Skills")
-local CharacterKits = require("app.logic.CharacterKits")
 local CombatAnimation = require("app.combat_animation")
 local CombatAudio = require("app.logic.CombatAudio")
 local ReactionPlayer = require("app.logic.CombatReactionPlayer")
@@ -30,6 +29,8 @@ local ScreenFxDirector = require("app.logic.CombatScreenFxDirector")
 local PresentationController = require("app.logic.CombatPresentationController")
 local Stage = require("app.logic.BattleStage")
 local BattleFacing = require("app.logic.BattleFacing")
+local BattleTeamBuilder = require("app.battle.BattleTeamBuilder")
+local BattleHudFactory = require("app.battle.BattleHudFactory")
 local BattleReport = require("app.logic.BattleReport")
 local BattleReportOverlay = require("app.views.BattleReportOverlay")
 local HudIdle = require("app.hud_idle_data")
@@ -53,118 +54,12 @@ local TEAM_TINT = {
     enemy  = { hp = cc.c4b(228, 82, 82, 255),  text = cc.c3b(255, 220, 215) },
 }
 
-local function stringSeed(value)
-    local seed = 0
-    for i = 1, #tostring(value or "battle") do
-        seed = (seed + string.byte(tostring(value), i) * i) % 10007
-    end
-    return seed
-end
-
-local function addUniqueCharacter(out, used, character, slot)
-    if not character or used[character.id] then return false end
-    used[character.id] = true
-    out[slot or (#out + 1)] = character
-    return true
-end
-
-local function selectedPlayerTeam(shared, Formation, CharacterData)
-    local team, used = {}, {}
-    for slot, id in ipairs(Formation.slots(shared)) do
-        if id and id ~= 0 then addUniqueCharacter(team, used, CharacterData.getById(id), slot) end
-    end
-    return team
-end
-
-local function enemyCharacters(CharacterData, pending, seed)
-    local team, used = {}, {}
-    if pending and pending.enemy then
-        local enemy = pending.enemy
-        local character = enemy.id and CharacterData.getById(enemy.id) or nil
-        if character and (enemy.boss == true or CharacterKits.has(character.id)) then
-            addUniqueCharacter(team, used, character, 1)
-        end
-    end
-    local roster = {}
-    for _, character in ipairs(CharacterData.sampleRoster) do
-        if CharacterKits.has(character.id) then roster[#roster + 1] = character end
-    end
-    for slot = 1, Config.teamSize do
-        if not team[slot] then
-            for offset = 0, #roster - 1 do
-                local index = ((seed + slot * 37 + offset) % #roster) + 1
-                if addUniqueCharacter(team, used, roster[index], slot) then break end
-            end
-        end
-    end
-    return team
-end
-
--- z explicito: os botoes ficam na faixa inferior do HUD, que e desenhada ACIMA
--- dos lutadores. Com o z fixo antigo (30) o painel sumia atras da faixa.
-local function makeTextButton(parent, text, x, y, width, z, onClick)
-    ui.creamPanel(parent, x - width / 2, y - 16, width, 32, z)
-    local buttonLabel = cc.Label:createWithSystemFont(text, "Arial", 13)
-    buttonLabel:setColor(cc.c3b(25, 25, 25))
-    local item = cc.MenuItemLabel:create(buttonLabel):onClicked(function()
-        ui.playClick()
-        onClick(buttonLabel)
-    end)
-    cc.Menu:create(item):move(x, y):addTo(parent, z + 1)
-    return buttonLabel
-end
-
-local function formatCombatNumber(value)
-    local text = tostring(math.max(0, math.floor(value or 0)))
-    while true do
-        local replaced, count = text:gsub("^(%-?%d+)(%d%d%d)", "%1.%2")
-        text = replaced
-        if count == 0 then break end
-    end
-    return text
-end
-
--- ============================================================
--- Realce por brilho no chao. O circulo e achatado por um wrapper (vira elipse
--- deitada) e o pulso roda no filho, pra escala do pulso nao desfazer o achatamento.
--- ============================================================
-local function footGlow(parent, radius, color, z)
-    local wrap = cc.Node:create()
-    wrap:setScaleY(0.30)
-    wrap:setVisible(false)
-    parent:addChild(wrap, z or 1)
-
-    local ring = cc.DrawNode:create()
-    ring:drawDot(cc.p(0, 0), radius, cc.c4f(color[1], color[2], color[3], 0.18))
-    ring:drawCircle(cc.p(0, 0), radius, 0, 44, false, cc.c4f(color[1], color[2], color[3], 0.95))
-    ring:drawCircle(cc.p(0, 0), radius * 0.70, 0, 44, false, cc.c4f(color[1], color[2], color[3], 0.42))
-    wrap:addChild(ring)
-    wrap.ring = ring
-    return wrap
-end
-
-local function setGlow(glow, on, period, amount)
-    if glow:isVisible() == on then return end
-    glow:setVisible(on)
-    glow.ring:stopAllActions()
-    glow.ring:setScale(1)
-    if not on then return end
-    glow.ring:runAction(cc.RepeatForever:create(cc.Sequence:create(
-        cc.EaseSineInOut:create(cc.ScaleTo:create(period, amount)),
-        cc.EaseSineInOut:create(cc.ScaleTo:create(period, 1.0)))))
-end
-
--- Seta apontando pra baixo sobre a cabeca do alvo selecionavel.
-local function targetArrow(parent, y, size)
-    local node = cc.DrawNode:create()
-    node:drawPolygon({
-        cc.p(-size, size * 0.9), cc.p(size, size * 0.9), cc.p(0, -size * 0.55),
-    }, 3, cc.c4f(1, 0.55, 0.10, 0.92), 1.5, cc.c4f(1, 0.86, 0.45, 1))
-    node:setPosition(0, y)
-    node:setVisible(false)
-    parent:addChild(node, 12)
-    return node
-end
+local stringSeed = BattleTeamBuilder.seed
+local makeTextButton = BattleHudFactory.textButton
+local formatCombatNumber = BattleHudFactory.formatNumber
+local footGlow = BattleHudFactory.footGlow
+local setGlow = BattleHudFactory.setGlow
+local targetArrow = BattleHudFactory.targetArrow
 
 function BattleScene:showWithScene(transition, time, more)
     return ViewBase.showWithScene(self, transition or "PAGETURN", time or 0.46, more)
@@ -222,7 +117,7 @@ function BattleScene:onCreate()
     end
     shared.pendingBattle = nil
 
-    local playerChars = selectedPlayerTeam(shared, Formation, CharacterData)
+    local playerChars = BattleTeamBuilder.player(shared, Formation, CharacterData)
     local equip = Equipment.getTotalBonus(shared.equipment)
     local playerUnits, playerLevels = {}, {}
     -- playerPower e enemyBasePower precisam da MESMA base (stats de ficha):
@@ -245,7 +140,7 @@ function BattleScene:onCreate()
     end
 
     local seed = stringSeed(pending and pending.stageId or os.date("%Y%m%d"))
-    local enemyChars = enemyCharacters(CharacterData, pending, seed)
+    local enemyChars = BattleTeamBuilder.enemy(CharacterData, pending, seed, Config.teamSize)
     local isBossBattle = pending and pending.enemy and pending.enemy.boss == true
     local enemyBaseStats, enemyBasePower = {}, 0
     for slot = 1, Config.teamSize do

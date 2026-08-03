@@ -511,6 +511,21 @@ test("state_service", function()
     assert(require("app.services.StateService").selfTest())
 end)
 
+test("battle_team_builder", function()
+    local Builder = require("app.battle.BattleTeamBuilder")
+    local Formation = { slots = function() return { 20039, 20040, 20041, 20042, 20043, 20044 } end }
+    local player = Builder.player({}, Formation, CharacterData)
+    local enemyA = Builder.enemy(CharacterData, nil, Builder.seed("same"), 6)
+    local enemyB = Builder.enemy(CharacterData, nil, Builder.seed("same"), 6)
+    assert(#player == 6 and #enemyA == 6 and #enemyB == 6)
+    local seen = {}
+    for slot, character in ipairs(enemyA) do
+        assert(not seen[character.id])
+        seen[character.id] = true
+        assert(enemyB[slot].id == character.id)
+    end
+end)
+
 test("sasuke_the_last_ultimate_is_offensive", function()
     local Combat = require("app.logic.Combat")
     local sasuke = Combat.makeRawUnit({ id=20115, name="Sasuke Uchiha (The Last)", slot=1,
