@@ -12,6 +12,8 @@ poderem ser adotadas por uma cena de cada vez sem quebrar as outras.
 
 local M = {}
 local Fonts = require("app.fonts")
+local AssetLoader = require("app.ui.AssetLoader")
+local Navigation = require("app.ui.Navigation")
 
 local okArtBounds, ART_BOUNDS = pcall(require, "app.logic.art_bounds")
 if not okArtBounds then ART_BOUNDS = {} end
@@ -701,117 +703,16 @@ end
 -- ============================================================
 -- Fundo esticado na tela toda + top-bar com gradiente
 -- ============================================================
-function M.background(scene, file)
-    local W, H = display.width, display.height
-    local bg = display.newSprite("hud/" .. file):addTo(scene)
-    bg:setPosition(display.cx, display.cy)
-    local sz = bg:getContentSize()
-    bg:setScaleX(W / sz.width)
-    bg:setScaleY(H / sz.height)
-    return bg
-end
-
-function M.dim(scene, alpha)
-    local d = cc.LayerColor:create(cc.c4b(5, 8, 15, alpha or 150), display.width, display.height)
-    d:setPosition(display.left, display.bottom)
-    scene:addChild(d)
-    return d
-end
-
--- Manga-like page transition, scoped to scenes that opt in.
-function M.pageTurnTransition(duration, backwards)
-    return "PAGETURN", duration or 0.46, backwards or false
-end
-
-function M.enterPageScene(scene, sceneName, backwards)
-    local transition, time, more = M.pageTurnTransition(nil, backwards)
-    return scene:getApp():enterScene(sceneName, transition, time, more)
-end
-
+M.background = Navigation.background
+M.dim = Navigation.dim
+M.pageTurnTransition = Navigation.pageTurnTransition
+M.enterPageScene = Navigation.enterPageScene
 function M.topBar(scene, heightPx, titleText)
-    local W = display.width
-    local barH = heightPx or 90
-    local topBar = display.newSprite("hud/bar_top_gradient.png")
-    topBar:setAnchorPoint(0.5, 1)
-    topBar:setPosition(display.cx, display.top)
-    local sz = topBar:getContentSize()
-    topBar:setScaleX(W / sz.width)
-    topBar:setScaleY(barH / sz.height)
-    -- o PNG é transparente no topo e preto opaco na base; sem o flip ele
-    -- rendia uma faixa preta com corte seco na altura heightPx (visível em
-    -- fundo claro). Invertido: escuro no topo (atrás do título) sumindo suave.
-    topBar:setFlippedY(true)
-    scene:addChild(topBar)
-    if titleText then
-        local titleY = display.top - math.min(30, barH * 0.34)
-        local shadow = M.titleLabel(scene, titleText, display.cx + 2, titleY - 2, 28,
-            M.HIFI_BLACK)
-        shadow:setOpacity(210)
-        shadow:setLocalZOrder(2)
-        local title = M.titleLabel(scene, titleText, display.cx, titleY, 28, M.HIFI_YELLOW)
-        title:setLocalZOrder(3)
-
-        local accentW = math.min(W * 0.18, 180)
-        local line = cc.DrawNode:create()
-        line:drawSegment(cc.p(display.cx - accentW, titleY - 25),
-            cc.p(display.cx + accentW, titleY - 25), 1.2,
-            cc.c4f(1, 0.82, 0, 0.82))
-        line:drawSegment(cc.p(display.cx - accentW - 18, titleY - 25),
-            cc.p(display.cx - accentW - 5, titleY - 25), 2.2,
-            cc.c4f(1, 1, 1, 0.72))
-        line:drawSegment(cc.p(display.cx + accentW + 5, titleY - 25),
-            cc.p(display.cx + accentW + 18, titleY - 25), 2.2,
-            cc.c4f(1, 1, 1, 0.72))
-        scene:addChild(line, 2)
-    end
-    return topBar
+    return Navigation.topBar(M, scene, heightPx, titleText)
 end
-
--- botão de voltar padrão (canto superior esquerdo)
 function M.backButton(scene, onClick)
-    local x, y = display.left + 42, display.top - 34
-    local glyph = cc.DrawNode:create()
-    glyph:drawDot(cc.p(0, 0), 27, cc.c4f(0.02, 0.025, 0.035, 0.78))
-    glyph:drawCircle(cc.p(0, 0), 26, 0, 48, false, cc.c4f(0.96, 0.96, 0.96, 0.96))
-    glyph:drawSegment(cc.p(8, 0), cc.p(-8, 0), 2.2, cc.c4f(1, 1, 1, 1))
-    glyph:drawSegment(cc.p(-8, 0), cc.p(1, 9), 2.2, cc.c4f(1, 1, 1, 1))
-    glyph:drawSegment(cc.p(-8, 0), cc.p(1, -9), 2.2, cc.c4f(1, 1, 1, 1))
-    glyph:drawSegment(cc.p(-17, -19), cc.p(17, -19), 1.4,
-        cc.c4f(1, 0.82, 0, 0.88))
-    glyph:setPosition(x, y)
-    scene:addChild(glyph, 90)
-
-    local btn = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
-    btn:setOpacity(0)
-    btn:setScaleX(56 / 130)
-    btn:setScaleY(56 / 110)
-    btn:onClicked(function()
-        M.playClick()
-        if onClick then onClick() else scene:getApp():enterScene("MainScene") end
-    end)
-    cc.Menu:create(btn):move(x, y):addTo(scene, 91)
-    return btn
+    return Navigation.backButton(M, scene, onClick)
 end
-
--- ============================================================
--- Planta uma figura de personagem "pelos PÉS" -- o coração da correção de
--- proporção. Ancora a base da imagem em (x, feetY) e escala pra uma ALTURA-ALVO
--- ÚNICA na tela (targetHeight). Assim qualquer PNG novo, de qualquer dimensão,
--- entra proporcional só pondo o nome do arquivo -- desde que seja um recorte de
--- corpo inteiro com fundo transparente (o padrão do pipeline rembg do projeto).
---
--- opts:
---   maxWidth    -> teto de largura na tela (rede de segurança p/ arte muito
---                  mais larga que alta não invadir o vizinho). Se bater, a
---                  figura fica menor que targetHeight (proporção preservada).
---   maxWidthMode="clip" -> mantém a altura em poses verticais e recorta só o
---                  excesso lateral. Poses horizontais ainda são reduzidas.
---   heightScale -> multiplicador fino por personagem (default 1.0). Só mexer
---                  se um personagem específico ficar grande/pequeno demais.
---   feetInset   -> fração (0-1) da altura da imagem que é espaço vazio ABAIXO
---                  dos pés reais; empurra a figura pra baixo pra os pés
---                  tocarem feetY (default 0 = pés no fundo da imagem).
--- Retorna: sprite, escalaAplicada, larguraNaTela, alturaNaTela
 -- ============================================================
 function M.plantFigure(parent, file, x, feetY, targetHeight, opts)
     opts = opts or {}
@@ -1322,51 +1223,8 @@ end
 -- no meio do stream não tem. Procuramos "IEND" nos últimos 64 bytes (tolera
 -- lixo colado no fim do arquivo, que o Cocos ignora e não trava -- caso do
 -- portrait_unit05/13, que têm 12 bytes de sobra mas renderizam normal).
-local function pngComplete(fullpath)
-    local f = io.open(fullpath, "rb")
-    if not f then return false end
-    local size = f:seek("end")
-    if not size or size < 33 then f:close(); return false end
-    local n = size < 64 and size or 64
-    f:seek("set", size - n)
-    local tail = f:read(n)
-    f:close()
-    return tail ~= nil and tail:find("IEND", 1, true) ~= nil
-end
-
--- true se o asset dá pra usar (existe E, se for png, decodifica). O 2º retorno
--- é o motivo ("ausente"/"corrompido") quando não dá.
-function M.assetUsable(file)
-    local fu = cc.FileUtils:getInstance()
-    local rel = "hud/" .. file
-    if not fu:isFileExist(rel) then return false, "ausente" end
-    if file:lower():match("%.png$") then
-        if not pngComplete(fu:fullPathForFilename(rel)) then return false, "corrompido" end
-    end
-    return true
-end
-
--- mantém o nome antigo, agora validando integridade também
-function M.fileExists(file)
-    return M.assetUsable(file)
-end
-
--- cria um sprite a partir de `file`; se faltar OU estiver corrompido, usa
--- `fallback` e avisa no console. Retorna (sprite, usouOArquivoPedido).
-function M.safeSprite(file, fallback)
-    fallback = fallback or "roster_silhouette.png"
-    local ok, why = M.assetUsable(file)
-    if not ok then
-        print("[ui] asset '" .. tostring(file) .. "' " .. tostring(why) .. " -> usando " .. fallback)
-    end
-    return display.newSprite("hud/" .. (ok and file or fallback)), ok
-end
-
--- troca a textura de um sprite já existente, com o mesmo fallback seguro
-function M.safeSetTexture(sprite, file, fallback)
-    fallback = fallback or "roster_silhouette.png"
-    local ok = M.assetUsable(file)
-    sprite:setTexture("hud/" .. (ok and file or fallback))
-end
-
+M.assetUsable = AssetLoader.assetUsable
+M.fileExists = AssetLoader.fileExists
+M.safeSprite = AssetLoader.safeSprite
+M.safeSetTexture = AssetLoader.safeSetTexture
 return M
