@@ -8,33 +8,17 @@ return {
     charged = { impact = { "sounds/franchise/common/fire_whoosh.mp3", "sounds/franchise/common/water_splash.mp3" } },
     ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3", "sounds/franchise/common/water_splash.mp3" } },
   },
-  [20007] = {
-    basic = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-    charged = { impact = { "sounds/franchise/common/sword_slash.mp3" } },
-  },
-  [20008] = {
+    [20008] = {
     basic = { impact = { "sounds/franchise/common/explosion.mp3" } },
     ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
   },
-  [20009] = {
-    basic = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-    ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-  },
-  [20011] = {
+    [20011] = {
     basic = { impact = { "sounds/franchise/common/sword_slash.mp3" } },
   },
   [20012] = {
     basic = { impact = { "sounds/franchise/common/sword_slash.mp3" } },
   },
-  [20014] = {
-    basic = { impact = { "sounds/franchise/common/explosion.mp3" } },
-    ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-  },
-  [20015] = {
-    basic = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-    ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-  },
-  [20018] = {
+      [20018] = {
     basic = { start = { "sounds/franchise/dragon_ball/charge.mp3" }, impact = { "sounds/franchise/dragon_ball/energy_finish.mp3" } },
     charged = { start = { "sounds/franchise/dragon_ball/charge.mp3" }, impact = { "sounds/franchise/dragon_ball/energy_finish.mp3" } },
     ultimate = { start = { "sounds/franchise/dragon_ball/charge.mp3" }, impact = { "sounds/franchise/dragon_ball/energy_finish.mp3" } },
@@ -68,11 +52,7 @@ return {
     charged = { start = { "sounds/franchise/naruto/jutsu_start.mp3" } },
     ultimate = { start = { "sounds/franchise/naruto/jutsu_start.mp3" }, impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
   },
-  [20033] = {
-    basic = { start = { "sounds/franchise/naruto/jutsu_start.mp3" }, impact = { "sounds/franchise/common/punch_basic.mp3" } },
-    ultimate = { start = { "sounds/franchise/naruto/jutsu_start.mp3" }, impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-  },
-  [20034] = {
+    [20034] = {
     charged = { start = { "sounds/franchise/naruto/jutsu_start.mp3" } },
   },
   [20035] = {
@@ -194,11 +174,7 @@ return {
     charged = { impact = { "sounds/franchise/one_piece/armament_haki.mp3" } },
     ultimate = { start = { "sounds/franchise/one_piece/observation_haki.mp3" }, impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
   },
-  [20106] = {
-    basic = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-    ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
-  },
-  [20107] = {
+    [20107] = {
     basic = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
     ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
   },

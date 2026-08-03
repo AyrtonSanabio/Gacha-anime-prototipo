@@ -38,10 +38,11 @@ function M.outgoingMultiplier(attacker, target)
     elseif attacker.id == 20027 and target.type == "skill" then
         mult = mult * 1.25
     end
-    if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 1.70 end
+    if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 11.0 end
     if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .25) end
+    if attacker.id == 20113 and active(target, "soaked") then mult = mult * 1.30 end
     if attacker.id == 20134 and attacker.special then
-        mult = mult * (target.slot == attacker.special.rivalSlot and 1.50 or .80)
+        mult = mult * (target.slot == attacker.special.rivalSlot and 1.80 or .85)
     end
     -- Marca Coletiva: o Alvo do Odio sofre mais de TODA a equipe do Sasuke,
     -- nao so dele. O proprio Sasuke soma o bonus de odio acumulado por cima.
@@ -204,6 +205,11 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
 end
 
 function M.splitIncomingDamage(target, raw)
+    -- Luffy Molhado guarda tudo que absorveu; a ultimate devolve em area.
+    if target.id == 20056 and raw > 0 then
+        target.special = target.special or {}
+        target.special.soakedDamage = (target.special.soakedDamage or 0) + raw
+    end
     local battle = target._battle
     if not battle or raw <= 0 then return nil end
     local meditating = active(target, "meditate")

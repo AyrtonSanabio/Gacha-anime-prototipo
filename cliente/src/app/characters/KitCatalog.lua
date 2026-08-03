@@ -56,14 +56,14 @@ K[20047] = kit("suporte", skill("Passo de Bloco", "Causa 85% do ATK.", 85),
     { "Bateria da Tripulacao", "A cada 3 acoes de aliados, todos recebem 8 SP e o aliado com menos vida cura 5%." })
 K[20049] = kit("atk", skill("Golpe de Alta Tecnologia", "Causa 100% do ATK e ganha 1 carga de Liberdade.", 100, { freedom = 1 }),
     skill("Impulso Egghead", "Causa 175% do ATK e ganha 2 cargas de Liberdade.", 175, { freedom = 2 }),
-    skill("Forma Livre", "Causa 300% do ATK e consome Liberdade: cada carga acrescenta 35% do ATK.", 300, { consumeFreedom = 35 }),
+    skill("Forma Livre", "Causa 500% do ATK e consome Liberdade: cada carga acrescenta 35% do ATK.", 500, { consumeFreedom = 35 }),
     { "Liberdade", "Acumula ate 5 cargas com ataques; a ultimate converte todas em dano." })
-K[20050] = kit("atk", skill("Cacador de Gigantes", "Causa 100% do ATK. A cada terceiro basico no mesmo alvo, causa mais 12% da vida maxima dele.", 100, { elbafBasic = true }),
+K[20050] = kit("atk", skill("Cacador de Gigantes", "Causa 100% do ATK. A cada segundo basico no mesmo alvo, causa mais 12% da vida maxima dele.", 100, { elbafBasic = true }),
     skill("Machado de Elbaf", "Causa 180% do ATK e ignora 20% da defesa.", 180, { ignoreDef = .20 }),
     skill("Queda do Gigante", "Causa 300% do ATK mais 18% da vida maxima do alvo e ignora 30% da defesa.", 300, { trueMaxHp = .18, ignoreDef = .30 }),
     { "Exterminador de Tanks", "O dano percentual usa a vida maxima do alvo e nao e reduzido por defesa." })
 K[20052] = kit("atk", skill("Tabela", "Causa 80% do ATK proprio mais 20% do maior ATK entre aliados vivos.", 80, { allyAtk = .20 }),
-    skill("Chute Colocado", "Causa 165% do ATK.", 165),
+    skill("Chute Colocado", "Causa 165% do ATK mais 20% da SOMA do ATK de todos os aliados vivos.", 165, { allyAtkSum = .20 }),
     skill("Gol da Tripulacao", "Causa 250% do ATK mais 30% para cada outro aliado vivo.", 250, { perAliveAlly = 30 }),
     { "Jogo Coletivo", "O dano usa a forca dos companheiros e cresce enquanto a equipe permanece viva." })
 K[20054] = kit("atk", skill("Alavanca", "Causa 80% do ATK proprio mais 35% do ATK atual do alvo.", 80, { targetAtk = .35 }),
@@ -118,10 +118,10 @@ K[20115] = kit("assassino",
 K[20123] = kit("tank",
     skill("Golpe de Ki Azul", "Causa 95% do ATK e concede 1 Pressao Azul. Cada carga da 4% de reducao de dano e 5% de dano causado, ate 5.", 95,
         { bluePressure = 1 }),
-    skill("Barreira do Orgulho", "Causa 165% do ATK e cria escudo de 12% da vida maxima. Abaixo de 50% da vida, o escudo vira 20% e concede 2 Pressoes Azuis.", 165,
-        { selfShield = .12, selfShieldLow = .20, bluePressureLow = 2 }),
-    skill("Evolucao Blue", "Cura 20% da vida, cria escudo de 30%, concede 5 Pressoes Azuis e, por uma rodada, atrai os basicos e carregados inimigos, ganhando 8 SP por golpe recebido.", 0,
-        { selfHealOnce = .20, selfShield = .30, bluePressure = 5, blueTaunt = true }),
+    skill("Barreira do Orgulho", "Causa 165% do ATK e cria escudo de 12% da vida maxima. Abaixo de 50% da vida, o escudo vira 20%, cura 30% da vida maxima e concede 2 Pressoes Azuis.", 165,
+        { selfShield = .12, selfShieldLow = .20, bluePressureLow = 2, selfHealLow = .30 }),
+    skill("Evolucao Blue", "Cura 40% da vida, cria escudo de 30%, concede 5 Pressoes Azuis e, por uma rodada, atrai os basicos e carregados inimigos, ganhando 8 SP por golpe recebido.", 0,
+        { selfHealOnce = .40, selfShield = .30, bluePressure = 5, blueTaunt = true }),
     { "Principe Inabalavel", "A cada 12% da vida maxima perdida de forma acumulada, ganha 12% de DEF e 5% de ATK permanentes, sem limite. A primeira queda abaixo de 30% remove os efeitos negativos e concede escudo de 15%." })
 
 -- Crocodile e Franky: aprovados em KITS_TANKS_APROVADOS.md, implementados 2026-08-02.
@@ -227,7 +227,7 @@ K[20029] = kit("atk",
         { ssjRatio = 245, ssjIgnoreDef = .20 }),
     skill("Furia Super Saiyajin", "Causa 335% do ATK. Se ainda nao transformou, transforma na hora e ataca de novo.", 335,
         { ssjTrigger = true }),
-    { "Lenda dos Saiyajins", "Ao chegar a 60% do SP ou cair abaixo de 70% da vida, transforma: +70% de ATK, +20% de critico, e passa a perder 1% da vida maxima por rodada." })
+    { "Lenda dos Saiyajins", "Ao chegar a 60% do SP ou cair abaixo de 70% da vida, transforma: +1000% de ATK e 100% de critico, mas passa a perder 34% da vida maxima por rodada. E uma janela curta e devastadora." })
 K[20030] = kit("assassino",
     skill("Reacao Automatica", "Causa 100% do ATK, ou 180% se tiver esquivado desde a ultima acao.", 100, { afterDodge = 180 }),
     skill("Corpo Livre", "Causa 150% do ATK e garante a esquiva do proximo ataque recebido, respondendo com 100% do ATK.", 150,
@@ -250,9 +250,10 @@ K[20019] = kit("skill",
 
 -- One Piece --------------------------------------------------
 K[20037] = kit("assassino",
-    skill("Yasakani no Magatama", "Quatro lasers de 35% do ATK distribuidos entre inimigos diferentes, cada um critando sozinho.", 35,
-        { magic = true, bounce = { 35, 35, 35, 35 } }),
-    skill("Ama no Murakumo", "Causa 190% do ATK ignorando 30% da defesa.", 190, { ignoreDef = .30 }),
+    skill("Yasakani no Magatama", "Seis lasers de 35% do ATK distribuidos entre inimigos diferentes, cada um critando sozinho.", 35,
+        { magic = true, bounce = { 35, 35, 35, 35, 35, 35 } }),
+    skill("Ama no Murakumo", "Causa 190% do ATK ignorando 30% da defesa. Contra alvo protegido por escudo, o dano triplica.", 190,
+        { ignoreDef = .30, vsShield = 3 }),
     skill("Yata no Kagami", "Causa 320% do ATK no alvo e 40% em todos os outros inimigos.", 320, { othersSplash = 40 }),
     { "Velocidade da Luz", "Sempre que um inimigo for usar a ultimate, Kizaru dispara antes por 150% do ATK. Se o alvo morrer, a ultimate nao acontece. Uma vez por rodada." })
 K[20121] = kit("assassino",
@@ -333,12 +334,6 @@ K[20032] = kit("assassino",
     skill("64 Palmas dos Oito Trigramas", "64 golpes de 8% do ATK; cada um rouba 2 SP. Por 2 turnos o alvo nao ganha SP de forma alguma.", 8,
         { sixtyFour = 8, spPerHitDrain = 2, noResource = true }),
     { "Punho Gentil", "Todo dano dela atravessa escudo e ignora 25% da defesa." })
-K[20033] = kit("skill",
-    skill("Movimento da Dama", "Causa 100% do ATK e pode escolher qualquer inimigo, frente ou fundo.", 100),
-    skill("Xeque", "Causa 165% do ATK; contra alvo abaixo de 40% da vida, ignora 40% da defesa.", 165, { lowHpIgnoreDef = .40 }),
-    skill("Xeque-Mate", "Causa 320% do ATK mais 90% para cada peca capturada. Se o alvo ficar abaixo de 30% da vida depois do golpe, e eliminado.", 320,
-        { perFallen = 90, mateExecute = .30 }),
-    { "A Peca Mais Poderosa", "Escolhe qualquer inimigo ignorando a protecao da linha de frente e causa +10% de dano para cada inimigo ja derrotado nesta batalha." })
 K[20034] = kit("skill",
     skill("Petalas Cortantes", "Causa 90% do ATK magico.", 90, { magic = true }),
     skill("Sinal Mental", "Causa 150% do ATK magico e a proxima acao do alvo causa 30% menos dano.", 150, { magic = true, weaken = .30 }),
@@ -372,20 +367,15 @@ K[20105] = kit("atk",
     skill("Jab Incandescente", "Causa 100% do ATK e aplica 1 Brasa no alvo. Ao acumular 3 Brasas, o alvo queima 6% da vida maxima por turno e nao pode ser curado por 2 turnos.", 100,
         { ember = 1 }),
     skill("Cruzado em Chamas", "Causa 175% do ATK e aplica 2 Brasas.", 175, { ember = 2 }),
-    skill("Punho da Revolucao", "Causa 360% do ATK e aplica 3 Brasas de uma vez.", 360, { ember = 3 }),
+    skill("Punho da Revolucao", "Golpes de 100% do ATK em cadeia: cada um aplica 1 Brasa e tem 50% de chance de encadear outro. Nao para enquanto Sabo acertar.", 100,
+        { emberChain = .50 }),
     { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 25% o dano de Sabo contra aquele alvo, sem teto de Brasas. A queimadura das 3 Brasas nao pode ser removida." })
-K[20106] = kit("atk",
-    skill("Toque de Primeira", "Causa 90% do ATK mais 12% para cada aliado vivo.", 90, { perAliveAlly = 12 }),
-    skill("Chute Colocado", "Causa 160% do ATK mais 15% para cada aliado vivo.", 160, { perAliveAlly = 15 }),
-    skill("Jogada Ensaiada", "Causa 250% do ATK mais 18% por aliado vivo e concede escudo de 10% da vida maxima a toda a equipe.", 250,
-        { perAliveAlly = 12, allShield = .08 }),
-    { "Time Inteiro em Campo", "Quanto mais aliados vivos, mais forte cada golpe. Sozinho, Sabo e o mais fraco do elenco." })
 K[20107] = kit("suporte",
     skill("Ordem Direta", "Causa 85% do ATK e concede 12 SP ao aliado com maior ATK.", 85, { spStrongest = 12 }),
     skill("Plano de Batalha", "Causa 140% do ATK e concede +30% de dano ao aliado com maior ATK por 2 turnos.", 140,
         { buffStrongest = .30 }),
-    skill("Chefe de Estado-Maior", "Causa 230% do ATK e enche por completo o SP do aliado com maior ATK. Uma vez por batalha.", 230,
-        { royalOrder = true }),
+    skill("Chefe de Estado-Maior", "Custa 120 SP. Causa 230% do ATK e enche por completo o SP do aliado com maior ATK. Sem limite de usos.", 230,
+        { royalOrder = true, spCost = 120 }),
     { "Comando Revolucionario", "Nao busca dano proprio: existe para o carregador da equipe agir antes e mais vezes." })
 K[20108] = kit("atk",
     skill("Golpe Fraterno", "Causa 100% do ATK.", 100),
@@ -401,12 +391,6 @@ K[20013] = kit("skill",
     skill("Espetaculo de Fios", "Causa 200% do ATK em todos; a proxima acao do alvo escolhido atinge a propria equipe.", 200,
         { allEnemies = true, confuse = true }),
     { "Dono dos Fios", "Cada inimigo que ataca a propria equipe concede 10 SP a Doflamingo." })
-K[20014] = kit("tank",
-    skill("Linha Parasita", "Causa 90% do ATK e prende o alvo como Parasita por 3 turnos.", 90, { parasite = 3 }),
-    skill("Divisao de Dor", "Causa 155% do ATK e renova o Parasita.", 155, { parasite = 3 }),
-    skill("Sofra Por Mim", "Causa 220% do ATK e, por 3 rodadas, 60% de todo dano que Doflamingo sofrer e repassado ao Parasita.", 220,
-        { parasite = 3, parasiteShare = .60 }),
-    { "Parasita", "Enquanto o Parasita viver, 35% do dano recebido por Doflamingo e repassado a ele." })
 K[20016] = kit("suporte",
     skill("Nota Desafinada", "Causa 85% do ATK.", 85),
     skill("Abrir o Show", "Nao ataca: toda a equipe recebe +25% de dano e +15% de critico por 2 turnos.", 0,
@@ -416,24 +400,12 @@ K[20016] = kit("suporte",
     { "Preco do Palco", "O carregado nao causa dano nenhum: o buff da equipe custa o turno inteiro de Doflamingo." })
 
 -- Buggy ------------------------------------------------------
-K[20007] = kit("tank",
-    skill("Corte em Pedacos", "Causa 95% do ATK.", 95),
-    skill("Separacao", "Causa 150% do ATK e cura 8% da vida maxima.", 150, { healDamage = .20, healCap = .10 }),
-    skill("Palhaco Imortal", "Causa 240% do ATK e limpa todos os proprios efeitos negativos.", 240, { cleanseSelf = true }),
-    { "Corpo em Pedacos", "Sofre 30% menos dano de ataques fisicos diretos. Dano magico, continuo, verdadeiro e percentual passa normalmente." })
 K[20008] = kit("assassino",
     skill("Faca da Sorte", "Causa 100% do ATK com 25% de critico adicional.", 100, { critBonus = .25 }),
     skill("Truque Duplo", "Dois golpes de 90% do ATK, cada um com 25% de critico adicional.", 90,
         { hits = { 90, 90 }, critBonus = .25 }),
     skill("Golpe de Mestre", "Causa 300% do ATK com critico garantido.", 300, { forceCrit = true }),
     { "Sorte do Palhaco", "Todos os golpes tem 25% de chance de critico alem do normal. Quando crita, ganha 8 SP." })
-K[20009] = kit("assassino",
-    skill("Faca Voadora", "Causa 125% do ATK no inimigo com menos vida, em qualquer fileira.", 125),
-    skill("Chuva de Facas", "Tres facas de 85% do ATK no inimigo com menos vida.", 85, { hits = { 85, 85, 85 } }),
-    skill("Alvo Certeiro", "Causa 380% do ATK no inimigo com menos vida, ignora 30% da defesa e elimina alvo abaixo de 25% da vida.", 380, { ignoreDef = .30, mateExecute = .25 }),
-    { "Sempre o Mais Fraco", "Ignora a protecao da linha de frente e persegue sempre o inimigo com menos vida." })
-
--- Brook ------------------------------------------------------
 K[20004] = kit("skill",
     skill("Lamina Gelida", "Causa 85% do ATK e congela 15 SP do alvo.", 85, { drainSp = 15 }),
     skill("Corte de Alma", "Causa 145% do ATK, congela 25 SP e reduz em 40% o ganho de SP do alvo por 2 turnos.", 145,
@@ -482,16 +454,18 @@ K[20002] = kit("atk",
 
 -- Zoro -------------------------------------------------------
 K[20133] = kit("atk",
-    skill("Corte de Asura", "Tres cortes de 42% do ATK, cada um critando sozinho.", 42, { hits = { 42, 42, 42 } }),
-    skill("Seis Caminhos de Asura", "Seis cortes de 40% do ATK.", 40, { hits = { 40, 40, 40, 40, 40, 40 } }),
-    skill("Ashura: Makyusen", "Nove cortes de 45% do ATK; cada um crita sozinho e o ultimo ignora 40% da defesa.", 45,
-        { hits = { 45, 45, 45, 45, 45, 45, 45, 45, 45 }, lastHitIgnoreDef = .40 }),
-    { "Tres Cabecas, Seis Bracos", "Cada corte rola critico separadamente, entao critico e acerto multiplo valem o dobro nele." })
+    skill("Corte de Asura", "Tres cortes de 58% do ATK, cada um critando sozinho.", 58, { hits = { 58, 58, 58 } }),
+    skill("Seis Caminhos de Asura", "Seis cortes de 55% do ATK, ignorando 20% da defesa.", 55,
+        { hits = { 55, 55, 55, 55, 55, 55 }, ignoreDef = .20 }),
+    skill("Ashura: Makyusen", "Nove cortes de 62% do ATK; cada um crita sozinho, todos ignoram 25% da defesa e o ultimo ignora 50%.", 62,
+        { hits = { 62, 62, 62, 62, 62, 62, 62, 62, 62 }, ignoreDef = .25, lastHitIgnoreDef = .50 }),
+    { "Tres Cabecas, Seis Bracos", "Cada corte rola critico separadamente e recebe +15% de chance de critico, entao critico e acerto multiplo valem o dobro nele." })
 K[20134] = kit("assassino",
-    skill("Provocacao", "Causa 100% do ATK.", 100),
-    skill("Corte do Duelo", "Causa 175% do ATK.", 175),
-    skill("Fim do Duelo", "Causa 330% do ATK ignorando 30% da defesa.", 330, { ignoreDef = .30 }),
-    { "So Me Interessa Um", "Escolhe um Rival no inicio da batalha: causa +50% de dano contra ele e 20% menos contra todos os outros." })
+    skill("Provocacao", "Causa 120% do ATK.", 120),
+    skill("Corte do Duelo", "Causa 210% do ATK.", 210),
+    skill("Fim do Duelo", "Causa 420% do ATK ignorando 40% da defesa. Se o Rival morrer, escolhe outro na hora.", 420,
+        { ignoreDef = .40, rerival = true }),
+    { "So Me Interessa Um", "Escolhe um Rival no inicio da batalha: causa +80% de dano contra ele e 15% menos contra todos os outros. Ao derrubar o Rival, escolhe outro imediatamente." })
 K[20136] = kit("atk",
     skill("Corte do Ronin", "Causa 100% do ATK.", 100),
     skill("Lamina Sem Mestre", "Causa 170% do ATK.", 170),
@@ -513,8 +487,9 @@ K[20066] = kit("atk",
 K[20056] = kit("tank",
     skill("Tapa Molhado", "Causa 95% do ATK.", 95),
     skill("Mergulho", "Causa 150% do ATK e cura 10% da vida maxima.", 150, { selfHealOnce = .10 }),
-    skill("Tsunami de Borracha", "Causa 260% do ATK em todos os inimigos.", 260, { allEnemies = true }),
-    { "Encharcado", "Sofre 20% mais dano, mas devolve 40% de todo dano recebido ao agressor. Agua conduz nos dois sentidos." })
+    skill("Tsunami de Borracha", "Devolve em area todo o dano que Sabo acumulou sofrendo: 180% do ATK mais 60% de tudo que ele recebeu na batalha. Depois zera o acumulado.", 180,
+        { allEnemies = true, spendSoaked = .60 }),
+    { "Encharcado", "Sofre 20% mais dano, devolve 40% ao agressor na hora e GUARDA o restante. A ultimate despeja tudo que ele absorveu de uma vez." })
 
 -- Nami -------------------------------------------------------
 K[20088] = kit("suporte",
@@ -540,12 +515,16 @@ K[20112] = kit("assassino",
     skill("Kirin", "Causa 265% do ATK ignorando toda a defesa e atravessando escudo.", 265,
         { ignoreDef = .60, bypassShield = true }),
     { "Corrente Direta", "Nenhuma defesa reduz o dano dele, mas ele nunca alcanca a linha de tras inimiga." })
+-- Praia + Chidori: agua conduz eletricidade. Nada de queimadura, que nao tinha
+-- relacao nenhuma nem com a skin nem com o personagem.
 K[20113] = kit("skill",
-    skill("Faisca Solar", "Causa 90% do ATK magico e queima 4% da vida maxima por 3 turnos.", 90,
-        { magic = true, solarBurn = .04 }),
-    skill("Chama Crescente", "Causa 160% do ATK magico e queima 4% por 3 turnos.", 160, { magic = true, solarBurn = .04 }),
-    skill("Amaterasu Solar", "Causa 280% do ATK magico e queima 5% por 3 turnos.", 280, { magic = true, solarBurn = .05 }),
-    { "Quanto Mais Ferido, Mais Queima", "A queimadura dele causa 0,5% adicional da vida maxima para cada 10% de vida perdida pelo alvo, ate 2%." })
+    skill("Respingo", "Causa 95% do ATK magico e deixa o alvo Encharcado por 3 turnos.", 95,
+        { magic = true, soak = 3 }),
+    skill("Chidori na Agua", "Causa 170% do ATK magico. Se o alvo estiver Encharcado, a corrente salta para todos os outros Encharcados por 80%.", 170,
+        { magic = true, soak = 3, chainSoaked = 80 }),
+    skill("Kirin da Mare", "Causa 300% do ATK magico em todos os inimigos Encharcados e 180% nos secos. Encharca todo mundo depois.", 300,
+        { magic = true, allEnemies = true, soakedRatio = 300, dryRatio = 180, soakAll = 3 }),
+    { "A Agua Conduz", "Causa 30% mais dano contra alvos Encharcados. Todo golpe dele molha o alvo." })
 K[20116] = kit("assassino",
     skill("Marca do Odio", "Causa 100% do ATK e marca o alvo como Alvo do Odio.", 100, { hateMark = true }),
     skill("Cortes Encadeados", "Dois golpes de 90% do ATK e renova a marca.", 90, { hits = { 90, 90 }, hateMark = true }),

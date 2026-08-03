@@ -310,10 +310,11 @@ local function tickNewKits(unit)
     end
     if unit.id == 20029 then
         if active(unit, "ssjForm") then
-            unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .01))
+            unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .34))
         elseif (unit.sp or 0) >= math.floor((unit.maxSp or 100) * .60) or unit.hp / unit.maxHp < .70 then
             effect(unit, "ssjForm", true, 99)
             unit.atk = math.floor((unit.special.ssjBaseAtk or unit.atk) * 1)
+            unit.critRate = 1.0  -- transformado, todo golpe crita
         end
     end
 end
@@ -809,6 +810,27 @@ local function customRatio(attacker, target, action, sk, combat)
         clearStack(attacker, "hype")
     end
     if sk.perFallen then ratio = ratio + fallenEnemies(attacker) * sk.perFallen end
+    -- Kizaru: o laser tripla contra quem esta atras de escudo
+    if sk.vsShield and (target._shield or 0) > 0 then ratio = ratio * sk.vsShield end
+    -- Luffy Futebol: soma o ATK de TODOS os aliados vivos, nao so o maior
+    if sk.allyAtkSum and attacker._battle then
+        local allies = attacker.team == "player" and attacker._battle.player or attacker._battle.enemy
+        local soma = 0
+        for _, ally in ipairs(allies) do
+            if ally.hp > 0 and ally ~= attacker then soma = soma + (ally.atk or 0) end
+        end
+        ratio = ratio + (soma / math.max(1, attacker.atk or 1)) * sk.allyAtkSum * 100
+    end
+    -- Sasuke Praia: seco leva menos
+    if sk.dryRatio and not active(target, "soaked") then ratio = sk.dryRatio end
+    -- Luffy Molhado: despeja o que absorveu
+    if sk.spendSoaked then
+        local guardado = (attacker.special or {}).soakedDamage or 0
+        if guardado > 0 then
+            ratio = ratio + (guardado * sk.spendSoaked / math.max(1, attacker.atk or 1)) * 100
+        end
+        attacker.special.soakedDamage = 0
+    end
     if sk.petrify then
         local hasBuff = false
         for _, state in ipairs(target._fx or {}) do
@@ -848,7 +870,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.elbafBasic then
         local key = "elbaf_" .. tostring(target.team) .. "_" .. tostring(target.slot)
         attacker.special[key] = (attacker.special[key] or 0) + 1
-        if attacker.special[key] % 3 == 0 and target.hp > 0 then
+        if attacker.special[key] % 2 == 0 and target.hp > 0 then
             local extra = math.floor(target.maxHp * .12)
             target.hp = math.max(0, target.hp - extra)
             event.damage = (event.damage or 0) + extra
@@ -874,6 +896,21 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local ally = lowest(allies, function(unit) return unit.sp or 0 end)
         if ally then addSp(ally, sk.contractDrain) end
     end
+    if sk.soak then effect(target, "soaked", true, sk.soak) end
+    if sk.soakAll then
+        for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+            effect(foe, "soaked", true, sk.soakAll)
+        end
+    end
+    if sk.emberChain then addStack(target, "ember", 1) end
+    if sk.rerival and target.hp <= 0 and attacker.special then
+        local foes = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+        local novo
+        for _, foe in ipairs(foes) do
+            if foe.hp > 0 and (not novo or (foe.atk or 0) > (novo.atk or 0)) then novo = foe end
+        end
+        attacker.special.rivalSlot = novo and novo.slot or nil
+    end
     if sk.ember then
         addStack(target, "ember", sk.ember)
         if stackValue(target, "ember") >= 3 and not active(target, "emberBurn") then
@@ -891,8 +928,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         if best then
             if sk.spStrongest then addSp(best, sk.spStrongest) end
             if sk.buffStrongest then effect(best, "damageBuff", sk.buffStrongest, 2) end
-            if sk.royalOrder and not attacker.special.royalUsed then
-                attacker.special.royalUsed = true
+            if sk.royalOrder then
                 best.sp = best.maxSp or 100
                 event.royalOrder = best.name
             end
@@ -1141,6 +1177,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             applyShield(Effects, attacker, pct)
         end
         if sk.selfHealOnce then heal(attacker, sk.selfHealOnce) end
+        if sk.selfHealLow and attacker.hp / attacker.maxHp < .50 then heal(attacker, sk.selfHealLow) end
         if sk.bluePressure then addBluePressure(attacker, sk.bluePressure) end
         if sk.bluePressureLow and attacker.hp / attacker.maxHp < .50 then
             addBluePressure(attacker, sk.bluePressureLow)
@@ -1375,6 +1412,28 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
         end
         if #picked > 0 then targets, ratios = picked, values end
     end
+    -- Sabo Boxe: golpes em cadeia enquanto acertar. O teto de 20 existe so para
+    -- garantir que a rodada termine -- nao e regra de design.
+    if sk.emberChain then
+        ratios = { sk.ratio }
+        while #ratios < 20 and math.random() <= sk.emberChain do
+            ratios[#ratios + 1] = sk.ratio
+        end
+        targets = {}
+        for i = 1, #ratios do targets[i] = target end
+    end
+    -- Sasuke Praia: a corrente salta entre todos os Encharcados
+    if sk.chainSoaked and target and active(target, "soaked") then
+        local foes = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+        local picked, values = { target }, { sk.ratio }
+        for _, foe in ipairs(foes) do
+            if foe ~= target and active(foe, "soaked") then
+                picked[#picked + 1] = foe
+                values[#values + 1] = sk.chainSoaked
+            end
+        end
+        targets, ratios = picked, values
+    end
     -- Hinata Patins: a sequencia de palmas dobra a cada basico (2,4,8,16,32,64).
     if sk.gentleFist then
         local step = attacker.special.gentleStep or 1
@@ -1429,6 +1488,9 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                         consumeFury = first and sk.consumeFury or nil,
                         consumeHype = first and sk.consumeHype or nil,
                         perFallen = first and sk.perFallen or nil,
+                        vsShield = sk.vsShield, allyAtkSum = sk.allyAtkSum,
+                        dryRatio = sk.dryRatio,
+                        spendSoaked = first and sk.spendSoaked or nil,
                         petrify = sk.petrify, hateStrike = sk.hateStrike, avenge = sk.avenge,
                         gokuBond = sk.gokuBond }, combat)
                     local hitIgnoreDef = sk.ignoreDef
@@ -1449,7 +1511,8 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                             bypassShield = sk.bypassShield or attacker.id == 20032,
                             forceCrit = sk.forceCrit
                                 or (attacker.id == 20116 and active(victim, "hateMark") ~= nil),
-                            critMult = sk.critMult, critBonus = sk.critBonus })
+                            critMult = sk.critMult,
+                            critBonus = (sk.critBonus or 0) + (attacker.id == 20133 and .15 or 0) })
                     end
                     event.hits[#event.hits + 1] = hit
                     total = total + (hit.damage or 0)

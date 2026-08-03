@@ -1,0 +1,8 @@
+Personagens prontos que estao FORA do elenco ativo por decisao de design.
+
+Diferente de _arquivo_elenco (descartados), estes devem voltar. Arte, quadros
+de animacao e kit continuam aqui, completos. A pasta fica fora de cliente/res,
+entao o jogo nao carrega e nada disso entra no pacote.
+
+Para reativar: colar de volta a entrada de roster e o kit guardados em
+trechos_removidos.lua, e devolver as pastas de arte para cliente/res/hud.

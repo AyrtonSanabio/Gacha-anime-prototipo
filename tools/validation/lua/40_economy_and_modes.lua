@@ -29,8 +29,8 @@ test("curated_skins_and_filters", function()
     end
 
     -- 2026-08-03: Gojo Muay Thai (20024) saiu do elenco. 264 -> 263.
-    assert(#CharacterData.sampleRoster == 263, "total ativo inesperado")
-    assert(curatedCount == 123, "total de skins prontas inesperado")
+    assert(#CharacterData.sampleRoster == 257, "total ativo inesperado")
+    assert(curatedCount == 117, "total de skins prontas inesperado")
     assert(jjkCount == 7, "Jujutsu Kaisen deveria ter 7 skins")
 end)
 

@@ -58,18 +58,7 @@ return {
             { name = "head",   px =   72.5, py =  101.7, gain = -0.55, lag = 0.56 },
         },
     },
-    [20007] = {
-        slug = "20007_buggy_grimm", w = 217, h = 559,
-        bands = {
-            { name = "shin",   px =  108.5, py =  570.2, gain =  0.00, lag = 0.00 },
-            { name = "thigh",  px =  108.5, py =  410.9, gain =  0.25, lag = 0.10 },
-            { name = "hip",    px =  108.5, py =  304.7, gain =  0.45, lag = 0.20 },
-            { name = "waist",  px =  108.5, py =  243.2, gain =  0.70, lag = 0.32 },
-            { name = "chest",  px =  108.5, py =  181.7, gain =  0.90, lag = 0.44 },
-            { name = "head",   px =  108.5, py =  106.2, gain = -0.55, lag = 0.56 },
-        },
-    },
-    [20008] = {
+        [20008] = {
         slug = "20008_buggy_trobio", w = 358, h = 553,
         bands = {
             { name = "shin",   px =  179.0, py =  564.1, gain =  0.00, lag = 0.00 },
@@ -80,18 +69,7 @@ return {
             { name = "head",   px =  179.0, py =  105.1, gain = -0.55, lag = 0.56 },
         },
     },
-    [20009] = {
-        slug = "20009_buggy_trobio_2", w = 380, h = 560,
-        bands = {
-            { name = "shin",   px =  190.0, py =  571.2, gain =  0.00, lag = 0.00 },
-            { name = "thigh",  px =  190.0, py =  411.6, gain =  0.25, lag = 0.10 },
-            { name = "hip",    px =  190.0, py =  305.2, gain =  0.45, lag = 0.20 },
-            { name = "waist",  px =  190.0, py =  243.6, gain =  0.70, lag = 0.32 },
-            { name = "chest",  px =  190.0, py =  182.0, gain =  0.90, lag = 0.44 },
-            { name = "head",   px =  190.0, py =  106.4, gain = -0.55, lag = 0.56 },
-        },
-    },
-    [20011] = {
+        [20011] = {
         slug = "20011_crocodile_mafioso", w = 189, h = 559,
         bands = {
             { name = "shin",   px =   94.5, py =  570.2, gain =  0.00, lag = 0.00 },
@@ -124,18 +102,7 @@ return {
             { name = "head",   px =  108.5, py =  106.2, gain = -0.55, lag = 0.56 },
         },
     },
-    [20015] = {
-        slug = "20015_donquixote_doflamingo_trobio", w = 342, h = 527,
-        bands = {
-            { name = "shin",   px =  171.0, py =  537.5, gain =  0.00, lag = 0.00 },
-            { name = "thigh",  px =  171.0, py =  387.3, gain =  0.25, lag = 0.10 },
-            { name = "hip",    px =  171.0, py =  287.2, gain =  0.45, lag = 0.20 },
-            { name = "waist",  px =  171.0, py =  229.2, gain =  0.70, lag = 0.32 },
-            { name = "chest",  px =  171.0, py =  171.3, gain =  0.90, lag = 0.44 },
-            { name = "head",   px =  171.0, py =  100.1, gain = -0.55, lag = 0.56 },
-        },
-    },
-    [20016] = {
+        [20016] = {
         slug = "20016_donquixote_doflamingo_cantor", w = 257, h = 517,
         bands = {
             { name = "shin",   px =  128.5, py =  527.3, gain =  0.00, lag = 0.00 },
@@ -245,18 +212,7 @@ return {
             { name = "head",   px =   74.0, py =  106.0, gain = -0.55, lag = 0.56 },
         },
     },
-    [20033] = {
-        slug = "20033_hinata_hyuga_rainha_xadrez", w = 265, h = 555,
-        bands = {
-            { name = "shin",   px =  132.5, py =  566.1, gain =  0.00, lag = 0.00 },
-            { name = "thigh",  px =  132.5, py =  407.9, gain =  0.25, lag = 0.10 },
-            { name = "hip",    px =  132.5, py =  302.5, gain =  0.45, lag = 0.20 },
-            { name = "waist",  px =  132.5, py =  241.4, gain =  0.70, lag = 0.32 },
-            { name = "chest",  px =  132.5, py =  180.4, gain =  0.90, lag = 0.44 },
-            { name = "head",   px =  132.5, py =  105.5, gain = -0.55, lag = 0.56 },
-        },
-    },
-    [20034] = {
+        [20034] = {
         slug = "20034_ino_yamanaka_pascoa", w = 235, h = 558,
         bands = {
             { name = "shin",   px =  117.5, py =  569.2, gain =  0.00, lag = 0.00 },
@@ -531,18 +487,7 @@ return {
             { name = "head",   px =  159.0, py =  106.4, gain = -0.55, lag = 0.56 },
         },
     },
-    [20106] = {
-        slug = "20106_sabo_futebol", w = 256, h = 519,
-        bands = {
-            { name = "shin",   px =  128.0, py =  529.4, gain =  0.00, lag = 0.00 },
-            { name = "thigh",  px =  128.0, py =  381.5, gain =  0.25, lag = 0.10 },
-            { name = "hip",    px =  128.0, py =  282.9, gain =  0.45, lag = 0.20 },
-            { name = "waist",  px =  128.0, py =  225.8, gain =  0.70, lag = 0.32 },
-            { name = "chest",  px =  128.0, py =  168.7, gain =  0.90, lag = 0.44 },
-            { name = "head",   px =  128.0, py =   98.6, gain = -0.55, lag = 0.56 },
-        },
-    },
-    [20108] = {
+        [20108] = {
         slug = "20108_sabo_valentine", w = 289, h = 560,
         bands = {
             { name = "shin",   px =  144.5, py =  571.2, gain =  0.00, lag = 0.00 },
