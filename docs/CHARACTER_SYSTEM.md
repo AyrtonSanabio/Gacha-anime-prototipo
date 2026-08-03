@@ -41,6 +41,7 @@ Posse, concessao e fragmentos de duplicata pertencem a
 - `app/characters/KitCatalog.lua`: somente definicoes estaticas dos kits.
 - `app/characters/CharacterStatusCatalog.lua`: metadados dos efeitos de status.
 - `app/characters/CharacterKitUtils.lua`: utilitarios puros usados pelos hooks.
+- `app/characters/CharacterDamageRules.lua`: modificadores e redirecionamento de dano.
 - `app/logic/CharacterKits.lua`: runtime das regras especiais de combate.
 - `app/logic/CharacterData.lua`: compatibilidade, stats e progressao legada.
 - `app/logic/Skills.lua`: fallback e composicao do kit jogavel.

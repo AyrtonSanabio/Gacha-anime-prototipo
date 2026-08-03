@@ -29,6 +29,7 @@ Dependencias apontam para baixo. Modulos em `logic`, `characters`, `services` e
 - `app/characters/KitCatalog.lua`: definicoes estaticas de habilidades.
 - `app/characters/CharacterStatusCatalog.lua`: metadados de status.
 - `app/characters/CharacterKitUtils.lua`: operacoes reutilizaveis dos kits.
+- `app/characters/CharacterDamageRules.lua`: regras especiais do caminho de dano.
 - `app/logic/CharacterData.lua`: formulas e compatibilidade do roster legado.
 - `app/logic/CharacterKits.lua`: executor de ganchos especiais em combate.
 

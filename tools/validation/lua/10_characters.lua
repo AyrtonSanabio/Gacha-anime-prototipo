@@ -83,6 +83,7 @@ end)
 
 test("character_kit_utils", function()
     assert(require("app.characters.CharacterKitUtils").selfTest())
+    assert(require("app.characters.CharacterDamageRules").selfTest())
     local StatusCatalog = require("app.characters.CharacterStatusCatalog")
     local statuses = StatusCatalog.statusList({ special = {
         graceMark = { turns = 2 },
