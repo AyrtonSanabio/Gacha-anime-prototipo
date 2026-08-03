@@ -11,6 +11,7 @@ local StateMerge = require("app.logic.StateMerge")
 local CharacterData = require("app.logic.CharacterData")
 local PlayerStatistics = require("app.logic.PlayerStatistics")
 local Mailbox = require("app.logic.Mailbox")
+local MailTriggers = require("app.logic.MailTriggers")
 
 local state = {
     selectedCharacter = nil,
@@ -433,6 +434,10 @@ if Mailbox.migrate(state, {
     bootNeedsSave = true
 end
 
+if MailTriggers.sync(state, os.time()) then
+    bootNeedsSave = true
+end
+
 -- Remove do save referências a personagens que deixaram o catálogo. Dados de
 -- progresso permanecem guardados para permitir uma futura reativação da skin.
 local activeCharacterIds = {}
@@ -500,6 +505,8 @@ end
 -- Salva o estado atual no disco. Chamada onde moeda/stamina/diamante/comida/
 -- volume/música/fundo/progresso mudam.
 function state.save()
+    Mailbox.purgeExpired(state, os.time())
+    MailTriggers.sync(state, os.time())
     Persistence.save(gatherPersistent())
 end
 

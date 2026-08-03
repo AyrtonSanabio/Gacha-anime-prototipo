@@ -151,9 +151,17 @@ end
 function M.claim(state)
     if not M.canClaim(state) then return false end
     local n = M.nextDayIndex(state)
+    local reward = M.rewardFor(state, n)
     state.dailyLogin.dayIndex = n
     state.dailyLogin.lastClaimDate = M.todayKey()
-    return true, n, M.rewardFor(state, n)
+    if type(state.mail) == "table" then
+        require("app.logic.MailTriggers").emit(state, "daily_login_claimed", {
+            day = n,
+            reward = reward.label,
+            dedupeKey = M.todayKey(),
+        })
+    end
+    return true, n, reward
 end
 
 return M
