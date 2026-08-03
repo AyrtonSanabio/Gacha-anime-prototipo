@@ -13,6 +13,13 @@ local function bluePressure(unit)
     return state and state.value or 0
 end
 
+-- Escada de Furia Berserker do Zoro Gutts. Cada degrau cobra alguma coisa, e o
+-- quinto so acontece se ele abater o time inteiro e continuar de pe.
+local function berserkRage(unit)
+    return (unit and unit.id == 20127) and stackValue(unit, "berserk") or 0
+end
+M.berserkRage = berserkRage
+
 function M.outgoingMultiplier(attacker, target)
     local mult = 1
     if attacker.id == 20040 then
@@ -39,6 +46,8 @@ function M.outgoingMultiplier(attacker, target)
         mult = mult * 1.25
     end
     if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 4.0 end
+    -- Furia 1: +25% de ATK.
+    if berserkRage(attacker) >= 1 then mult = mult * 1.25 end
     if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .25) end
     if attacker.id == 20113 and active(target, "soaked") then mult = mult * 1.30 end
     if attacker.id == 20134 and attacker.special then
@@ -120,7 +129,9 @@ function M.outgoingMultiplier(attacker, target)
 end
 
 function M.incomingMultiplier(target, attacker, action, actionToken)
-    local mult = 1
+    -- Furia 3 (Armadura Rasgada): ele passa a sofrer 20% mais dano. E o preco do
+    -- degrau que dobra a conversao de vida perdida em ATK.
+    local mult = berserkRage(target) >= 3 and 1.20 or 1
     local enemyCount = 0
     if target.id == 20125 and target._battle then
         for _, unit in ipairs(target.team == "player" and target._battle.enemy or target._battle.player) do

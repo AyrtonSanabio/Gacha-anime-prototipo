@@ -57,6 +57,7 @@ local SPECIAL_STATUS = {
     shrine = { label="Santuario", short="SAN", polarity="negative", color={190,60,70} },
     hate = { label="Odio Acumulado", short="ODI+", polarity="positive", color={200,70,90} },
     deathWard = { label="Fora de perigo", short="VIV", polarity="positive", color={130,235,180} },
+    undying = { label="Nao Cai", short="IMO", polarity="positive", color={225,180,70} },
     berserk = { label="Furia Berserker", short="FUR", polarity="positive", color={200,60,55} },
     exhausted = { label="Exausto", short="EXA", polarity="negative", color={190,150,90} },
     borrowedBody = { label="Corpo emprestado", short="CRP", polarity="negative", color={200,110,180} },

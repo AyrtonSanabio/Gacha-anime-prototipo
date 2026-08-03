@@ -81,6 +81,11 @@ function M.transformEffect(target, key, opts)
             and (key == "stun" or key == "silence" or key == "control") then
         return "__blocked", opts
     end
+    -- Furia 2 (Nao Sente Mais): controle nenhum segura o Zoro Gutts.
+    if target.id == 20127 and stackValue(target, "berserk") >= 2
+            and (key == "stun" or key == "silence" or key == "control" or key == "fear") then
+        return "__blocked", opts
+    end
     if (key == "buff" or key == "crit") and active(target, "invertBuff") then
         local original = key
         target.special.invertBuff = nil
@@ -100,6 +105,13 @@ end
 function M.adjustHealing(target, amount)
     -- Rasenshuriken: corte que nao cicatriza
     if active(target, "healBlock") then return 0 end
+    -- Furia 2 corta a cura dele pela metade; a Furia 4 fecha de vez. Ele deixa
+    -- de ser sustentavel pelo time exatamente quando fica mais perigoso.
+    if target.id == 20127 then
+        local raiva = stackValue(target, "berserk")
+        if raiva >= 4 then return 0 end
+        if raiva >= 2 then amount = math.floor(amount * .50) end
+    end
     local down = active(target, "healDown")
     if down then amount = math.floor(amount * (1 - down.value)) end
     -- Gojo Onsen: cada Temperatura reduz 10% da cura
@@ -665,6 +677,14 @@ local function afterActionNewKits(battle)
                 unit.hp = 1
                 unit.special.deathWard = nil
             end
+            -- Furia 5: nao cai por 3 rodadas. Ao contrario do deathWard, nao se
+            -- consome no primeiro golpe -- e o efeito de "quase deus".
+            if unit.hp <= 0 and active(unit, "undying") then unit.hp = 1 end
+            -- a Furia inteira morre com ele: sobreviver e o preco da escada.
+            if unit.id == 20127 and unit.hp <= 0 and unit.special then
+                clearStack(unit, "berserk")
+                unit.special.gutsWarDog = nil
+            end
             if unit.hp <= 0 then
                 for _, ally in ipairs(team) do
                     if ally.id == 20010 and ally.hp > 0 and ally.special
@@ -721,7 +741,9 @@ function M.afterAction(battle, event)
                 local passo = math.max(1, math.floor(unit.maxHp * .10))
                 while (unit.special.gutsLoss or 0) >= passo do
                     unit.special.gutsLoss = unit.special.gutsLoss - passo
-                    unit.atk = (unit.atk or 0) + math.floor((unit.special.gutsBaseAtk or 0) * .15)
+                    -- Furia 3 dobra a taxa: 10% da vida perdida vale +30%.
+                    local taxa = stackValue(unit, "berserk") >= 3 and .30 or .15
+                    unit.atk = (unit.atk or 0) + math.floor((unit.special.gutsBaseAtk or 0) * taxa)
                 end
                 -- Furia do Berserker: o escudo devolve o que absorveu quando quebra
                 local antes = unit.special.gutsShield or 0
@@ -987,6 +1009,11 @@ local function customRatio(attacker, target, action, sk, combat)
         end
         if not hasBuff then ratio = sk.petrify end
     end
+    -- Furia Berserker 1 (Sangue na Lamina): o basico dele era o mais fraco do
+    -- elenco (70%). Com uma carga ele passa a bater como um basico normal.
+    if attacker.id == 20127 and action == "basic" and stackValue(attacker, "berserk") >= 1 then
+        ratio = math.max(ratio, 100)
+    end
     if sk.hateStrike and active(target, "hateMark") then ratio = sk.hateStrike end
     if sk.avenge and attacker.special and attacker.special.bondLost then ratio = sk.avenge end
     if sk.gokuBond and attacker._battle then
@@ -1024,7 +1051,31 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         if novos > 0 then
             local atual = stackValue(attacker, "berserk")
             addStack(attacker, "berserk", math.min(novos, 5 - atual))
-            event.berserkRage = stackValue(attacker, "berserk")
+            local raiva = stackValue(attacker, "berserk")
+            event.berserkRage = raiva
+            -- Furia 5 (O Cao de Guerra): so acontece se ele abater os cinco e
+            -- continuar de pe. Por isso pode ser absurdo -- e tem prazo.
+            if raiva >= 5 and not attacker.special.gutsWarDog then
+                attacker.special.gutsWarDog = true
+                effect(attacker, "undying", true, 3)
+                event.warDog = true
+            end
+        end
+        -- Execucao da Furia 5: alvo abaixo de 20% cai, e ele golpeia de novo na hora.
+        if stackValue(attacker, "berserk") >= 5 and target and target.hp > 0
+                and target.hp / math.max(1, target.maxHp) < .20 then
+            target.hp = 0
+            event.executed = target.name
+            local foes = attacker.team == "player" and battle.enemy or battle.player
+            for _, foe in ipairs(foes) do
+                if foe.hp > 0 and foe ~= target then
+                    local extra = combat.strike(attacker, foe, 100, nil,
+                        { battle = battle, action = "basic", actionToken = event })
+                    event.hits[#event.hits + 1] = extra
+                    event.damage = (event.damage or 0) + (extra.damage or 0)
+                    break
+                end
+            end
         end
     end
     if sk.trueMaxHp and target.hp > 0 then
@@ -1613,7 +1664,8 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     end
     local targets = {}
     if sk.allEnemies then targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
-    elseif sk.rowAll and target then
+    elseif (sk.rowAll or (attacker.id == 20127 and stackValue(attacker, "berserk") >= 4
+            and (action == "basic" or action == "charged"))) and target then
         -- toda a fileira do alvo. nao move ninguem de lugar: so escolhe quem leva.
         for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
             if (foe.row or "front") == (target.row or "front") then targets[#targets + 1] = foe end
