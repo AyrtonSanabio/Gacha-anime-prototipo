@@ -134,4 +134,14 @@ test("lookup_indexes_and_formatting", function()
     assert(CharacterData.formatPower(999) == "999", CharacterData.formatPower(999))
     assert(CharacterData.formatPower(1500) == "1K", CharacterData.formatPower(1500))
     assert(CharacterData.formatPower(2500000) == "2.5M", CharacterData.formatPower(2500000))
+
+    local ids = { CharacterData.sampleRoster[1].id, CharacterData.sampleRoster[2].id }
+    local levelShared = { charProgress = {
+        [ids[1]] = { level = 10 },
+        [ids[2]] = { level = 20 },
+    } }
+    assert(Progression.teamLevel(levelShared, ids) == 15,
+        "nivel medio da formacao divergiu")
+    assert(Progression.teamLevel(levelShared, {}) == 0,
+        "formacao vazia deve ter nivel zero")
 end)

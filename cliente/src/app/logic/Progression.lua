@@ -312,4 +312,19 @@ function M.teamPower(shared, ids)
     return total
 end
 
+-- Nivel medio da formacao ativa. O perfil usa esta leitura derivada em vez de
+-- manter um segundo "nivel da conta" sem relacao com a progressao real.
+function M.teamLevel(shared, ids)
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
+    local total, count = 0, 0
+    for _, id in ipairs(ids or {}) do
+        if CharacterRegistry.identity(id) then
+            total = total + M.get(shared, id).level
+            count = count + 1
+        end
+    end
+    if count == 0 then return 0 end
+    return math.floor(total / count)
+end
+
 return M

@@ -102,6 +102,8 @@ function ProfileScene:onCreate()
     local Events = require("app.logic.Events")
     local Persistence = require("app.persistence")
     local Music = require("app.music")
+    local Progression = require("app.logic.Progression")
+    local CharacterData = require("app.logic.CharacterData")
     local W, H = display.width, display.height
     local cx, cy = display.cx, display.cy
 
@@ -310,6 +312,10 @@ function ProfileScene:onCreate()
     local infoTop = nameY - H * 0.085
     local rowH = 38
     local infoRows = {
+        { "PODER DA EQUIPE", CharacterData.formatPower(
+            Progression.teamPower(shared, shared.formation.selectedIds)) },
+        { "NIVEL MEDIO", tostring(
+            Progression.teamLevel(shared, shared.formation.selectedIds)) },
         { "ID DA CONTA", shared.profile.accountId or "?" },
         { "ARQUIVO DE SAVE", tostring(Persistence.currentSlot()) .. " / " .. Persistence.SLOT_COUNT },
         { "COLECAO", tostring(#(shared.ownedCharacters or {})) .. " PERSONAGENS" },

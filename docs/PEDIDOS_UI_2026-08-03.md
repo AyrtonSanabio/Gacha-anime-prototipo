@@ -249,6 +249,10 @@ dados gera e-mail sem tocar na tela; mensagem expirada some sozinha.
 
 ## B6. ProfileScene — poder e nível dinâmicos
 
+**Status 2026-08-03:** concluído. O perfil passou a ler o poder da formação por
+`Progression.teamPower` e exibe o nível médio derivado do progresso dos membros,
+sem estado paralelo nem número escrito na tela.
+
 **Estado atual:** poder da equipe e nível estão hardcoded.
 
 **Esperado:** ambos **derivados**. O poder deve usar **a mesma função que o
