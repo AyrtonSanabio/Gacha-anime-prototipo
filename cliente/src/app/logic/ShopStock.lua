@@ -11,6 +11,7 @@ Estado em shared.shopStock = { date, count, items = { chaves } }.
 ]]
 
 local M = {}
+local StateService = require("app.services.StateService")
 
 M.REFRESH_COSTS = { 20, 30, 50, 50, 80, 80, 100 }
 M.SLOTS = 12
@@ -57,7 +58,7 @@ function M.doRefresh(shared, ITEMS)
     if shared.playerCurrency.diamond < cost then
         return false, cost, "currency"
     end
-    shared.playerCurrency.diamond = shared.playerCurrency.diamond - cost
+    StateService.spendCurrency(shared, "diamond", cost)
     shared.shopStock.count = shared.shopStock.count + 1
     reroll(shared, ITEMS)
     return true, cost

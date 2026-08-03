@@ -11,6 +11,7 @@ Guerra de facções / 国战 (warfare_config.txt, seção 11 da eng. reversa):
 ]]
 
 local M = {}
+local PlayerStatistics = require("app.logic.PlayerStatistics")
 
 M.GUARDIAN_ID = 1793
 M.RESPAWN_COST = 500                -- suprimento gasto por ataque (respawn do guardião)
@@ -42,11 +43,15 @@ function M.attack(state)
 end
 
 -- compra suprimento com diamante. Devolve (ok, custo).
-function M.buySupply(state, playerCurrency)
+function M.buySupply(state, playerCurrency, accountState)
     if playerCurrency.diamond < M.SUPPLY_BUY_COST_DIAMOND then
         return false, M.SUPPLY_BUY_COST_DIAMOND
     end
     playerCurrency.diamond = playerCurrency.diamond - M.SUPPLY_BUY_COST_DIAMOND
+    if accountState then
+        PlayerStatistics.recordResourceSpent(accountState, "diamond",
+            M.SUPPLY_BUY_COST_DIAMOND)
+    end
     state.supply = (state.supply or 0) + M.SUPPLY_BUY_AMOUNT
     return true, M.SUPPLY_BUY_COST_DIAMOND
 end

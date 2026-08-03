@@ -6,6 +6,7 @@ diamantes (20/50). Cada oferta pode ser pega 1x por janela.
 ]]
 
 local M = {}
+local StateService = require("app.services.StateService")
 
 M.WINDOW_SECONDS = 30 * 60 -- meia em meia hora (decisão do usuário)
 
@@ -54,7 +55,7 @@ function M.claim(shared, i, now)
         if shared.playerCurrency.diamond < offer.price then
             return false, "precisa de " .. offer.price .. " diamantes"
         end
-        shared.playerCurrency.diamond = shared.playerCurrency.diamond - offer.price
+        StateService.spendCurrency(shared, "diamond", offer.price)
     end
     shared.playerCurrency.coin = shared.playerCurrency.coin + offer.coins
     shared.bellyMarket.claimed[i] = M.currentWindow(now)

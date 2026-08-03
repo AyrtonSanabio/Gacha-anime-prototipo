@@ -136,7 +136,7 @@ function GuildScene:onCreate()
             end },
         { cap = "Unlock Slot",
             action = function()
-                local ok, cost = Guild.unlockEnergySlot(shared.guild, shared.playerCurrency)
+                local ok, cost = Guild.unlockEnergySlot(shared.guild, shared.playerCurrency, shared)
                 if ok then
                     StateService.commit(shared)
                     audio.playSound("sounds/sfx_coin.mp3")

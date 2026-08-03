@@ -14,6 +14,7 @@ o reset; a hora exata do servidor continua sendo uma limitação conhecida.
 ]]
 
 local M = {}
+local PlayerStatistics = require("app.logic.PlayerStatistics")
 
 -- ---------------------------------------------------------------------
 -- Masmorra de guilda ("副本")
@@ -146,11 +147,14 @@ function M.unlockEnergyCost(guildState)
 end
 
 -- desbloqueia o próximo slot cobrando diamante. Devolve (ok, custo/motivo).
-function M.unlockEnergySlot(guildState, playerCurrency)
+function M.unlockEnergySlot(guildState, playerCurrency, accountState)
     local cost = M.unlockEnergyCost(guildState)
     if not cost then return false, "máximo (8 slots)" end
     if playerCurrency.diamond < cost then return false, cost end
     playerCurrency.diamond = playerCurrency.diamond - cost
+    if accountState then
+        PlayerStatistics.recordResourceSpent(accountState, "diamond", cost)
+    end
     guildState.energySlotsUnlocked = guildState.energySlotsUnlocked + 1
     return true, cost
 end

@@ -11,6 +11,7 @@ engenharia reversa, então os pesos abaixo são de design, não copiados.
 ]]
 
 local M = {}
+local StateService = require("app.services.StateService")
 
 -- ############################################################
 -- Crédito de recompensa (fonte única -- login e eventos usam)
@@ -137,7 +138,7 @@ function M.commitAttempt(shared, reward)
     if not eventState then return false, "unknown_event" end
     if not pending.free then
         if shared.playerCurrency.diamond < pending.cost then return false, "currency" end
-        shared.playerCurrency.diamond = shared.playerCurrency.diamond - pending.cost
+        StateService.spendCurrency(shared, "diamond", pending.cost)
     end
     eventState.used = eventState.used + 1
     if reward then M.applyReward(shared, reward, true) end

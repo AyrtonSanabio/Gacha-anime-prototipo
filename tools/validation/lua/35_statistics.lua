@@ -17,6 +17,12 @@ test("player_statistics_migration_and_aggregation", function()
 
     assert(Statistics.recordResourceSpent(old, "diamond", 25) == 25)
     assert(Statistics.recordResourceSpent(old, "invalid", 10) == 0)
+    local StateService = require("app.services.StateService")
+    old.playerCurrency = { coin = 100, diamond = 100, energy = 100, food = 10 }
+    assert(StateService.spendCurrency(old, "coin", 30))
+    assert(old.playerCurrency.coin == 70 and old.statistics.resourcesSpent.coin == 30)
+    assert(not StateService.spendCurrency(old, "food", 20))
+    assert(old.statistics.resourcesSpent.food == 0)
     Statistics.recordBattle(old, {
         player = {
             { id = 11, damageDealt = 1200, damageReceived = 300 },

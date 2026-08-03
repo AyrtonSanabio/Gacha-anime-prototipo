@@ -73,7 +73,7 @@ function FactionWarScene:onCreate()
 
     -- comprar suprimento
     local function buySupply()
-            local ok, cost = FW.buySupply(shared.factionWar, shared.playerCurrency)
+            local ok, cost = FW.buySupply(shared.factionWar, shared.playerCurrency, shared)
             if not ok then
                 ui.toast(self, "Precisa de " .. cost .. " diamantes")
                 return

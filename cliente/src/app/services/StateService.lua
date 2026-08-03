@@ -3,6 +3,7 @@
 -- Cenas podem ler o estado para renderizar, mas alteracoes persistentes devem
 -- passar por este modulo. Isso mantem validacao e politica de save fora da UI.
 local M = {}
+local PlayerStatistics = require("app.logic.PlayerStatistics")
 
 local CURRENCIES = {
     coin = true,
@@ -46,6 +47,7 @@ function M.spendCurrency(state, currency, amount)
     amount = assert(tonumber(amount), "custo invalido")
     if amount < 0 or not M.canAfford(state, currency, amount) then return false end
     M.addCurrency(state, currency, -amount)
+    PlayerStatistics.recordResourceSpent(state, currency, amount)
     return true
 end
 
@@ -66,6 +68,7 @@ function M.selfTest()
     }
     assert(M.addCurrency(state, "coin", 7) == 17)
     assert(M.spendCurrency(state, "coin", 12) and state.playerCurrency.coin == 5)
+    assert(state.statistics.resourcesSpent.coin == 12)
     assert(not M.spendCurrency(state, "diamond", 6) and state.playerCurrency.diamond == 5)
     assert(M.transaction(state, function(s) M.addCurrency(s, "diamond", 2) end))
     assert(saves == 1 and state.playerCurrency.diamond == 7)

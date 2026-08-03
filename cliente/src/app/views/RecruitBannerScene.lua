@@ -371,7 +371,7 @@ function RecruitBannerScene:onCreate()
                 ui.toast(self, (pool.currency == "coin" and "Moedas" or "Diamantes") .. " insuficientes (" .. price .. ")")
                 return false
             end
-            shared.playerCurrency[pool.currency] = shared.playerCurrency[pool.currency] - price
+            StateService.spendCurrency(shared, pool.currency, price)
             audio.playSound("sounds/sfx_coin.mp3")
         end
         local results = {}

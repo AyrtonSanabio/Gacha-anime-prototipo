@@ -174,7 +174,7 @@ function ShopScene:onCreate()
                         toast(self, it.currency == "diamond" and "Diamantes insuficientes" or "Moeda insuficiente")
                         return
                     end
-                    shared.playerCurrency[it.currency] = balance - it.price
+                    StateService.spendCurrency(shared, it.currency, it.price)
                     shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
                     if it.currency == "coin" then
                         coinLabel:setString(ui.formatAmount(shared.playerCurrency.coin))
