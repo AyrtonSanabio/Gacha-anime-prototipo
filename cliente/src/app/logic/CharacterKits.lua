@@ -1267,12 +1267,21 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local amount = math.min(math.floor(dealt * sk.healDamage), math.floor(attacker.maxHp * (sk.healCap or 1)))
         attacker.hp = math.min(attacker.maxHp, attacker.hp + amount)
     end
-    -- Ritmo do Nak Muay: cada ACAO ofensiva que acerta dobra a escala (uma vez
-    -- por acao, nao por golpe -- ver regra de contagem em KITS_LUFFY_COMPLETOS.md).
-    -- Ritmo do Nak Muay: dobra a cada GOLPE que acerta (nao por acao), entao
-    -- ataques de multiplos golpes compoem a escala dentro do mesmo turno.
-    if attacker.id == 20064 and sk.muayScale and dealt > 0 then
-        attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
+    -- Ritmo do Nak Muay. `muayScale` dobra a cada GOLPE (carregado e ultimate);
+    -- `muayScaleOnce` dobra uma vez por acao (basico). A escada nao tem teto,
+    -- mas cada duplicacao cobra 2% da vida maxima -- ele se consome subindo.
+    if attacker.id == 20064 and dealt > 0 then
+        local dobra = sk.muayScale or (sk.muayScaleOnce and not event._muayOnce)
+        if sk.muayScaleOnce then event._muayOnce = true end
+        if dobra then
+            attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
+            attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
+        end
+    end
+    -- Quebra de ritmo: golpe esquivado, bloqueado ou anulado zera a escada.
+    if attacker.id == 20064 and (sk.muayScale or sk.muayScaleOnce) then
+        local ultimo = event.hits and event.hits[#event.hits]
+        if ultimo and ultimo.prevented then attacker.special.muayMult = 1.0 end
     end
     if active(target, "graceMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .10)) end
     if active(target, "wetMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .08)); addSp(attacker, 6) end

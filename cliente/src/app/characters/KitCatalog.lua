@@ -79,10 +79,10 @@ K[20057] = kit("tank",
     skill("Retorno do Espirito", "Causa 300% do ATK mais 100% do dano armazenado, zera o armazenamento, cura 10% e volta a meditar.", 300,
         { spendStored = 1.0, remeditate = .55 }),
     { "Mente Inabalavel", "Imune a efeitos negativos. Cada efeito impedido concede 8 SP e cura 4% da vida maxima, no maximo uma vez por acao inimiga." })
-K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. Cada golpe que acerta dobra permanentemente o multiplicador, sem limite.", 55, { muayScale = true, hits = { 55, 55 } }),
+K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. O basico dobra a escada uma vez por acao, nao por golpe.", 55, { muayScaleOnce = true, hits = { 55, 55 } }),
     skill("Cotovelada Crescente", "Causa 165% do ATK multiplicado pela escalada atual e depois dobra a escalada.", 165, { muayScale = true }),
     skill("Joelhada do Ultimo Round", "Custa 200 SP, o dobro do normal. Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35, spCost = 200 }),
-    { "Rounds Sem Limite", "Comeca no dano normal e cada GOLPE que acerta dobra a escala, sem teto e sem reiniciar durante a luta. Golpes multiplos dobram varias vezes no mesmo turno." })
+    { "Rounds Sem Limite", "Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado ZERA a escada de volta ao inicio." })
 K[20065] = kit("suporte", skill("Presente Pequeno", "Causa 80% do ATK e ganha 1 Presente.", 80, { gifts = 1 }),
     skill("Saco de Presentes", "Causa 145% do ATK e ganha 2 Presentes.", 145, { gifts = 2 }),
     skill("Noite de Entregas", "Causa 230% do ATK e ganha 2 Presentes adicionais.", 230, { gifts = 2 }),
@@ -390,7 +390,7 @@ K[20013] = kit("skill",
         { confuse = true, healBlock = 2 }),
     skill("Espetaculo de Fios", "Causa 200% do ATK em todos; a proxima acao do alvo escolhido atinge a propria equipe.", 200,
         { allEnemies = true, confuse = true }),
-    { "Dono dos Fios", "Cada inimigo que ataca a propria equipe concede 10 SP a Doflamingo." })
+    { "Dono dos Fios", "Enquanto Doflamingo estiver vivo, inimigo confundido tambem nao pode ser curado." })
 K[20016] = kit("suporte",
     skill("Nota Desafinada", "Causa 85% do ATK.", 85),
     skill("Abrir o Show", "Nao ataca: toda a equipe recebe +25% de dano e +15% de critico por 2 turnos.", 0,
