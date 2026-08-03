@@ -285,6 +285,10 @@ reescrever e evita duas implementações concorrentes.
 
 ## B8. InventoryScene — exibir os recursos no topo
 
+**Status 2026-08-03:** concluído. `ResourceStrip` centraliza ícone, formatação e
+leitura de saldo. A Mochila mostra diamante, stamina e comida; Recruit reutiliza
+o mesmo componente para moedas e diamantes.
+
 **Estado atual:** a mochila não mostra os recursos do jogador.
 
 **Esperado:** exibir diamante, stamina (energia) e comida no topo da tela, lendo de

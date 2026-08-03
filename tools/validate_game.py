@@ -163,6 +163,9 @@ def validate_ui_comfort_contract() -> str:
     roster = (views / "RosterScene.lua").read_text(encoding="utf-8-sig")
     inventory = (views / "InventoryScene.lua").read_text(encoding="utf-8-sig")
     recruit = (views / "RecruitScene.lua").read_text(encoding="utf-8-sig")
+    resource_strip = (SRC / "app" / "ui" / "ResourceStrip.lua").read_text(
+        encoding="utf-8-sig"
+    )
     recruit_banner = (views / "RecruitBannerScene.lua").read_text(encoding="utf-8-sig")
     main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
     market = (views / "BellyMarketScene.lua").read_text(encoding="utf-8-sig")
@@ -241,6 +244,16 @@ def validate_ui_comfort_contract() -> str:
     assert "animateItemIcon" in inventory and "glow_sparkle.png" in inventory, (
         "itens da mochila devem manter movimento e brilho"
     )
+    assert (
+        'keys = { "diamond", "energy", "food" }' in inventory
+        and 'keys = { "coin", "diamond" }' in recruit
+        and all(token in resource_strip for token in (
+            'diamond = { icon = "op_diamond.png"',
+            'energy = { icon = "op_energy.png"',
+            'food = { icon = "food_01.png"',
+            'shared.playerCurrency[key]',
+        ))
+    ), "Mochila e Recruit devem compartilhar a leitura visual de recursos"
     assert 'ui.background(self, "fundo_recruit_gacha.png")' in recruit, (
         "seletor de recruit deve manter o fundo luminoso"
     )

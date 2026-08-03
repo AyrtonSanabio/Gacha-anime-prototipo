@@ -4,6 +4,7 @@ local RecruitScene = class("RecruitScene", ViewBase)
 -- Selecao de anime para recruit: cards inclinados com um representante por anime.
 
 local ui = require("app.ui")
+local ResourceStrip = require("app.ui.ResourceStrip")
 
 local ANIME_ACCENT = {
     ["One Piece"] = cc.c3b(245, 178, 48),
@@ -57,10 +58,12 @@ function RecruitScene:onCreate()
     ui.dim(self, 72)
     ui.topBar(self, 82, "RECRUIT")
 
-    ui.icon(self, "op_coin.png", display.right - 256, display.top - 30, 0.48)
-    ui.label(self, ui.formatAmount(shared.playerCurrency.coin), display.right - 236, display.top - 30, 15, cc.c3b(235, 235, 245), "left")
-    ui.icon(self, "op_diamond.png", display.right - 132, display.top - 30, 0.48)
-    ui.label(self, ui.formatAmount(shared.playerCurrency.diamond), display.right - 112, display.top - 30, 15, cc.c3b(235, 235, 245), "left")
+    ResourceStrip.create(self, shared, {
+        keys = { "coin", "diamond" },
+        right = display.right - 22,
+        y = display.top - 30,
+        itemWidth = 124,
+    })
 
     local animeOptions = {}
     for _, anime in ipairs(CharacterRegistry.animes()) do

@@ -15,6 +15,7 @@ local InventoryScene = class("InventoryScene", ViewBase)
 -- arrasto fica pra quando o usuário puder testar ao vivo)
 
 local ui = require("app.ui")
+local ResourceStrip = require("app.ui.ResourceStrip")
 local okArtBounds, ART_BOUNDS = pcall(require, "app.logic.art_bounds")
 if not okArtBounds then ART_BOUNDS = {} end
 
@@ -132,6 +133,12 @@ function InventoryScene:onCreate()
     ui.background(self, "background_mochila.png")
     ui.dim(self, 84)
     ui.topBar(self, 76, "Mochila")
+    ResourceStrip.create(self, shared, {
+        keys = { "diamond", "energy", "food" },
+        right = display.right - 20,
+        y = display.top - 29,
+        itemWidth = 106,
+    })
     ui.backButton(self, function()
         ui.enterPageScene(self, "MainScene", true)
     end)
