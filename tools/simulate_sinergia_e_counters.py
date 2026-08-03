@@ -42,6 +42,7 @@ BATALHAS = int(sys.argv[1]) if len(sys.argv) > 1 else 4000
 LEVEL = 50
 MIN_AMOSTRAS_DUPLA = 20
 DOCS = ROOT / "docs"
+CACHE = DOCS / "relacional_bruto.txt"
 
 LUA = r'''
 local batalhas, level = ...
@@ -143,8 +144,14 @@ class Acc:
 
 
 def main() -> int:
-    lua = new_runtime()
-    bruto = lua.eval(f"function(...) {LUA} end")(BATALHAS, LEVEL)
+    if CACHE.exists() and "--cache" in sys.argv:
+        bruto = CACHE.read_text(encoding="utf-8")
+        print(f"lendo {CACHE.name} ({bruto.count(chr(10)) + 1} batalhas)")
+    else:
+        lua = new_runtime()
+        bruto = lua.eval(f"function(...) {LUA} end")(BATALHAS, LEVEL)
+        # guardar o bruto permite reanalisar sem pagar a simulacao de novo
+        CACHE.write_text(bruto, encoding="utf-8")
 
     chars: dict[int, Acc] = {}
     dupla = defaultdict(lambda: [0, 0])       # (a,b) mesmo time -> [batalhas, vitorias]
