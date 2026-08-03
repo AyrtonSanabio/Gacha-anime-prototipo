@@ -38,6 +38,39 @@ para a cena isolada, senão o problema reaparece na próxima tela.
 
 ---
 
+# 0. O que JÁ FOI FEITO — não refazer
+
+Esta seção existe para evitar trabalho duplicado. Tudo abaixo já está no `master`,
+validado por `tools/validate_game.py` e com smoke da `BattleScene`. **Nenhum item
+desta seção precisa de ação.**
+
+| Commit | O que entrou |
+|---|---|
+| `8884d34` | `combatHpMultiplier` 1.5 → 3.0 e `maxRounds` 20 → 32. A partida foi de 7,2 para ~12 rodadas. Medido antes: com teto 20, 95% das lutas de chefe batiam no limite e eram decididas por comparação de vida. |
+| `8884d34` | 11 kits buffados a pedido do usuário (Muay Thaii, Gohan SSJ2, Sasuke Valentine, Luffy Angry, Naruto Carnaval, Vegeta Blue, Goku UI, Gojo Batalha, Zoro Ronin, Sabo Boxe, Gohan Original). |
+| `5c143a9` | Ultimate do Muay Thaii passou a custar 200 SP. `Combat` e `CharacterKits` propagam `reason` no golpe anulado. |
+| `4441cd4` | **Feedback de esquiva**: som (`sfx_swing`), FX (`speed_trail`), deslize para trás, clarão azul e rótulo na tela (ESQUIVOU / INFINITO / NÃO VALE A PENA / GUARDA-SOL / CONTRA-ATAQUE). Sasuke Valentine ganhou Marca Coletiva e Ódio que Encadeia. |
+| `cd93cae` | Gojo Muay Thai removido do elenco. |
+| `ac7ec28` | Lote de kits de 03/08 (Goku SSJ, Vegeta Blue, Sasuke Praia refeito, Kizaru, Luffy Egghead/Elbaf/Futebol/Molhado, Zoro Asura/Capa Negra, Sabo Realeza/Boxe) e seis personagens movidos para futuros. |
+
+## Duas pastas fora de `cliente/res` que o Codex precisa conhecer
+
+Nenhuma das duas é carregada pelo jogo nem entra no pacote, mas ambas são
+versionadas.
+
+- **`cliente/_arquivo_elenco/`** — descartados. 41 personagens (os 40 genéricos
+  mais o Gojo Muay Thai), com arte, quadros e um `trechos_removidos.lua` contendo
+  os blocos originais na ordem em que saíram.
+- **`cliente/_personagens_futuros/`** — **vão voltar**. Hinata Rainha do Xadrez,
+  Buggy Grimm, Buggy Trobio 2, os dois Doflamingo Trobio e Sabo Futebol. Arte,
+  animação e kit intactos.
+
+Ao remover ou devolver personagem, os contratos de teste precisam acompanhar:
+quantidade de perfis animados (`10_characters.lua`) e totais do elenco
+(`40_economy_and_modes.lua`). Hoje: **257 no elenco, 117 skins curadas**.
+
+---
+
 # A. Itens transversais
 
 Estes aparecem em mais de uma tela. Corrigir no componente resolve telas que
