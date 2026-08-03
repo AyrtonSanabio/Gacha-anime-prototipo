@@ -111,11 +111,13 @@ Deve terminar em `VALIDAÇÃO COMPLETA: OK`. Se você alterou comportamento,
 adicione ou ajuste o grupo de teste correspondente — vários bugs desta base só
 foram pegos porque a suíte cobria o contrato, não a implementação.
 
-## Estado do Git (29/07/2026)
+## Estado do Git
 
-- Repositório local em `A:/Projetos/gacha-cliente-prototipo`, branch **`master`**
-- 4 commits, todos de 28/07
-- Remoto `origin` configurado para um repositório **privado** no GitHub;
-  o push ainda não foi feito
-- `cliente/res/` (arte e áudio) fica **fora** pelo `.gitignore` — o repositório
-  tem só código, docs e ferramentas
+Não registre aqui quantidade de commits ou hash atual: esses dados envelhecem no
+mesmo dia. Consulte sempre `git status` e `git log --oneline -10`.
+
+- Repositório: `A:/Projetos/gacha-cliente-prototipo`, branch `master`.
+- O remoto `origin` aponta para um repositório privado.
+- `cliente/res/` fica fora pelo `.gitignore`; código, docs e ferramentas são
+  versionados.
+- A arquitetura vigente está em `docs/ARCHITECTURE.md`.

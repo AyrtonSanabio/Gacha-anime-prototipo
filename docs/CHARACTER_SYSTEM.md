@@ -24,6 +24,8 @@ definition.audio                -- voz e franquia sonora
 
 - `app/characters/CharacterRegistry.lua`: API canonica e cache por ID.
 - `app/characters/KitCatalog.lua`: somente definicoes estaticas dos kits.
+- `app/characters/CharacterStatusCatalog.lua`: metadados dos efeitos de status.
+- `app/characters/CharacterKitUtils.lua`: utilitarios puros usados pelos hooks.
 - `app/logic/CharacterKits.lua`: runtime das regras especiais de combate.
 - `app/logic/CharacterData.lua`: compatibilidade, stats e progressao legada.
 - `app/logic/Skills.lua`: fallback e composicao do kit jogavel.
@@ -48,3 +50,13 @@ Os arquivos legados continuam aceitos para nao quebrar saves, ferramentas e
 264 personagens de uma vez. Ao tocar numa tela que consulta dois ou mais
 aspectos do personagem, substitua esses acessos por `CharacterRegistry.get`.
 Nao duplique informacao dentro da tela.
+
+## Onde adicionar cada mudanca
+
+- Nova identidade, skin ou stat base: fonte do roster consumida por
+  `CharacterData`.
+- Nova descricao de habilidade: `KitCatalog`.
+- Novo comportamento especial: hook em `CharacterKits`, reutilizando
+  `CharacterKitUtils`.
+- Novo status: `CharacterStatusCatalog` e o hook que o aplica.
+- Nova arte/rig/voz: manifest correspondente; o registro agrega a leitura.

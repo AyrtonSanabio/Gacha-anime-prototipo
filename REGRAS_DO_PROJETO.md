@@ -54,7 +54,8 @@
 - **Código-fonte (o que eu edito)**: `cliente\src\app\`
   - `views\*.lua` — uma tela por arquivo (MainScene, BattleScene, ShopScene, etc.)
   - `logic\*.lua` — módulos de lógica pura (DamageFormula, Economy, CharacterData, Equipment, Guild) — sem dependência de engine, testáveis isolados
-  - `shared_state.lua` — estado compartilhado entre telas (moeda, inventário, equipe, configurações — tudo escopo de SESSÃO, reseta ao reabrir o app)
+  - `shared_state.lua` — estado compartilhado entre telas; alterações persistentes
+    passam por `app/services/StateService.lua` e são gravadas por `persistence.lua`
   - `music.lua`, `items.lua` — catálogos pequenos compartilhados
 - **Assets visuais**: `cliente\res\hud\` (ícones, fundos, retratos de personagem)
 - **Sons**: `cliente\res\sounds\`
@@ -71,6 +72,8 @@
 - **Fonte da engenharia reversa** (dump do jogo original, pra puxar ícones/sons/números reais): `A:\Projetos\gacha-engenharia-reversa\decrypted\assets\` e `referencia_visual\`
 - **Painel de progresso**: `A:\DevManager\projects.json`, entrada `gacha-cliente-prototipo`
 - **Acervo compartilhado**: `A:\Projetos\gacha-materiais`
+- **Índice da documentação**: `docs\INDEX.md`
+- **Arquitetura canônica**: `docs\ARCHITECTURE.md`
 
 ## Stack técnica
 

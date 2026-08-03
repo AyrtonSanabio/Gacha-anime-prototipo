@@ -70,11 +70,16 @@ def compile_lua(lua) -> int:
 def validate_source_guards() -> str:
     failures = []
     state_leaks = []
+    architecture_leaks = []
     # No quick-cocos2d-x, atribuir um retorno descartado a `_` sem declara-lo
     # local tenta criar uma global e aborta a cena em runtime. `for _, value` e
     # `local value, _` continuam validos; somente atribuicoes nuas sao barradas.
     bare_discard = re.compile(r"^\s*(?!local\b)[A-Za-z][A-Za-z0-9_]*\s*,\s*_\s*[,=]")
     for path in sorted(SRC.rglob("*.lua")):
+        relative = path.relative_to(SRC).as_posix()
+        domain_module = relative.startswith(
+            ("app/characters/", "app/services/", "app/logic/", "app/battle/")
+        )
         for line_number, line in enumerate(
             path.read_text(encoding="utf-8-sig").splitlines(), 1
         ):
@@ -87,6 +92,12 @@ def validate_source_guards() -> str:
                     state_leaks.append(
                         f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}"
                     )
+            if domain_module and re.search(
+                r"require\s*\(\s*['\"]app\.views\.", line
+            ):
+                architecture_leaks.append(
+                    f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}"
+                )
     if failures:
         raise AssertionError(
             "Atribuicao a `_` global proibida pelo runtime:\n" + "\n".join(failures)
@@ -95,6 +106,11 @@ def validate_source_guards() -> str:
         raise AssertionError(
             "Tela alterando persistencia/moeda sem StateService:\n"
             + "\n".join(state_leaks)
+        )
+    if architecture_leaks:
+        raise AssertionError(
+            "Modulo de dominio dependendo de app.views:\n"
+            + "\n".join(architecture_leaks)
         )
     return "source_runtime_guards"
 
