@@ -166,6 +166,7 @@ def validate_ui_comfort_contract() -> str:
     recruit_banner = (views / "RecruitBannerScene.lua").read_text(encoding="utf-8-sig")
     main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
     market = (views / "BellyMarketScene.lua").read_text(encoding="utf-8-sig")
+    formation_scene = (views / "FormationScene.lua").read_text(encoding="utf-8-sig")
     modes = (views / "ModesScene.lua").read_text(encoding="utf-8-sig")
     explore = (views / "ExploreScene.lua").read_text(encoding="utf-8-sig")
     campaign = (views / "CampaignScene.lua").read_text(encoding="utf-8-sig")
@@ -200,6 +201,12 @@ def validate_ui_comfort_contract() -> str:
         and "scene.uiTopBarLayout = metrics" in navigation
         and "topBarLayout.contentY" in roster
     ), "cenas com topBar devem receber e usar a linha segura de conteudo"
+    assert (
+        "BattleConfig.formationRows.front" in formation_scene
+        and "BattleConfig.formationRows.back" in formation_scene
+        and "frontRow.effectText" in formation_scene
+        and "backRow.effectText" in formation_scene
+    ), "Formation deve exibir os efeitos das fileiras vindos do BattleConfig"
     assert "function M.contrastPanel" in ui_source and "M.CONTRAST_DARK" in ui_source, (
         "UI deve oferecer camada compartilhada de contraste sobre fundos variaveis"
     )

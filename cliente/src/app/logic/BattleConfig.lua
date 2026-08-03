@@ -50,8 +50,18 @@ local M = {
 
     formationRowOrder = { "front", "back" },
     formationRows = {
-        front = { label = "FRENTE", firstSlot = 1, lastSlot = 3 },
-        back = { label = "RETAGUARDA", firstSlot = 4, lastSlot = 6 },
+        front = {
+            label = "FRENTE",
+            firstSlot = 1,
+            lastSlot = 3,
+            effectText = "ALVO PRIORITARIO - PROTEGE A RETAGUARDA",
+        },
+        back = {
+            label = "RETAGUARDA",
+            firstSlot = 4,
+            lastSlot = 6,
+            effectText = "PROTEGIDA ENQUANTO A FRENTE RESISTIR",
+        },
     },
 
     enemy = {

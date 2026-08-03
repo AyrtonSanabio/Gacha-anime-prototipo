@@ -8,6 +8,7 @@ local FormationScene = class("FormationScene", cc.load("mvc").ViewBase)
 
 local ui = require("app.ui")
 local Layout = require("app.layout")
+local BattleConfig = require("app.logic.BattleConfig")
 
 local function panel(parent, x, y, w, h, fill, z)
     local bg = cc.LayerColor:create(fill or cc.c4b(248, 246, 238, 235), w, h)
@@ -68,8 +69,9 @@ function FormationScene:onCreate()
     local frontXs = { cx - W * 0.23, cx, cx + W * 0.23 }
     local backXs = { cx - W * 0.17, cx, cx + W * 0.17 }
     local function slotGeometry(i)
-        local front = i <= 3
-        local column = front and i or (i - 3)
+        local front = BattleConfig.isFrontSlot(i)
+        local row = BattleConfig.formationRows[front and "front" or "back"]
+        local column = i - row.firstSlot + 1
         return {
             front = front,
             x = (front and frontXs or backXs)[column],
@@ -98,8 +100,14 @@ function FormationScene:onCreate()
 
         panel(gridNode, cx, backFeetY - 4, W * 0.58, 18, cc.c4b(248, 246, 238, 82), 0)
         panel(gridNode, cx, frontFeetY - 4, W * 0.72, 18, cc.c4b(248, 246, 238, 82), 0)
-        plaque(gridNode, "RETAGUARDA", display.left + 77, backFeetY - 4, 112, 22, false, 2)
-        plaque(gridNode, "FRENTE", display.left + 62, frontFeetY - 4, 82, 22, false, 2)
+        local frontRow = BattleConfig.formationRows.front
+        local backRow = BattleConfig.formationRows.back
+        local effectW = math.min(306, W * 0.31)
+        local effectX = display.left + 146 + effectW / 2
+        plaque(gridNode, backRow.label, display.left + 77, backFeetY - 4, 112, 22, false, 2)
+        plaque(gridNode, backRow.effectText, effectX, backFeetY - 4, effectW, 22, false, 2)
+        plaque(gridNode, frontRow.label, display.left + 62, frontFeetY - 4, 82, 22, false, 2)
+        plaque(gridNode, frontRow.effectText, effectX, frontFeetY - 4, effectW, 22, false, 2)
 
         local backLayer = cc.Node:create()
         local frontLayer = cc.Node:create()

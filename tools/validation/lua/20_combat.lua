@@ -43,6 +43,8 @@ test("formation_row_config", function()
     local Formation = require("app.logic.Formation")
     assert(Config.rowForSlot(1) == "front" and Config.rowForSlot(3) == "front")
     assert(Config.rowForSlot(4) == "back" and Config.rowForSlot(6) == "back")
+    assert(type(Config.formationRows.front.effectText) == "string"
+        and type(Config.formationRows.back.effectText) == "string")
     assert(Formation.rowLabel(1) == Config.formationRows.front.label)
     assert(Formation.rowLabel(4) == Config.formationRows.back.label)
     assert(Formation.pairedPosition(2) == 5 and Formation.pairedPosition(5) == 2)
