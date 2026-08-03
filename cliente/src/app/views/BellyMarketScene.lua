@@ -5,6 +5,7 @@ local BellyMarketScene = class("BellyMarketScene", cc.load("mvc").ViewBase)
 
 local ui = require("app.ui")
 local ShopOfferArt = require("app.shop_offer_art")
+local MarketShowcaseData = require("app.market_showcase_data")
 
 local function rect(parent, x, y, w, h, color, z)
     local n = cc.LayerColor:create(color, w, h)
@@ -35,9 +36,12 @@ function BellyMarketScene:onCreate()
     local BM = require("app.logic.BellyMarket")
     local Music = require("app.music")
     local CharacterData = require("app.logic.CharacterData")
+    local HudIdleData = require("app.hud_idle_data")
     local W, H = display.width, display.height
+    local showcase = MarketShowcaseData.nextEntry()
+    local featured = CharacterData.getById(showcase.characterId)
 
-    ui.background(self, "bg_belly_market_tesouro.png")
+    ui.background(self, showcase.background)
     ui.dim(self, 150)
     ui.topBar(self, 90, "BELLY MARKET")
 
@@ -96,32 +100,29 @@ function BellyMarketScene:onCreate()
         )))
     end
 
-    -- Vitrine ANIMADA: Nami (Praia, id 20088) executando o ataque de voleibol
-    -- em loop, com os mesmos quadros de combate de res/hud/animations.
-    local animFrames = {}
-    for i = 1, 6 do
-        animFrames[i] = string.format("animations/nami_praia/volleyball/frame_%02d.png", i)
-        display.loadImage("hud/" .. animFrames[i])
+    -- A entrada diz qual personagem e qual sequencia usar. `hud_main` aproveita
+    -- a idle alinhada quadro a quadro; personagens ainda sem folha dedicada
+    -- continuam entrando no rodizio com a arte de corpo inteiro.
+    local figureX = panelX + panelW * 0.15
+    local figureY = panelY + 70
+    local figureH = panelH * 0.82
+    local maxFigureW = panelW * 0.34
+    local figure
+    if featured and showcase.sequence == "hud_main" and HudIdleData[featured.id] then
+        figure = ui.plantHudIdle(self, HudIdleData[featured.id], figureX, figureY,
+            figureH, { maxWidth = maxFigureW })
     end
-    local figH = panelH * 0.82
-    -- personagem ocupa ~560px de altura no quadro 768x640 (visibleHeight do
-    -- perfil de combate); largura limitada pra nao invadir os cards de oferta
-    local animScale = math.min(figH / 560, (panelW * 0.34) / 768)
-    local anim = display.newSprite("hud/" .. animFrames[1])
-    anim:setAnchorPoint(0.5, 0)
-    anim:setScale(animScale)
-    anim:setPosition(panelX + panelW * 0.15, panelY + 70)
-    self:addChild(anim, 9)
-    local sequence = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 }
-    local steps = {}
-    for _, frameIndex in ipairs(sequence) do
-        steps[#steps + 1] = cc.CallFunc:create(function()
-            anim:setTexture("hud/" .. animFrames[frameIndex])
-        end)
-        steps[#steps + 1] = cc.DelayTime:create(0.12)
+    if not figure and featured then
+        figure = ui.plantFigure(self, featured.fullbody or featured.portrait,
+            figureX, figureY, figureH, { maxWidth = maxFigureW })
+        if figure then ui.animateMainHudFigure(figure) end
     end
-    steps[#steps + 1] = cc.DelayTime:create(1.4) -- respiro entre um golpe e outro
-    anim:runAction(cc.RepeatForever:create(cc.Sequence:create(unpack(steps))))
+    if featured then
+        ui.contrastPanel(self, figureX - panelW * 0.145, panelY + 30,
+            panelW * 0.29, 30, { z = 10 })
+        ui.label(self, string.upper(featured.name), figureX, panelY + 45, 11,
+            cc.c3b(255, 238, 188), nil, "semibold"):setLocalZOrder(11)
+    end
 
     local msgFrame = ui.safeSprite("ui_button_premium_wide.png")
     local msgSz = msgFrame:getContentSize()

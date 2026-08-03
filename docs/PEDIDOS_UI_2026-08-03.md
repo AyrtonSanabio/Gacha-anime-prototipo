@@ -175,6 +175,8 @@ save escrita e coberta por teste.
 
 ## B3. ShopScene / Market — arte das ofertas
 
+**Status 2026-08-03:** concluido no commit `0ff209c`.
+
 **Estado atual:** algumas ofertas aparecem coloridas e outras em preto e branco.
 
 **Antes de alterar, verificar se o cinza é semântico.** O projeto já usa
@@ -191,6 +193,9 @@ um significado.
 continua legível por outro recurso visual.
 
 ## B4. ShopScene / Market — fundo e personagem rotativos
+
+**Status 2026-08-03:** concluido com vitrine orientada a dados, rodizio por entrada
+e fallback de corpo inteiro para personagens sem sequencia animada dedicada.
 
 **Estado atual:** o fundo e a personagem em destaque (hoje a Nami, com o que
 parece ser a animação de ataque dela) são fixos.

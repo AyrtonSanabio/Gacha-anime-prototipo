@@ -167,6 +167,9 @@ def validate_ui_comfort_contract() -> str:
     main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
     market = (views / "BellyMarketScene.lua").read_text(encoding="utf-8-sig")
     shop_offer_art = (SRC / "app" / "shop_offer_art.lua").read_text(encoding="utf-8-sig")
+    market_showcase = (SRC / "app" / "market_showcase_data.lua").read_text(
+        encoding="utf-8-sig"
+    )
     formation_scene = (views / "FormationScene.lua").read_text(encoding="utf-8-sig")
     modes = (views / "ModesScene.lua").read_text(encoding="utf-8-sig")
     explore = (views / "ExploreScene.lua").read_text(encoding="utf-8-sig")
@@ -274,6 +277,13 @@ def validate_ui_comfort_contract() -> str:
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"
     )
+    assert all(token in market for token in (
+        "MarketShowcaseData.nextEntry()", "showcase.background",
+        "showcase.characterId", "showcase.sequence", "ui.plantHudIdle",
+    )), "Market deve consumir fundo, personagem e sequencia da vitrine configuravel"
+    assert all(token in market_showcase for token in (
+        "20088", "20109", "20103", "20032", "20119", "20031",
+    )), "rodizio do Market deve cobrir o elenco feminino definido no pedido B4"
     assert 'EventRPSScene' not in modes and 'EventRPSScene' not in explore, (
         "pedra-papel-tesoura deve existir apenas em Eventos"
     )
