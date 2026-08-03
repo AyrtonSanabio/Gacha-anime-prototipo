@@ -557,13 +557,13 @@ K[20018] = kit("atk",
 -- Sasuke Cavaleiro: o Susanoo dobra a cada carregado/ultimate e cobra 10% da
 -- vida maxima. E uma armadura que cresce enquanto o corpo se esgota.
 K[20111] = kit("tank",
-    skill("Corte do Espectro", "Causa 105% do ATK. Com o Susanoo de pe, causa 150%.", 105,
-        { susanooRatio = 150 }),
-    skill("Costelas do Susanoo", "Causa 130% do ATK e DOBRA o Susanoo, ao custo de 10% da vida maxima. Sem escudo, ergue com 25% da vida maxima.", 130,
+    skill("Corte do Espectro", "Causa 130% do ATK. Com o Susanoo de pe, causa 195%.", 130,
+        { susanooRatio = 195 }),
+    skill("Costelas do Susanoo", "Causa 165% do ATK e DOBRA o Susanoo, ao custo de 6% da vida maxima. Sem escudo, ergue com 35% da vida maxima.", 165,
         { susanooGrow = true }),
-    skill("Susanoo Completo: Yasaka", "Causa 300% do ATK e DOBRA o Susanoo, ao custo de 10% da vida maxima.", 300,
+    skill("Susanoo Completo: Yasaka", "Causa 360% do ATK e DOBRA o Susanoo, ao custo de 6% da vida maxima.", 360,
         { susanooGrow = true }),
-    { "Armadura de Chakra", "Enquanto o Susanoo estiver de pe, Sasuke e imune a controle e o escudo nao expira por tempo. Quando ele quebra, METADE de todo o dano que absorveu na batalha e despejado no inimigo com a maior defesa. Sem Susanoo, Sasuke sofre 50% mais dano." })
+    { "Armadura de Chakra", "Enquanto o Susanoo estiver de pe, Sasuke e imune a controle e o escudo nao expira por tempo. Quando ele quebra, METADE de todo o dano que absorveu na batalha e despejado no inimigo com a maior defesa. Sem Susanoo, Sasuke sofre 35% mais dano." })
 
 -- Katakuri: tank ofensivo. Nao morre porque enxerga o golpe antes, e converte
 -- cada esquiva em dano.
@@ -584,7 +584,7 @@ K[20038] = kit("skill",
         { ignoreDef = 1, bypassShield = true }),
     skill("Shambles", "Custa 150 SP. Troca ATK e defesas de Law com os do personagem de MAIOR ATK em campo, dos dois times, pelo resto da batalha.", 0,
         { spCost = 150, swapStats = true }),
-    { "Sala de Operacao", "Enquanto Law estiver vivo, o inimigo com maior ATK causa 20% menos dano: ele ja esta sendo dissecado." })
+    { "Sala de Operacao", "Enquanto Law estiver vivo, o inimigo com maior ATK causa 20% menos dano. Depois do Shambles, Law sofre 30% mais dano pelo resto da batalha: os atributos sao dele, o corpo nao." })
 
 -- Chopper Natal: cura de EMERGENCIA. Tudo que ele cura e sobre a vida FALTANTE,
 -- nao sobre a maxima -- quase inutil em aliado saudavel, decisivo em quem esta
@@ -594,9 +594,9 @@ K[20010] = kit("suporte",
         { healMissingLowest = .08 }),
     skill("Rumble Ball: Guard Point", "Nao ataca: cura todos os aliados em 10% da vida faltante e remove um efeito negativo de cada um.", 0,
         { healMissingAll = .10, cleanseAll = true }),
-    skill("Cirurgia de Emergencia", "Nao ataca: cura o aliado mais ferido em 60% da vida faltante e o deixa imune a morte por 1 rodada.", 0,
-        { healMissingLowest = .60, deathWard = 2 }),
-    { "Medico do Bando", "No inicio de cada rodada cura de graca, sem gastar acao, o aliado mais ferido em 5% da vida faltante. O primeiro aliado que morreria na batalha sobrevive com 30% da vida." })
+    skill("Cirurgia de Emergencia", "Nao ataca: cura o aliado mais ferido em 45% da vida faltante e o deixa imune a morte por 1 rodada.", 0,
+        { healMissingLowest = .45, deathWard = 2 }),
+    { "Medico do Bando", "No inicio de cada rodada cura de graca, sem gastar acao, o aliado mais ferido em 2% da vida faltante. O primeiro aliado que morreria na batalha sobrevive com 15% da vida." })
 
 M.KITS = K
 

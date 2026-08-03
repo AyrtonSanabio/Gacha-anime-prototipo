@@ -485,7 +485,7 @@ local function afterActionNewKits(battle)
                 end
                 if pior and pior.hp < pior.maxHp then
                     local faltando = pior.maxHp - pior.hp
-                    pior.hp = math.min(pior.maxHp, pior.hp + math.floor(faltando * .05))
+                    pior.hp = math.min(pior.maxHp, pior.hp + math.floor(faltando * .02))
                 end
             end
             -- Sakura: regeneracao dos aliados muito feridos
@@ -637,7 +637,7 @@ local function afterActionNewKits(battle)
                     if ally.id == 20010 and ally.hp > 0 and ally.special
                             and not ally.special.rescueUsed then
                         ally.special.rescueUsed = true
-                        unit.hp = math.floor(unit.maxHp * .30)
+                        unit.hp = math.floor(unit.maxHp * .15)
                         break
                     end
                 end
@@ -982,10 +982,10 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.susanooGrow and not event._susanoo then
         event._susanoo = true
         local atual = attacker._shield or 0
-        local novo = atual > 0 and atual * 2 or math.floor(attacker.maxHp * .25)
+        local novo = atual > 0 and atual * 2 or math.floor(attacker.maxHp * .35)
         attacker._shield = novo
         attacker._shieldTurns = 999
-        attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .10))
+        attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .06))
         effect(attacker, "susanoo", true, 999)
     end
     if sk.soak then effect(target, "soaked", true, sk.soak) end
@@ -1293,6 +1293,8 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 attacker.defMagical, melhor.defMagical = melhor.defMagical, attacker.defMagical
                 attacker.def, melhor.def = attacker.defPhysical, melhor.defPhysical
                 event.swapped = melhor.name
+                -- Corpo emprestado: os atributos sao dele, o corpo nao.
+                effect(attacker, "borrowedBody", true, 99)
             end
         end
         if sk.selfSp then addSp(attacker, sk.selfSp) end

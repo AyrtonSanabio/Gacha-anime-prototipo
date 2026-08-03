@@ -133,7 +133,7 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
         if active(target, "blueTaunt") and action ~= "dot" then addSp(target, 8) end
     end
     if target.id == 20019 and active(target, "disguised") then mult = mult * .70 end
-    if target.id == 20111 and (target._shield or 0) <= 0 then mult = mult * 1.50 end
+    if target.id == 20111 and (target._shield or 0) <= 0 then mult = mult * 1.35 end
     if target.id == 20007 and action ~= "dot" then mult = mult * .70 end
     if target.id == 20056 and action ~= "dot" and action ~= "counter" then
         mult = mult * 1.20
@@ -167,6 +167,7 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
     end
     if target.id == 20023 and attacker and attacker.hp > 0 then effect(attacker, "contract", true, 3) end
     if target.id == 20034 and active(target, "possessing") then mult = mult * 2 end
+    if active(target, "borrowedBody") then mult = mult * 1.30 end
     if active(target, "pairLink") then mult = mult * (1 - (active(target, "pairLink").value or .30)) end
     if target.id == 20099 and active(target, "sageMode") and attacker and attacker.hp > 0
             and action ~= "counter" and action ~= "dot" then
