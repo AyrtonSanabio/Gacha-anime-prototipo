@@ -16,9 +16,9 @@ end
 function M.outgoingMultiplier(attacker, target)
     local mult = 1
     if attacker.id == 20040 then
-        mult = mult * (1 + math.floor((1 - attacker.hp / attacker.maxHp) * 10 + .0001) * .10)
+        mult = mult * (1 + math.floor((1 - attacker.hp / attacker.maxHp) * 10 + .0001) * .15)
     elseif attacker.id == 20064 then
-        mult = mult * (attacker.special.muayMult or .25)
+        mult = mult * (attacker.special.muayMult or 1.0)
     elseif attacker.id == 20067 and (target.type == "suporte" or target.type == "skill") then
         mult = mult * (target.hp / target.maxHp < .5 and 1.45 or 1.30)
     elseif attacker.id == 20070 and attacker.hp / attacker.maxHp > .70 then
@@ -28,7 +28,7 @@ function M.outgoingMultiplier(attacker, target)
     elseif attacker.id == 20020 then
         mult = mult * (1 + stackValue(attacker, "fury") * .10)
     elseif attacker.id == 20093 then
-        mult = mult * (1 + stackValue(attacker, "hypeBonus") * .10)
+        mult = mult * (1 + stackValue(attacker, "hypeBonus") * .08)
     elseif attacker.id == 20100 then
         mult = mult * (attacker.hp / attacker.maxHp > .50 and 1.30 or 1)
     elseif attacker.id == 20033 then
@@ -39,7 +39,7 @@ function M.outgoingMultiplier(attacker, target)
         mult = mult * 1.25
     end
     if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 1.70 end
-    if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .15) end
+    if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .25) end
     if attacker.id == 20134 and attacker.special then
         mult = mult * (target.slot == attacker.special.rivalSlot and 1.50 or .80)
     end
@@ -131,7 +131,7 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
         actionToken = actionToken or {}
         if not actionToken._gohanRage then
             actionToken._gohanRage = true
-            target.atk = (target.atk or 0) + math.floor((target.special.gohanBase or 0) * .16)
+            target.atk = (target.atk or 0) + math.floor((target.special.gohanBase or 0) * .24)
         end
     end
     if target.id == 20023 and attacker and attacker.hp > 0 then effect(attacker, "contract", true, 3) end
@@ -234,9 +234,11 @@ function M.isReanimated(unit)
 end
 
 function M.selfTest()
+    -- Luffy Angry com metade da vida: 5 faixas de 10% perdidas x 15% = 1,75.
+    -- (era 1,5 quando o bonus por faixa valia 10%; mudou em 2026-08-03)
     local attacker = { id=20040, hp=50, maxHp=100, special={} }
     local target = { id=1, hp=100, maxHp=100, type="atk", special={} }
-    assert(M.outgoingMultiplier(attacker, target) == 1.5)
+    assert(M.outgoingMultiplier(attacker, target) == 1.75)
     assert(M.incomingMultiplier(target, attacker, "basic", {}) == 1)
     assert(M.splitIncomingDamage(target, 100) == nil)
     assert(not M.blocksCrit(target) and not M.isReanimated(target))

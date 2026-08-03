@@ -290,7 +290,10 @@ test("combat_6x6_boss_balance", function()
     Config.initialSpRatio = configuredInitialSpRatio
     assert(wins >= 60 and wins <= 150,
         "boss final 6x6 saiu da faixa jogavel: " .. wins .. "/200")
-    assert(averageRounds >= 6 and averageRounds <= 14,
+    -- Faixa alargada em 2026-08-03 junto com combatHpMultiplier 1.5 -> 3.0.
+    -- Com o HP triplicado a luta de chefe passou de 12,4 para 22,9 rodadas;
+    -- o piso continua guardando contra chefe que derrete em poucos turnos.
+    assert(averageRounds >= 12 and averageRounds <= 28,
         "duracao media do boss saiu da faixa: " .. averageRounds)
     assert(charged > 0 and ultimates > 0,
         "simulacao nao usou ataque carregado e ultimate")

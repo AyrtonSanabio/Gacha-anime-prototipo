@@ -20,10 +20,10 @@ K[20039] = kit("suporte",
     skill("Milagre do Chapeu de Palha", "Causa 180% do ATK e concede escudo de 18% da vida maxima a todos os aliados.", 180, { allShield = .18 }),
     { "Segunda Chance", "Uma vez por batalha, revive o primeiro aliado derrotado com 25% da vida e escudo de 15%. Enquanto vivo, aliados sofrem 6% menos dano." })
 K[20040] = kit("atk",
-    skill("Soco da Revolta", "Causa 100% do ATK. O dano aumenta em 10% para cada 10% de vida que Luffy perdeu.", 100),
+    skill("Soco da Revolta", "Causa 100% do ATK. O dano aumenta em 15% para cada 10% de vida que Luffy perdeu.", 100),
     skill("Raiva Crescente", "Causa 170% do ATK com o mesmo bonus de vida perdida.", 170),
     skill("Explosao de Furia", "Causa 320% do ATK com o mesmo bonus de vida perdida.", 320),
-    { "Quanto Mais Ferido", "Todos os golpes recebem +10% de dano para cada 10% de vida perdida." })
+    { "Quanto Mais Ferido", "Todos os golpes recebem +15% de dano para cada 10% de vida perdida." })
 K[20041] = kit("suporte",
     skill("Envelope Vermelho", "Causa 85% do ATK e entrega 10 SP ao aliado vivo com menos SP.", 85, { spLowest = 10 }),
     skill("Devolucao do Azar", "So e consumido se um aliado tiver efeito negativo; remove esse efeito e o aplica no alvo.", 100, { transferDebuff = true, holdIfNoDebuff = true }),
@@ -79,10 +79,10 @@ K[20057] = kit("tank",
     skill("Retorno do Espirito", "Causa 300% do ATK mais 100% do dano armazenado, zera o armazenamento, cura 10% e volta a meditar.", 300,
         { spendStored = 1.0, remeditate = .55 }),
     { "Mente Inabalavel", "Imune a efeitos negativos. Cada efeito impedido concede 8 SP e cura 4% da vida maxima, no maximo uma vez por acao inimiga." })
-K[20064] = kit("atk", skill("Round Crescente", "Comeca causando 25% do ATK. Cada acao ofensiva bem-sucedida dobra permanentemente o multiplicador, sem limite.", 100, { muayScale = true }),
+K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. Cada golpe que acerta dobra permanentemente o multiplicador, sem limite.", 55, { muayScale = true, hits = { 55, 55 } }),
     skill("Cotovelada Crescente", "Causa 165% do ATK multiplicado pela escalada atual e depois dobra a escalada.", 165, { muayScale = true }),
-    skill("Joelhada do Ultimo Round", "Causa 360% do ATK multiplicado pela escalada atual, ignora 35% da defesa e nao reinicia a sequencia.", 360, { muayScale = true, ignoreDef = .35 }),
-    { "Rounds Sem Limite", "Multiplicador inicial 0,25x; cada acao ofensiva dobra a escala e ela nunca reinicia durante a luta." })
+    skill("Joelhada do Ultimo Round", "Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35 }),
+    { "Rounds Sem Limite", "Comeca no dano normal e cada GOLPE que acerta dobra a escala, sem teto e sem reiniciar durante a luta. Golpes multiplos dobram varias vezes no mesmo turno." })
 K[20065] = kit("suporte", skill("Presente Pequeno", "Causa 80% do ATK e ganha 1 Presente.", 80, { gifts = 1 }),
     skill("Saco de Presentes", "Causa 145% do ATK e ganha 2 Presentes.", 145, { gifts = 2 }),
     skill("Noite de Entregas", "Causa 230% do ATK e ganha 2 Presentes adicionais.", 230, { gifts = 2 }),
@@ -122,7 +122,7 @@ K[20123] = kit("tank",
         { selfShield = .12, selfShieldLow = .20, bluePressureLow = 2 }),
     skill("Evolucao Blue", "Cura 20% da vida, cria escudo de 30%, concede 5 Pressoes Azuis e, por uma rodada, atrai os basicos e carregados inimigos, ganhando 8 SP por golpe recebido.", 0,
         { selfHealOnce = .20, selfShield = .30, bluePressure = 5, blueTaunt = true }),
-    { "Principe Inabalavel", "A cada 10% da vida maxima perdida de forma acumulada, ganha 4% de DEF e 3% de ATK permanentes, sem limite. A primeira queda abaixo de 30% remove os efeitos negativos e concede escudo de 15%." })
+    { "Principe Inabalavel", "A cada 12% da vida maxima perdida de forma acumulada, ganha 12% de DEF e 5% de ATK permanentes, sem limite. A primeira queda abaixo de 30% remove os efeitos negativos e concede escudo de 15%." })
 
 -- Crocodile e Franky: aprovados em KITS_TANKS_APROVADOS.md, implementados 2026-08-02.
 K[20012] = kit("tank",
@@ -189,7 +189,7 @@ K[20131] = kit("skill",
         { magic = true, adjacentSplash = 55 }),
     skill("Roxo", "Causa 265% do ATK magico, atravessa escudos, ignora 40% da defesa magica e nao pode ser esquivado nem anulado.", 265,
         { magic = true, bypassShield = true, ignoreDef = .40, unstoppable = true }),
-    { "Infinito", "O primeiro ataque recebido em cada rodada tem 70% de chance de ser anulado por completo. Cada anulacao concede 10 SP." })
+    { "Infinito", "Os DOIS primeiros ataques recebidos em cada rodada tem 70% de chance de serem anulados por completo. Cada anulacao concede 10 SP." })
 K[20023] = kit("skill",
     skill("Recado", "Causa 85% do ATK e marca o alvo com Contrato por 3 turnos.", 85, { contract = 3 }),
     skill("Proposta Irrecusavel", "Causa 150% do ATK. Contra alvo com Contrato, rouba 25 SP e entrega ao aliado com menos SP.", 150,
@@ -241,13 +241,13 @@ K[20030] = kit("assassino",
         { dodgeNext = 1, counterOnDodge = 100 }),
     skill("Punho Prateado", "Causa 280% do ATK mais 50% para cada esquiva acumulada na batalha. Zera a contagem.", 280,
         { consumeDodges = 50 }),
-    { "Instinto Superior", "20% de chance de anular qualquer ataque recebido. Cada esquiva aumenta a chance em 5%, ate 45%, e concede 15 SP." })
+    { "Instinto Superior", "50% de chance de anular qualquer ataque recebido. Cada esquiva aumenta a chance em 1%, sem teto, e concede 15 SP." })
 K[20020] = kit("atk",
     skill("Golpe Contido", "Causa 95% do ATK. Dano baixo de proposito.", 95),
     skill("Masenko", "Causa 150% do ATK magico.", 150, { magic = true }),
     skill("Kamehameha Pai e Filho", "Causa 260% do ATK mais 55% para cada carga de Furia, consumindo todas. Com um Goku vivo na equipe, causa mais 50%.", 260,
         { consumeFury = 55, gokuBond = .50 }),
-    { "Potencial Oculto", "Cada vez que um aliado sofre dano, ganha 2 Furias, ate 12; cada Furia da +10% de dano. Quando um aliado cai, ganha 4 de uma vez." })
+    { "Potencial Oculto", "Cada vez que um aliado sofre dano, ganha 2 Furias, sem teto; cada Furia da +10% de dano. Quando um aliado cai, ganha 4 de uma vez." })
 K[20019] = kit("skill",
     skill("Anotacao Rapida", "Causa 90% do ATK e reduz em 15% o dano do alvo por 1 turno.", 90, { weaken = .15 }),
     skill("Pose do Grande Saiyaman", "Causa 140% do ATK e concede +15% de critico a toda a equipe por 2 turnos.", 140,
@@ -293,7 +293,7 @@ K[20093] = kit("atk",
     skill("Entra no Bloco", "Causa 100% do ATK.", 100),
     skill("Puxa o Refrao", "Causa 165% do ATK e ganha 2 Empolgacoes.", 165, { hype = 2 }),
     skill("A Festa e Minha", "Causa 260% do ATK mais 25% para cada Empolgacao, consumindo todas.", 260, { consumeHype = 25 }),
-    { "Energia da Multidao", "Cada acao de qualquer personagem em campo concede 1 Empolgacao. A cada 5, ganha +10% de dano permanente." })
+    { "Energia da Multidao", "Cada acao de qualquer personagem em campo concede 1 Empolgacao. A cada 3, ganha +8% de dano permanente." })
 K[20100] = kit("atk",
     skill("Orbe Buscador", "Causa 110% do ATK, atravessa escudos e ignora 25% da defesa.", 110,
         { bypassShield = true, ignoreDef = .25 }),
@@ -380,7 +380,7 @@ K[20105] = kit("atk",
         { ember = 1 }),
     skill("Cruzado em Chamas", "Causa 175% do ATK e aplica 2 Brasas.", 175, { ember = 2 }),
     skill("Punho da Revolucao", "Causa 360% do ATK e aplica 3 Brasas de uma vez.", 360, { ember = 3 }),
-    { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 15% o dano de Sabo contra aquele alvo. A queimadura das 3 Brasas nao pode ser removida." })
+    { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 25% o dano de Sabo contra aquele alvo, sem teto de Brasas. A queimadura das 3 Brasas nao pode ser removida." })
 K[20106] = kit("atk",
     skill("Toque de Primeira", "Causa 90% do ATK mais 12% para cada aliado vivo.", 90, { perAliveAlly = 12 }),
     skill("Chute Colocado", "Causa 160% do ATK mais 15% para cada aliado vivo.", 160, { perAliveAlly = 15 }),
@@ -503,7 +503,7 @@ K[20136] = kit("atk",
     skill("Corte do Ronin", "Causa 100% do ATK.", 100),
     skill("Lamina Sem Mestre", "Causa 170% do ATK.", 170),
     skill("Caminho Solitario", "Causa 340% do ATK ignorando 25% da defesa.", 340, { ignoreDef = .25 }),
-    { "Sem Mestre", "Ganha 30% de ATK permanente para cada personagem que cai em campo, dos dois lados." })
+    { "Sem Mestre", "Ganha 50% de ATK permanente para cada personagem que cai em campo, dos dois lados." })
 
 -- Luffy ------------------------------------------------------
 K[20055] = kit("assassino",
@@ -557,7 +557,7 @@ K[20116] = kit("assassino",
     skill("Marca do Odio", "Causa 100% do ATK e marca o alvo como Alvo do Odio.", 100, { hateMark = true }),
     skill("Cortes Encadeados", "Dois golpes de 90% do ATK e renova a marca.", 90, { hits = { 90, 90 }, hateMark = true }),
     skill("Vinganca", "Causa 330% do ATK contra o Alvo do Odio; contra qualquer outro, causa 220%.", 220, { hateStrike = 330 }),
-    { "Laco de Odio", "Quando o Alvo do Odio morre, Sasuke recupera toda a vida e todo o SP." })
+    { "Laco de Odio", "Todo golpe contra o Alvo do Odio e critico garantido. Quando ele morre, Sasuke recupera toda a vida e todo o SP." })
 K[20095] = kit("atk",
     skill("Soco Direto", "Causa 130% do ATK.", 130),
     skill("Rasengan", "Causa 230% do ATK.", 230),
@@ -576,7 +576,7 @@ K[20018] = kit("atk",
     skill("Golpe Timido", "Causa 80% do ATK.", 80),
     skill("Masenko Hesitante", "Causa 140% do ATK magico.", 140, { magic = true }),
     skill("Potencial Desperto", "Causa 260% do ATK magico.", 260, { magic = true }),
-    { "Crianca Relutante", "Comeca com 20% menos ATK. Cada vez que sofre um golpe ganha 16% de ATK permanente, sem teto: quanto mais apanha, mais perigoso fica." })
+    { "Crianca Relutante", "Comeca com 20% menos ATK. Cada vez que sofre um golpe ganha 24% de ATK permanente, sem teto: quanto mais apanha, mais perigoso fica." })
 
 M.KITS = K
 

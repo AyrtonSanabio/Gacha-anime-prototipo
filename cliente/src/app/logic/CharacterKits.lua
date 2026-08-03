@@ -145,7 +145,7 @@ function M.prepareBattle(battle)
                 local cost = custom.ultimate.spCost or 100
                 unit.maxSp = cost
                 unit.sp = math.min(unit.sp or 0, cost)
-                if unit.id == 20064 then unit.special.muayMult = .25 end
+                if unit.id == 20064 then unit.special.muayMult = 1.0 end
                 if unit.id == 20046 then unit.special.capoeiraStep = 1 end
                 if unit.id == 20049 then unit.special.freedom = 0 end
                 if unit.id == 20065 then unit.special.gifts = 0 end
@@ -268,7 +268,7 @@ local function tickNewKits(unit)
     unit.special.knockedLast = nil
     unit.special.wardUsed = nil
     unit.special.debtPaidThisAction = nil
-    if unit.id == 20131 then unit.special.infinityUsed = nil end
+    if unit.id == 20131 then unit.special.infinityUsed = 0 end
     if unit.id == 20037 then unit.special.lightUsed = nil end
 
     -- Santuario Malevolente: o dominio corta sozinho, toda rodada, sem acao.
@@ -455,15 +455,15 @@ local function afterActionNewKits(battle)
                 addStack(unit, "hype", 1)
                 local total = (unit.special.hypeTotal or 0) + 1
                 unit.special.hypeTotal = total
-                if total % 5 == 0 then addStack(unit, "hypeBonus", 1) end
+                if total % 3 == 0 then addStack(unit, "hypeBonus", 1) end
             end
             -- Gohan: sofre pelos aliados
             if unit.id == 20020 and unit.hp > 0 then
                 for _, ally in ipairs(team) do
                     if ally ~= unit then
                         local last = unit.special["gohanHp" .. ally.slot]
-                        if last and ally.hp < last then addStack(unit, "fury", 2, 12) end
-                        if last and last > 0 and ally.hp <= 0 then addStack(unit, "fury", 4, 12) end
+                        if last and ally.hp < last then addStack(unit, "fury", 2) end
+                        if last and last > 0 and ally.hp <= 0 then addStack(unit, "fury", 4) end
                         unit.special["gohanHp" .. ally.slot] = ally.hp
                     end
                 end
@@ -517,7 +517,7 @@ local function afterActionNewKits(battle)
                 if fallen > counted then
                     unit.special.roninBase = unit.special.roninBase or unit.atk or 0
                     unit.special.roninCounted = fallen
-                    unit.atk = (unit.atk or 0) + math.floor((unit.special.roninBase or 0) * .30 * (fallen - counted))
+                    unit.atk = (unit.atk or 0) + math.floor((unit.special.roninBase or 0) * .50 * (fallen - counted))
                 end
             end
             -- Sabo Valentine: a queda do Irmao vira heranca
@@ -603,13 +603,13 @@ function M.afterAction(battle, event)
                     unit.special.blueLoss = (unit.special.blueLoss or 0) + (last - unit.hp)
                 end
                 unit.special.blueLastHp = unit.hp
-                local step = math.max(1, math.floor(unit.maxHp * .10))
+                local step = math.max(1, math.floor(unit.maxHp * .12))
                 while (unit.special.blueLoss or 0) >= step do
                     unit.special.blueLoss = unit.special.blueLoss - step
-                    unit.defPhysical = (unit.defPhysical or unit.def or 0) + math.floor((unit.special.blueBaseDefP or 0) * .04)
-                    unit.defMagical = (unit.defMagical or unit.def or 0) + math.floor((unit.special.blueBaseDefM or 0) * .04)
+                    unit.defPhysical = (unit.defPhysical or unit.def or 0) + math.floor((unit.special.blueBaseDefP or 0) * .12)
+                    unit.defMagical = (unit.defMagical or unit.def or 0) + math.floor((unit.special.blueBaseDefM or 0) * .12)
                     unit.def = unit.defPhysical
-                    unit.atk = (unit.atk or 0) + math.floor((unit.special.blueBaseAtk or 0) * .03)
+                    unit.atk = (unit.atk or 0) + math.floor((unit.special.blueBaseAtk or 0) * .05)
                 end
                 if not unit.special.bluePride and unit.hp > 0 and unit.hp / unit.maxHp < .30 then
                     unit.special.bluePride = true
@@ -692,9 +692,9 @@ function M.beforeIncoming(battle, attacker, target, action)
         end
     end
     -- Infinito: o primeiro ataque de cada rodada simplesmente nao chega
-    if not unstoppable and target.id == 20131 and not (target.special or {}).infinityUsed then
+    if not unstoppable and target.id == 20131 and ((target.special or {}).infinityUsed or 0) < 2 then
         target.special = target.special or {}
-        target.special.infinityUsed = true
+        target.special.infinityUsed = (target.special.infinityUsed or 0) + 1
         if math.random() < .70 then
             addSp(target, 10)
             return { prevented = true, reason = "infinity" }
@@ -702,7 +702,7 @@ function M.beforeIncoming(battle, attacker, target, action)
     end
     -- Instinto Superior: esquiva que cresce a cada esquiva
     if not unstoppable and target.id == 20030 and attacker.id ~= 20099 then
-        local chance = math.min(.45, .20 + stackValue(target, "dodges") * .05)
+        local chance = .50 + stackValue(target, "dodges") * .01
         if math.random() < chance then
             addStack(target, "dodges", 1)
             target.special.dodgedRecently = true
@@ -862,7 +862,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         if ally then addSp(ally, sk.contractDrain) end
     end
     if sk.ember then
-        addStack(target, "ember", sk.ember, 6)
+        addStack(target, "ember", sk.ember)
         if stackValue(target, "ember") >= 3 and not active(target, "emberBurn") then
             effect(target, "emberBurn", true, 3)
             effect(target, "healBlock", true, 2)
@@ -1219,9 +1219,10 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     -- Ritmo do Nak Muay: cada ACAO ofensiva que acerta dobra a escala (uma vez
     -- por acao, nao por golpe -- ver regra de contagem em KITS_LUFFY_COMPLETOS.md).
-    if attacker.id == 20064 and sk.muayScale and dealt > 0 and not event._muayScaled then
-        event._muayScaled = true
-        attacker.special.muayMult = (attacker.special.muayMult or .25) * 2
+    -- Ritmo do Nak Muay: dobra a cada GOLPE que acerta (nao por acao), entao
+    -- ataques de multiplos golpes compoem a escala dentro do mesmo turno.
+    if attacker.id == 20064 and sk.muayScale and dealt > 0 then
+        attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
     end
     if active(target, "graceMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .10)) end
     if active(target, "wetMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .08)); addSp(attacker, 6) end
@@ -1433,7 +1434,9 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                             actionToken = event,
                             ignoreDef = hitIgnoreDef,
                             bypassShield = sk.bypassShield or attacker.id == 20032,
-                            forceCrit = sk.forceCrit, critMult = sk.critMult, critBonus = sk.critBonus })
+                            forceCrit = sk.forceCrit
+                                or (attacker.id == 20116 and active(victim, "hateMark") ~= nil),
+                            critMult = sk.critMult, critBonus = sk.critBonus })
                     end
                     event.hits[#event.hits + 1] = hit
                     total = total + (hit.damage or 0)

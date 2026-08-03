@@ -2,7 +2,10 @@
 -- coeficientes de balanceamento diretamente.
 local M = {
     teamSize = 6,
-    maxRounds = 20,
+    -- Subiu de 20 para 32 junto com combatHpMultiplier = 3.0. Medido: com HP x3
+    -- e teto 20, 95% das lutas de chefe batiam no limite e eram decididas por
+    -- comparacao de vida em vez de terminarem de verdade (duracao real: 22,9).
+    maxRounds = 32,
     actionInterval = 1.65,
     fastActionInterval = 0.75,
     feedbackDuration = 1.45,
@@ -20,7 +23,11 @@ local M = {
     -- O HP de ficha deixava alvos morrerem sob foco de seis atacantes antes
     -- de completar o ciclo de SP. Este multiplicador vale igualmente para
     -- jogadores, IA e chefes e nao altera o poder relativo das equipes.
-    combatHpMultiplier = 1.5,
+    -- 2026-08-03: de 1.5 para 3.0. A telemetria mostrou que 71,5% das mortes
+    -- aconteciam entre as rodadas 2 e 4 e a partida media durava 7,2 rodadas,
+    -- curto demais para qualquer mecanica de acumulo pagar o investimento.
+    -- Com 3.0 a partida vai para ~12,5 rodadas. Vale igual para jogador, IA e chefe.
+    combatHpMultiplier = 3.0,
 
     -- SP inicial de toda unidade, aplicado depois de CharacterKits.prepareBattle
     -- para também cobrir kits com custo de ultimate personalizado.
