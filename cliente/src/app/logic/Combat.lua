@@ -258,6 +258,22 @@ function M.validTargets(battle, attacker)
     if #foes == 0 then return {} end
 
     local candidates = foes
+    -- Excecoes de kit: Hinata Rainha do Xadrez alcanca qualquer fileira e o
+    -- Usopp sniper prioriza a linha de tras enquanto houver alguem viva la.
+    local rowRule = CharacterKits.rowRule(attacker)
+    if rowRule == "any" then return foes end
+    if rowRule == "front" then
+        local front = {}
+        for _, foe in ipairs(foes) do if (foe.slot or 1) <= 3 then front[#front + 1] = foe end end
+        if #front > 0 then return front end
+        return foes
+    end
+    if rowRule == "back" then
+        local back = {}
+        for _, foe in ipairs(foes) do if (foe.slot or 1) > 3 then back[#back + 1] = foe end end
+        if #back > 0 then return back end
+        return foes
+    end
     if attacker.type ~= "assassino" or not Config.ai.assassinAnyRow then
         local front = {}
         for _, foe in ipairs(foes) do
@@ -357,6 +373,8 @@ function M.strike(attacker, target, ratioPct, magic, opts)
     if kitCritMult and critMult > 1 and not opts.forceCrit then
         critMult = critMult * kitCritMult
     end
+    -- Modo Sabio le o golpe antes dele sair: nao existe golpe critico nele.
+    if critMult > 1 and CharacterKits.blocksCrit(target) then critMult = 1 end
     local typeMult, advantage = M.typeMultiplier(attacker.type, target.type)
     if critMult > 1 then attacker.combo = (attacker.combo or 0) + 1
     else attacker.combo = 0 end
@@ -504,7 +522,7 @@ function M.unitTurn(battle, unit, forcedAction, forcedTarget)
     if wasSilenced and action == "ultimate" then
         action = unit.charge >= unit.maxCharge and "charged" or "basic"
     end
-    local canAct, blockedReason = CharacterKits.beforeAction(battle, unit, action)
+    local canAct, blockedReason = CharacterKits.beforeAction(battle, unit, action, M)
     if not canAct then
         local blocked = { actor = unit.name, actorTeam = unit.team, actorSlot = unit.slot,
             action = action, blocked = blockedReason, tick = tick, bossPhase = phase }
@@ -529,10 +547,20 @@ function M.buildTurnOrder(battle)
     return order
 end
 
+-- Corpo reanimado pelo Edo Tensei continua no slot dele, mas luta para o
+-- invocador. Se contasse aqui, matar o time inteiro nunca encerraria a batalha.
+local function standingFor(list)
+    local count = 0
+    for _, unit in ipairs(M.aliveMembers(list or {})) do
+        if not CharacterKits.isReanimated(unit) then count = count + 1 end
+    end
+    return count
+end
+
 function M.checkOver(battle)
-    if #M.aliveMembers(battle.player) == 0 then
+    if standingFor(battle.player) == 0 then
         battle.over, battle.winner = true, "enemy"
-    elseif #M.aliveMembers(battle.enemy) == 0 then
+    elseif standingFor(battle.enemy) == 0 then
         battle.over, battle.winner = true, "player"
     end
     return battle.over

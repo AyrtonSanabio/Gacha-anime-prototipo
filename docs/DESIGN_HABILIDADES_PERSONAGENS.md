@@ -233,3 +233,55 @@ As cinco versões que devem ocupar o topo de poder entre os Luffys são Egghead,
   Saiyajin, seguida por uma investida e por um Kamehameha amplificado.
 - Esta anotação ainda não altera o código, os números ou o balanceamento do
   personagem.
+
+---
+
+## Lote 2026-08-02 - Jujutsu Kaisen, Dragon Ball, One Piece e Naruto
+
+**Estado: IMPLEMENTADO.** Todos os kits abaixo estao em `app/logic/CharacterKits.lua`,
+passam em `tools/validate_game.py` e foram medidos com 2000 batalhas por personagem.
+
+Duas restricoes do usuario valem para todo kit novo daqui pra frente:
+
+1. **Nenhuma habilidade move personagem de fileira.** Mirar em qualquer fileira e permitido; mover nao.
+2. **Nenhuma habilidade cria corpo novo em campo** (sem clone-isca, sem invocacao). Motivo: custo visual.
+   Multi-golpe representando clones e aceito, porque e so contagem de golpes com os FX que ja existem.
+
+| ID | Personagem | Classe | Identidade mecanica |
+|---|---|---|---|
+| 20023 | Satoru Gojo (Mafia) | skill | Contrato: marca alvos; com a ultimate ativa a equipe inteira causa +50% contra marcados. |
+| 20024 | Satoru Gojo (Muay Thai) | atk | Quedas acumuladas: cada derrubada aumenta a chance da proxima; na terceira, nocaute tecnico. |
+| 20025 | Satoru Gojo (Onsen) | atk | Temperatura: dano continuo em area que a ultimate detona como dano verdadeiro. |
+| 20076 | Megumi Fushiguro (Cacador Vampiros) | assassino | Sombras consumidas pela ultimate + adaptacao do Mahoraga (imunidade ao ultimo efeito sofrido). |
+| 20131 | Satoru Gojo (Batalha) | skill | Infinito: 70% de chance de anular o primeiro ataque de cada rodada. Roxo nao pode ser esquivado nem anulado. |
+| 20019 | Gohan (Escolar) | skill | Identidade secreta: sofre 30% menos dano e nao e alvo de ultimate ate se revelar. |
+| 20020 | Gohan (SSJ 2) | atk | Furia por dano em ALIADO (nao no proprio corpo), consumida pela ultimate. Bonus com Goku vivo. |
+| 20027 | Goku (Kamehamehaha) | skill | Rajada anti-tank: 1000% do ATK se o alvo for Tank; quem esta atras na coluna leva 10%. |
+| 20029 | Goku (SSJ) | atk | Transformacao: comeca normal e vira Super Saiyajin ao chegar a 60% do SP ou cair abaixo de 70% da vida. |
+| 20030 | Goku (Instinto Superior) | assassino | Esquiva acumulativa: 20% base, +5% por esquiva ate 45%; a ultimate converte as esquivas em dano. |
+| 20123 | Vegeta (SSJ Blue) | tank | Pressao Azul + ganho permanente de DEF/ATK por vida perdida acumulada. |
+| 20037 | Borsalino Kizaru (Ace) | assassino | Interrupcao: dispara antes de qualquer ultimate inimiga; se matar, a ultimate nao acontece. |
+| 20109 | Sakura Haruno (Praia) | suporte | Cura pura: o unico curandeiro dedicado do elenco. |
+| 20118 | Tashigi (Cacadora Vampiros) | atk | Roubo permanente de ATK do alvo + escalada por golpes no mesmo inimigo. |
+| 20121 | Usopp (Estudante) | assassino | Sniper: mira a linha de tras inimiga ignorando a protecao da frente. |
+| 20032 | Hinata Hyuga ( Patins Gelo) | assassino | Palmas que dobram em quantidade (2,4,8,16,32,64) e destroem SP. Atravessa escudo e defesa. |
+| 20033 | Hinata Hyuga (Rainha Xadrez) | skill | Alcanca qualquer fileira e escala com pecas capturadas (inimigos ja derrotados). |
+| 20034 | Ino Yamanaka (Pascoa) | skill | Possessao: o alvo usa a propria ultimate contra o time dele. Ino perde a acao seguinte. |
+| 20035 | Itachi Uchiha (Anbu) | assassino | Chamas Negras: dano continuo que dobra por rodada e nao pode ser removido. Custo: perde vida por rodada. |
+| 20093 | Naruto Uzumaki (Carnaval) | atk | Empolgacao: alimentada por acao de QUALQUER personagem em campo, dos dois times. |
+| 20094 | Naruto Uzumaki (Doceria) | atk | Sustentacao por roubo de vida; abate restaura vida e carga. |
+| 20097 | Naruto Uzumaki (Muay Thai) | atk | Multi-golpe de clones, cada golpe gerando SP. |
+| 20098 | Naruto Uzumaki (Natal) | skill | Pacificacao: alvo nao usa ultimate e causa 40% menos dano. |
+| 20099 | Naruto Uzumaki (Praia) | atk | Modo Sabio: imune a critico, nao pode ser esquivado e revida 80% do ATK. |
+| 20100 | Naruto Uzumaki (Seis Caminhos) | atk | Orbes que atravessam escudo e defesa + Rasenshuriken que bloqueia cura por 2 turnos. |
+| 20101 | Naruto Uzumaki (Valentine) | suporte | Par fixo definido no inicio da batalha, uma unica vez, pelo slot vizinho. |
+| 20102 | Orochimaru (Magico) | skill | Edo Tensei: levanta o primeiro caido do campo, no proprio slot, sem contar na condicao de vitoria. |
+| 20119 | Temari (Elfa) | skill | Luas acumuladas + arranque de todos os bonus inimigos em area. |
+
+### Notas de implementacao
+
+- `Combat.validTargets` consulta `CharacterKits.rowRule` para as excecoes de mira (Hinata Xadrez, Usopp).
+- `Combat.checkOver` ignora unidades sob Edo Tensei; sem isso a batalha nunca terminaria.
+- `Combat.strike` consulta `CharacterKits.blocksCrit` para a imunidade a critico do Modo Sabio.
+- `CharacterKits.beforeAction` recebe o modulo Combat para a interrupcao do Kizaru.
+- Efeitos proprios de uma acao usam a trava `event._selfApplied`, porque `applyAfterHit` roda por GOLPE.

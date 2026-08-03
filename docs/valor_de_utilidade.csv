@@ -1,0 +1,67 @@
+﻿id;personagem;classe;pares;delta_vitoria;delta_vida_time;delta_rodadas;indice_utilidade
+20132;Kaido (Armadura Camadas);tank;250;32.4;17.61;1.14;41.2
+20025;Satoru Gojo (Onsen);atk;250;30.8;18.12;-1.19;39.86
+20090;Nami (Verao);skill;250;27.2;20.65;-1.0;37.53
+20087;Nami (Magaa);skill;250;18.8;10.93;-0.44;24.26
+20119;Temari (Elfa);skill;250;18.0;11.8;-0.7;23.9
+20130;Barba Branca (Guardiao);tank;250;18.0;11.46;0.47;23.73
+20037;Borsalino Kizaru (Ace);assassino;250;16.4;10.53;-0.7;21.67
+20032;Hinata Hyuga ( Patins Gelo);assassino;250;14.4;11.98;-0.68;20.39
+20049;Monkey D. Luffy (Egghead);atk;250;15.2;7.1;0.3;18.75
+20035;Itachi Uchiha (Anbu);assassino;250;14.8;7.91;0.05;18.75
+20125;Roronoa Zoro (Carnaval);atk;250;14.0;9.49;-0.52;18.74
+20101;Naruto Uzumaki (Valentine);suporte;250;14.4;8.51;-0.22;18.66
+20131;Satoru Gojo (Batalha);skill;250;14.0;9.07;-0.04;18.53
+20083;Nami (Halloween);skill;250;14.4;8.08;-0.25;18.44
+20027;Goku (Kamehamehaha);skill;250;14.0;8.36;-0.07;18.18
+20039;Monkey D. Luffy (Angelical);suporte;250;12.4;11.28;0.14;18.04
+20100;Naruto Uzumaki (Seis Caminhos);atk;250;14.0;7.8;-0.47;17.9
+20123;Vegeta (SSJ Blue);tank;250;11.2;9.14;0.05;15.77
+20068;Monkey D. Luffy (Praia);suporte;250;11.2;8.35;-0.5;15.38
+20109;Sakura Haruno (Praia);suporte;250;9.2;11.13;0.29;14.77
+20019;Gohan (Escolar);skill;250;10.8;7.61;-0.05;14.61
+20040;Monkey D. Luffy (Angry);atk;250;12.0;4.82;0.05;14.41
+20093;Naruto Uzumaki (Carnaval);atk;250;10.4;6.64;-0.32;13.72
+20067;Monkey D. Luffy (Parkour);assassino;250;10.8;5.59;-0.29;13.59
+20094;Naruto Uzumaki (Doceria);atk;250;8.0;8.99;-0.23;12.49
+20097;Naruto Uzumaki (Muay Thai);atk;250;7.6;6.79;-0.38;10.99
+20098;Naruto Uzumaki (Natal);skill;250;6.4;7.69;-1.0;10.25
+20081;Nami (Devil);skill;250;8.4;3.45;-0.18;10.12
+20041;Monkey D. Luffy (Ano Novo Chines);suporte;250;6.4;6.63;0.1;9.72
+20118;Tashigi (Cacadora Vampiros);atk;250;8.0;2.8;-0.24;9.4
+20044;Monkey D. Luffy (Box);atk;250;6.8;5.19;-0.22;9.39
+20102;Orochimaru (Magico);skill;250;5.6;5.3;0.11;8.25
+20024;Satoru Gojo (Muay Thai);atk;250;6.0;3.83;-0.08;7.91
+20050;Monkey D. Luffy (Elbaf);atk;250;5.6;3.5;-0.39;7.35
+20052;Monkey D. Luffy (Futebol);atk;250;6.8;0.97;0.18;7.29
+20070;Monkey D. Luffy (Praiaa);atk;250;4.4;2.04;-0.17;5.42
+20023;Satoru Gojo (Mafia);skill;250;3.6;3.1;-0.25;5.15
+20029;Goku (SSJ);atk;250;3.6;2.63;-0.26;4.92
+20121;Usopp (Estudante);assassino;250;2.8;2.09;0.17;3.85
+56;Roronoa Zoro (Novo Mundo);atk;250;2.4;2.88;-0.42;3.84
+20030;Goku (Instinto Superior);assassino;250;1.6;2.74;-0.34;2.97
+20078;Nami (Alice);skill;250;1.6;2.54;0.09;2.87
+20054;Monkey D. Luffy (Jiu Jitsu);atk;250;-0.4;2.4;-0.53;0.8
+20126;Roronoa Zoro (Cavaleiro Sombrio);assassino;250;0.4;0.5;-0.27;0.65
+20034;Ino Yamanaka (Pascoa);skill;250;0.4;-0.85;-0.24;-0.02
+20075;Monkey D. Luffy (Volei);assassino;250;-0.4;0.62;-0.59;-0.09
+20057;Monkey D. Luffy (Monge);tank;250;-1.2;1.62;-0.27;-0.39
+20033;Hinata Hyuga (Rainha Xadrez);skill;250;-1.2;0.97;-0.29;-0.72
+20047;Monkey D. Luffy (Carnaval);suporte;250;-0.4;-0.89;-0.26;-0.84
+20064;Monkey D. Luffy (Muay Thaii);atk;250;-2.0;0.34;-0.48;-1.83
+20099;Naruto Uzumaki (Praia);atk;250;-1.6;-1.03;0.04;-2.11
+20076;Megumi Fushiguro (Cacador Vampiros);assassino;250;-1.6;-1.3;-0.13;-2.25
+20020;Gohan (SSJ 2);atk;250;-2.4;-1.55;-0.05;-3.17
+29;Nami;skill;250;-5.2;-2.14;-0.58;-6.27
+20042;Monkey D. Luffy (Astronauta);skill;250;-6.4;-1.63;0.0;-7.21
+14;Roronoa Zoro (Pre-Timeskip);atk;250;-7.6;-2.17;-0.31;-8.69
+20127;Roronoa Zoro (Gutts);tank;250;-6.8;-4.12;0.25;-8.86
+20079;Nami (Bruxa);skill;250;-7.2;-3.7;0.04;-9.05
+20072;Monkey D. Luffy (Taekwondo);atk;250;-7.2;-3.75;-0.27;-9.08
+20115;Sasuke Uchiha (The Last);assassino;250;-8.0;-2.75;-0.19;-9.38
+20128;Roronoa Zoro (Natal);atk;250;-8.8;-1.91;-0.25;-9.75
+20124;Roronoa Zoro (Ano Novo);atk;250;-8.4;-2.94;0.08;-9.87
+20080;Nami (Cantora);suporte;250;-8.8;-4.25;-0.38;-10.93
+20046;Monkey D. Luffy (Capoeira);atk;250;-9.2;-3.59;-0.05;-11.0
+20065;Monkey D. Luffy (Natal);suporte;250;-14.0;-5.91;-0.1;-16.96
+20085;Nami (Hora Do Cha);suporte;250;-15.2;-7.08;-0.11;-18.74
