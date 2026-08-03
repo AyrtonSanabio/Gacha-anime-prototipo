@@ -154,6 +154,144 @@ function M.migrate(state, options)
     return changed
 end
 
+local function mailbox(state)
+    assert(type(state) == "table", "estado ausente")
+    assert(type(state.mail) == "table", "correio ausente")
+    state.mail.messages = state.mail.messages or {}
+    state.mail.delivered = state.mail.delivered or {}
+    return state.mail
+end
+
+function M.find(state, messageId)
+    for _, message in ipairs(mailbox(state).messages) do
+        if message.id == messageId then return message end
+    end
+    return nil
+end
+
+function M.purgeExpired(state, now)
+    now = math.floor(tonumber(now) or os.time())
+    local mail = mailbox(state)
+    local kept = {}
+    local removed = 0
+    for _, message in ipairs(mail.messages) do
+        if tonumber(message.expiresAt) and message.expiresAt <= now then
+            removed = removed + 1
+        else
+            kept[#kept + 1] = message
+        end
+    end
+    if removed > 0 then mail.messages = kept end
+    return removed
+end
+
+function M.list(state, bucket)
+    bucket = bucket or "inbox"
+    local result = {}
+    for _, message in ipairs(mailbox(state).messages) do
+        local include = bucket == "inbox"
+            and (message.state == M.STATE.UNREAD or message.state == M.STATE.READ)
+            or bucket == message.state
+        if include then result[#result + 1] = message end
+    end
+    table.sort(result, function(a, b)
+        if a.date == b.date then return tostring(a.id) > tostring(b.id) end
+        return (tonumber(a.date) or 0) > (tonumber(b.date) or 0)
+    end)
+    return result
+end
+
+function M.unreadCount(state)
+    local count = 0
+    for _, message in ipairs(mailbox(state).messages) do
+        if message.state == M.STATE.UNREAD then count = count + 1 end
+    end
+    return count
+end
+
+function M.add(state, definition, now)
+    assert(type(definition) == "table", "mensagem ausente")
+    now = math.floor(tonumber(now) or os.time())
+    local mail = mailbox(state)
+    local dedupeKey = definition.dedupeKey and tostring(definition.dedupeKey) or nil
+    if dedupeKey and mail.delivered[dedupeKey] then return nil, false end
+
+    local nextId = math.max(1, math.floor(tonumber(mail.nextId) or 1))
+    local message = normalizeMessage({
+        id = definition.id or ("mail_" .. now .. "_" .. nextId),
+        sender = definition.sender,
+        subject = definition.subject,
+        body = definition.body,
+        date = definition.date or now,
+        attachments = definition.attachments,
+        state = definition.state or M.STATE.UNREAD,
+        expiresAt = definition.expiresAt
+            or (now + math.max(1, math.floor(tonumber(definition.expiresIn) or DEFAULT_EXPIRY_SECONDS))),
+    }, "mail_" .. now .. "_" .. nextId, now)
+    mail.messages[#mail.messages + 1] = message
+    mail.nextId = nextId + 1
+    if dedupeKey then mail.delivered[dedupeKey] = true end
+    return message, true
+end
+
+function M.markRead(state, messageId)
+    local message = M.find(state, messageId)
+    if not message or message.state ~= M.STATE.UNREAD then return false end
+    message.state = M.STATE.READ
+    return true
+end
+
+function M.archive(state, messageId)
+    local message = M.find(state, messageId)
+    if not message or message.state == M.STATE.TRASH then return false end
+    if message.state == M.STATE.ARCHIVED then return false end
+    message.state = M.STATE.ARCHIVED
+    return true
+end
+
+function M.moveToTrash(state, messageId)
+    local message = M.find(state, messageId)
+    if not message or message.state == M.STATE.TRASH then return false end
+    message.state = M.STATE.TRASH
+    return true
+end
+
+function M.restore(state, messageId)
+    local message = M.find(state, messageId)
+    if not message or message.state ~= M.STATE.TRASH then return false end
+    message.state = M.STATE.READ
+    return true
+end
+
+function M.emptyTrash(state)
+    local mail = mailbox(state)
+    local kept = {}
+    local removed = 0
+    for _, message in ipairs(mail.messages) do
+        if message.state == M.STATE.TRASH then
+            removed = removed + 1
+        else
+            kept[#kept + 1] = message
+        end
+    end
+    if removed > 0 then mail.messages = kept end
+    return removed
+end
+
+function M.claimAttachments(state, messageId)
+    local message = M.find(state, messageId)
+    if not message then return nil, false end
+    local claimed = {}
+    for _, attachment in ipairs(message.attachments or {}) do
+        if not attachment.claimed and attachment.amount > 0 then
+            claimed[#claimed + 1] = attachment
+        end
+    end
+    if #claimed == 0 then return {}, false end
+    for _, attachment in ipairs(claimed) do attachment.claimed = true end
+    return claimed, true
+end
+
 function M.selfTest()
     local now = 2000000
     local old = { mail = { claimed = { true, false, true, false } } }
@@ -170,6 +308,23 @@ function M.selfTest()
     old.mail.messages = {}
     assert(not M.migrate(old, { seedDefaults = false, now = now }),
         "caixa migrada vazia nao pode ser repopulada")
+
+    local added = assert(M.add(old, {
+        sender = "Teste",
+        subject = "Nova",
+        body = "Corpo",
+        attachments = { { type = "currency", key = "diamond", amount = 10 } },
+        dedupeKey = "teste:1",
+        expiresIn = 100,
+    }, now))
+    assert(not M.add(old, { dedupeKey = "teste:1" }, now))
+    assert(M.unreadCount(old) == 1 and M.markRead(old, added.id))
+    assert(M.archive(old, added.id) and #M.list(old, "archived") == 1)
+    assert(M.moveToTrash(old, added.id) and M.restore(old, added.id))
+    local attachments, didClaim = M.claimAttachments(old, added.id)
+    assert(didClaim and #attachments == 1 and attachments[1].amount == 10)
+    added.expiresAt = now
+    assert(M.purgeExpired(old, now) == 1)
     return true
 end
 

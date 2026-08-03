@@ -13,3 +13,7 @@ test("mailbox_legacy_migration", function()
     assert(messages[1].expiresAt > now)
     assert(state.mail.claimed == nil)
 end)
+
+test("mailbox_lifecycle_and_rewards", function()
+    assert(require("app.services.MailService").selfTest())
+end)
