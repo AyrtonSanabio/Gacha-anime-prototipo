@@ -329,6 +329,10 @@ todas mostram fragmentos de duplicata. Coberto por teste de regressão.
 
 ## B10. RecruitScene — antecipação antes do resultado
 
+**Status 2026-08-03:** concluído. Pity, cor/som por raridade e contagem do grátis
+já existiam. Foram adicionados progresso derivado da coleção por anime e uma
+etapa real de silhueta antes da revelação, sem interferir no sorteio.
+
 **Estado atual:** o resultado aparece sem construção de expectativa.
 
 **Esperado:** sinais de antecipação escalonados. Todos leem a raridade **já

@@ -257,6 +257,13 @@ function RecruitBannerScene:onCreate()
     local guaranteeX = pityLeft + barW + pityGap
     ui.label(self, "SORTE SUPREMA", pityLeft, barY + 24, 11,
         cc.c3b(240, 236, 222), "left", "semibold"):setLocalZOrder(5)
+    local collection = Recruit.collectionProgress(shared, animeName)
+    local collectionText = collection.remaining == 0
+        and ("COLECAO COMPLETA  " .. collection.owned .. "/" .. collection.total)
+        or ("COLECAO  " .. collection.owned .. "/" .. collection.total
+            .. "  |  FALTAM " .. collection.remaining)
+    ui.label(self, collectionText, pityLeft + barW, barY + 24, 10,
+        cc.c3b(240, 236, 222), "right", "semibold"):setLocalZOrder(5)
     local barFrame = ui.safeSprite("ui_recruit_pity_bar_manga.png")
     ui.fitNode(barFrame, barW, barH)
     barFrame:setAnchorPoint(0, 0.5)

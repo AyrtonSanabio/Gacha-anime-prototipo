@@ -184,6 +184,13 @@ end)
 
 test("recruit_consistency", function()
     local Recruit = require("app.logic.Recruit")
+    local allOwned = {}
+    for _, character in ipairs(CharacterData.sampleRoster) do
+        if character.recruitable then allOwned[#allOwned + 1] = character.id end
+    end
+    local complete = Recruit.collectionProgress({ ownedCharacters = allOwned }, Recruit.ALL_ANIME_NAME)
+    assert(complete.total > 0 and complete.owned == complete.total and complete.remaining == 0,
+        "colecao completa do recruit foi calculada como incompleta")
     local classes = { false, "tank", "atk", "skill", "assassino", "suporte" }
     for _, anime in ipairs(CharacterData.ANIMES) do
         for _, pool in ipairs(Recruit.POOL_ORDER) do

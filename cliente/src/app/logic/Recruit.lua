@@ -185,6 +185,19 @@ function M.hasCandidates(animeName, classFilter)
     return #M.candidates(animeName, classFilter, 0, nil) > 0
 end
 
+function M.collectionProgress(shared, animeName)
+    local total, owned = 0, 0
+    for _, character in ipairs(rosterFor(animeName)) do
+        if character.recruitable then
+            total = total + 1
+            if CharacterCollection.isOwned(shared, character.id) then
+                owned = owned + 1
+            end
+        end
+    end
+    return { owned = owned, total = total, remaining = math.max(0, total - owned) }
+end
+
 -- uma puxada num pool. Devolve { character, isRare, status } ou nil+motivo
 -- (anime sem elenco). NÃO cobra -- quem chama decide (free ou pago).
 function M.rollOne(shared, animeName, poolKey, classFilter)

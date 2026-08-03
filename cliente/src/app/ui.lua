@@ -1111,10 +1111,24 @@ function M.revealCharacter(scene, character, opts)
     art:setScale(artScale * (opts.mangaSplash and 1.28 or 1.15))
     if opts.mangaSplash then art:setOpacity(0) end
     art:setPosition(artX, artY)
-    root:addChild(art, 2)
+    root:addChild(art, 6)
+    if opts.mangaSplash then
+        local silhouette = M.safeSprite(character.fullbody or character.portrait
+            or "roster_silhouette.png")
+        silhouette:setAnchorPoint(0.5, 0)
+        silhouette:setPosition(artX, artY)
+        silhouette:setScale(artScale * 1.28)
+        silhouette:setColor(cc.c3b(8, 8, 14))
+        silhouette:setOpacity(248)
+        root:addChild(silhouette, 5)
+        silhouette:runAction(cc.Sequence:create(
+            cc.DelayTime:create(0.36),
+            cc.FadeOut:create(0.22),
+            cc.CallFunc:create(function() silhouette:removeFromParent() end)))
+    end
     local artIn = cc.Spawn:create(cc.FadeIn:create(0.24), cc.EaseSineInOut:create(cc.ScaleTo:create(0.35, artScale)))
     if opts.mangaSplash then
-        art:runAction(cc.Sequence:create(cc.DelayTime:create(0.28), artIn))
+        art:runAction(cc.Sequence:create(cc.DelayTime:create(0.48), artIn))
     else
         art:runAction(artIn)
     end

@@ -291,6 +291,12 @@ def validate_ui_comfort_contract() -> str:
         and "status = best.status" in recruit_banner
         and "duplicateShards = CharacterCollection.DUP_SHARDS" in recruit_banner
     ), "reveal de duplicata nao pode anunciar NOVO HEROI"
+    assert (
+        "Recruit.collectionProgress(shared, animeName)" in recruit_banner
+        and "COLECAO COMPLETA" in recruit_banner
+        and "local silhouette = M.safeSprite" in ui_source
+        and "silhouette:setColor" in ui_source
+    ), "Recruit deve antecipar o resultado com colecao e silhueta"
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"
