@@ -9,6 +9,7 @@ local FormationScene = class("FormationScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
 local Layout = require("app.layout")
 local BattleConfig = require("app.logic.BattleConfig")
+local PlayerStatistics = require("app.logic.PlayerStatistics")
 
 local function panel(parent, x, y, w, h, fill, z)
     local bg = cc.LayerColor:create(fill or cc.c4b(248, 246, 238, 235), w, h)
@@ -57,7 +58,7 @@ function FormationScene:onCreate()
     ui.background(self, "bg_formation_manga_deep.png")
     ui.dim(self, 38)
     ui.topBar(self, 90, "Formação")
-    local teamSummary = plaque(self, "", cx, display.top - 59, 300, 23, false, 3)
+    local teamSummary = plaque(self, "", cx + 150, display.top - 59, 280, 23, false, 3)
     local instructionLabel = ui.label(self,
         "Selecione um slot vazio ou toque num personagem para trocar/remover",
         cx, display.top - 84, 11, ui.HIFI_BLACK)
@@ -83,6 +84,9 @@ function FormationScene:onCreate()
 
     local gridNode = cc.Node:create()
     self:addChild(gridNode)
+    local dataNode = cc.Node:create()
+    self:addChild(dataNode, 80)
+    dataNode:setVisible(false)
     local pickerNode = nil
     local slotActionNode = nil
     local focusedSlot = nil
@@ -380,7 +384,157 @@ function FormationScene:onCreate()
 
     refreshGrid()
 
-    mangaButton(self, "Abrir Crew", cx, display.bottom + 40, 170, 40, function()
+    local function dataRow(parent, labelText, valueText, x, y, width, valueColor)
+        local label = ui.label(parent, labelText, x, y, 12, ui.HIFI_BLACK, "left")
+        label:setAnchorPoint(0, 0.5)
+        local value = ui.label(parent, valueText, x + width, y, 13,
+            valueColor or ui.HIFI_BLACK, "right")
+        value:setAnchorPoint(1, 0.5)
+        return value
+    end
+
+    local function renderData()
+        dataNode:removeAllChildren()
+        local dashboard = PlayerStatistics.dashboard(shared, CharacterRegistry)
+        local margin = math.max(32, W * 0.035)
+        local gap = math.max(12, W * 0.014)
+        local contentTop = display.top - 99
+        local contentBottom = display.bottom + 24
+        local contentH = contentTop - contentBottom
+        local contentW = W - margin * 2
+        local columnW = (contentW - gap * 2) / 3
+
+        local backdrop = cc.LayerColor:create(cc.c4b(238, 234, 221, 250), contentW, contentH)
+        backdrop:setPosition(display.left + margin, contentBottom)
+        dataNode:addChild(backdrop, 0)
+
+        local function column(index, title)
+            local x = display.left + margin + (index - 1) * (columnW + gap)
+            panel(dataNode, x + columnW / 2, contentBottom + contentH / 2,
+                columnW, contentH, cc.c4b(250, 248, 241, 248), 1)
+            plaque(dataNode, title, x + columnW / 2, contentTop - 25,
+                columnW - 20, 28, true, 4)
+            return x + 18, contentTop - 58, columnW - 36
+        end
+
+        local accountX, accountY, accountW = column(1, "CONTA E RECURSOS")
+        local rowGap = 28
+        dataRow(dataNode, "Batalhas travadas", ui.formatAmount(dashboard.battlesFought),
+            accountX, accountY, accountW)
+        dataRow(dataNode, "Dano no World Boss", ui.formatAmount(dashboard.worldBossDamage),
+            accountX, accountY - rowGap, accountW)
+        dataRow(dataNode, "Dias desde a criação", tostring(dashboard.accountDays),
+            accountX, accountY - rowGap * 2, accountW)
+        plaque(dataNode, "CONSUMIDO", accountX + accountW / 2, accountY - rowGap * 3.25,
+            accountW, 22, false, 4)
+        local spent = dashboard.resourcesSpent
+        local resourceRows = {
+            { "Moedas", spent.coin },
+            { "Diamantes", spent.diamond },
+            { "Energia", spent.energy },
+            { "Comida", spent.food },
+        }
+        for index, row in ipairs(resourceRows) do
+            dataRow(dataNode, row[1], ui.formatAmount(row[2]), accountX,
+                accountY - rowGap * (3.8 + index), accountW, cc.c3b(176, 82, 35))
+        end
+
+        local collectionX, collectionY, collectionW = column(2, "COLEÇÃO")
+        dataRow(dataNode, "Personagens obtidos", ui.formatAmount(dashboard.collection.total),
+            collectionX, collectionY, collectionW, cc.c3b(180, 135, 0))
+        if dashboard.collection.total == 0 then
+            plaque(dataNode, "SEM PERSONAGENS OBTIDOS", collectionX + collectionW / 2,
+                collectionY - 42, collectionW, 34, true, 4)
+        else
+            local collectionRow = 1
+            for _, row in ipairs(dashboard.collection.byRarity) do
+                dataRow(dataNode, row.label, ui.formatAmount(row.count), collectionX,
+                    collectionY - rowGap * collectionRow, collectionW)
+                collectionRow = collectionRow + 1
+            end
+            plaque(dataNode, "POR ANIME", collectionX + collectionW / 2,
+                collectionY - rowGap * (collectionRow + 0.2), collectionW, 22, false, 4)
+            collectionRow = collectionRow + 1
+            for _, row in ipairs(dashboard.collection.byAnime) do
+                dataRow(dataNode, row.label, ui.formatAmount(row.count), collectionX,
+                    collectionY - rowGap * collectionRow, collectionW)
+                collectionRow = collectionRow + 1
+            end
+        end
+
+        local battleX, battleY, battleW = column(3, "HISTÓRICO DE COMBATE")
+        local battleData = dashboard.battle
+        if not battleData.hasData then
+            plaque(dataNode, "SEM DADOS AINDA", battleX + battleW / 2,
+                battleY - 28, battleW, 34, true, 4)
+            ui.label(dataNode,
+                "Conclua uma batalha para iniciar\no histórico desta versão.",
+                battleX + battleW / 2, battleY - 78, 13, ui.HIFI_BLACK, "center")
+        else
+            dataRow(dataNode, "Vitórias / derrotas",
+                battleData.wins .. " / " .. battleData.losses,
+                battleX, battleY, battleW)
+            dataRow(dataNode, "Dano médio da equipe",
+                ui.formatAmount(battleData.averageTeamDamage),
+                battleX, battleY - rowGap, battleW)
+            local dealer = battleData.topDamageDealer
+            dataRow(dataNode, "Maior dano por batalha",
+                dealer and (ui.compactCharacterName(dealer.name) .. "  "
+                    .. ui.formatAmount(dealer.average)) or "Sem dados",
+                battleX, battleY - rowGap * 2, battleW)
+            local receiver = battleData.topDamageReceiver
+            dataRow(dataNode, "Mais dano recebido",
+                receiver and (ui.compactCharacterName(receiver.name) .. "  "
+                    .. ui.formatAmount(receiver.average)) or "Sem dados",
+                battleX, battleY - rowGap * 3, battleW)
+            local hit = battleData.largestHit
+            dataRow(dataNode, "Maior golpe",
+                hit.damage > 0 and ((hit.characterName or ("ID " .. hit.characterId))
+                    .. "  " .. ui.formatAmount(hit.damage)) or "Sem dados",
+                battleX, battleY - rowGap * 4, battleW)
+            dataRow(dataNode, "Batalha mais longa",
+                battleData.longestRounds .. " rodadas",
+                battleX, battleY - rowGap * 5, battleW)
+            dataRow(dataNode, "Maior sequência de vitórias",
+                tostring(battleData.longestWinStreak),
+                battleX, battleY - rowGap * 6, battleW)
+        end
+
+        local since = dashboard.trackingStartedAt > 0
+            and os.date("%d/%m/%Y", dashboard.trackingStartedAt) or "esta versão"
+        ui.label(dataNode, "Histórico detalhado coletado desde " .. since,
+            cx, contentBottom + 14, 10, cc.c3b(80, 75, 68))
+    end
+
+    local currentTab = "formation"
+    local formationTab, dataTab
+    local crewButton
+    local function selectTab(tab)
+        if currentTab == tab then return end
+        currentTab = tab
+        local showingData = tab == "data"
+        if showingData then
+            if pickerNode then pickerNode:removeFromParent(); pickerNode = nil end
+            if slotActionNode then slotActionNode:removeFromParent(); slotActionNode = nil end
+            focusedSlot = nil
+            renderData()
+        end
+        gridNode:setVisible(not showingData)
+        dataNode:setVisible(showingData)
+        if crewButton then crewButton:setEnabled(not showingData) end
+        teamSummary:setVisible(not showingData)
+        instructionLabel:setVisible(not showingData)
+        formationTab:setColor(showingData and cc.c3b(255, 255, 255) or ui.HIFI_YELLOW)
+        dataTab:setColor(showingData and ui.HIFI_YELLOW or cc.c3b(255, 255, 255))
+    end
+
+    formationTab = mangaButton(self, "FORMAÇÃO", cx - 210, display.top - 59,
+        112, 28, function() ui.playClick(); selectTab("formation") end, 100)
+    dataTab = mangaButton(self, "DADOS", cx - 90, display.top - 59,
+        112, 28, function() ui.playClick(); selectTab("data") end, 100)
+    formationTab:setColor(ui.HIFI_YELLOW)
+
+    crewButton = mangaButton(self, "Abrir Crew", cx, display.bottom + 40, 170, 40, function()
         ui.playClick()
         self:getApp():enterScene("RosterScene")
     end, 40)

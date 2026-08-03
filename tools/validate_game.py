@@ -207,6 +207,14 @@ def validate_ui_comfort_contract() -> str:
         and "frontRow.effectText" in formation_scene
         and "backRow.effectText" in formation_scene
     ), "Formation deve exibir os efeitos das fileiras vindos do BattleConfig"
+    assert (
+        "PlayerStatistics.dashboard" in formation_scene
+        and '"DADOS"' in formation_scene
+        and '"SEM DADOS AINDA"' in formation_scene
+        and '"SEM PERSONAGENS OBTIDOS"' in formation_scene
+        and "dashboard.collection.byRarity" in formation_scene
+        and "dashboard.collection.byAnime" in formation_scene
+    ), "Formation deve oferecer aba de dados sem calcular estatisticas na cena"
     assert "function M.contrastPanel" in ui_source and "M.CONTRAST_DARK" in ui_source, (
         "UI deve oferecer camada compartilhada de contraste sobre fundos variaveis"
     )
