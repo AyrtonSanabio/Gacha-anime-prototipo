@@ -48,6 +48,12 @@ local M = {
     maxDirectDamagePct = 0.55,
     quickFightPower = 90000,
 
+    formationRowOrder = { "front", "back" },
+    formationRows = {
+        front = { label = "FRENTE", firstSlot = 1, lastSlot = 3 },
+        back = { label = "RETAGUARDA", firstSlot = 4, lastSlot = 6 },
+    },
+
     enemy = {
         minDifficulty = 0.55,
         maxDifficulty = 1.75,
@@ -69,5 +75,27 @@ local M = {
         { phase = 3, hpPct = 0.30, atkBuff = 0.20, critBuff = 0.12, spGain = 35 },
     },
 }
+
+function M.rowForSlot(slot)
+    slot = tonumber(slot) or 1
+    for _, key in ipairs(M.formationRowOrder) do
+        local row = M.formationRows[key]
+        if slot >= row.firstSlot and slot <= row.lastSlot then return key end
+    end
+    return "front"
+end
+
+function M.isFrontSlot(slot)
+    return M.rowForSlot(slot) == "front"
+end
+
+function M.pairedFormationSlot(slot)
+    local front = M.formationRows.front
+    local back = M.formationRows.back
+    if M.rowForSlot(slot) == "front" then
+        return back.firstSlot + (slot - front.firstSlot)
+    end
+    return front.firstSlot + (slot - back.firstSlot)
+end
 
 return M

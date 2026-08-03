@@ -127,7 +127,7 @@ local function finishUnit(unit, char, team, slot)
     unit.rarityName = unit.rarityName or char.rarityName
     unit.team = team or unit.team
     unit.slot = slot or unit.slot or 1
-    unit.row = unit.slot <= 3 and "front" or "back"
+    unit.row = Config.rowForSlot(unit.slot)
     unit.sp, unit.maxSp = unit.sp or 0, unit.maxSp or 100
     unit.charge, unit.maxCharge = unit.charge or 0, unit.maxCharge or Config.chargeMax
     unit.combo = unit.combo or 0
@@ -205,12 +205,12 @@ function M.newBattle(playerUnits, enemyUnits)
         "combate aceita no maximo 6 unidades por equipe")
     for i, unit in ipairs(playerUnits) do
         unit.team, unit.slot = "player", unit.slot or i
-        unit.row = unit.slot <= 3 and "front" or "back"
+        unit.row = Config.rowForSlot(unit.slot)
         Effects.clear(unit)
     end
     for i, unit in ipairs(enemyUnits) do
         unit.team, unit.slot = "enemy", unit.slot or i
-        unit.row = unit.slot <= 3 and "front" or "back"
+        unit.row = Config.rowForSlot(unit.slot)
         Effects.clear(unit)
     end
     local battle = {
@@ -264,20 +264,24 @@ function M.validTargets(battle, attacker)
     if rowRule == "any" then return foes end
     if rowRule == "front" then
         local front = {}
-        for _, foe in ipairs(foes) do if (foe.slot or 1) <= 3 then front[#front + 1] = foe end end
+        for _, foe in ipairs(foes) do
+            if Config.rowForSlot(foe.slot) == "front" then front[#front + 1] = foe end
+        end
         if #front > 0 then return front end
         return foes
     end
     if rowRule == "back" then
         local back = {}
-        for _, foe in ipairs(foes) do if (foe.slot or 1) > 3 then back[#back + 1] = foe end end
+        for _, foe in ipairs(foes) do
+            if Config.rowForSlot(foe.slot) == "back" then back[#back + 1] = foe end
+        end
         if #back > 0 then return back end
         return foes
     end
     if attacker.type ~= "assassino" or not Config.ai.assassinAnyRow then
         local front = {}
         for _, foe in ipairs(foes) do
-            if (foe.slot or 1) <= 3 then front[#front + 1] = foe end
+            if Config.rowForSlot(foe.slot) == "front" then front[#front + 1] = foe end
         end
         if #front > 0 then candidates = front end
     end

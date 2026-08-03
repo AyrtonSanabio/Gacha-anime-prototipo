@@ -13,7 +13,8 @@ poder / batalha já leem selectedIds -- assim nada quebra.
 ]]
 
 local M = {}
-M.MAX = 6
+local BattleConfig = require("app.logic.BattleConfig")
+M.MAX = BattleConfig.teamSize
 
 local function validPosition(pos)
     return type(pos) == "number" and pos % 1 == 0 and pos >= 1 and pos <= M.MAX
@@ -156,12 +157,12 @@ end
 
 function M.rowLabel(pos)
     if not validPosition(pos) then return nil end
-    return pos <= 3 and "Frente" or "Trás"
+    return BattleConfig.formationRows[BattleConfig.rowForSlot(pos)].label
 end
 
 function M.pairedPosition(pos)
     if not validPosition(pos) then return nil end
-    return pos <= 3 and (pos + 3) or (pos - 3)
+    return BattleConfig.pairedFormationSlot(pos)
 end
 
 -- Move o ocupante para a mesma coluna da outra linha. Se o destino estiver
