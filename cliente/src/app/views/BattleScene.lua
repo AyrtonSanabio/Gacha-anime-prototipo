@@ -303,6 +303,69 @@ function BattleScene:onCreate()
             { w = math.min(W - 50, 980), h = 66, duration = 3.2, size = 12 })
     end
 
+    -- O Goku SSJ troca de arte conforme o estado da transformacao. Enquanto
+    -- transformado usa a folha dourada, e no turno de exaustao a arte abatida.
+    -- Fora desses dois estados volta ao idle animado normal.
+    local ARTE_POR_ESTADO = {
+        [20029] = { ssjForm = "skin_ready_029_ssj.png", exhausted = "skin_ready_029_exausto.png" },
+    }
+    local function arteDoEstado(unit)
+        local mapa = ARTE_POR_ESTADO[tonumber(unit.id)]
+        if not mapa then return nil end
+        local sp = unit.special or {}
+        -- exausto tem precedencia: os dois nunca coexistem, mas se coexistissem
+        -- o estado que o jogador precisa enxergar e o de vulnerabilidade.
+        if sp.exhausted then return mapa.exhausted end
+        if sp.ssjForm then return mapa.ssjForm end
+        return nil
+    end
+
+    -- Troca a figura dentro do idleNode ja existente, sem remontar o card.
+    local function trocarArte(card, arquivo)
+        if card.arteAtual == arquivo then return end
+        card.arteAtual = arquivo
+        card.idleNode:removeAllChildren()
+        card.idleNode:stopAllActions()
+        card.idleNode:setScale(1)
+        local spec = card.spec
+        if arquivo then
+            ui.plantFigure(card.idleNode, arquivo, 0, 0, spec.height,
+                { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
+        else
+            local idleData = Stage.MOTION.idleFrames and HudIdle[tonumber(card.unit.id)] or nil
+            if idleData then
+                ui.plantHudIdle(card.idleNode, idleData, 0, 0, spec.height,
+                    { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
+            else
+                ui.plantFigure(card.idleNode, card.unit.fullbody or card.unit.portrait
+                    or "roster_silhouette.png", 0, 0, spec.height,
+                    { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
+            end
+        end
+    end
+
+    -- Chama negra do Alvo do Odio (Sasuke Valentine) flutuando sobre o marcado.
+    local function atualizarMarca(card, unit)
+        local marcado = (unit.special or {}).hateMark ~= nil and Combat.isAlive(unit)
+        if marcado and not card.markNode then
+            local no = cc.Node:create()
+            no:setPosition(0, (card.figH or 120) + 46)
+            card.readRoot:addChild(no, 13)
+            local sprite = ui.safeSprite("status_amaterasu.png")
+            if sprite then
+                sprite:setScale(34 / math.max(1, sprite:getContentSize().height))
+                no:addChild(sprite)
+                no:runAction(cc.RepeatForever:create(cc.Sequence:create(
+                    cc.EaseSineInOut:create(cc.MoveBy:create(0.7, cc.p(0, 6))),
+                    cc.EaseSineInOut:create(cc.MoveBy:create(0.7, cc.p(0, -6))))))
+            end
+            card.markNode = no
+        elseif not marcado and card.markNode then
+            card.markNode:removeFromParent()
+            card.markNode = nil
+        end
+    end
+
     local function addStatusBadges(card, unit)
         card.statusRoot:removeAllChildren()
         local effects = Effects.activeList(unit)
@@ -393,8 +456,14 @@ function BattleScene:onCreate()
         -- arte de corpo inteiro parada. Espelhado no time inimigo, pra os dois
         -- times ficarem de frente um pro outro.
         local figure, figScale, figW, figH
-        local idleData = Stage.MOTION.idleFrames and HudIdle[tonumber(unit.id)] or nil
-        if idleData then
+        local arteEstado = arteDoEstado(unit)
+        local idleData = not arteEstado and Stage.MOTION.idleFrames
+            and HudIdle[tonumber(unit.id)] or nil
+        if arteEstado then
+            figure, figScale, figW, figH = ui.plantFigure(idleNode, arteEstado, 0, 0,
+                spec.height, { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
+        end
+        if not figure and idleData then
             figure, figScale, figW, figH = ui.plantHudIdle(idleNode, idleData, 0, 0,
                 spec.height, { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
         end
@@ -548,6 +617,7 @@ function BattleScene:onCreate()
             root = root,
             unit = unit,
             spec = spec,
+            arteAtual = arteEstado,
             body = body,
             hover = hover,
             idleNode = idleNode,
@@ -752,6 +822,8 @@ function BattleScene:onCreate()
                 card.hover:runAction(cc.EaseSineOut:create(cc.MoveTo:create(0.18, cc.p(0, 0))))
             end
         end
+        trocarArte(card, arteDoEstado(unit))
+        atualizarMarca(card, unit)
         addStatusBadges(card, unit)
     end
 
