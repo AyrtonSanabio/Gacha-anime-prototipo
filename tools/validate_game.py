@@ -382,6 +382,7 @@ local function test(name, fn)
 end
 
 local CharacterData = require("app.logic.CharacterData")
+local CharacterRegistry = require("app.characters.CharacterRegistry")
 local ITEMS = require("app.items")
 local ArtBounds = require("app.logic.art_bounds")
 local Skills = require("app.logic.Skills")
@@ -479,6 +480,18 @@ test("new_tank_kits", function()
         { battle=plateBattle, action="basic", actionToken=token })
     assert(kaido.special.plates.value == 5, "multi-hit consumiu mais de uma Placa")
     assert(first.damage > 0 and second.damage > 0, "reducao de Placas anulou dano indevidamente")
+end)
+
+test("character_registry", function()
+    assert(CharacterRegistry.selfTest())
+    assert(#CharacterRegistry.all() == #CharacterData.sampleRoster)
+    local validClass = { tank=true, atk=true, skill=true, assassino=true, suporte=true }
+    for _, character in ipairs(CharacterData.sampleRoster) do
+        local definition = CharacterRegistry.get(character.id)
+        assert(definition.identity == character)
+        assert(validClass[definition.combat.class])
+        assert(definition.presentation.fullbody == character.fullbody)
+    end
 end)
 
 test("sasuke_the_last_ultimate_is_offensive", function()

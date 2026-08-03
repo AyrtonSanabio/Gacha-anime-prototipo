@@ -150,6 +150,12 @@ function M.getById(id)
     return byId()[id]
 end
 
+-- Ponto de migracao para consumidores que precisam da definicao completa.
+-- O require e tardio para evitar ciclo durante a montagem do registro.
+function M.getDefinitionById(id)
+    return require("app.characters.CharacterRegistry").get(id)
+end
+
 function M.isOwned(shared, id)
     for _, oid in ipairs(shared.ownedCharacters) do
         if oid == id then return true end

@@ -64,13 +64,14 @@ function CharacterDetailScene:onCreate()
     audio.playSound("sounds/sfx_upgrade_menu.mp3")
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
-    local Skills = require("app.logic.Skills")
     local ITEMS = require("app.items")
     local shared = require("app.shared_state")
     local params = shared.selectedCharacter or {}
 
-    local character = CharacterData.getById(params.id)
+    local definition = CharacterRegistry.get(params.id)
+    local character = definition and definition.identity or nil
     if not character then
         for _, c in ipairs(CharacterData.sampleRoster) do
             if c.recruitable then character = c break end
@@ -100,7 +101,8 @@ function CharacterDetailScene:onCreate()
     -- Preferência: rig de recorte (movimento interpolado) > folha 03_HUD_MAIN já
     -- alinhada por hud_idle_data.lua > figura estática com respiro.
     local fig, figScale, figW, figH, fromSheet
-    local rigData = require("app.rig_data")[character.id]
+    definition = CharacterRegistry.get(character.id)
+    local rigData = definition.presentation.rig
     if rigData then
         fig, figScale, figW, figH = ui.plantHudRig(self, rigData, FIG_X, FIG_FEET_Y, FIG_H,
             { maxWidth = W * 0.30 })
@@ -311,7 +313,7 @@ function CharacterDetailScene:onCreate()
     -- contrato de combate: basico, carregado automatico, ultimate e passiva.
     sectionHeader(self, panelX + 12, display.top - H * 0.535,
         panelW - 24, "HABILIDADES")
-    local kit = Skills.kitFor(character)
+    local kit = definition.combat.kit
     local skillDefs = {
         { sk = kit.basic,   tag = "Basico",  icon = "type_atk.png" },
         { sk = kit.charged, tag = "Carga",   icon = "status_combo.png" },

@@ -23,7 +23,9 @@ jogável. Números são de DESIGN, não economia global.)
 ]]
 
 local M = {}
-local CharacterKits = require("app.logic.CharacterKits")
+-- Exibicao e composicao de skills dependem apenas do catalogo de dados. O
+-- runtime pesado dos kits fica restrito ao combate.
+local CharacterKits = require("app.characters.KitCatalog")
 
 -- Cada skill: { id, name, cat, desc, power?, dur?, magic? }
 --   cat  = categoria de efeito (alinhada às keywords de Effects.lua quando aplicável)
