@@ -13,111 +13,109 @@ controle devem ser julgados por esta coluna, nao pela taxa de vitoria bruta de
 
 | Classe | Personagens | Indice medio | Delta vitoria medio | Delta vida medio |
 |---|---:|---:|---:|---:|
-| tank | 9 | +15.69 | +11.89 | +7.61 |
-| skill | 24 | +14.50 | +10.83 | +7.34 |
-| assassino | 17 | +8.05 | +6.00 | +4.09 |
-| atk | 35 | +6.53 | +4.83 | +3.40 |
-| suporte | 13 | +6.41 | +4.23 | +4.36 |
+| suporte | 14 | +15.46 | +10.93 | +9.06 |
+| tank | 9 | +13.37 | +9.93 | +6.89 |
+| skill | 24 | +12.63 | +9.83 | +5.59 |
+| assassino | 16 | +10.30 | +7.96 | +4.69 |
+| atk | 33 | +8.61 | +6.77 | +3.69 |
 
 ## Ranking completo
 
 | # | Personagem | Classe | Indice | Delta vitoria | Delta vida time | Delta rodadas |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | Nami (Verao) | skill | +37.12 | +26.67 | +20.90 | -1.04 |
-| 2 | Boa Hancock (Maga Batalha) | skill | +35.64 | +27.33 | +16.61 | -1.11 |
-| 3 | Crocodile (Mafioso) | skill | +34.93 | +26.33 | +17.20 | -1.18 |
-| 4 | Kaido (Armadura Camadas) | tank | +34.71 | +25.67 | +18.08 | +0.80 |
-| 5 | Nami (Magaa) | skill | +31.55 | +23.67 | +15.77 | -0.54 |
-| 6 | Vegeta (SSJ Blue) | tank | +29.82 | +23.67 | +12.30 | +0.41 |
-| 7 | Satoru Gojo (Onsen) | atk | +29.59 | +22.00 | +15.19 | -1.35 |
-| 8 | Roronoa Zoro (Carnaval) | atk | +28.42 | +22.00 | +12.84 | -0.68 |
-| 9 | Monkey D. Luffy (Angelical) | suporte | +28.35 | +21.33 | +14.03 | +0.01 |
-| 10 | Monkey D. Luffy (Oriental) | atk | +27.11 | +20.67 | +12.88 | -0.95 |
-| 11 | Nami (Professora) | skill | +26.99 | +20.67 | +12.65 | -1.12 |
-| 12 | Sasuke Uchiha (Praia) | skill | +26.79 | +20.67 | +12.25 | +0.03 |
-| 13 | Hinata Hyuga ( Patins Gelo) | assassino | +26.50 | +21.00 | +10.99 | -0.33 |
-| 14 | Monkey D. Luffy (Molhado) | tank | +25.25 | +19.33 | +11.83 | -1.22 |
-| 15 | Itachi Uchiha (Anbu) | assassino | +24.70 | +20.33 | +8.74 | -0.13 |
-| 16 | Barba Branca (Guardiao) | tank | +24.56 | +18.00 | +13.11 | +0.52 |
-| 17 | Donquixote Doflamingo (Mafia) | skill | +23.56 | +16.67 | +13.78 | -0.95 |
-| 18 | Naruto Uzumaki (Seis Caminhos) | atk | +22.30 | +17.00 | +10.59 | -0.28 |
-| 19 | Buggy (Grimm) | tank | +22.27 | +18.00 | +8.55 | +0.22 |
-| 20 | Naruto Uzumaki (Valentine) | suporte | +22.16 | +16.67 | +11.00 | -0.51 |
-| 21 | Brook (Cavaleiro) | skill | +22.10 | +16.67 | +10.86 | -0.61 |
-| 22 | Sabo (Futebol) | atk | +21.85 | +17.00 | +9.70 | -0.30 |
-| 23 | Donquixote Doflamingo (Cantor) | suporte | +21.00 | +16.00 | +9.99 | -0.88 |
-| 24 | Borsalino Kizaru (Ace) | assassino | +20.34 | +16.00 | +8.69 | -0.53 |
-| 25 | Dracule Mihawk (Cavaleiro) | atk | +19.75 | +15.67 | +8.17 | -0.29 |
-| 26 | Sakura Haruno (Praia) | suporte | +18.91 | +13.33 | +11.15 | +0.34 |
-| 27 | Temari (Elfa) | skill | +18.63 | +14.67 | +7.93 | -0.67 |
-| 28 | Monkey D. Luffy (Miau) | assassino | +18.10 | +13.67 | +8.87 | +0.26 |
-| 29 | Goku (Kamehamehaha) | skill | +17.79 | +13.67 | +8.26 | -0.19 |
-| 30 | Portgas D. Ace (Verao) | atk | +17.51 | +14.33 | +6.35 | -0.36 |
-| 31 | Monkey D. Luffy (Parkour) | assassino | +17.41 | +13.33 | +8.16 | -0.29 |
-| 32 | Gohan (Escolar) | skill | +17.28 | +13.00 | +8.56 | -0.25 |
-| 33 | Nami (Halloween) | skill | +16.99 | +13.33 | +7.31 | -0.12 |
-| 34 | Naruto Uzumaki (Carnaval) | atk | +16.83 | +13.33 | +6.99 | -0.28 |
-| 35 | Satoru Gojo (Batalha) | skill | +16.23 | +12.33 | +7.79 | -0.14 |
-| 36 | Monkey D. Luffy (Egghead) | atk | +15.69 | +12.00 | +7.38 | -0.17 |
-| 37 | Sasuke Uchiha (Muay Thai) | assassino | +15.49 | +12.00 | +6.97 | -0.18 |
-| 38 | Naruto Uzumaki (Doceria) | atk | +13.42 | +8.67 | +9.50 | -0.11 |
-| 39 | Naruto Uzumaki (Natal) | skill | +12.57 | +8.33 | +8.47 | -0.91 |
-| 40 | Monkey D. Luffy (Praia) | suporte | +12.11 | +9.33 | +5.56 | -0.40 |
-| 41 | Brook (Sans) | assassino | +11.87 | +9.33 | +5.07 | +0.00 |
-| 42 | Goku (Instinto Superior) | assassino | +11.83 | +8.33 | +6.99 | -0.53 |
-| 43 | Nami (Praia) | suporte | +11.27 | +6.33 | +9.87 | -0.15 |
-| 44 | Orochimaru (Magico) | skill | +10.90 | +8.67 | +4.47 | +0.46 |
-| 45 | Nami (Devil) | skill | +10.62 | +8.00 | +5.24 | -0.31 |
-| 46 | Satoru Gojo (Muay Thai) | atk | +10.34 | +9.00 | +2.68 | -0.06 |
-| 47 | Monkey D. Luffy (Elbaf) | atk | +10.31 | +8.67 | +3.29 | -0.01 |
-| 48 | Monkey D. Luffy (Futebol) | atk | +10.26 | +7.67 | +5.18 | -0.30 |
-| 49 | Ryomen Sukuna (Original) | skill | +10.14 | +8.67 | +2.95 | -0.26 |
-| 50 | Naruto Uzumaki (Muay Thai) | atk | +9.10 | +7.00 | +4.21 | -0.03 |
-| 51 | Franky (Natal) | suporte | +8.28 | +6.33 | +3.89 | +0.74 |
-| 52 | Donquixote Doflamingo (Trobio) | tank | +8.16 | +6.00 | +4.32 | +0.19 |
-| 53 | Roronoa Zoro (Asura Manga) | atk | +7.83 | +6.33 | +2.98 | -0.19 |
-| 54 | Sasuke Uchiha (Valentine) | assassino | +7.80 | +4.67 | +6.27 | -0.32 |
-| 55 | Nami (Alice) | skill | +7.42 | +5.33 | +4.17 | -0.02 |
-| 56 | Tashigi (Cacadora Vampiros) | atk | +7.31 | +6.00 | +2.63 | -0.24 |
-| 57 | Monkey D. Luffy (Box) | atk | +7.24 | +5.33 | +3.80 | +0.04 |
-| 58 | Monkey D. Luffy (Ano Novo Chines) | suporte | +6.80 | +4.00 | +5.60 | -0.10 |
-| 59 | Roronoa Zoro (Novo Mundo) | atk | +5.67 | +4.67 | +2.01 | +0.02 |
-| 60 | Buggy (Trobio) | assassino | +4.69 | +3.33 | +2.72 | -0.05 |
-| 61 | Goku (SSJ) | atk | +4.16 | +3.00 | +2.31 | -0.33 |
-| 62 | Monkey D. Luffy (Angry) | atk | +3.21 | +2.00 | +2.42 | -0.00 |
-| 63 | Satoru Gojo (Mafia) | skill | +2.92 | +1.67 | +2.51 | -0.03 |
-| 64 | Monkey D. Luffy (Monge) | tank | +2.77 | +1.67 | +2.21 | -0.23 |
-| 65 | Roronoa Zoro (Capa Negra) | assassino | +2.74 | +2.33 | +0.82 | -0.14 |
-| 66 | Hinata Hyuga (Rainha Xadrez) | skill | +2.69 | +2.33 | +0.71 | -0.17 |
-| 67 | Monkey D. Luffy (Jiu Jitsu) | atk | +1.72 | +0.67 | +2.10 | +0.13 |
-| 68 | Monkey D. Luffy (Volei) | assassino | +0.97 | +0.00 | +1.94 | -0.34 |
-| 69 | Sabo (Realeza) | suporte | +0.89 | +0.33 | +1.11 | -0.15 |
-| 70 | Usopp (Estudante) | assassino | +0.84 | +0.67 | +0.34 | +0.14 |
-| 71 | Gohan (SSJ 2) | atk | +0.74 | +0.33 | +0.82 | -0.06 |
-| 72 | Crocodile (Mafioso 2) | tank | +0.33 | +0.33 | -0.01 | +0.22 |
-| 73 | Roronoa Zoro (Pre-Timeskip) | atk | -0.61 | -1.33 | +1.44 | -0.16 |
-| 74 | Monkey D. Luffy (Praiaa) | atk | -0.84 | -0.67 | -0.34 | -0.02 |
-| 75 | Megumi Fushiguro (Cacador Vampiros) | assassino | -1.17 | -1.00 | -0.34 | -0.00 |
-| 76 | Gohan (Original) | atk | -1.39 | -1.00 | -0.79 | -0.19 |
-| 77 | Sabo (Boxe) | atk | -1.84 | -1.00 | -1.67 | +0.00 |
-| 78 | Naruto Uzumaki (Praia) | atk | -1.99 | -2.00 | +0.02 | -0.26 |
-| 79 | Roronoa Zoro (Ano Novo) | atk | -2.70 | -2.33 | -0.73 | +0.17 |
-| 80 | Monkey D. Luffy (Taekwondo) | atk | -3.25 | -2.33 | -1.84 | -0.04 |
-| 81 | Roronoa Zoro (Ronin Negro) | atk | -3.44 | -3.33 | -0.22 | -0.23 |
-| 82 | Roronoa Zoro (Cavaleiro Sombrio) | assassino | -4.56 | -4.33 | -0.45 | -0.16 |
-| 83 | Roronoa Zoro (Natal) | atk | -5.41 | -5.33 | -0.16 | -0.38 |
-| 84 | Monkey D. Luffy (Carnaval) | suporte | -5.87 | -5.33 | -1.06 | -0.52 |
-| 85 | Ino Yamanaka (Pascoa) | skill | -5.92 | -4.67 | -2.51 | +0.04 |
-| 86 | Sabo (Valentine) | atk | -6.15 | -5.67 | -0.96 | -0.21 |
-| 87 | Roronoa Zoro (Gutts) | tank | -6.63 | -5.67 | -1.94 | +0.31 |
-| 88 | Buggy (Trobio 2) | assassino | -6.94 | -6.33 | -1.22 | -0.32 |
-| 89 | Monkey D. Luffy (Muay Thaii) | atk | -6.99 | -6.00 | -1.99 | -0.21 |
-| 90 | Monkey D. Luffy (Astronauta) | skill | -7.92 | -6.33 | -3.16 | +0.41 |
-| 91 | Nami (Bruxa) | skill | -10.12 | -8.67 | -2.91 | +0.20 |
-| 92 | Monkey D. Luffy (Capoeira) | atk | -10.15 | -8.67 | -2.96 | -0.07 |
-| 93 | Nami | skill | -10.88 | -9.00 | -3.76 | -0.48 |
-| 94 | Monkey D. Luffy (Natal) | suporte | -11.41 | -9.00 | -4.82 | -0.16 |
-| 95 | Sasuke Uchiha (The Last) | assassino | -13.83 | -11.33 | -4.99 | -0.16 |
-| 96 | Nami (Cantora) | suporte | -14.12 | -12.33 | -3.57 | -0.30 |
-| 97 | Nami (Hora Do Cha) | suporte | -15.05 | -12.00 | -6.09 | +0.07 |
-| 98 | Naruto Uzumaki (Forma Padrao) | atk | -17.02 | -14.67 | -4.70 | -0.45 |
+| 1 | Tony Tony Chopper (Natal) | suporte | +55.79 | +37.33 | +36.92 | +0.85 |
+| 2 | Sakura Haruno (Praia) | suporte | +40.65 | +25.33 | +30.63 | +0.99 |
+| 3 | Vegeta (SSJ Blue) | tank | +34.00 | +25.33 | +17.34 | +1.50 |
+| 4 | Roronoa Zoro (Ano Novo) | atk | +33.41 | +25.67 | +15.49 | +1.82 |
+| 5 | Goku (Instinto Superior) | assassino | +31.00 | +24.67 | +12.68 | -0.04 |
+| 6 | Kaido (Armadura Camadas) | tank | +30.18 | +23.67 | +13.02 | +2.72 |
+| 7 | Hinata Hyuga ( Patins Gelo) | assassino | +28.86 | +21.33 | +15.06 | -1.53 |
+| 8 | Barba Branca (Guardiao) | tank | +27.83 | +20.67 | +14.32 | +1.05 |
+| 9 | Monkey D. Luffy (Angelical) | suporte | +27.83 | +20.67 | +14.33 | +0.73 |
+| 10 | Nami (Praia) | suporte | +27.62 | +19.33 | +16.58 | +0.30 |
+| 11 | Donquixote Doflamingo (Mafia) | skill | +26.99 | +19.67 | +14.64 | -1.36 |
+| 12 | Boa Hancock (Maga Batalha) | skill | +25.39 | +20.67 | +9.44 | -0.65 |
+| 13 | Satoru Gojo (Batalha) | skill | +25.09 | +18.67 | +12.84 | -0.40 |
+| 14 | Nami (Verao) | skill | +24.52 | +19.00 | +11.04 | -0.59 |
+| 15 | Naruto Uzumaki (Carnaval) | atk | +24.47 | +19.00 | +10.93 | -0.93 |
+| 16 | Sasuke Uchiha (Valentine) | assassino | +24.38 | +16.33 | +16.09 | -1.79 |
+| 17 | Crocodile (Mafioso) | skill | +23.90 | +19.67 | +8.47 | -0.91 |
+| 18 | Nami (Magaa) | skill | +23.54 | +18.67 | +9.75 | -0.68 |
+| 19 | Goku (SSJ) | atk | +22.91 | +17.67 | +10.49 | -0.73 |
+| 20 | Satoru Gojo (Onsen) | atk | +21.68 | +17.33 | +8.70 | -1.14 |
+| 21 | Monkey D. Luffy (Muay Thaii) | atk | +21.40 | +15.67 | +11.47 | -1.79 |
+| 22 | Franky (Natal) | suporte | +20.09 | +14.33 | +11.52 | +1.34 |
+| 23 | Naruto Uzumaki (Valentine) | suporte | +18.74 | +15.33 | +6.82 | -0.13 |
+| 24 | Ryomen Sukuna (Original) | skill | +17.61 | +14.00 | +7.21 | -1.05 |
+| 25 | Monkey D. Luffy (Oriental) | atk | +17.46 | +14.00 | +6.92 | -0.46 |
+| 26 | Nami (Professora) | skill | +16.99 | +14.00 | +5.98 | -0.52 |
+| 27 | Monkey D. Luffy (Miau) | assassino | +16.90 | +14.33 | +5.13 | +0.44 |
+| 28 | Charlotte Katakuri (Doce) | tank | +16.84 | +12.00 | +9.69 | -0.59 |
+| 29 | Monkey D. Luffy (Egghead) | atk | +16.63 | +13.67 | +5.94 | -0.34 |
+| 30 | Itachi Uchiha (Anbu) | assassino | +16.56 | +14.33 | +4.45 | -0.50 |
+| 31 | Nami (Halloween) | skill | +16.43 | +12.00 | +8.85 | -0.25 |
+| 32 | Monkey D. Luffy (Ano Novo Chines) | suporte | +16.03 | +12.33 | +7.39 | +0.14 |
+| 33 | Monkey D. Luffy (Molhado) | tank | +15.17 | +12.67 | +5.00 | -0.79 |
+| 34 | Monkey D. Luffy (Box) | atk | +15.12 | +11.67 | +6.91 | -0.03 |
+| 35 | Roronoa Zoro (Carnaval) | atk | +15.02 | +12.33 | +5.36 | -0.54 |
+| 36 | Naruto Uzumaki (Seis Caminhos) | atk | +14.26 | +11.00 | +6.51 | -0.28 |
+| 37 | Sasuke Uchiha (Praia) | skill | +13.98 | +11.00 | +5.95 | -0.03 |
+| 38 | Naruto Uzumaki (Doceria) | atk | +13.21 | +9.67 | +7.08 | -0.22 |
+| 39 | Donquixote Doflamingo (Cantor) | suporte | +12.52 | +9.33 | +6.38 | -0.86 |
+| 40 | Orochimaru (Magico) | skill | +12.24 | +9.33 | +5.82 | +0.67 |
+| 41 | Goku (Kamehamehaha) | skill | +11.98 | +9.67 | +4.64 | -0.33 |
+| 42 | Gohan (Escolar) | skill | +11.59 | +9.00 | +5.18 | +0.08 |
+| 43 | Brook (Cavaleiro) | skill | +11.54 | +8.33 | +6.42 | -0.19 |
+| 44 | Dracule Mihawk (Cavaleiro) | atk | +11.39 | +9.33 | +4.11 | -0.13 |
+| 45 | Borsalino Kizaru (Ace) | assassino | +10.97 | +8.33 | +5.27 | -0.77 |
+| 46 | Portgas D. Ace (Verao) | atk | +10.95 | +8.67 | +4.56 | -0.30 |
+| 47 | Naruto Uzumaki (Natal) | skill | +10.85 | +8.33 | +5.04 | -0.16 |
+| 48 | Nami (Alice) | skill | +10.82 | +8.33 | +4.97 | +0.03 |
+| 49 | Buggy (Trobio) | assassino | +10.64 | +8.33 | +4.61 | -0.18 |
+| 50 | Nami (Devil) | skill | +10.30 | +8.33 | +3.94 | -0.15 |
+| 51 | Monkey D. Luffy (Elbaf) | atk | +10.22 | +8.33 | +3.77 | -0.29 |
+| 52 | Roronoa Zoro (Asura Manga) | atk | +9.47 | +7.33 | +4.27 | -0.26 |
+| 53 | Monkey D. Luffy (Praia) | suporte | +8.96 | +6.67 | +4.59 | -0.51 |
+| 54 | Naruto Uzumaki (Muay Thai) | atk | +8.07 | +6.33 | +3.48 | -0.44 |
+| 55 | Trafalgar Law (Dracula) | skill | +7.50 | +5.33 | +4.34 | +0.15 |
+| 56 | Roronoa Zoro (Capa Negra) | assassino | +7.45 | +6.00 | +2.89 | -0.42 |
+| 57 | Sasuke Uchiha (Muay Thai) | assassino | +7.40 | +5.67 | +3.46 | -0.38 |
+| 58 | Monkey D. Luffy (Parkour) | assassino | +6.46 | +4.33 | +4.26 | -0.04 |
+| 59 | Brook (Sans) | assassino | +6.09 | +5.00 | +2.19 | -0.15 |
+| 60 | Temari (Elfa) | skill | +6.04 | +5.00 | +2.08 | -0.60 |
+| 61 | Gohan (Original) | atk | +6.02 | +5.00 | +2.04 | -0.33 |
+| 62 | Monkey D. Luffy (Monge) | tank | +5.65 | +3.33 | +4.64 | -0.36 |
+| 63 | Tashigi (Cacadora Vampiros) | atk | +5.51 | +4.33 | +2.35 | -0.03 |
+| 64 | Monkey D. Luffy (Angry) | atk | +4.73 | +3.67 | +2.13 | -0.10 |
+| 65 | Monkey D. Luffy (Futebol) | atk | +4.61 | +3.67 | +1.88 | +0.11 |
+| 66 | Crocodile (Mafioso 2) | tank | +3.66 | +3.00 | +1.32 | +0.60 |
+| 67 | Gohan (SSJ 2) | atk | +3.60 | +2.67 | +1.86 | -0.32 |
+| 68 | Satoru Gojo (Mafia) | skill | +3.15 | +2.00 | +2.30 | +0.26 |
+| 69 | Sabo (Realeza) | suporte | +2.75 | +2.67 | +0.17 | +0.16 |
+| 70 | Megumi Fushiguro (Cacador Vampiros) | assassino | +2.71 | +2.67 | +0.10 | -0.41 |
+| 71 | Monkey D. Luffy (Volei) | assassino | +2.61 | +2.00 | +1.23 | -0.64 |
+| 72 | Monkey D. Luffy (Praiaa) | atk | +2.48 | +2.00 | +0.96 | -0.51 |
+| 73 | Monkey D. Luffy (Carnaval) | suporte | +2.19 | +2.33 | -0.28 | -0.06 |
+| 74 | Roronoa Zoro (Ronin Negro) | atk | +2.17 | +2.00 | +0.35 | -0.34 |
+| 75 | Monkey D. Luffy (Astronauta) | skill | +2.06 | +1.00 | +2.13 | +0.27 |
+| 76 | Roronoa Zoro (Pre-Timeskip) | atk | +1.57 | +1.67 | -0.19 | -0.15 |
+| 77 | Sabo (Boxe) | atk | +0.57 | +0.67 | -0.19 | -0.58 |
+| 78 | Nami | skill | +0.48 | +1.33 | -1.71 | -0.17 |
+| 79 | Usopp (Estudante) | assassino | +0.16 | +0.00 | +0.33 | -0.09 |
+| 80 | Sabo (Valentine) | atk | -0.05 | +0.00 | -0.09 | -0.32 |
+| 81 | Monkey D. Luffy (Jiu Jitsu) | atk | -0.12 | +0.00 | -0.24 | +0.19 |
+| 82 | Roronoa Zoro (Novo Mundo) | atk | -0.57 | -0.33 | -0.47 | +0.12 |
+| 83 | Monkey D. Luffy (Natal) | suporte | -1.24 | -0.33 | -1.82 | +0.12 |
+| 84 | Roronoa Zoro (Cavaleiro Sombrio) | assassino | -1.28 | -1.00 | -0.56 | -0.20 |
+| 85 | Roronoa Zoro (Natal) | atk | -1.37 | -1.00 | -0.75 | -0.26 |
+| 86 | Naruto Uzumaki (Praia) | atk | -1.96 | -1.67 | -0.59 | -0.09 |
+| 87 | Monkey D. Luffy (Capoeira) | atk | -2.06 | -1.67 | -0.79 | -0.21 |
+| 88 | Monkey D. Luffy (Taekwondo) | atk | -2.14 | -1.67 | -0.95 | -0.21 |
+| 89 | Nami (Bruxa) | skill | -3.56 | -2.67 | -1.79 | +0.23 |
+| 90 | Naruto Uzumaki (Forma Padrao) | atk | -4.43 | -3.67 | -1.53 | -0.44 |
+| 91 | Sasuke Uchiha (Cavaleiro) | tank | -4.50 | -4.33 | -0.34 | -0.25 |
+| 92 | Sasuke Uchiha (The Last) | assassino | -6.09 | -5.00 | -2.18 | -0.01 |
+| 93 | Ino Yamanaka (Pascoa) | skill | -6.34 | -4.67 | -3.36 | -0.47 |
+| 94 | Nami (Cantora) | suporte | -6.97 | -5.67 | -2.60 | -0.09 |
+| 95 | Roronoa Zoro (Gutts) | tank | -8.50 | -7.00 | -2.99 | +0.50 |
+| 96 | Nami (Hora Do Cha) | suporte | -8.54 | -6.67 | -3.75 | +0.05 |

@@ -1,68 +1,98 @@
 ﻿id;personagem;classe;batalhas;taxa_vitoria;rodadas_medias;vida_restante_media
-20132;Kaido (Armadura Camadas);tank;400;82.25;9.08;38.85
-20039;Monkey D. Luffy (Angelical);suporte;400;71.75;7.92;35.38
-20090;Nami (Verao);skill;400;71.0;7.36;34.02
-20025;Satoru Gojo (Onsen);atk;400;70.25;6.61;32.36
-20130;Barba Branca (Guardiao);tank;400;66.5;8.21;30.81
-20087;Nami (Magaa);skill;400;65.0;7.15;30.04
-20131;Satoru Gojo (Batalha);skill;400;63.0;7.58;29.84
-20101;Naruto Uzumaki (Valentine);suporte;400;62.5;7.15;29.91
-20035;Itachi Uchiha (Anbu);assassino;400;61.75;8.02;27.18
-20032;Hinata Hyuga ( Patins Gelo);assassino;400;60.5;7.97;27.03
-20119;Temari (Elfa);skill;400;60.0;7.38;26.63
-20049;Monkey D. Luffy (Egghead);atk;400;59.5;7.66;25.6
-20027;Goku (Kamehamehaha);skill;400;59.5;7.39;27.03
-20100;Naruto Uzumaki (Seis Caminhos);atk;400;58.5;7.43;27.42
-20019;Gohan (Escolar);skill;400;58.5;7.62;25.29
-20083;Nami (Halloween);skill;400;58.25;7.61;25.12
-20125;Roronoa Zoro (Carnaval);atk;400;58.25;7.19;27.53
-20102;Orochimaru (Magico);skill;400;58.0;8.24;25.07
-20067;Monkey D. Luffy (Parkour);assassino;400;57.25;7.72;26.77
-20037;Borsalino Kizaru (Ace);assassino;400;57.0;7.64;25.11
-20109;Sakura Haruno (Praia);suporte;400;55.0;7.75;28.0
-20094;Naruto Uzumaki (Doceria);atk;400;54.75;7.57;26.59
-20123;Vegeta (SSJ Blue);tank;400;54.5;7.67;25.96
-20030;Goku (Instinto Superior);assassino;400;53.0;7.31;25.04
-20098;Naruto Uzumaki (Natal);skill;400;53.0;7.43;23.53
-20093;Naruto Uzumaki (Carnaval);atk;400;52.0;7.48;22.52
-20068;Monkey D. Luffy (Praia);suporte;400;51.5;7.42;24.09
-20097;Naruto Uzumaki (Muay Thai);atk;400;51.5;8.12;19.6
-20044;Monkey D. Luffy (Box);atk;400;51.25;7.54;22.09
-20040;Monkey D. Luffy (Angry);atk;400;51.0;7.68;21.71
-20024;Satoru Gojo (Muay Thai);atk;400;50.5;7.77;20.21
-20050;Monkey D. Luffy (Elbaf);atk;400;49.5;7.98;20.34
-20121;Usopp (Estudante);assassino;400;48.5;7.81;18.71
-20023;Satoru Gojo (Mafia);skill;400;47.25;7.67;18.36
-20043;Monkey D. Luffy (Base);atk;400;47.0;7.66;17.6
-20081;Nami (Devil);skill;400;47.0;7.38;18.84
-20126;Roronoa Zoro (Cavaleiro Sombrio);assassino;400;46.75;7.58;18.08
-56;Roronoa Zoro (Novo Mundo);atk;400;46.5;8.09;17.78
-20070;Monkey D. Luffy (Praiaa);atk;400;46.25;7.94;17.14
-20052;Monkey D. Luffy (Futebol);atk;400;46.0;7.34;20.49
-20078;Nami (Alice);skill;400;46.0;8.08;19.39
-20042;Monkey D. Luffy (Astronauta);skill;400;46.0;8.27;18.44
-20041;Monkey D. Luffy (Ano Novo Chines);suporte;400;45.5;8.01;20.15
-20054;Monkey D. Luffy (Jiu Jitsu);atk;400;45.25;7.65;17.19
-20076;Megumi Fushiguro (Cacador Vampiros);assassino;400;44.75;7.62;16.7
-20128;Roronoa Zoro (Natal);atk;400;44.75;7.95;17.18
-20118;Tashigi (Cacadora Vampiros);atk;400;44.25;7.73;17.85
-20099;Naruto Uzumaki (Praia);atk;400;42.5;8.03;16.68
-20047;Monkey D. Luffy (Carnaval);suporte;400;42.0;7.65;15.86
-20079;Nami (Bruxa);skill;400;42.0;7.82;15.39
-20124;Roronoa Zoro (Ano Novo);atk;400;41.25;7.45;18.08
-20034;Ino Yamanaka (Pascoa);skill;400;40.5;7.59;15.22
-20020;Gohan (SSJ 2);atk;400;40.25;7.76;16.16
-20033;Hinata Hyuga (Rainha Xadrez);skill;400;40.25;7.77;15.81
-20046;Monkey D. Luffy (Capoeira);atk;400;40.0;7.83;14.98
-20029;Goku (SSJ);atk;400;37.75;7.58;14.32
-20080;Nami (Cantora);suporte;400;37.75;7.84;12.65
-20075;Monkey D. Luffy (Volei);assassino;400;37.75;7.1;14.66
-20057;Monkey D. Luffy (Monge);tank;400;37.5;7.88;15.14
-14;Roronoa Zoro (Pre-Timeskip);atk;400;37.5;7.58;15.61
-20072;Monkey D. Luffy (Taekwondo);atk;400;37.25;7.93;13.06
-20115;Sasuke Uchiha (The Last);assassino;400;37.0;7.43;12.9
-20065;Monkey D. Luffy (Natal);suporte;400;36.5;7.18;13.13
-20127;Roronoa Zoro (Gutts);tank;400;35.75;8.11;13.35
-29;Nami;skill;400;35.75;7.71;14.33
-20064;Monkey D. Luffy (Muay Thaii);atk;400;34.25;8.11;11.06
-20085;Nami (Hora Do Cha);suporte;400;29.0;7.39;10.59
+20010;Tony Tony Chopper (Natal);suporte;400;77.0;12.44;50.59
+20123;Vegeta (SSJ Blue);tank;400;71.25;13.03;37.87
+20109;Sakura Haruno (Praia);suporte;400;70.75;12.96;48.53
+20013;Donquixote Doflamingo (Mafia);skill;400;67.25;11.55;30.25
+20130;Barba Branca (Guardiao);tank;400;66.5;13.25;34.23
+20124;Roronoa Zoro (Ano Novo);atk;400;66.0;13.01;34.0
+20132;Kaido (Armadura Camadas);tank;400;64.25;14.32;30.21
+20131;Satoru Gojo (Batalha);skill;400;64.25;12.45;29.47
+20093;Naruto Uzumaki (Carnaval);atk;400;63.5;11.22;29.9
+20116;Sasuke Uchiha (Valentine);assassino;400;62.25;10.62;34.92
+20030;Goku (Instinto Superior);assassino;400;61.75;11.73;30.16
+20032;Hinata Hyuga ( Patins Gelo);assassino;400;61.5;11.44;28.22
+20039;Monkey D. Luffy (Angelical);suporte;400;61.0;12.29;30.88
+20088;Nami (Praia);suporte;400;59.75;12.18;32.67
+20011;Crocodile (Mafioso);skill;400;58.5;11.71;25.98
+20029;Goku (SSJ);atk;400;58.5;11.76;24.62
+20066;Monkey D. Luffy (Oriental);atk;400;58.0;11.23;25.52
+20025;Satoru Gojo (Onsen);atk;400;58.0;11.25;24.34
+20037;Borsalino Kizaru (Ace);assassino;400;58.0;11.78;25.87
+20087;Nami (Magaa);skill;400;57.0;11.87;24.45
+20036;Charlotte Katakuri (Doce);tank;400;56.5;11.24;28.33
+20044;Monkey D. Luffy (Box);atk;400;56.25;12.03;24.93
+20017;Franky (Natal);suporte;400;56.0;13.46;26.89
+20125;Roronoa Zoro (Carnaval);atk;400;55.75;12.24;24.39
+20004;Brook (Cavaleiro);skill;400;54.75;11.59;25.02
+20117;Ryomen Sukuna (Original);skill;400;54.5;11.17;26.29
+20101;Naruto Uzumaki (Valentine);suporte;400;54.5;12.06;23.84
+20019;Gohan (Escolar);skill;400;54.25;12.43;23.46
+20056;Monkey D. Luffy (Molhado);tank;400;54.25;11.78;23.08
+20031;Boa Hancock (Maga Batalha);skill;400;53.75;12.2;23.53
+20049;Monkey D. Luffy (Egghead);atk;400;53.75;12.73;22.54
+20090;Nami (Verao);skill;400;53.5;11.56;24.5
+20057;Monkey D. Luffy (Monge);tank;400;53.0;12.11;25.03
+20027;Goku (Kamehamehaha);skill;400;52.75;11.55;25.25
+20094;Naruto Uzumaki (Doceria);atk;400;52.75;11.51;25.72
+20113;Sasuke Uchiha (Praia);skill;400;52.5;11.46;23.85
+20055;Monkey D. Luffy (Miau);assassino;400;52.5;12.32;24.63
+20098;Naruto Uzumaki (Natal);skill;400;52.5;11.41;22.93
+20050;Monkey D. Luffy (Elbaf);atk;400;52.5;12.04;23.67
+20081;Nami (Devil);skill;400;52.0;11.95;22.77
+20016;Donquixote Doflamingo (Cantor);suporte;400;52.0;11.53;24.21
+20083;Nami (Halloween);skill;400;51.5;12.31;23.16
+20064;Monkey D. Luffy (Muay Thaii);atk;400;51.5;11.58;24.16
+20041;Monkey D. Luffy (Ano Novo Chines);suporte;400;51.25;11.71;24.31
+20100;Naruto Uzumaki (Seis Caminhos);atk;400;51.25;11.72;22.97
+20121;Usopp (Estudante);assassino;400;51.0;12.35;23.76
+20067;Monkey D. Luffy (Parkour);assassino;400;51.0;11.71;22.07
+20077;Dracule Mihawk (Cavaleiro);atk;400;50.5;11.88;22.81
+20040;Monkey D. Luffy (Angry);atk;400;50.25;12.12;20.42
+20089;Nami (Professora);skill;400;49.25;11.96;19.75
+20002;Portgas D. Ace (Verao);atk;400;49.25;12.65;20.67
+20008;Buggy (Trobio);assassino;400;48.75;11.95;21.49
+20018;Gohan (Original);atk;400;48.75;11.44;18.99
+20078;Nami (Alice);skill;400;48.5;12.05;23.04
+56;Roronoa Zoro (Novo Mundo);atk;400;48.5;11.96;21.15
+20102;Orochimaru (Magico);skill;400;48.25;12.43;22.39
+20035;Itachi Uchiha (Anbu);assassino;400;48.0;11.77;19.43
+20112;Sasuke Uchiha (Muay Thai);assassino;400;47.75;12.09;19.38
+20038;Trafalgar Law (Dracula);skill;400;47.25;12.64;22.09
+20118;Tashigi (Cacadora Vampiros);atk;400;46.75;11.4;21.22
+20119;Temari (Elfa);skill;400;46.75;11.4;22.36
+20023;Satoru Gojo (Mafia);skill;400;46.5;12.1;19.44
+20075;Monkey D. Luffy (Volei);assassino;400;46.25;11.73;19.67
+20133;Roronoa Zoro (Asura Manga);atk;400;46.25;12.06;19.23
+20068;Monkey D. Luffy (Praia);suporte;400;46.0;11.88;21.01
+20020;Gohan (SSJ 2);atk;400;44.75;11.89;18.67
+20134;Roronoa Zoro (Capa Negra);assassino;400;43.75;12.13;17.67
+20052;Monkey D. Luffy (Futebol);atk;400;43.5;11.82;22.12
+20099;Naruto Uzumaki (Praia);atk;400;42.5;11.96;19.45
+20136;Roronoa Zoro (Ronin Negro);atk;400;42.5;11.68;18.3
+20097;Naruto Uzumaki (Muay Thai);atk;400;42.5;11.38;17.1
+29;Nami;skill;400;42.0;11.93;18.31
+20076;Megumi Fushiguro (Cacador Vampiros);assassino;400;42.0;11.89;18.14
+20095;Naruto Uzumaki (Forma Padrao);atk;400;41.75;12.82;17.09
+20126;Roronoa Zoro (Cavaleiro Sombrio);assassino;400;41.5;12.45;18.49
+20107;Sabo (Realeza);suporte;400;41.5;11.74;17.46
+20108;Sabo (Valentine);atk;400;41.5;11.88;16.95
+20072;Monkey D. Luffy (Taekwondo);atk;400;41.25;12.39;17.46
+20111;Sasuke Uchiha (Cavaleiro);tank;400;41.25;11.43;16.89
+20042;Monkey D. Luffy (Astronauta);skill;400;41.0;12.54;17.48
+20070;Monkey D. Luffy (Praiaa);atk;400;40.75;11.68;17.86
+20065;Monkey D. Luffy (Natal);suporte;400;40.75;11.87;18.15
+20043;Monkey D. Luffy (Base);atk;400;40.25;11.77;16.95
+20105;Sabo (Boxe);atk;400;40.25;11.39;17.26
+14;Roronoa Zoro (Pre-Timeskip);atk;400;39.75;11.94;15.27
+20046;Monkey D. Luffy (Capoeira);atk;400;39.25;12.42;16.81
+20047;Monkey D. Luffy (Carnaval);suporte;400;39.0;12.02;17.92
+20006;Brook (Sans);assassino;400;39.0;11.73;18.0
+20054;Monkey D. Luffy (Jiu Jitsu);atk;400;38.75;11.9;18.5
+20128;Roronoa Zoro (Natal);atk;400;37.75;11.73;17.05
+20080;Nami (Cantora);suporte;400;37.5;11.41;14.15
+20012;Crocodile (Mafioso 2);tank;400;36.5;12.46;16.49
+20085;Nami (Hora Do Cha);suporte;400;35.5;11.98;14.63
+20127;Roronoa Zoro (Gutts);tank;400;35.0;12.18;15.22
+20079;Nami (Bruxa);skill;400;35.0;12.04;14.58
+20115;Sasuke Uchiha (The Last);assassino;400;34.0;11.66;14.83
+20034;Ino Yamanaka (Pascoa);skill;400;33.75;12.02;13.83
