@@ -190,18 +190,7 @@ return {
             { name = "head",   px =  136.0, py =  106.0, gain = -0.55, lag = 0.56 },
         },
     },
-    [20024] = {
-        slug = "20024_satoru_gojo_muay_thai", w = 280, h = 557,
-        bands = {
-            { name = "shin",   px =  140.0, py =  568.1, gain =  0.00, lag = 0.00 },
-            { name = "thigh",  px =  140.0, py =  409.4, gain =  0.25, lag = 0.10 },
-            { name = "hip",    px =  140.0, py =  303.6, gain =  0.45, lag = 0.20 },
-            { name = "waist",  px =  140.0, py =  242.3, gain =  0.70, lag = 0.32 },
-            { name = "chest",  px =  140.0, py =  181.0, gain =  0.90, lag = 0.44 },
-            { name = "head",   px =  140.0, py =  105.8, gain = -0.55, lag = 0.56 },
-        },
-    },
-    [20025] = {
+        [20025] = {
         slug = "20025_satoru_gojo_onsen", w = 244, h = 560,
         bands = {
             { name = "shin",   px =  122.0, py =  571.2, gain =  0.00, lag = 0.00 },

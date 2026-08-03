@@ -48,10 +48,7 @@ return {
     charged = { impact = { "sounds/franchise/common/sword_slash.mp3" } },
     ultimate = { impact = { "sounds/franchise/jujutsu/gojo_domain.mp3" } },
   },
-  [20024] = {
-    basic = { impact = { "sounds/franchise/common/punch_basic.mp3" } },
-  },
-  [20025] = {
+    [20025] = {
     charged = { impact = { "sounds/franchise/common/water_splash.mp3" } },
     ultimate = { impact = { "sounds/franchise/common/fire_whoosh.mp3" } },
   },

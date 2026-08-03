@@ -197,13 +197,6 @@ K[20023] = kit("skill",
     skill("Contrato Aberto", "Causa 180% do ATK. Por 2 rodadas os aliados causam +50% contra alvos com Contrato; se um marcado cair, a equipe ganha 20 SP.", 180,
         { contract = 3, contractOpen = 2 }),
     { "Ninguem Toca no Chefe", "Todo inimigo que atacar Gojo recebe Contrato automaticamente." })
-K[20024] = kit("atk",
-    skill("Jab de Aquecimento", "Causa 100% do ATK e tem 25% de chance de derrubar o alvo, que perde a proxima acao.", 100,
-        { knockdown = .25 }),
-    skill("Cotovelada Rodada", "Causa 175% do ATK e tem 50% de chance de derrubar o alvo.", 175, { knockdown = .50 }),
-    skill("Nocaute Tecnico", "Causa 340% do ATK. Se o alvo ja caiu 3 vezes nesta batalha, e eliminado na hora.", 340,
-        { koExecute = 3 }),
-    { "Contagem", "Cada queda do mesmo alvo aumenta em 20% a chance da proxima. Ninguem pode cair duas vezes seguidas: precisa agir uma vez entre as quedas." })
 K[20025] = kit("atk",
     skill("Agua Fervente", "Causa 95% do ATK magico e aplica 1 Temperatura no alvo.", 95, { magic = true, temperature = 1 }),
     skill("Jato de Vapor", "Causa 160% do ATK magico e aplica 1 Temperatura em todos os inimigos.", 160,

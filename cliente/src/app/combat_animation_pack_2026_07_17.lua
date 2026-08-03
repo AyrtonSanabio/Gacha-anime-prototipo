@@ -21,7 +21,6 @@ local PACK = {
   { id=20018, style="caster", splitY=275, color={120,180,255}, slug="20018_gohan_original", basic=true, charged=true, ultimate=true },
   { id=20020, style="caster", splitY=275, color={255,220,90}, slug="20020_gohan_ssj_2", basic=true, charged=true, ultimate=true },
   { id=20023, style="caster", splitY=280, color={120,150,255}, slug="20023_satoru_gojo_mafia", basic=true, charged=true, ultimate=true },
-  { id=20024, style="melee", splitY=278, color={120,150,255}, slug="20024_satoru_gojo_muay_thai", basic=true, charged=true, ultimate=true },
   { id=20025, style="caster", splitY=280, color={130,190,255}, slug="20025_satoru_gojo_onsen", basic=true, charged=true, ultimate=true },
   { id=20029, style="caster", splitY=275, color={255,215,80}, slug="20029_goku_ssj", basic=true, charged=true, ultimate=true },
   { id=20030, style="caster", splitY=275, color={180,230,255}, slug="20030_goku_instinto_superior", basic=true, charged=true, ultimate=true },

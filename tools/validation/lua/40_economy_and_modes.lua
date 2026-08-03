@@ -28,9 +28,10 @@ test("curated_skins_and_filters", function()
         if c.anime == "Jujutsu Kaisen" then jjkCount = jjkCount + 1 end
     end
 
-    assert(#CharacterData.sampleRoster == 264, "total ativo inesperado")
-    assert(curatedCount == 124, "total de skins prontas inesperado")
-    assert(jjkCount == 8, "Jujutsu Kaisen deveria ter 8 skins")
+    -- 2026-08-03: Gojo Muay Thai (20024) saiu do elenco. 264 -> 263.
+    assert(#CharacterData.sampleRoster == 263, "total ativo inesperado")
+    assert(curatedCount == 123, "total de skins prontas inesperado")
+    assert(jjkCount == 7, "Jujutsu Kaisen deveria ter 7 skins")
 end)
 
 test("state_merge", function()

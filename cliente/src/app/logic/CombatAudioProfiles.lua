@@ -128,7 +128,7 @@ assign("naruto", {
     20098, 20099, 20100, 20101, 20102, 20109, 20110, 20111, 20112, 20113,
     20114, 20115, 20116, 20119,
 })
-assign("jujutsu", { 20021, 20022, 20023, 20024, 20025, 20076, 20117, 20131 })
+assign("jujutsu", { 20021, 20022, 20023, 20025, 20076, 20117, 20131 })
 
 local BASE_FRANCHISE = {
     gohan = "dragon_ball", goku = "dragon_ball", vegeta = "dragon_ball",
@@ -196,11 +196,7 @@ M.ACTIONS = {
     },
 
     [20023] = { ultimate = { family = "magic", start = { S.magic }, impact = { S.gojoDomain } } },
-    [20024] = {
-        basic = { family = "physical" }, charged = { family = "physical" },
-        ultimate = { family = "physical" },
-    },
-    [20131] = { ultimate = { family = "energy", start = { S.magic }, impact = { S.gojoDomain } } },
+        [20131] = { ultimate = { family = "energy", start = { S.magic }, impact = { S.gojoDomain } } },
     [20117] = {
         basic = { family = "sword" }, charged = { family = "sword" },
         ultimate = { family = "sword" },
