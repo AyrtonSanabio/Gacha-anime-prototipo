@@ -4,6 +4,11 @@ M.MARGIN = 32
 M.GAP = 24
 M.TOP_H = 64
 M.BOTTOM_H = 92
+M.TOP_BAR_CONTENT_GAP = 16
+
+function M.topBarContentY(accentY)
+    return accentY - M.TOP_BAR_CONTENT_GAP
+end
 
 function M.screen()
     return {

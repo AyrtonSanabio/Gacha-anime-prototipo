@@ -1,5 +1,6 @@
 -- Elementos compartilhados de navegacao e moldura de cena.
 local M = {}
+local Layout = require("app.layout")
 
 function M.background(scene, file)
     local width, height = display.width, display.height
@@ -39,6 +40,7 @@ function M.topBar(ui, scene, heightPx, titleText)
     topBar:setScaleY(barHeight / size.height)
     topBar:setFlippedY(true)
     scene:addChild(topBar)
+    local accentY
     if titleText then
         local titleY = display.top - math.min(30, barHeight * 0.34)
         local shadow = ui.titleLabel(scene, titleText, display.cx + 2, titleY - 2,
@@ -50,19 +52,26 @@ function M.topBar(ui, scene, heightPx, titleText)
         title:setLocalZOrder(3)
 
         local accentWidth = math.min(width * 0.18, 180)
+        accentY = titleY - 25
         local line = cc.DrawNode:create()
-        line:drawSegment(cc.p(display.cx - accentWidth, titleY - 25),
-            cc.p(display.cx + accentWidth, titleY - 25), 1.2,
+        line:drawSegment(cc.p(display.cx - accentWidth, accentY),
+            cc.p(display.cx + accentWidth, accentY), 1.2,
             cc.c4f(1, 0.82, 0, 0.82))
-        line:drawSegment(cc.p(display.cx - accentWidth - 18, titleY - 25),
-            cc.p(display.cx - accentWidth - 5, titleY - 25), 2.2,
+        line:drawSegment(cc.p(display.cx - accentWidth - 18, accentY),
+            cc.p(display.cx - accentWidth - 5, accentY), 2.2,
             cc.c4f(1, 1, 1, 0.72))
-        line:drawSegment(cc.p(display.cx + accentWidth + 5, titleY - 25),
-            cc.p(display.cx + accentWidth + 18, titleY - 25), 2.2,
+        line:drawSegment(cc.p(display.cx + accentWidth + 5, accentY),
+            cc.p(display.cx + accentWidth + 18, accentY), 2.2,
             cc.c4f(1, 1, 1, 0.72))
         scene:addChild(line, 2)
     end
-    return topBar
+    local metrics = {
+        height = barHeight,
+        accentY = accentY or (display.top - barHeight),
+    }
+    metrics.contentY = Layout.topBarContentY(metrics.accentY)
+    scene.uiTopBarLayout = metrics
+    return topBar, metrics
 end
 
 function M.backButton(ui, scene, onClick)

@@ -156,6 +156,8 @@ def validate_source_guards() -> str:
 def validate_ui_comfort_contract() -> str:
     views = SRC / "app" / "views"
     ui_source = (SRC / "app" / "ui.lua").read_text(encoding="utf-8-sig")
+    layout_source = (SRC / "app" / "layout.lua").read_text(encoding="utf-8-sig")
+    navigation = (SRC / "app" / "ui" / "Navigation.lua").read_text(encoding="utf-8-sig")
     shop = (views / "ShopScene.lua").read_text(encoding="utf-8-sig")
     disassemble = (views / "DisassembleScene.lua").read_text(encoding="utf-8-sig")
     roster = (views / "RosterScene.lua").read_text(encoding="utf-8-sig")
@@ -190,6 +192,14 @@ def validate_ui_comfort_contract() -> str:
     assert "self:addChild(pageContainer, 6)" in shop, (
         "grade da loja deve ficar acima do painel branco"
     )
+    assert "M.TOP_BAR_CONTENT_GAP = 16" in layout_source, (
+        "respiro abaixo do topBar deve ser um token compartilhado de 16px"
+    )
+    assert (
+        "Layout.topBarContentY(metrics.accentY)" in navigation
+        and "scene.uiTopBarLayout = metrics" in navigation
+        and "topBarLayout.contentY" in roster
+    ), "cenas com topBar devem receber e usar a linha segura de conteudo"
     assert "function M.contrastPanel" in ui_source and "M.CONTRAST_DARK" in ui_source, (
         "UI deve oferecer camada compartilhada de contraste sobre fundos variaveis"
     )

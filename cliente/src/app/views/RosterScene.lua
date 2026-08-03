@@ -92,7 +92,7 @@ function RosterScene:onCreate()
 
     ui.background(self, "bg_ia_crew.png")
     ui.dim(self, 108)
-    ui.topBar(self, 76, "Crew")
+    local _, topBarLayout = ui.topBar(self, 76, "Crew")
 
     local all = {}
     for _, c in ipairs(CharacterRegistry.roster()) do
@@ -130,7 +130,7 @@ function RosterScene:onCreate()
     local detailNode = cc.Node:create()
     self:addChild(detailNode, 8)
 
-    local countLabel = ui.label(self, "", cx, display.top - 57, 12,
+    local countLabel = ui.label(self, "", cx, topBarLayout.contentY, 12,
         cc.c3b(238, 235, 224), nil, "semibold")
     local pagePanelX, pagePanelY = display.right - 150, display.top - 73
     scale9Panel(self, "ui_crew_info_manga.png", pagePanelX, pagePanelY, 136, 34, 8)
