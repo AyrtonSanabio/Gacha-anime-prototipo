@@ -166,6 +166,7 @@ def validate_ui_comfort_contract() -> str:
     recruit_banner = (views / "RecruitBannerScene.lua").read_text(encoding="utf-8-sig")
     main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
     market = (views / "BellyMarketScene.lua").read_text(encoding="utf-8-sig")
+    shop_offer_art = (SRC / "app" / "shop_offer_art.lua").read_text(encoding="utf-8-sig")
     formation_scene = (views / "FormationScene.lua").read_text(encoding="utf-8-sig")
     modes = (views / "ModesScene.lua").read_text(encoding="utf-8-sig")
     explore = (views / "ExploreScene.lua").read_text(encoding="utf-8-sig")
@@ -193,6 +194,13 @@ def validate_ui_comfort_contract() -> str:
     assert "self:addChild(pageContainer, 6)" in shop, (
         "grade da loja deve ficar acima do painel branco"
     )
+    assert (
+        'ShopOfferArt.iconTint(file)' in shop
+        and 'ShopOfferArt.iconTint(offer.icon)' in market
+        and all(icon in shop_offer_art for icon in (
+            'artifact_001.png', 'artifact_010.png', 'icon_gift_box.png'
+        ))
+    ), "ofertas monocromaticas devem receber cor por configuracao compartilhada"
     assert "M.TOP_BAR_CONTENT_GAP = 16" in layout_source, (
         "respiro abaixo do topBar deve ser um token compartilhado de 16px"
     )

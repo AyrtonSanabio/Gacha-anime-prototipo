@@ -3,6 +3,7 @@ local StateService = require("app.services.StateService")
 local ShopScene = class("ShopScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
 local Layout = require("app.layout")
+local ShopOfferArt = require("app.shop_offer_art")
 
 -- Referência estrutural: cocostudio/shop/shop.csb (grid de banners/itens com
 -- botões de compra e preço com ícone de moeda ao lado) - ver decrypted/assets/res/
@@ -48,6 +49,8 @@ end
 -- ícone de item à prova de asset faltando/corrompido (mesmo motivo da mochila)
 local function safeItemIcon(parent, file, x, y, targetW, targetH)
     local s = ui.safeSprite(file, "roster_silhouette.png")
+    local tint = ShopOfferArt.iconTint(file)
+    if tint then s:setColor(cc.c3b(tint[1], tint[2], tint[3])) end
     s:setPosition(x, y)
     Layout.fitSprite(s, targetW or 48, targetH or 46)
     s:addTo(parent, 3)

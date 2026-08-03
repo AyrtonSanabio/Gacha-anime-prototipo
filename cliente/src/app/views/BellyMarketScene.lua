@@ -4,6 +4,7 @@ local BellyMarketScene = class("BellyMarketScene", cc.load("mvc").ViewBase)
 -- Belly Market: modal alegre com personagem/tesouros escapando da moldura.
 
 local ui = require("app.ui")
+local ShopOfferArt = require("app.shop_offer_art")
 
 local function rect(parent, x, y, w, h, color, z)
     local n = cc.LayerColor:create(color, w, h)
@@ -189,6 +190,8 @@ function BellyMarketScene:onCreate()
             "semibold"):setLocalZOrder(9)
 
         local ic = ui.safeSprite(offer.icon)
+        local tint = ShopOfferArt.iconTint(offer.icon)
+        if tint then ic:setColor(cc.c3b(tint[1], tint[2], tint[3])) end
         ic:setPosition(x + cardW / 2, offerY - 8)
         local isz = ic:getContentSize()
         ic:setScale(math.min((cardW * 0.72) / isz.width, (cardH * 0.48) / isz.height))
