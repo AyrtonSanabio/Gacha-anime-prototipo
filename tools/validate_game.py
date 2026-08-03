@@ -87,6 +87,7 @@ def validate_source_guards() -> str:
         "app/views/FormationScene.lua",
         "app/views/FriendsScene.lua",
         "app/views/GalleryScene.lua",
+        "app/views/MainScene.lua",
         "app/views/ProfileScene.lua",
         "app/views/RecruitBannerScene.lua",
         "app/views/RecruitScene.lua",

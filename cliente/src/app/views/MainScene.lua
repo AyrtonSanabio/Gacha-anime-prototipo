@@ -174,6 +174,7 @@ function MainScene:onCreate()
     local Music = require("app.music")
     local shared = require("app.shared_state")
     local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
     local okDownloadBanners, downloadBanners = pcall(require, "app.logic.download_banners")
     if not okDownloadBanners then downloadBanners = {} end
@@ -220,7 +221,7 @@ function MainScene:onCreate()
     local avatarX, avatarY = display.left + 44, display.top - 42
     -- foto de perfil real (retrato escolhido no Profile; placeholder se nenhum)
     local avatarChar = shared.profile and shared.profile.avatarId
-        and CharacterData.getById(shared.profile.avatarId) or nil
+        and CharacterRegistry.identity(shared.profile.avatarId) or nil
     if avatarChar and avatarChar.portrait then
         local av = ui.safeSprite(avatarChar.portrait)
         av:setPosition(avatarX, avatarY)
@@ -328,9 +329,8 @@ function MainScene:onCreate()
     ----------------------------------------------------------------
     local roster = {}
     for _, id in ipairs(shared.formation.selectedIds) do
-        for _, c in ipairs(CharacterData.sampleRoster) do
-            if c.id == id then table.insert(roster, { locked = false, character = c }) break end
-        end
+        local character = CharacterRegistry.identity(id)
+        if character then table.insert(roster, { locked = false, character = character }) end
     end
     -- slots vazios (equipe < 6) viram cadeado escalando o nível de desbloqueio
     local lockLevels = { 20, 35, 50, 65, 80 }
@@ -517,8 +517,7 @@ function MainScene:onCreate()
         elseif n.cap == "Fight" then
             onClick = function()
                 local Formation = require("app.logic.Formation")
-                local CharacterData = require("app.logic.CharacterData")
-                local ready, reason = Formation.validateForBattle(shared, CharacterData)
+                local ready, reason = Formation.validateForBattle(shared, CharacterRegistry)
                 if not ready then
                     toast(self, reason)
                     return
