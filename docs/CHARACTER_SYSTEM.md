@@ -18,11 +18,26 @@ definition.presentation         -- fullbody, portrait, rig e limites alfa
 definition.audio                -- voz e franquia sonora
 ```
 
+Telas de lista devem preferir as leituras leves, que nao montam kit, audio e
+rig para os 264 personagens:
+
+```lua
+Characters.identity(characterId)
+Characters.roster()
+Characters.byAnime(animeName)
+Characters.animes()
+Characters.classes()
+```
+
+Posse, concessao e fragmentos de duplicata pertencem a
+`app.services.CharacterCollectionService`, nao ao registro de leitura.
+
 `CharacterData.getDefinitionById(id)` existe como ponte para codigo legado.
 
 ## Organizacao
 
 - `app/characters/CharacterRegistry.lua`: API canonica e cache por ID.
+- `app/services/CharacterCollectionService.lua`: posse, concessao e duplicatas.
 - `app/characters/KitCatalog.lua`: somente definicoes estaticas dos kits.
 - `app/characters/CharacterStatusCatalog.lua`: metadados dos efeitos de status.
 - `app/characters/CharacterKitUtils.lua`: utilitarios puros usados pelos hooks.
@@ -49,7 +64,8 @@ definicao manual de cada personagem.
 Os arquivos legados continuam aceitos para nao quebrar saves, ferramentas e
 264 personagens de uma vez. Ao tocar numa tela que consulta dois ou mais
 aspectos do personagem, substitua esses acessos por `CharacterRegistry.get`.
-Nao duplique informacao dentro da tela.
+Para listas e filtros, use as leituras leves do registro. Para mutar a colecao,
+use `CharacterCollectionService`. Nao duplique informacao dentro da tela.
 
 ## Onde adicionar cada mudanca
 

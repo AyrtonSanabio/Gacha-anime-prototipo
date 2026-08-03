@@ -47,7 +47,7 @@ function FormationScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local shared = require("app.shared_state")
     local Formation = require("app.logic.Formation")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
 
     local W, H = display.width, display.height
@@ -120,7 +120,7 @@ function FormationScene:onCreate()
             if focusedSlot == slotIndex then slotBase:setColor(ui.HIFI_YELLOW) end
             layer:addChild(slotBase, 0)
             if id ~= 0 then
-                local c = CharacterData.getById(id)
+                local c = CharacterRegistry.identity(id)
                 if c then
                     local shadow = ui.safeSprite("shadow_soft.png")
                     shadow:setPosition(x, feetY - 5)
@@ -188,7 +188,7 @@ function FormationScene:onCreate()
 
         slotActionNode = cc.Node:create()
         self:addChild(slotActionNode, 120)
-        local character = CharacterData.getById(id)
+        local character = CharacterRegistry.identity(id)
         local buttonW, buttonH, gap = 104, 32, 7
         local toolbarW = buttonW * 3 + gap * 2
         local toolbarRight = display.right - 18
@@ -243,7 +243,7 @@ function FormationScene:onCreate()
         local pool = {}
         for _, id in ipairs(shared.ownedCharacters) do
             if not Formation.isPlaced(shared, id) then
-                local c = CharacterData.getById(id)
+                local c = CharacterRegistry.identity(id)
                 if c then pool[#pool + 1] = c end
             end
         end

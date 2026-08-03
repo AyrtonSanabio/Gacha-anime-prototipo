@@ -33,7 +33,8 @@ function GalleryScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
 
     local shared = require("app.shared_state")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
+    local CharacterCollection = require("app.services.CharacterCollectionService")
     local Progression = require("app.logic.Progression")
     local W, H = display.width, display.height
 
@@ -66,15 +67,12 @@ function GalleryScene:onCreate()
     counterLabel:setLocalZOrder(7)
 
     local function isOwned(id)
-        for _, ownedId in ipairs(shared.ownedCharacters) do
-            if ownedId == id then return true end
-        end
-        return false
+        return CharacterCollection.isOwned(shared, id)
     end
 
     local function filteredList()
         local out = {}
-        for _, character in ipairs(CharacterData.sampleRoster) do
+        for _, character in ipairs(CharacterRegistry.roster()) do
             if (not animeFilter or character.anime == animeFilter)
                 and (not skinThemeFilter or SkinThemes.categoryFor(character) == skinThemeFilter)
                 and (not classFilter or character.charType == classFilter) then
@@ -104,12 +102,12 @@ function GalleryScene:onCreate()
     end
 
     local animeDefs = { { key = nil, label = "Todos" } }
-    for _, anime in ipairs(CharacterData.ANIMES) do
+    for _, anime in ipairs(CharacterRegistry.animes()) do
         animeDefs[#animeDefs + 1] = { key = anime.name, label = anime.name }
     end
     local themeDefs = SkinThemes.CATEGORY_DEFS
     local classDefs = { { key = nil, label = "TODOS" } }
-    for _, classDef in ipairs(CharacterData.CLASSES) do
+    for _, classDef in ipairs(CharacterRegistry.classes()) do
         classDefs[#classDefs + 1] = {
             key = classDef.key, label = classDef.label, icon = classDef.icon,
         }

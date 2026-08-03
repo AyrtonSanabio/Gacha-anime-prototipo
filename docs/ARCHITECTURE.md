@@ -25,6 +25,7 @@ Dependencias apontam para baixo. Modulos em `logic`, `characters`, `services` e
 ### Dados e personagens
 
 - `app/characters/CharacterRegistry.lua`: leitura canonica de um personagem.
+- `app/services/CharacterCollectionService.lua`: mutacoes da colecao do jogador.
 - `app/characters/KitCatalog.lua`: definicoes estaticas de habilidades.
 - `app/characters/CharacterStatusCatalog.lua`: metadados de status.
 - `app/characters/CharacterKitUtils.lua`: operacoes reutilizaveis dos kits.
@@ -32,7 +33,9 @@ Dependencias apontam para baixo. Modulos em `logic`, `characters`, `services` e
 - `app/logic/CharacterKits.lua`: executor de ganchos especiais em combate.
 
 Uma tela nova consulta `CharacterRegistry`; ela nao remonta identidade, kit,
-audio, rig e limites de arte com cinco imports independentes.
+audio, rig e limites de arte com cinco imports independentes. Listas usam
+`roster`, `identity` e `byAnime`; detalhes usam `get`. Posse e concessao passam
+por `CharacterCollectionService`.
 
 ### Logica de dominio
 

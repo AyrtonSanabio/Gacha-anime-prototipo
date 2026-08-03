@@ -61,13 +61,24 @@ end)
 test("character_registry", function()
     assert(CharacterRegistry.selfTest())
     assert(#CharacterRegistry.all() == #CharacterData.sampleRoster)
+    assert(#CharacterRegistry.roster() == #CharacterData.sampleRoster)
+    assert(#CharacterRegistry.animes() > 0 and #CharacterRegistry.classes() == 5)
     local validClass = { tank=true, atk=true, skill=true, assassino=true, suporte=true }
     for _, character in ipairs(CharacterData.sampleRoster) do
         local definition = CharacterRegistry.get(character.id)
+        assert(CharacterRegistry.identity(character.id) == character)
         assert(definition.identity == character)
         assert(validClass[definition.combat.class])
         assert(definition.presentation.fullbody == character.fullbody)
     end
+    local firstAnime = CharacterRegistry.animes()[1]
+    for _, character in ipairs(CharacterRegistry.byAnime(firstAnime.name)) do
+        assert(character.anime == firstAnime.name, "indice de anime contaminado")
+    end
+end)
+
+test("character_collection_service", function()
+    assert(require("app.services.CharacterCollectionService").selfTest())
 end)
 
 test("character_kit_utils", function()

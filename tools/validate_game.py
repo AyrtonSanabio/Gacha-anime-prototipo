@@ -71,6 +71,21 @@ def validate_source_guards() -> str:
     failures = []
     state_leaks = []
     architecture_leaks = []
+    character_catalog_leaks = []
+    canonical_character_consumers = {
+        "app/logic/Recruit.lua",
+        "app/views/BondsScene.lua",
+        "app/views/FormationScene.lua",
+        "app/views/GalleryScene.lua",
+        "app/views/RecruitBannerScene.lua",
+        "app/views/RecruitScene.lua",
+        "app/views/RosterScene.lua",
+        "app/views/WeeklyLoginScene.lua",
+    }
+    legacy_character_access = re.compile(
+        r"CharacterData\.(sampleRoster|ANIMES|CLASSES|byAnime|getById|"
+        r"isOwned|grant|DUP_SHARDS)"
+    )
     # No quick-cocos2d-x, atribuir um retorno descartado a `_` sem declara-lo
     # local tenta criar uma global e aborta a cena em runtime. `for _, value` e
     # `local value, _` continuam validos; somente atribuicoes nuas sao barradas.
@@ -98,6 +113,10 @@ def validate_source_guards() -> str:
                 architecture_leaks.append(
                     f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}"
                 )
+            if relative in canonical_character_consumers and legacy_character_access.search(line):
+                character_catalog_leaks.append(
+                    f"{path.relative_to(ROOT)}:{line_number}: {line.strip()}"
+                )
     if failures:
         raise AssertionError(
             "Atribuicao a `_` global proibida pelo runtime:\n" + "\n".join(failures)
@@ -111,6 +130,11 @@ def validate_source_guards() -> str:
         raise AssertionError(
             "Modulo de dominio dependendo de app.views:\n"
             + "\n".join(architecture_leaks)
+        )
+    if character_catalog_leaks:
+        raise AssertionError(
+            "Consumidor canonico acessando CharacterData diretamente:\n"
+            + "\n".join(character_catalog_leaks)
         )
     return "source_runtime_guards"
 

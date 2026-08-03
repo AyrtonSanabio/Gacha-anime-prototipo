@@ -17,11 +17,11 @@ function RecruitScene:showWithScene(transition, time, more)
     return ViewBase.showWithScene(self, transition or "PAGETURN", time or 0.46, more)
 end
 
-local function pickRepresentative(CharacterData, Recruit, anime)
+local function pickRepresentative(CharacterRegistry, Recruit, anime)
     if anime.all then
         return nil
     end
-    local roster = CharacterData.byAnime(anime.name)
+    local roster = CharacterRegistry.byAnime(anime.name)
     local preferred = {
         ["One Piece"] = { "Luffy (Muay Thai)" },
         ["Naruto"] = {
@@ -47,7 +47,7 @@ function RecruitScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").sectionTrack("recruit"), true)
 
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Recruit = require("app.logic.Recruit")
     local shared = require("app.shared_state")
     local W, H = display.width, display.height
@@ -63,7 +63,7 @@ function RecruitScene:onCreate()
     ui.label(self, ui.formatAmount(shared.playerCurrency.diamond), display.right - 112, display.top - 30, 15, cc.c3b(235, 235, 245), "left")
 
     local animeOptions = {}
-    for _, anime in ipairs(CharacterData.ANIMES) do
+    for _, anime in ipairs(CharacterRegistry.animes()) do
         animeOptions[#animeOptions + 1] = anime
     end
     animeOptions[#animeOptions + 1] = { name = Recruit.ALL_ANIME_NAME, slug = Recruit.ALL_ANIME_SLUG, all = true }
@@ -105,9 +105,10 @@ function RecruitScene:onCreate()
 
     for i, anime in ipairs(animeOptions) do
         local x = firstX + (i - 1) * step
-        local roster = anime.all and CharacterData.sampleRoster or CharacterData.byAnime(anime.name)
+        local roster = anime.all and CharacterRegistry.roster()
+            or CharacterRegistry.byAnime(anime.name)
         local hasCast = #roster > 0
-        local rep = hasCast and pickRepresentative(CharacterData, Recruit, anime) or nil
+        local rep = hasCast and pickRepresentative(CharacterRegistry, Recruit, anime) or nil
         local card = cc.Node:create()
         card:setPosition(x, centerY)
         card:setRotation(0)
@@ -141,7 +142,7 @@ function RecruitScene:onCreate()
             local group = { "One Piece", "Naruto", "Dragon Ball", "Jujutsu Kaisen" }
             for index, animeName in ipairs(group) do
                 local definition = { name = animeName }
-                local representative = pickRepresentative(CharacterData, Recruit, definition)
+                local representative = pickRepresentative(CharacterRegistry, Recruit, definition)
                 if representative then
                     local gx = artW * (0.16 + (index - 1) * (0.66 / math.max(1, #group - 1)))
                     local figure = ui.plantFigure(artClip,

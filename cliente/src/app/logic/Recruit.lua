@@ -14,7 +14,8 @@ Regras decididas pelo usuário:
 local M = {}
 
 local Economy = require("app.logic.Economy")
-local CharacterData = require("app.logic.CharacterData")
+local CharacterRegistry = require("app.characters.CharacterRegistry")
+local CharacterCollection = require("app.services.CharacterCollectionService")
 
 M.FREE_COOLDOWN = 2 * 60 * 60 -- 2 horas (decisão do usuário)
 
@@ -30,7 +31,7 @@ M.NORMAL_RARE_CHANCE = 0.10
 
 -- letra de tier por raridade (pro reveal de personagem raro) -- alias da
 -- fonte única em CharacterData, pra nunca divergir do resto do jogo
-M.TIER_LETTER = CharacterData.RARITY_LETTER
+M.TIER_LETTER = CharacterRegistry.rarityLetters()
 
 -- ------------------------------------------------------------------
 -- BANNER EM DESTAQUE COM PRAZO (rate-up rotativo)
@@ -53,7 +54,7 @@ M.BANNER_EPOCH = os.time({ year = 2026, month = 1, day = 5, hour = 0, min = 0, s
 M.FEATURED_RARE_MULTIPLIER = 2.0
 
 local function animeList()
-    return CharacterData.ANIMES or {}
+    return CharacterRegistry.animes() or {}
 end
 
 -- indice (1-based) do anime em destaque agora, e quantos segundos faltam
@@ -119,9 +120,9 @@ end
 
 local function rosterFor(animeName)
     if M.isAllAnime(animeName) then
-        return CharacterData.sampleRoster
+        return CharacterRegistry.roster()
     end
-    return CharacterData.byAnime(animeName)
+    return CharacterRegistry.byAnime(animeName)
 end
 
 function M.priceFor(poolKey, count)
@@ -248,7 +249,7 @@ function M.rollOne(shared, animeName, poolKey, classFilter)
         end
     end
     isRare = actualRare
-    local status = CharacterData.grant(shared, c.id)
+    local status = CharacterCollection.grant(shared, c.id)
     return { character = c, isRare = isRare, status = status }
 end
 

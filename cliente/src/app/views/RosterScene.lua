@@ -67,7 +67,8 @@ function RosterScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").currentHubTrack(), true)
 
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
+    local CharacterCollection = require("app.services.CharacterCollectionService")
     local Progression = require("app.logic.Progression")
     local Formation = require("app.logic.Formation")
     local shared = require("app.shared_state")
@@ -94,7 +95,7 @@ function RosterScene:onCreate()
     ui.topBar(self, 76, "Crew")
 
     local all = {}
-    for _, c in ipairs(CharacterData.sampleRoster) do
+    for _, c in ipairs(CharacterRegistry.roster()) do
         if c.recruitable then all[#all + 1] = c end
     end
 
@@ -107,7 +108,7 @@ function RosterScene:onCreate()
     local leftFilters = {
         { label = "Todos", value = "Todos", icon = "icon_quest.png" },
     }
-    for _, anime in ipairs(CharacterData.ANIMES) do
+    for _, anime in ipairs(CharacterRegistry.animes()) do
         leftFilters[#leftFilters + 1] = { label = anime.name, value = anime.name, icon = "op_recruit.png" }
     end
 
@@ -138,7 +139,7 @@ function RosterScene:onCreate()
         ui.HIFI_BLACK, nil, "semibold")
     pageLabel:setLocalZOrder(11)
 
-    local function isOwned(id) return CharacterData.isOwned(shared, id) end
+    local function isOwned(id) return CharacterCollection.isOwned(shared, id) end
     local function isSelected(id) return Formation.isPlaced(shared, id) end
 
     local function filtered()

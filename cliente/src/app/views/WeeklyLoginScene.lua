@@ -26,7 +26,7 @@ function WeeklyLoginScene:onCreate()
     local shared = require("app.shared_state")
     local Events = require("app.logic.Events")
     local DailyLogin = require("app.logic.DailyLogin")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterCollection = require("app.services.CharacterCollectionService")
     DailyLogin.ensureWeek(shared)
 
     local W, H = display.width, display.height
@@ -124,13 +124,13 @@ function WeeklyLoginScene:onCreate()
         if not ok then return end
         if rw.kind == "character" then
             if rw.full then
-                local status = CharacterData.grant(shared, rw.character.id)
+                local status = CharacterCollection.grant(shared, rw.character.id)
                 StateService.commit(shared)
                 refresh()
                 -- REVEAL chamativo (mesmo do recruit) -- prêmio máximo da semana
                 ui.revealCharacter(self, rw.character, { onClose = function()
                     if status == "dup" then
-                        ui.toast(self, "Você já tinha " .. rw.character.name .. ": +" .. CharacterData.DUP_SHARDS .. " fragmentos")
+                        ui.toast(self, "Você já tinha " .. rw.character.name .. ": +" .. CharacterCollection.DUP_SHARDS .. " fragmentos")
                     end
                 end })
             else

@@ -37,7 +37,7 @@ local function panel(parent, x, y, w, h, _borderColor, z)
     return ui.creamPanel(parent, x, y, w, h, z or 1)
 end
 
-local function curatedFeatured(CharacterData, Recruit, animeName, poolKey)
+local function curatedFeatured(CharacterRegistry, Recruit, animeName, poolKey)
     local preferred = {
         Naruto = {
             normal = { "Itachi Uchiha (Anbu)", "Naruto Uzumaki (Seis Caminhos)" },
@@ -46,7 +46,7 @@ local function curatedFeatured(CharacterData, Recruit, animeName, poolKey)
     }
     local choices = preferred[animeName] and preferred[animeName][poolKey]
     if choices then
-        local roster = CharacterData.byAnime(animeName)
+        local roster = CharacterRegistry.byAnime(animeName)
         for _, wanted in ipairs(choices) do
             for _, character in ipairs(roster) do
                 if character.name == wanted then return character end
@@ -58,7 +58,7 @@ end
 
 -- grade de resultado da(s) puxada(s) -- versão compacta do popup antigo
 local function showPullResults(parent, results)
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterCollection = require("app.services.CharacterCollectionService")
     audio.playSound("sounds/sfx_recruit_pull.mp3")
     if #results == 1 and (results[1].character.rarityCode or 0) < 2 then
         audio.playSound("sounds/sfx_recruit_common.mp3")
@@ -107,7 +107,7 @@ local function showPullResults(parent, results)
         end
         ui.label(root, ui.compactCharacterName(c), nameX + 50, nameY + 26, 15,
             cc.c3b(60, 42, 8), "left"):setLocalZOrder(7)
-        ui.label(root, r.status == "new" and "NOVO" or ("+" .. CharacterData.DUP_SHARDS .. " fragmentos"),
+        ui.label(root, r.status == "new" and "NOVO" or ("+" .. CharacterCollection.DUP_SHARDS .. " fragmentos"),
             nameX + 50, nameY + 11, 11, r.status == "new" and cc.c3b(38, 110, 58) or cc.c3b(70, 62, 45), "left"):setLocalZOrder(7)
 
         local tier = ui.RARITY_LETTER[c.rarityName] or "?"
@@ -155,7 +155,7 @@ local function showPullResults(parent, results)
         if r.status == "new" then
             ui.label(root, "NOVO", x, y - 68 * scale / 0.8, count == 1 and 12 or 11, cc.c3b(120, 255, 150))
         elseif r.status == "dup" then
-            ui.label(root, "+" .. CharacterData.DUP_SHARDS .. " frag.", x, y - 68 * scale / 0.8, count == 1 and 12 or 11, cc.c3b(180, 185, 200))
+            ui.label(root, "+" .. CharacterCollection.DUP_SHARDS .. " frag.", x, y - 68 * scale / 0.8, count == 1 and 12 or 11, cc.c3b(180, 185, 200))
         end
     end
 
@@ -170,7 +170,7 @@ function RecruitBannerScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").sectionTrack("recruit"), true)
     local Economy = require("app.logic.Economy")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Recruit = require("app.logic.Recruit")
     local shared = require("app.shared_state")
     local W, H = display.width, display.height
@@ -182,7 +182,7 @@ function RecruitBannerScene:onCreate()
         animeName = Recruit.ALL_ANIME_NAME
         animeSlug = Recruit.ALL_ANIME_SLUG
     else
-        for _, a in ipairs(CharacterData.ANIMES) do
+        for _, a in ipairs(CharacterRegistry.animes()) do
             if a.name == animeName then animeSlug = a.slug end
         end
     end
@@ -430,7 +430,7 @@ function RecruitBannerScene:onCreate()
             headerW, 4, ui.withAlpha(def.accent, 255), 4)
 
         -- arte em destaque do pool (plantada pelos pés)
-        local featured = curatedFeatured(CharacterData, Recruit, animeName, def.pool)
+        local featured = curatedFeatured(CharacterRegistry, Recruit, animeName, def.pool)
         if featured then
             local fig, _, _, _, artClip = ui.plantFigure(self, featured.fullbody or featured.portrait,
                 display.left + W * def.artX, display.bottom + H * 0.18, H * def.artH,
@@ -527,7 +527,7 @@ function RecruitBannerScene:onCreate()
     rect(self, filterX + 16, filterStartY + 29, 36, 2,
         cc.c4b(255, 208, 0, 230), 5)
     local filterDefs = { { key = "any", icon = "op_crew.png", label = "Todas" } }
-    for _, c in ipairs(CharacterData.CLASSES) do
+    for _, c in ipairs(CharacterRegistry.classes()) do
         filterDefs[#filterDefs + 1] = { key = c.key, icon = c.icon, label = c.label }
     end
     for i, fd in ipairs(filterDefs) do

@@ -11,7 +11,8 @@ function BondsScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local shared = require("app.shared_state")
     local Bonds = require("app.logic.Bonds")
-    local CharacterData = require("app.logic.CharacterData")
+    local CharacterRegistry = require("app.characters.CharacterRegistry")
+    local CharacterCollection = require("app.services.CharacterCollectionService")
 
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_home.png")
@@ -21,9 +22,9 @@ function BondsScene:onCreate()
         "Coleções completas: " .. Bonds.activeCount(shared))
 
     local function memberName(id)
-        local c = CharacterData.getById(id)
+        local c = CharacterRegistry.identity(id)
         local nm = c and c.name or ("#" .. id)
-        return (CharacterData.isOwned(shared, id) and "[x] " or "[ ] ") .. nm
+        return (CharacterCollection.isOwned(shared, id) and "[x] " or "[ ] ") .. nm
     end
     local function bonusText(b)
         local parts = {}
