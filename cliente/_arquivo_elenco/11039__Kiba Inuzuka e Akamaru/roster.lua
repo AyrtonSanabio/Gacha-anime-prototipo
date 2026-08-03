@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11039, anime = "Naruto", name = "Kiba e Akamaru", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 1, rarityName = "Verde", stars = 4, recruitable = true, hpBase = 7976, atkBase = 2142, defPhysicalBase = 472, defMagicalBase = 378, critRateBase = 0.1, critResistBase = 0.03, dodgeBase = 0.06, accuracyBase = 0.08, blockBase = 0.04, growthHp = 71.78, growthAtk = 19.28, growthDefPhysical = 4.25, growthDefMagical = 3.4, normalSkillId = 2, ultimateSkillId = 6, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "atk", typeIcon = "type_atk.png", portrait = "char_naruto_artfb_0039_p.png", fullbody = "char_naruto_artfb_0039.png", skinTheme = "Original", sourceFile = "img_card_00111.png", originalIndex = 95 },

@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11059, anime = "Naruto", name = "Naruto Comum 2", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 7012, atkBase = 1560, defPhysicalBase = 403, defMagicalBase = 322, critRateBase = 0.08, critResistBase = 0.03, dodgeBase = 0.06, accuracyBase = 0.06, blockBase = 0.03, growthHp = 63.11, growthAtk = 14.04, growthDefPhysical = 3.63, growthDefMagical = 2.9, normalSkillId = 12, ultimateSkillId = 3, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "skill", typeIcon = "type_skill.png", portrait = "char_naruto_artfb_0059_p.png", fullbody = "char_naruto_artfb_0059.png", skinTheme = "Original", sourceFile = "img_card_00263.png", originalIndex = 221 },

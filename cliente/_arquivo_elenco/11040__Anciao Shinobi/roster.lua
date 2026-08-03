@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11040, anime = "Naruto", name = "Anciao Shinobi", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 7528, atkBase = 1639, defPhysicalBase = 436, defMagicalBase = 349, critRateBase = 0.08, critResistBase = 0.02, dodgeBase = 0.03, accuracyBase = 0.04, blockBase = 0.04, growthHp = 67.75, growthAtk = 14.75, growthDefPhysical = 3.92, growthDefMagical = 3.14, normalSkillId = 1, ultimateSkillId = 5, recruitCost = 0, startingLevel = 1, damageType = 1, charType = "suporte", typeIcon = "type_suporte.png", portrait = "char_naruto_artfb_0040_p.png", fullbody = "char_naruto_artfb_0040.png", skinTheme = "Original", sourceFile = "img_card_00112.png", originalIndex = 96 },

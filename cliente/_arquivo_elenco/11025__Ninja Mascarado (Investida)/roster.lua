@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11025, anime = "Naruto", name = "Ninja das Nuvens", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 7296, atkBase = 1504, defPhysicalBase = 391, defMagicalBase = 313, critRateBase = 0.08, critResistBase = 0.02, dodgeBase = 0.07, accuracyBase = 0.06, blockBase = 0.02, growthHp = 65.66, growthAtk = 13.54, growthDefPhysical = 3.52, growthDefMagical = 2.82, normalSkillId = 16, ultimateSkillId = 3, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "atk", typeIcon = "type_atk.png", portrait = "char_naruto_artfb_0025_p.png", fullbody = "char_naruto_artfb_0025.png", skinTheme = "Original", sourceFile = "img_card_00084.png", originalIndex = 74 },

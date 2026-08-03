@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11043, anime = "Naruto", name = "Kiba Patrulha", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 1, rarityName = "Verde", stars = 4, recruitable = true, hpBase = 7898, atkBase = 1737, defPhysicalBase = 501, defMagicalBase = 401, critRateBase = 0.11, critResistBase = 0.03, dodgeBase = 0.03, accuracyBase = 0.09, blockBase = 0.05, growthHp = 71.08, growthAtk = 15.63, growthDefPhysical = 4.51, growthDefMagical = 3.61, normalSkillId = 1, ultimateSkillId = 5, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "tank", typeIcon = "type_tank.png", portrait = "char_naruto_artfb_0043_p.png", fullbody = "char_naruto_artfb_0043.png", skinTheme = "Original", sourceFile = "img_card_00117.png", originalIndex = 100 },

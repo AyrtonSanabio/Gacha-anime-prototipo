@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11070, anime = "Naruto", name = "Chunin Comum 10", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 5917, atkBase = 1636, defPhysicalBase = 368, defMagicalBase = 294, critRateBase = 0.09, critResistBase = 0.03, dodgeBase = 0.07, accuracyBase = 0.06, blockBase = 0.04, growthHp = 53.25, growthAtk = 14.72, growthDefPhysical = 3.31, growthDefMagical = 2.65, normalSkillId = 16, ultimateSkillId = 6, recruitCost = 0, startingLevel = 1, damageType = 1, charType = "atk", typeIcon = "type_atk.png", portrait = "char_naruto_artfb_0070_p.png", fullbody = "char_naruto_artfb_0070.png", skinTheme = "Original", sourceFile = "img_card_10013.png", originalIndex = 1037 },

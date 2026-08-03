@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11001, anime = "Naruto", name = "Sasuke (Chamas)", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 3, rarityName = "Roxo", stars = 5, recruitable = true, hpBase = 11146, atkBase = 2913, defPhysicalBase = 769, defMagicalBase = 615, critRateBase = 0.22, critResistBase = 0.07, dodgeBase = 0.03, accuracyBase = 0.09, blockBase = 0.03, growthHp = 100.31, growthAtk = 26.22, growthDefPhysical = 6.92, growthDefMagical = 5.53, normalSkillId = 12, ultimateSkillId = 6, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "suporte", typeIcon = "type_suporte.png", portrait = "char_naruto_artfb_0001_p.png", fullbody = "char_naruto_artfb_0001.png", skinTheme = "Original", sourceFile = "img_card_00006.png", originalIndex = 8 },

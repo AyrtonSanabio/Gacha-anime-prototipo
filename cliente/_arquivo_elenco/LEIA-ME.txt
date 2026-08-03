@@ -1,0 +1,8 @@
+Personagens retirados do elenco ativo.
+
+Esta pasta fica FORA de cliente/res de proposito: o jogo nunca a carrega e
+ela nao entra no pacote. Existe para permitir reativar um personagem sem
+precisar regerar arte nem reescrever a entrada de roster.
+
+Cada subpasta tem a arte original e um roster.lua com a linha exata que
+estava no roster, incluindo o arquivo de origem.

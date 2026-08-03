@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11035, anime = "Naruto", name = "Ninja Cinza", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 7194, atkBase = 1537, defPhysicalBase = 398, defMagicalBase = 318, critRateBase = 0.08, critResistBase = 0.02, dodgeBase = 0.08, accuracyBase = 0.11, blockBase = 0.03, growthHp = 64.75, growthAtk = 13.83, growthDefPhysical = 3.58, growthDefMagical = 2.86, normalSkillId = 21, ultimateSkillId = 5, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "skill", typeIcon = "type_skill.png", portrait = "char_naruto_artfb_0035_p.png", fullbody = "char_naruto_artfb_0035.png", skinTheme = "Original", sourceFile = "img_card_00103.png", originalIndex = 89 },

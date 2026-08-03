@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11037, anime = "Naruto", name = "Ninja Espadachim", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 5973, atkBase = 1740, defPhysicalBase = 395, defMagicalBase = 316, critRateBase = 0.08, critResistBase = 0.03, dodgeBase = 0.04, accuracyBase = 0.1, blockBase = 0.04, growthHp = 53.76, growthAtk = 15.66, growthDefPhysical = 3.55, growthDefMagical = 2.84, normalSkillId = 2, ultimateSkillId = 3, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "assassino", typeIcon = "type_assassino.png", portrait = "char_naruto_artfb_0037_p.png", fullbody = "char_naruto_artfb_0037.png", skinTheme = "Original", sourceFile = "img_card_00107.png", originalIndex = 92 },

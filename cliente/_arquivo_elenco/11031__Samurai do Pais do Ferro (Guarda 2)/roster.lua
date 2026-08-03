@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11031, anime = "Naruto", name = "Ninja Armadura 2", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 7723, atkBase = 1518, defPhysicalBase = 411, defMagicalBase = 329, critRateBase = 0.07, critResistBase = 0.02, dodgeBase = 0.05, accuracyBase = 0.1, blockBase = 0.01, growthHp = 69.51, growthAtk = 13.66, growthDefPhysical = 3.7, growthDefMagical = 2.96, normalSkillId = 2, ultimateSkillId = 3, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "suporte", typeIcon = "type_suporte.png", portrait = "char_naruto_artfb_0031_p.png", fullbody = "char_naruto_artfb_0031.png", skinTheme = "Original", sourceFile = "img_card_00093.png", originalIndex = 80 },

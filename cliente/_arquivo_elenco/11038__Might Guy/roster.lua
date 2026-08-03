@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11038, anime = "Naruto", name = "Ninja Corredor", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 0, rarityName = "Branco", stars = 3, recruitable = true, hpBase = 6230, atkBase = 1710, defPhysicalBase = 466, defMagicalBase = 373, critRateBase = 0.06, critResistBase = 0.02, dodgeBase = 0.02, accuracyBase = 0.04, blockBase = 0.03, growthHp = 56.07, growthAtk = 15.39, growthDefPhysical = 4.19, growthDefMagical = 3.36, normalSkillId = 16, ultimateSkillId = 3, recruitCost = 0, startingLevel = 1, damageType = 1, charType = "tank", typeIcon = "type_tank.png", portrait = "char_naruto_artfb_0038_p.png", fullbody = "char_naruto_artfb_0038.png", skinTheme = "Original", sourceFile = "img_card_00109.png", originalIndex = 94 },

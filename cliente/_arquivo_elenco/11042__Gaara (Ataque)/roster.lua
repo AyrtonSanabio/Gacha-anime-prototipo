@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11042, anime = "Naruto", name = "Gaara (Ataque)", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 2, rarityName = "Azul", stars = 4, recruitable = true, hpBase = 10840, atkBase = 2537, defPhysicalBase = 583, defMagicalBase = 466, critRateBase = 0.17, critResistBase = 0.05, dodgeBase = 0.03, accuracyBase = 0.04, blockBase = 0.05, growthHp = 97.56, growthAtk = 22.83, growthDefPhysical = 5.25, growthDefMagical = 4.19, normalSkillId = 4, ultimateSkillId = 5, recruitCost = 0, startingLevel = 1, damageType = 1, charType = "suporte", typeIcon = "type_suporte.png", portrait = "char_naruto_artfb_0042_p.png", fullbody = "char_naruto_artfb_0042.png", skinTheme = "Original", sourceFile = "img_card_00114.png", originalIndex = 98 },

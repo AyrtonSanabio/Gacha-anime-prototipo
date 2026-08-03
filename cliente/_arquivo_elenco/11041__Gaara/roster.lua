@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11041, anime = "Naruto", name = "Gaara", faction = "ARTFB Naruto Selecionado", unitType = 1, rarityCode = 3, rarityName = "Roxo", stars = 5, recruitable = true, hpBase = 11584, atkBase = 2952, defPhysicalBase = 718, defMagicalBase = 574, critRateBase = 0.2, critResistBase = 0.06, dodgeBase = 0.06, accuracyBase = 0.06, blockBase = 0.05, growthHp = 104.26, growthAtk = 26.57, growthDefPhysical = 6.46, growthDefMagical = 5.17, normalSkillId = 2, ultimateSkillId = 5, recruitCost = 0, startingLevel = 1, damageType = 2, charType = "suporte", typeIcon = "type_suporte.png", portrait = "char_naruto_artfb_0041_p.png", fullbody = "char_naruto_artfb_0041.png", skinTheme = "Original", sourceFile = "img_card_00113.png", originalIndex = 97 },

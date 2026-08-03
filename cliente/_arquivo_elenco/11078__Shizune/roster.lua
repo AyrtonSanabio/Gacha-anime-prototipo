@@ -1,0 +1,4 @@
+-- retirado do elenco em 2026-08-03
+-- arquivo de origem: roster_naruto_artfb.lua
+
+{ id = 11078, anime = "Naruto", name = "Konan", faction = "Akatsuki", unitType = 1, rarityCode = 2, rarityName = "Azul", stars = 4, recruitable = true, hpBase = 9355, atkBase = 2342, defPhysicalBase = 609, defMagicalBase = 487, critRateBase = 0.15, critResistBase = 0.05, dodgeBase = 0.03, accuracyBase = 0.06, blockBase = 0.04, growthHp = 84.19, growthAtk = 21.08, growthDefPhysical = 5.48, growthDefMagical = 4.38, normalSkillId = 12, ultimateSkillId = 6, recruitCost = 0, startingLevel = 1, damageType = 1, charType = "suporte", typeIcon = "type_suporte.png", portrait = "char_naruto_artfb_0078_p.png", fullbody = "char_naruto_artfb_0078.png", skinTheme = "Original", sourceFile = "img_card_00148.png", originalIndex = 126 },
