@@ -565,6 +565,96 @@ resto intacto. A remoção deve ser no roster, não no save.
 **Aceite:** save de conta que possuía um personagem removido continua abrindo; a
 formação limpa o slot em vez de quebrar; `validate_game.py` passa.
 
+## B26. EquipmentScene — artefatos individuais com nível próprio
+
+O usuário escolheu o modelo de **peças individuais**: cada artefato é um objeto
+com nível próprio, que se equipa em um personagem específico, para concentrar
+investimento em quem mais compensa.
+
+### O que existe hoje — dois sistemas em paralelo
+
+Antes de qualquer coisa, é preciso saber que o jogo tem **duas** camadas de
+equipamento, e elas não conversam:
+
+**1. `shared.equipment` — por slot, valendo para a conta inteira.**
+Seis slots (`Weapon`, `Armor`, `Helmet`, `Boots`, `Accessory`, `Ring`), cada um
+com `tier` 0–18 e `awaken` 0–5. `Equipment.getTotalBonus` soma tudo e a
+`BattleScene` **divide o resultado pelo tamanho da equipe**, distribuindo o bônus
+igualmente entre os seis personagens. Não há escolha de em quem investir.
+
+**2. `shared.charEquip` — por personagem, com itens do inventário.**
+Mapeia `charEquip[idDoPersonagem][slot] = chaveDoItem`. O bônus vem de
+`Progression.equipBonusPct`, em porcentagem conforme a raridade do item.
+
+O ponto crítico: **o inventário é fungível**. `shared.inventory[chave] = quantidade`
+— cinco espadas iguais são o número 5, não cinco objetos. Sem identidade
+individual, não existe onde guardar "o nível desta espada".
+
+### O que muda
+
+O trabalho central **não é a mecânica de upgrade — é dar identidade às peças.**
+De contagem por chave para instâncias.
+
+**Modelo novo:** cada peça é uma instância com `id` único, `chave` do catálogo,
+`nivel`, e `dono` (id do personagem ou nulo). O `charEquip` passa a apontar para
+`id` de instância, não para chave de catálogo.
+
+**Evolução:** subir o nível consome moeda e/ou material, por curva definida em
+config. O bônus da peça passa a ser função de `raridade × nível`.
+
+**Migração obrigatória:** `inventory[chave] = N` vira **N instâncias de nível 1**;
+cada entrada de `charEquip` vira referência à instância correspondente. Save
+antigo tem que abrir sem perder nada — nenhum item pode sumir na conversão.
+
+### Decisão tomada: o tier por slot é absorvido
+
+O sistema de tier por slot (`shared.equipment`) **é aposentado**. Todo o bônus de
+equipamento passa a vir das peças individuais.
+
+A razão é a própria motivação do pedido: escolher em quem investir só tem peso
+quando não existe um bônus de conta diluído igualmente entre os seis. Enquanto o
+tier por slot existisse, metade do poder de equipamento continuaria distribuída em
+partes iguais e a decisão valeria menos.
+
+### Conversão — o que precisa ser preservado
+
+O save atual do usuário tem, no sistema de conta:
+
+| Slot | Tier | Coeficiente |
+|---|---:|---:|
+| Weapon | 5 | 96,79 |
+| Armor | 4 | 67,73 |
+| Helmet | 3 | 42,75 |
+| Boots | 2 | 22,34 |
+| Accessory | 1 | 7,37 |
+| Ring | 0 | 0,00 |
+
+Total hoje: **ATK 96,8 · DEF 132,8 · HP 73,7** — distribuídos igualmente entre os
+seis personagens da formação. O teto da curva é tier 18 = 751,5, então o
+investimento atual está no início dela.
+
+O `charEquip` do save já tem artefatos em três personagens (ids 95, 20044 e 9), e o
+inventário está vazio — ou seja, tudo que existe hoje está equipado.
+
+**Regra da conversão:** o poder total do jogador **não pode cair**. O bônus somado
+das peças individuais depois da migração tem que ser maior ou igual ao que ele tinha
+com o sistema de conta. Se a conversão gerar sobra, é aceitável — perda não é.
+
+**Sugestão de forma:** converter o coeficiente acumulado de cada slot em nível
+inicial da peça equivalente já equipada, e, quando não houver peça naquele slot,
+gerar uma peça de nível correspondente e colocá-la no inventário. Assim ninguém
+perde e o jogador ganha a decisão de realocar.
+
+### Aceite
+
+- Save antigo abre; nenhum item desaparece na conversão; o poder total do jogador
+  não cai.
+- Equipar e desequipar a mesma peça em personagens diferentes preserva o nível.
+- Duas peças da mesma chave podem ter níveis diferentes e conviver no inventário.
+- Subir o nível altera o poder exibido no perfil e na formação, pelo mesmo
+  cálculo que o combate usa.
+- `validate_game.py` cobre a migração com um save de exemplo do formato antigo.
+
 ---
 
 # B-anexo. Economia de SP — referência para balanceamento
