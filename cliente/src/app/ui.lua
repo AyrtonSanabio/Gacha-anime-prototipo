@@ -129,6 +129,8 @@ end
 M.CREAM = cc.c4b(255, 255, 255, 246)
 M.INK   = cc.c4f(0, 0, 0, 1)
 M.INK_TEXT = M.HIFI_DARK
+M.CONTRAST_DARK = cc.c4b(14, 16, 20, 232)
+M.CONTRAST_BORDER = cc.c4f(1, 0.82, 0, 0.92)
 
 -- Text created over a white panel must always use a dark color.
 local CREAM_REGIONS = setmetatable({}, { __mode = "k" })
@@ -166,6 +168,23 @@ function M.creamPanel(parent, x, y, w, h, z)
         CREAM_REGIONS[parent] = regions
     end
     regions[#regions + 1] = { x = x, y = y, w = w, h = h }
+    return fill
+end
+
+-- Camada neutra de separacao para texto ou icone claro sobre arte variavel.
+-- O fundo quase opaco preserva contraste mesmo quando a imagem atras muda.
+function M.contrastPanel(parent, x, y, w, h, opts)
+    opts = opts or {}
+    local z = opts.z or 0
+    local fill = cc.LayerColor:create(opts.fill or M.CONTRAST_DARK, w, h)
+    fill:setPosition(x, y)
+    parent:addChild(fill, z)
+    if opts.border ~= false then
+        local border = cc.DrawNode:create()
+        border:drawRect(cc.p(x, y), cc.p(x + w, y + h),
+            opts.borderColor or M.CONTRAST_BORDER)
+        parent:addChild(border, z + 1)
+    end
     return fill
 end
 

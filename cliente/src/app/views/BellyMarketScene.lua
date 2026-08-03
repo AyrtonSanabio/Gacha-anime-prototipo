@@ -130,11 +130,12 @@ function BellyMarketScene:onCreate()
     msgFrame:setScaleY(62 / msgSz.height)
     msgFrame:setPosition(msgX, panelY + 48)
     self:addChild(msgFrame, 6)
+    ui.contrastPanel(self, msgX - msgW / 2, panelY + 17, msgW, 62, { z = 7 })
     local msgLeft = msgX - msgW / 2 + 18
     ui.label(self, "Tesouros frescos acabaram de chegar.", msgLeft, panelY + 55, 13,
-        cc.c3b(250, 246, 235), "left"):setLocalZOrder(8)
+        cc.c3b(250, 246, 235), "left"):setLocalZOrder(9)
     ui.label(self, "Pegue antes da proxima troca.", msgLeft, panelY + 34, 12,
-        cc.c3b(220, 224, 232), "left"):setLocalZOrder(8)
+        cc.c3b(220, 224, 232), "left"):setLocalZOrder(9)
 
     local btnLabels, cardIcons = {}, {}
     local function refresh()

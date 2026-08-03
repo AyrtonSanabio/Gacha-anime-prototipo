@@ -157,6 +157,7 @@ def validate_ui_comfort_contract() -> str:
     views = SRC / "app" / "views"
     ui_source = (SRC / "app" / "ui.lua").read_text(encoding="utf-8-sig")
     shop = (views / "ShopScene.lua").read_text(encoding="utf-8-sig")
+    disassemble = (views / "DisassembleScene.lua").read_text(encoding="utf-8-sig")
     roster = (views / "RosterScene.lua").read_text(encoding="utf-8-sig")
     inventory = (views / "InventoryScene.lua").read_text(encoding="utf-8-sig")
     recruit = (views / "RecruitScene.lua").read_text(encoding="utf-8-sig")
@@ -188,6 +189,15 @@ def validate_ui_comfort_contract() -> str:
     )
     assert "self:addChild(pageContainer, 6)" in shop, (
         "grade da loja deve ficar acima do painel branco"
+    )
+    assert "function M.contrastPanel" in ui_source and "M.CONTRAST_DARK" in ui_source, (
+        "UI deve oferecer camada compartilhada de contraste sobre fundos variaveis"
+    )
+    assert "ui.circleBackdrop(self, def.x" in disassemble, (
+        "setas do desmonte devem manter separacao visual sobre fundos claros"
+    )
+    assert "ui.contrastPanel(self, msgX - msgW / 2" in market, (
+        "aviso inferior do Market deve manter contraste sobre a arte"
     )
     assert "artW, artH, not owned" in roster, (
         "tripulantes obtidos devem permanecer coloridos"

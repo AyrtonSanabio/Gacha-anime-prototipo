@@ -283,6 +283,8 @@ function DisassembleScene:onCreate()
 
     -- setas de página
     for _, def in ipairs({ { dx = -1, x = gridX0 + W * 0.01 }, { dx = 1, x = gridX0 + W * 0.475 } }) do
+        ui.circleBackdrop(self, def.x, cy - H * 0.02, 22,
+            cc.c4f(0.03, 0.03, 0.04, 0.9), cc.c4f(1, 0.82, 0, 0.92), 3)
         local arrow = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
         arrow:setScale(0.4)
         arrow:setRotation(def.dx == 1 and 180 or 0)
