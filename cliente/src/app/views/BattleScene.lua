@@ -807,9 +807,19 @@ function BattleScene:onCreate()
         end
     end
 
+    local blockedLabels = {
+        interrompido = "ultimate interrompida",
+        contract = "contrato consumiu a vida",
+        possessing = "corpo sob possessao",
+    }
+
     local function eventText(event)
         if event.diedToDot then return event.actor .. " caiu por dano continuo" end
         if event.stunned then return event.actor .. " perdeu o turno (controle)" end
+        if event.blocked then
+            return string.format("%s teve a acao bloqueada: %s", event.actor,
+                blockedLabels[event.blocked] or tostring(event.blocked))
+        end
         if event.support then
             local meta = Effects.KEYWORDS[event.support.keyword] or {}
             return string.format("ULT %s > %s: %s%s", event.actor, event.target,
@@ -843,6 +853,15 @@ function BattleScene:onCreate()
         if absorbed > 0 then details[#details + 1] = "Escudo absorveu " .. formatCombatNumber(absorbed) end
         if event.executed then details[#details + 1] = "EXECUCAO" end
         if event.revived then details[#details + 1] = event.revived .. " reviveu" end
+        if event.blocked then
+            details[#details + 1] = string.upper(blockedLabels[event.blocked]
+                or tostring(event.blocked))
+        end
+        if event.reanimated then details[#details + 1] = event.reanimated .. " reanimado" end
+        if event.possessed then details[#details + 1] = event.possessed .. " possuido" end
+        if event.knockdown then details[#details + 1] = "DERRUBADO" end
+        if event.royalOrder then details[#details + 1] = "Ordem para " .. event.royalOrder end
+        if event.shrine then details[#details + 1] = "SANTUARIO ATIVO" end
         if event.statusApplied then
             local meta = Effects.KEYWORDS[event.statusApplied.keyword] or {}
             details[#details + 1] = meta.label or event.statusApplied.keyword

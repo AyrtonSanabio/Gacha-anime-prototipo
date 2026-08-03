@@ -73,7 +73,8 @@ function TrialTowerScene:onCreate()
         if not ready then ui.toast(self, reason, { w = 520 }); return end
         local floor = shared.trialTower.floor
         shared.pendingBattle = {
-            mode = "tower", towerFloor = floor, returnScene = "TrialTowerScene",
+            mode = "tower", towerFloor = floor, stageId = "tower_" .. floor,
+            returnScene = "TrialTowerScene",
             enemy = {
                 targetPower = TrialTower.floorPower(floor),
                 boss = TrialTower.isBossFloor(floor),

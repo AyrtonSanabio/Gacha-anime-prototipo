@@ -132,6 +132,7 @@ def validate_ui_comfort_contract() -> str:
     world_boss = (views / "WorldBossScene.lua").read_text(encoding="utf-8-sig")
     quests = (views / "QuestsScene.lua").read_text(encoding="utf-8-sig")
     battle_scene = (views / "BattleScene.lua").read_text(encoding="utf-8-sig")
+    tower_scene = (views / "TrialTowerScene.lua").read_text(encoding="utf-8-sig")
     battle_report = (SRC / "app" / "logic" / "BattleReport.lua").read_text(
         encoding="utf-8-sig"
     )
@@ -230,6 +231,13 @@ def validate_ui_comfort_contract() -> str:
     )
     assert '[20112] = true' in battle_facing, (
         "Sasuke Muay Thai deve olhar para a direita no time do jogador"
+    )
+    assert all(token in battle_scene for token in (
+        "blockedLabels", "event.blocked", "event.reanimated", "event.possessed",
+        "event.knockdown", "event.royalOrder", "event.shrine",
+    )), "feedback da batalha deve explicar interrupcoes e eventos especiais"
+    assert 'stageId = "tower_" .. floor' in tower_scene, (
+        "cada andar da Torre deve produzir uma composicao inimiga deterministica distinta"
     )
     return "ui_comfort_contract"
 

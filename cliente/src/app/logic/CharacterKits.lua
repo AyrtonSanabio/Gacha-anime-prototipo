@@ -575,7 +575,12 @@ function M.beforeAction(battle, unit, action, combat)
                 foe.special = foe.special or {}
                 foe.special.lightUsed = true
                 combat.strike(foe, unit, 150, false, { battle = battle, action = "interrupt" })
-                if unit.hp <= 0 then return false, "interrompido" end
+                if unit.hp <= 0 then
+                    -- A passiva interrompe a ultimate, mas nao pode produzir uma
+                    -- morte sem acao nem feedback para o jogador.
+                    unit.hp = 1
+                    return false, "interrompido"
+                end
                 break
             end
         end

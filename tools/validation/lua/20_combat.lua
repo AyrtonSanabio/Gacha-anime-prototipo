@@ -86,6 +86,21 @@ test("effect_turn_order", function()
     assert(burnTick.dot == 40, "queimadura ignorou teto de 40% do ataque")
 end)
 
+test("kizaru_interrupt_is_non_lethal", function()
+    local Combat = require("app.logic.Combat")
+    local victim = Combat.makeRawUnit({ id=1, name="Conjurador", hp=1000,
+        atk=100, def=0, team="player" })
+    local kizaru = Combat.makeRawUnit({ id=20037, name="Kizaru", hp=1000,
+        atk=100000, def=0, team="enemy" })
+    local battle = Combat.newBattle({ victim }, { kizaru })
+    victim.hp = 10
+    victim.sp = victim.maxSp
+    local event = Combat.unitTurn(battle, victim, "ultimate", kizaru)
+    assert(event.blocked == "interrompido", "Kizaru nao interrompeu o golpe fatal")
+    assert(victim.hp == 1 and Combat.isAlive(victim),
+        "interrupcao do Kizaru matou o conjurador sem executar uma acao")
+end)
+
 test("combat_balance_and_keywords", function()
     local Combat = require("app.logic.Combat")
     local Config = require("app.logic.BattleConfig")
@@ -374,4 +389,3 @@ test("battle_report_stats", function()
     assert(snapshot.enemy[1].remainingHp == 740)
     assert(snapshot.maxValue == 300)
 end)
-
