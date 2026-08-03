@@ -1426,8 +1426,9 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     if sk.chainSoaked and target and active(target, "soaked") then
         local foes = alive(combat, combat.enemyTeamOf(battle, attacker.team))
         local picked, values = { target }, { sk.ratio }
+        -- a corrente salta no maximo para 2 alem do alvo: 3 no total.
         for _, foe in ipairs(foes) do
-            if foe ~= target and active(foe, "soaked") then
+            if foe ~= target and active(foe, "soaked") and #picked < 3 then
                 picked[#picked + 1] = foe
                 values[#values + 1] = sk.chainSoaked
             end

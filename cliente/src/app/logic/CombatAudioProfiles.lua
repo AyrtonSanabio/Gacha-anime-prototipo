@@ -126,7 +126,7 @@ assign("dragon_ball", {
 assign("naruto", {
     20032, 20034, 20035, 20092, 20093, 20094, 20095, 20096, 20097,
     20098, 20099, 20100, 20101, 20102, 20109, 20110, 20111, 20112, 20113,
-    20114, 20115, 20116, 20119,
+    20115, 20116, 20119,
 })
 assign("jujutsu", { 20021, 20022, 20023, 20025, 20076, 20117, 20131 })
 
@@ -253,11 +253,7 @@ M.ACTIONS = {
         basic = { family = "sword" }, charged = { family = "sword" },
         ultimate = { family = "sword" },
     },
-    [20114] = {
-        basic = { family = "sword" }, charged = { family = "sword" },
-        ultimate = { family = "sword" },
-    },
-
+    
     [20037] = {
         basic = { family = "energy", start = { S.magic }, impact = { S.kizaruLaser } },
         charged = { family = "energy", start = { S.magic }, impact = { S.kizaruLaser } },
