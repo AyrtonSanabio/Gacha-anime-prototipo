@@ -476,6 +476,18 @@ local function afterActionNewKits(battle)
                     end
                 end
             end
+            -- Chopper: cura de graca no inicio da rodada, sobre a vida faltante
+            if unit.id == 20010 and unit.hp > 0 then
+                local pior, piorPct
+                for _, ally in ipairs(team) do
+                    local pct = ally.hp / math.max(1, ally.maxHp)
+                    if ally.hp > 0 and (not pior or pct < piorPct) then pior, piorPct = ally, pct end
+                end
+                if pior and pior.hp < pior.maxHp then
+                    local faltando = pior.maxHp - pior.hp
+                    pior.hp = math.min(pior.maxHp, pior.hp + math.floor(faltando * .05))
+                end
+            end
             -- Sakura: regeneracao dos aliados muito feridos
             if unit.id == 20109 and unit.hp > 0 then
                 for _, ally in ipairs(team) do
@@ -614,6 +626,21 @@ local function afterActionNewKits(battle)
                 addStack(unit, "lives", -1)
                 unit.hp = 1
                 unit.atk = math.floor((unit.atk or 0) * .80)
+            end
+            -- Fora de perigo (Cirurgia de Emergencia) e o resgate do Chopper
+            if unit.hp <= 0 and active(unit, "deathWard") then
+                unit.hp = 1
+                unit.special.deathWard = nil
+            end
+            if unit.hp <= 0 then
+                for _, ally in ipairs(team) do
+                    if ally.id == 20010 and ally.hp > 0 and ally.special
+                            and not ally.special.rescueUsed then
+                        ally.special.rescueUsed = true
+                        unit.hp = math.floor(unit.maxHp * .30)
+                        break
+                    end
+                end
             end
             -- Sobrevivencias de uma vez: Usopp mente, Orochimaru troca de corpo
             if unit.hp <= 0 and not unit.special.cheatedDeath then
@@ -1272,6 +1299,31 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         if sk.remeditate then heal(attacker, .10); effect(attacker, "meditate", sk.remeditate, 2) end
         if sk.concentrate then effect(attacker, "concentrate", 1.20, 3) end
         if sk.cleanseSelf then removeNegatives(attacker) end
+        -- Cura de emergencia: percentual da vida QUE FALTA, nao da maxima.
+        if sk.healMissingLowest then
+            local allies = alive(combat, combat.teamOf(battle, attacker.team))
+            local ally = lowest(allies, function(unit) return unit.hp / unit.maxHp end)
+            if ally then
+                local faltando = math.max(0, (ally.maxHp or 0) - (ally.hp or 0))
+                local cura = math.floor(faltando * sk.healMissingLowest)
+                if M.adjustHealing then cura = M.adjustHealing(ally, cura) end
+                ally.hp = math.min(ally.maxHp, ally.hp + cura)
+                event.healed = cura
+            end
+        end
+        if sk.healMissingAll then
+            for _, ally in ipairs(alive(combat, combat.teamOf(battle, attacker.team))) do
+                local faltando = math.max(0, (ally.maxHp or 0) - (ally.hp or 0))
+                local cura = math.floor(faltando * sk.healMissingAll)
+                if M.adjustHealing then cura = M.adjustHealing(ally, cura) end
+                ally.hp = math.min(ally.maxHp, ally.hp + cura)
+            end
+        end
+        if sk.deathWard then
+            local allies = alive(combat, combat.teamOf(battle, attacker.team))
+            local ally = lowest(allies, function(unit) return unit.hp / unit.maxHp end)
+            if ally then effect(ally, "deathWard", true, sk.deathWard) end
+        end
         if sk.cleanseAll then
             for _, ally in ipairs(alive(combat, combat.teamOf(battle, attacker.team))) do removeNegatives(ally) end
         end

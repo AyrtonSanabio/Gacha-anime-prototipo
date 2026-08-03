@@ -586,6 +586,18 @@ K[20038] = kit("skill",
         { spCost = 150, swapStats = true }),
     { "Sala de Operacao", "Enquanto Law estiver vivo, o inimigo com maior ATK causa 20% menos dano: ele ja esta sendo dissecado." })
 
+-- Chopper Natal: cura de EMERGENCIA. Tudo que ele cura e sobre a vida FALTANTE,
+-- nao sobre a maxima -- quase inutil em aliado saudavel, decisivo em quem esta
+-- morrendo. E o complemento da Sakura, que cura sobre a vida maxima.
+K[20010] = kit("suporte",
+    skill("Diagnostico", "Causa 60% do ATK e cura o aliado mais ferido em 8% da vida que esta FALTANDO nele.", 60,
+        { healMissingLowest = .08 }),
+    skill("Rumble Ball: Guard Point", "Nao ataca: cura todos os aliados em 10% da vida faltante e remove um efeito negativo de cada um.", 0,
+        { healMissingAll = .10, cleanseAll = true }),
+    skill("Cirurgia de Emergencia", "Nao ataca: cura o aliado mais ferido em 60% da vida faltante e o deixa imune a morte por 1 rodada.", 0,
+        { healMissingLowest = .60, deathWard = 2 }),
+    { "Medico do Bando", "No inicio de cada rodada cura de graca, sem gastar acao, o aliado mais ferido em 5% da vida faltante. O primeiro aliado que morreria na batalha sobrevive com 30% da vida." })
+
 M.KITS = K
 
 
