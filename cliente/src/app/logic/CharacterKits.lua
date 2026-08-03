@@ -1431,7 +1431,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     local dealt = lastHitDamage(event)
     -- Goku SSJ se sustenta com o proprio dano enquanto esta transformado.
     if attacker.id == 20029 and active(attacker, "ssjForm") and dealt > 0 then
-        attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .15))
+        attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .05))
     end
     if sk.healDamage and dealt > 0 then
         local amount = math.min(math.floor(dealt * sk.healDamage), math.floor(attacker.maxHp * (sk.healCap or 1)))

@@ -1,98 +1,98 @@
 ﻿id;personagem;vitoria_bruta;rating;forca_isolada;carregado;batalhas
-20029;Goku (SSJ);80.85;2.3359;91.18;-10.33;2434
-20109;Sakura Haruno (Praia);74.79;1.7749;85.51;-10.72;2495
-20116;Sasuke Uchiha (Valentine);71.49;1.51;81.91;-10.41;2480
-20064;Monkey D. Luffy (Muay Thaii);67.23;1.306;78.68;-11.46;2496
-20032;Hinata Hyuga ( Patins Gelo);68.5;1.2344;77.46;-8.96;2479
-20130;Barba Branca (Guardiao);68.46;1.2237;77.27;-8.82;2384
-20010;Tony Tony Chopper (Natal);66.85;1.1212;75.42;-8.57;2495
-20123;Vegeta (SSJ Blue);65.09;1.0306;73.7;-8.62;2466
-20013;Donquixote Doflamingo (Mafia);63.45;0.8958;71.01;-7.56;2457
-20124;Roronoa Zoro (Ano Novo);62.38;0.8887;70.86;-8.49;2424
-20093;Naruto Uzumaki (Carnaval);63.35;0.8816;70.72;-7.37;2360
-20039;Monkey D. Luffy (Angelical);62.62;0.8448;69.95;-7.33;2485
-20088;Nami (Praia);61.14;0.8229;69.49;-8.34;2455
-20036;Charlotte Katakuri (Doce);61.82;0.7798;68.56;-6.75;2446
-20090;Nami (Verao);59.21;0.6906;66.61;-7.4;2542
-20132;Kaido (Armadura Camadas);58.94;0.5908;64.36;-5.42;2501
-20131;Satoru Gojo (Batalha);56.25;0.4719;61.58;-5.33;2471
-20020;Gohan (SSJ 2);56.7;0.4571;61.23;-4.54;2531
-20030;Goku (Instinto Superior);55.94;0.4348;60.7;-4.77;2401
-20025;Satoru Gojo (Onsen);57.64;0.4329;60.66;-3.02;2514
-20083;Nami (Halloween);55.73;0.432;60.64;-4.91;2444
-20037;Borsalino Kizaru (Ace);57.3;0.4292;60.57;-3.26;2492
-20011;Crocodile (Mafioso);56.96;0.388;59.58;-2.62;2435
-20101;Naruto Uzumaki (Valentine);55.9;0.3743;59.25;-3.34;2481
-20002;Portgas D. Ace (Verao);54.25;0.2917;57.24;-2.99;2354
-20136;Roronoa Zoro (Ronin Negro);53.88;0.2917;57.24;-3.36;2511
-20035;Itachi Uchiha (Anbu);53.94;0.2804;56.97;-3.02;2460
-20031;Boa Hancock (Maga Batalha);52.99;0.247;56.14;-3.15;2506
-20049;Monkey D. Luffy (Egghead);53.82;0.2451;56.1;-2.28;2423
-20113;Sasuke Uchiha (Praia);51.95;0.2205;55.49;-3.54;2439
-20117;Ryomen Sukuna (Original);53.47;0.2141;55.33;-1.86;2508
-20100;Naruto Uzumaki (Seis Caminhos);53.38;0.175;54.36;-0.98;2499
-20050;Monkey D. Luffy (Elbaf);52.94;0.1568;53.91;-0.97;2497
-20017;Franky (Natal);52.39;0.1416;53.53;-1.15;2449
-20004;Brook (Cavaleiro);51.32;0.1326;53.31;-1.99;2506
-20027;Goku (Kamehamehaha);51.55;0.1229;53.07;-1.52;2520
-20066;Monkey D. Luffy (Oriental);51.47;0.1132;52.83;-1.35;2475
-20089;Nami (Professora);50.76;0.0979;52.45;-1.69;2441
-20125;Roronoa Zoro (Carnaval);50.69;0.0764;51.91;-1.22;2527
-20044;Monkey D. Luffy (Box);50.71;0.0673;51.68;-0.98;2408
-20102;Orochimaru (Magico);50.92;0.0614;51.53;-0.61;2490
-20056;Monkey D. Luffy (Molhado);51.59;0.0572;51.43;0.16;2491
-20077;Dracule Mihawk (Cavaleiro);50.47;0.0056;50.14;0.33;2469
-20087;Nami (Magaa);51.28;-0.0042;49.89;1.38;2504
-20097;Naruto Uzumaki (Muay Thai);51.55;-0.0083;49.79;1.75;2491
-20067;Monkey D. Luffy (Parkour);50.06;-0.0261;49.35;0.71;2455
-20041;Monkey D. Luffy (Ano Novo Chines);49.59;-0.0263;49.34;0.25;2452
-20019;Gohan (Escolar);49.92;-0.0395;49.01;0.9;2406
-20016;Donquixote Doflamingo (Cantor);48.29;-0.054;48.65;-0.37;2508
-20118;Tashigi (Cacadora Vampiros);47.85;-0.1462;46.35;1.5;2470
-20068;Monkey D. Luffy (Praia);48.22;-0.1464;46.35;1.87;2524
-20057;Monkey D. Luffy (Monge);47.62;-0.1494;46.27;1.35;2434
-20133;Roronoa Zoro (Asura Manga);48.35;-0.1572;46.08;2.27;2424
-20098;Naruto Uzumaki (Natal);47.84;-0.164;45.91;1.93;2504
-20094;Naruto Uzumaki (Doceria);48.37;-0.165;45.88;2.49;2582
-20112;Sasuke Uchiha (Muay Thai);47.26;-0.1697;45.77;1.49;2412
-20111;Sasuke Uchiha (Cavaleiro);47.27;-0.1745;45.65;1.62;2579
-20108;Sabo (Valentine);46.45;-0.1858;45.37;1.08;2506
-20081;Nami (Devil);47.92;-0.2317;44.23;3.68;2377
-20119;Temari (Elfa);45.42;-0.2462;43.88;1.54;2479
-20008;Buggy (Trobio);48.18;-0.2497;43.79;4.39;2470
-20134;Roronoa Zoro (Capa Negra);46.04;-0.2625;43.47;2.57;2565
-20055;Monkey D. Luffy (Miau);45.34;-0.2706;43.28;2.06;2455
-20040;Monkey D. Luffy (Angry);45.34;-0.3167;42.15;3.19;2424
-20121;Usopp (Estudante);46.2;-0.3222;42.01;4.19;2552
-20038;Trafalgar Law (Dracula);45.75;-0.3251;41.94;3.81;2400
-20076;Megumi Fushiguro (Cacador Vampiros);45.42;-0.3372;41.65;3.77;2510
-20075;Monkey D. Luffy (Volei);45.64;-0.3411;41.56;4.09;2502
-20099;Naruto Uzumaki (Praia);43.31;-0.3661;40.95;2.36;2487
-56;Roronoa Zoro (Novo Mundo);45.11;-0.3696;40.86;4.25;2454
-20023;Satoru Gojo (Mafia);44.12;-0.3782;40.66;3.47;2509
-20052;Monkey D. Luffy (Futebol);44.15;-0.3874;40.43;3.71;2546
-20107;Sabo (Realeza);43.21;-0.4648;38.58;4.63;2504
-20070;Monkey D. Luffy (Praiaa);43.49;-0.5117;37.48;6.01;2426
-20042;Monkey D. Luffy (Astronauta);41.84;-0.5297;37.06;4.78;2462
-20043;Monkey D. Luffy (Base);41.92;-0.5526;36.53;5.39;2500
-20006;Brook (Sans);41.81;-0.558;36.4;5.41;2370
-20054;Monkey D. Luffy (Jiu Jitsu);40.78;-0.583;35.83;4.96;2430
-20078;Nami (Alice);39.95;-0.5901;35.66;4.29;2503
-20018;Gohan (Original);40.73;-0.6209;34.96;5.77;2497
-20105;Sabo (Boxe);41.71;-0.6404;34.52;7.19;2532
-20012;Crocodile (Mafioso 2);39.69;-0.6599;34.08;5.61;2492
-14;Roronoa Zoro (Pre-Timeskip);40.91;-0.6714;33.82;7.09;2476
-20128;Roronoa Zoro (Natal);40.9;-0.6717;33.81;7.09;2479
-20126;Roronoa Zoro (Cavaleiro Sombrio);39.11;-0.6798;33.63;5.48;2503
-20065;Monkey D. Luffy (Natal);40.86;-0.7171;32.8;8.06;2560
-20095;Naruto Uzumaki (Forma Padrao);38.62;-0.7547;31.98;6.64;2530
-20047;Monkey D. Luffy (Carnaval);38.81;-0.7564;31.94;6.87;2445
-29;Nami;37.93;-0.7808;31.42;6.52;2523
-20046;Monkey D. Luffy (Capoeira);37.84;-0.827;30.43;7.41;2492
-20115;Sasuke Uchiha (The Last);37.48;-0.8507;29.93;7.56;2425
-20085;Nami (Hora Do Cha);38.54;-0.8586;29.76;8.78;2478
-20072;Monkey D. Luffy (Taekwondo);37.71;-0.8837;29.24;8.47;2442
-20080;Nami (Cantora);36.47;-0.9217;28.46;8.01;2509
-20079;Nami (Bruxa);35.87;-1.0338;26.23;9.64;2417
-20034;Ino Yamanaka (Pascoa);33.98;-1.0867;25.22;8.76;2422
-20127;Roronoa Zoro (Gutts);32.83;-1.1247;24.51;8.32;2461
+20109;Sakura Haruno (Praia);76.36;1.887;86.84;-10.48;2407
+20029;Goku (SSJ);75.61;1.8349;86.23;-10.62;2481
+20116;Sasuke Uchiha (Valentine);71.8;1.5265;82.15;-10.35;2472
+20032;Hinata Hyuga ( Patins Gelo);69.51;1.4262;80.63;-11.12;2417
+20064;Monkey D. Luffy (Muay Thaii);68.25;1.3069;78.7;-10.45;2469
+20130;Barba Branca (Guardiao);66.74;1.1575;76.09;-9.34;2562
+20010;Tony Tony Chopper (Natal);65.64;1.054;74.15;-8.51;2497
+20039;Monkey D. Luffy (Angelical);64.23;0.9815;72.74;-8.51;2410
+20093;Naruto Uzumaki (Carnaval);62.8;0.939;71.89;-9.09;2535
+20036;Charlotte Katakuri (Doce);64.15;0.9285;71.68;-7.53;2477
+20124;Roronoa Zoro (Ano Novo);63.74;0.9157;71.42;-7.67;2394
+20123;Vegeta (SSJ Blue);61.84;0.8784;70.65;-8.81;2542
+20013;Donquixote Doflamingo (Mafia);60.06;0.7422;67.75;-7.69;2456
+20088;Nami (Praia);59.53;0.7208;67.28;-7.75;2404
+20090;Nami (Verao);60.26;0.6777;66.32;-6.06;2534
+20132;Kaido (Armadura Camadas);60.05;0.6293;65.23;-5.19;2573
+20020;Gohan (SSJ 2);57.46;0.542;63.23;-5.77;2421
+20037;Borsalino Kizaru (Ace);57.15;0.493;62.08;-4.93;2448
+20131;Satoru Gojo (Batalha);56.3;0.4156;60.24;-3.95;2517
+20083;Nami (Halloween);54.75;0.3997;59.86;-5.11;2482
+20011;Crocodile (Mafioso);55.84;0.3913;59.66;-3.82;2500
+20101;Naruto Uzumaki (Valentine);55.5;0.378;59.34;-3.84;2445
+20025;Satoru Gojo (Onsen);54.72;0.373;59.22;-4.5;2469
+20049;Monkey D. Luffy (Egghead);55.85;0.3561;58.81;-2.96;2460
+20031;Boa Hancock (Maga Batalha);55.64;0.339;58.39;-2.75;2491
+20136;Roronoa Zoro (Ronin Negro);53.79;0.3144;57.8;-4.01;2456
+20030;Goku (Instinto Superior);54.74;0.3082;57.64;-2.9;2466
+20117;Ryomen Sukuna (Original);54.33;0.3018;57.49;-3.16;2481
+20035;Itachi Uchiha (Anbu);53.27;0.2921;57.25;-3.98;2459
+20002;Portgas D. Ace (Verao);53.14;0.2235;55.56;-2.43;2454
+20004;Brook (Cavaleiro);52.46;0.2138;55.33;-2.86;2436
+20100;Naruto Uzumaki (Seis Caminhos);52.76;0.1932;54.81;-2.05;2479
+20113;Sasuke Uchiha (Praia);53.38;0.1833;54.57;-1.19;2428
+20017;Franky (Natal);51.36;0.1653;54.12;-2.76;2457
+20027;Goku (Kamehamehaha);52.55;0.1649;54.11;-1.57;2514
+20066;Monkey D. Luffy (Oriental);51.59;0.1589;53.96;-2.38;2553
+20056;Monkey D. Luffy (Molhado);52.54;0.1315;53.28;-0.75;2463
+20125;Roronoa Zoro (Carnaval);50.83;0.0907;52.27;-1.44;2479
+20050;Monkey D. Luffy (Elbaf);51.88;0.0761;51.9;-0.03;2400
+20044;Monkey D. Luffy (Box);50.54;0.0725;51.81;-1.28;2521
+20089;Nami (Professora);50.96;0.0494;51.23;-0.27;2541
+20112;Sasuke Uchiha (Muay Thai);50.47;-0.0239;49.4;1.06;2473
+20077;Dracule Mihawk (Cavaleiro);49.2;-0.0472;48.82;0.38;2449
+20102;Orochimaru (Magico);49.33;-0.0497;48.76;0.58;2473
+20097;Naruto Uzumaki (Muay Thai);49.8;-0.0523;48.69;1.11;2500
+20087;Nami (Magaa);49.5;-0.0595;48.51;0.99;2408
+20067;Monkey D. Luffy (Parkour);48.59;-0.0685;48.29;0.31;2525
+20098;Naruto Uzumaki (Natal);49.21;-0.0698;48.26;0.95;2400
+20111;Sasuke Uchiha (Cavaleiro);49.73;-0.095;47.63;2.1;2570
+20057;Monkey D. Luffy (Monge);49.33;-0.1055;47.37;1.97;2481
+20016;Donquixote Doflamingo (Cantor);48.85;-0.1154;47.12;1.73;2436
+20094;Naruto Uzumaki (Doceria);50.1;-0.1249;46.88;3.22;2415
+20019;Gohan (Escolar);47.94;-0.1313;46.72;1.22;2455
+20041;Monkey D. Luffy (Ano Novo Chines);49.1;-0.1657;45.87;3.23;2489
+20055;Monkey D. Luffy (Miau);47.12;-0.1857;45.37;1.74;2462
+20134;Roronoa Zoro (Capa Negra);49.86;-0.194;45.16;4.7;2557
+20108;Sabo (Valentine);46.77;-0.2015;44.98;1.79;2448
+20068;Monkey D. Luffy (Praia);47.74;-0.2018;44.97;2.77;2497
+20081;Nami (Devil);47.07;-0.2065;44.86;2.22;2424
+20119;Temari (Elfa);46.13;-0.2197;44.53;1.6;2452
+20118;Tashigi (Cacadora Vampiros);46.01;-0.2555;43.65;2.36;2482
+20133;Roronoa Zoro (Asura Manga);45.77;-0.2587;43.57;2.2;2471
+20052;Monkey D. Luffy (Futebol);45.13;-0.278;43.09;2.04;2579
+20038;Trafalgar Law (Dracula);46.34;-0.2867;42.88;3.46;2527
+20076;Megumi Fushiguro (Cacador Vampiros);43.89;-0.3024;42.5;1.4;2538
+20008;Buggy (Trobio);46.41;-0.3052;42.43;3.98;2504
+20040;Monkey D. Luffy (Angry);45.68;-0.3076;42.37;3.31;2428
+20023;Satoru Gojo (Mafia);43.86;-0.3486;41.37;2.48;2490
+20075;Monkey D. Luffy (Volei);44.0;-0.3774;40.68;3.33;2402
+20121;Usopp (Estudante);44.24;-0.3931;40.3;3.95;2502
+56;Roronoa Zoro (Novo Mundo);43.72;-0.4118;39.85;3.87;2475
+20070;Monkey D. Luffy (Praiaa);43.52;-0.4142;39.79;3.73;2461
+20107;Sabo (Realeza);43.1;-0.4206;39.64;3.46;2492
+20099;Naruto Uzumaki (Praia);43.46;-0.5086;37.55;5.91;2386
+20042;Monkey D. Luffy (Astronauta);42.52;-0.5099;37.52;5.0;2467
+14;Roronoa Zoro (Pre-Timeskip);41.16;-0.5723;36.07;5.08;2476
+20006;Brook (Sans);39.66;-0.6138;35.12;4.54;2456
+20054;Monkey D. Luffy (Jiu Jitsu);40.12;-0.6227;34.92;5.21;2445
+20065;Monkey D. Luffy (Natal);41.43;-0.6482;34.34;7.09;2544
+20012;Crocodile (Mafioso 2);40.37;-0.6676;33.9;6.46;2460
+20078;Nami (Alice);40.61;-0.6684;33.89;6.72;2470
+20105;Sabo (Boxe);40.06;-0.6725;33.79;6.26;2494
+29;Nami;40.8;-0.6727;33.79;7.01;2456
+20115;Sasuke Uchiha (The Last);40.05;-0.6729;33.78;6.26;2467
+20095;Naruto Uzumaki (Forma Padrao);40.67;-0.6897;33.41;7.26;2461
+20018;Gohan (Original);41.26;-0.6919;33.36;7.9;2402
+20046;Monkey D. Luffy (Capoeira);41.55;-0.6966;33.26;8.29;2520
+20126;Roronoa Zoro (Cavaleiro Sombrio);39.25;-0.7206;32.73;6.53;2456
+20043;Monkey D. Luffy (Base);39.03;-0.7439;32.22;6.82;2480
+20128;Roronoa Zoro (Natal);39.44;-0.7588;31.89;7.54;2518
+20047;Monkey D. Luffy (Carnaval);37.44;-0.7772;31.49;5.95;2484
+20085;Nami (Hora Do Cha);37.83;-0.7936;31.14;6.69;2511
+20072;Monkey D. Luffy (Taekwondo);39.45;-0.7972;31.06;8.38;2487
+20080;Nami (Cantora);38.53;-0.8747;29.43;9.1;2484
+20079;Nami (Bruxa);36.92;-0.9693;27.5;9.42;2454
+20034;Ino Yamanaka (Pascoa);34.08;-1.0806;25.34;8.74;2450
+20127;Roronoa Zoro (Gutts);33.29;-1.1312;24.39;8.9;2457

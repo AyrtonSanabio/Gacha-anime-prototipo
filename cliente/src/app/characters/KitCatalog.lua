@@ -227,7 +227,7 @@ K[20029] = kit("atk",
         { ssjRatio = 245, ssjIgnoreDef = .20 }),
     skill("Furia Super Saiyajin", "Causa 335% do ATK. Se ainda nao transformou, transforma na hora e ataca de novo.", 335,
         { ssjTrigger = true }),
-    { "Lenda dos Saiyajins", "Ao chegar a 60% do SP ou cair abaixo de 70% da vida, transforma: +1000% de ATK, 100% de critico e cura 15% do dano que causa. O custo escala por rodada transformada (8%, 16%, 32%, 64% da vida maxima). Na quarta rodada ele fica EXAUSTO: volta a forma base, perde um turno e recupera so 25% da vida." })
+    { "Lenda dos Saiyajins", "Ao chegar a 60% do SP ou cair abaixo de 70% da vida, transforma: +1000% de ATK, 100% de critico e cura 5% do dano que causa. O custo escala por rodada transformada (8%, 16%, 32%, 64% da vida maxima). Na quarta rodada ele fica EXAUSTO: volta a forma base, perde um turno e recupera so 25% da vida." })
 K[20030] = kit("assassino",
     skill("Reacao Automatica", "Causa 100% do ATK, ou 180% se tiver esquivado desde a ultima acao.", 100, { afterDodge = 180 }),
     skill("Corpo Livre", "Causa 150% do ATK e garante a esquiva do proximo ataque recebido, respondendo com 100% do ATK.", 150,
