@@ -132,6 +132,11 @@ estiver espalhada em condicionais de slot em vez de existir como dado nomeado,
 
 ## B2. FormationScene — aba de dados
 
+**Status 2026-08-03:** concluído nos commits `659413a` (estado e migração),
+`c6c7244` (consumo de recursos), `7020762` (acumulador de combate) e `289af28`
+(aba de dados). Gastos sem histórico anterior e os contadores da Parte 2 começam
+nesta versão; os contadores legados disponíveis foram preservados na migração.
+
 Aba nova com contadores. **São contadores e marcas, não análise** — nenhum insight,
 nenhuma recomendação, apenas números acumulados.
 
