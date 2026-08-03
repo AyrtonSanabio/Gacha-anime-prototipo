@@ -9,6 +9,7 @@
 local Persistence = require("app.persistence")
 local StateMerge = require("app.logic.StateMerge")
 local CharacterData = require("app.logic.CharacterData")
+local PlayerStatistics = require("app.logic.PlayerStatistics")
 
 local state = {
     selectedCharacter = nil,
@@ -99,6 +100,10 @@ local state = {
     -- RENDA OFFLINE (app/logic/OfflineRewards.lua): quando o jogador foi visto
     -- pela última vez. O módulo ancora nisso pra calcular o que rendeu fora.
     offline = { lastSeen = nil },
+
+    -- Contadores permanentes da conta e das batalhas. A coleta comeca na
+    -- versao em que PlayerStatistics entrou; saves antigos sao migrados.
+    statistics = PlayerStatistics.defaultState(),
 
     -- eventos: tarefas diárias (o login de 7 dias virou dailyLogin abaixo,
     -- por DATA real; loginDayClaimed antigo foi aposentado)
@@ -393,7 +398,7 @@ local PERSISTED_KEYS = {
     "inventory", "events", "mail", "friends", "guild", "formation",
     "dailyLogin", "eventState", "ownedCharacters", "characterShards",
     "missions", "quests", "charProgress", "characterLocks", "shopStock", "mining", "factionWar",
-    "arena", "worldBoss", "trialTower", "explore", "campaign", "offline",
+    "arena", "worldBoss", "trialTower", "explore", "campaign", "offline", "statistics",
 }
 
 local function gatherPersistent()
@@ -405,11 +410,19 @@ local function gatherPersistent()
 end
 
 local saved = Persistence.load()
+local statisticsNeedsLegacySeed = saved ~= nil and type(saved.statistics) ~= "table"
 if saved then
     StateMerge.deepMerge(state, saved)
 end
 
 local bootNeedsSave = false
+
+if PlayerStatistics.migrate(state, {
+    seedLegacy = statisticsNeedsLegacySeed,
+    now = os.time(),
+}) then
+    bootNeedsSave = true
+end
 
 -- Remove do save referências a personagens que deixaram o catálogo. Dados de
 -- progresso permanecem guardados para permitir uma futura reativação da skin.
