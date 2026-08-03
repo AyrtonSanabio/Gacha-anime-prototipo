@@ -78,6 +78,8 @@ ainda nem foram revisadas.
 
 ## A1. Contraste insuficiente — violação do contrato visual
 
+**Status 2026-08-03:** concluído no commit `268a2c1`.
+
 **Estado atual:** há texto e ícones claros sobre fundo claro, ilegíveis.
 Confirmados até agora em duas telas:
 
@@ -97,6 +99,8 @@ mesmo padrão.
 
 ## A2. Respiro vertical abaixo da linha amarela
 
+**Status 2026-08-03:** concluído no commit `27dac5c`.
+
 **Estado atual:** em **CrewScene**, o bloco que lista os personagens obtidos
 encosta na linha amarela do `ui.topBar`, sem respiro.
 
@@ -112,6 +116,9 @@ move todas as telas que usam o componente.
 # B. Pedidos por tela
 
 ## B1. FormationScene — exibir os bônus de fileira
+
+**Status 2026-08-03:** concluído nos commits `adf721a` (regra centralizada) e
+`6722b03` (regra exibida na interface).
 
 **Estado atual:** frente e retaguarda têm efeitos diferentes no combate, mas a
 interface não informa nada. A regra existe e é invisível ao jogador.
