@@ -400,7 +400,11 @@ function RecruitBannerScene:onCreate()
         end
         ui.pullSuspense(self, results, { onDone = function()
             if best then
-                ui.revealCharacter(self, best.character, { mangaSplash = true, onClose = function()
+                ui.revealCharacter(self, best.character, {
+                    mangaSplash = true,
+                    status = best.status,
+                    duplicateShards = CharacterCollection.DUP_SHARDS,
+                    onClose = function()
                     if #results > 1 then showPullResults(self, results) end
                 end })
             else

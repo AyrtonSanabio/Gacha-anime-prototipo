@@ -299,6 +299,10 @@ telas; se não existir, criar um e aplicar nas duas.
 
 ## B9. RecruitScene — selo "NOVO" falso
 
+**Status 2026-08-03:** concluído. A regra e os cards já distinguiam duplicata;
+o falso positivo vinha da cinematográfica, que tinha `NOVO HEROI` fixo. O reveal
+agora recebe o status real e mostra `DUPLICATA` com a quantidade de fragmentos.
+
 **Estado atual:** o jogador possui **todos os 264 personagens recrutáveis**
 (verificado no save: `ownedCharacters` tem 264 de 264) e mesmo assim o resultado da
 invocação exibe "NOVO".

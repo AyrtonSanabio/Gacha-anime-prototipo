@@ -1077,7 +1077,8 @@ function M.revealCharacter(scene, character, opts)
             cc.DelayTime:create(0.08), cc.FadeOut:create(0.34),
             cc.CallFunc:create(function() flash:removeFromParent() end)))
 
-        local impact = M.label(root, "NOVO HEROI", display.left + W * 0.72,
+        local headline = opts.status == "dup" and "DUPLICATA" or "NOVO HEROI"
+        local impact = M.label(root, headline, display.left + W * 0.72,
             display.bottom + H * 0.82, 34, cc.c3b(255, 244, 210))
         impact:setScale(1.8)
         impact:setOpacity(0)
@@ -1086,6 +1087,11 @@ function M.revealCharacter(scene, character, opts)
             cc.DelayTime:create(0.12),
             cc.Spawn:create(cc.FadeIn:create(0.12),
                 cc.EaseBackOut:create(cc.ScaleTo:create(0.32, 1)))))
+        if opts.status == "dup" and opts.duplicateShards then
+            M.label(root, "+" .. tostring(opts.duplicateShards) .. " FRAGMENTOS",
+                display.left + W * 0.72, display.bottom + H * 0.76, 16,
+                cc.c3b(255, 224, 122)):setLocalZOrder(12)
+        end
     end
 
     -- SOM: chamativo sempre; Roxo ganha uma camada extra de "vitória"

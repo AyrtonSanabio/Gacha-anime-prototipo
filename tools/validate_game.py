@@ -286,6 +286,11 @@ def validate_ui_comfort_contract() -> str:
     assert 'fundo_recruit_gacha.png' in ui_source and 'NOVO HEROI' in ui_source, (
         "reveal de personagem deve usar palco colorido em vez da pagina branca"
     )
+    assert (
+        'opts.status == "dup" and "DUPLICATA" or "NOVO HEROI"' in ui_source
+        and "status = best.status" in recruit_banner
+        and "duplicateShards = CharacterCollection.DUP_SHARDS" in recruit_banner
+    ), "reveal de duplicata nao pode anunciar NOVO HEROI"
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"
