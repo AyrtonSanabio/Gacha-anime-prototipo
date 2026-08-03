@@ -317,9 +317,29 @@ local function tickNewKits(unit)
     end
     if unit.id == 20029 then
         if active(unit, "ssjForm") then
-            unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .34))
-        elseif (unit.sp or 0) >= math.floor((unit.maxSp or 100) * .60) or unit.hp / unit.maxHp < .70 then
+            -- Custo escalonado: 8%, 16%, 32%, 64%. Os primeiros turnos sao
+            -- baratos e a janela existe de verdade; o fim e insustentavel.
+            local rodadas = (unit.special.ssjRounds or 0) + 1
+            unit.special.ssjRounds = rodadas
+            local custo = .08 * (2 ^ (rodadas - 1))
+            unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * custo))
+            if rodadas >= 4 then
+                -- Exaustao: volta a forma base, perde a acao seguinte e recupera
+                -- apenas parte da vida.
+                unit.special.ssjForm = nil
+                unit.special.ssjRounds = 0
+                unit.critRate = unit.special.ssjBaseCrit or .05
+                -- duracao 2: o proprio tickUnit decrementa logo abaixo, entao 1 se
+                -- cancelaria no mesmo instante. beforeAction limpa o restante.
+                effect(unit, "exhausted", true, 2)
+                unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .25))
+            end
+        elseif not active(unit, "exhausted")
+                and ((unit.sp or 0) >= math.floor((unit.maxSp or 100) * .60)
+                     or unit.hp / unit.maxHp < .70) then
             effect(unit, "ssjForm", true, 99)
+            unit.special.ssjRounds = 0
+            unit.special.ssjBaseCrit = unit.special.ssjBaseCrit or unit.critRate
             unit.atk = math.floor((unit.special.ssjBaseAtk or unit.atk) * 1)
             unit.critRate = 1.0  -- transformado, todo golpe crita
         end
@@ -358,6 +378,13 @@ function M.beforeAction(battle, unit, action, combat)
     end
     -- Ino esta com a mente fora do corpo: perde a proxima acao.
     if active(unit, "possessing") then return false, "possessing" end
+    -- Goku exausto: gasta um turno se recuperando depois da transformacao.
+    -- tickUnit nao roda quando a acao e bloqueada, entao a exaustao se consome
+    -- aqui mesmo -- do contrario ela nunca expiraria e ele travava de vez.
+    if active(unit, "exhausted") then
+        unit.special.exhausted = nil
+        return false, "exausto"
+    end
     -- Velocidade da Luz: Kizaru dispara antes da ultimate inimiga sair.
     if action == "ultimate" and combat then
         local foes = unit.team == "player" and battle.enemy or battle.player
@@ -1402,6 +1429,10 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if attacker.id == 20097 then addSp(attacker, 3) end  -- Multidao de Um So
     if sk.selfHeal then heal(attacker, sk.selfHeal) end
     local dealt = lastHitDamage(event)
+    -- Goku SSJ se sustenta com o proprio dano enquanto esta transformado.
+    if attacker.id == 20029 and active(attacker, "ssjForm") and dealt > 0 then
+        attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .15))
+    end
     if sk.healDamage and dealt > 0 then
         local amount = math.min(math.floor(dealt * sk.healDamage), math.floor(attacker.maxHp * (sk.healCap or 1)))
         attacker.hp = math.min(attacker.maxHp, attacker.hp + amount)
@@ -1420,7 +1451,9 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     -- Quebra de ritmo: golpe esquivado, bloqueado ou anulado zera a escada.
     if attacker.id == 20064 and (sk.muayScale or sk.muayScaleOnce) then
         local ultimo = event.hits and event.hits[#event.hits]
-        if ultimo and ultimo.prevented then attacker.special.muayMult = 1.0 end
+        if ultimo and ultimo.prevented then
+            attacker.special.muayMult = math.max(1.0, (attacker.special.muayMult or 1.0) / 2)
+        end
     end
     if active(target, "graceMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .10)) end
     if active(target, "wetMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .08)); addSp(attacker, 6) end

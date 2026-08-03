@@ -82,7 +82,7 @@ K[20057] = kit("tank",
 K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. O basico dobra a escada uma vez por acao, nao por golpe.", 55, { muayScaleOnce = true, hits = { 55, 55 } }),
     skill("Cotovelada Crescente", "Causa 165% do ATK multiplicado pela escalada atual e depois dobra a escalada.", 165, { muayScale = true }),
     skill("Joelhada do Ultimo Round", "Custa 200 SP, o dobro do normal. Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35, spCost = 200 }),
-    { "Rounds Sem Limite", "Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado ZERA a escada de volta ao inicio." })
+    { "Rounds Sem Limite", "Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado corta a escada PELA METADE." })
 K[20065] = kit("suporte", skill("Presente Pequeno", "Causa 80% do ATK e ganha 1 Presente.", 80, { gifts = 1 }),
     skill("Saco de Presentes", "Causa 145% do ATK e ganha 2 Presentes.", 145, { gifts = 2 }),
     skill("Noite de Entregas", "Causa 230% do ATK e ganha 2 Presentes adicionais.", 230, { gifts = 2 }),
@@ -227,7 +227,7 @@ K[20029] = kit("atk",
         { ssjRatio = 245, ssjIgnoreDef = .20 }),
     skill("Furia Super Saiyajin", "Causa 335% do ATK. Se ainda nao transformou, transforma na hora e ataca de novo.", 335,
         { ssjTrigger = true }),
-    { "Lenda dos Saiyajins", "Ao chegar a 60% do SP ou cair abaixo de 70% da vida, transforma: +1000% de ATK e 100% de critico, mas passa a perder 34% da vida maxima por rodada. E uma janela curta e devastadora." })
+    { "Lenda dos Saiyajins", "Ao chegar a 60% do SP ou cair abaixo de 70% da vida, transforma: +1000% de ATK, 100% de critico e cura 15% do dano que causa. O custo escala por rodada transformada (8%, 16%, 32%, 64% da vida maxima). Na quarta rodada ele fica EXAUSTO: volta a forma base, perde um turno e recupera so 25% da vida." })
 K[20030] = kit("assassino",
     skill("Reacao Automatica", "Causa 100% do ATK, ou 180% se tiver esquivado desde a ultima acao.", 100, { afterDodge = 180 }),
     skill("Corpo Livre", "Causa 150% do ATK e garante a esquiva do proximo ataque recebido, respondendo com 100% do ATK.", 150,
