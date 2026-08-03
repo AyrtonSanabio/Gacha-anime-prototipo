@@ -310,7 +310,7 @@ M.ACTIONS[20090] = {
     charged = { family = "water", impact = { S.waterSplash } },
     ultimate = { family = "water", start = { S.magic }, impact = { S.waterSplash } },
 }
-for _, id in ipairs({ 20046, 20049, 20050, 20054, 20057, 20064, 20070, 20072 }) do
+for _, id in ipairs({ 20046, 20049, 20050, 20054, 20057, 20064, 20070 }) do
     M.ACTIONS[id] = {
         basic = { family = "physical" }, charged = { family = "physical" },
         ultimate = { family = "physical" },

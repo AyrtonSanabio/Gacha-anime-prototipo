@@ -1392,6 +1392,11 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 local victim = lowest(candidates, function(unit) return unit.hp / unit.maxHp end)
                 local borrowed = target.kit and target.kit.ultimate
                 local ratio = (borrowed and borrowed.ratio) or 220
+                -- O golpe emprestado ganha um bonus igual ao ATK da Ino. strike
+                -- calcula sobre o ATK de quem desfere, entao o bonus vira ratio
+                -- relativo ao possuido: com ATK alto ela faz a ultimate dele
+                -- bater MAIS FORTE do que ele mesmo bateria.
+                ratio = ratio + math.floor((attacker.atk or 0) / math.max(1, target.atk or 1) * 100)
                 local hit = combat.strike(target, victim, ratio, borrowed and borrowed.magic,
                     { battle = battle, action = "ultimate", actionToken = event })
                 event.hits[#event.hits + 1] = hit
@@ -1736,6 +1741,10 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                 local singer = candidates[math.random(#candidates)]
                 local copied = singer.kit and singer.kit.ultimate
                 local ratio = ((copied and (copied.ratio or combat.actionRatio("ultimate", copied))) or 220) * sk.repeatAllyUlt
+                -- Bonus igual ao ATK da Nami, convertido em ratio sobre o ATK do
+                -- aliado copiado. E o que faz o ATK dela importar: sem isso o
+                -- Bis so devolve numero de outra pessoa.
+                ratio = ratio + math.floor((attacker.atk or 0) / math.max(1, singer.atk or 1) * 100)
                 local hit = combat.strike(singer, target, ratio, copied and copied.magic, { battle=battle, action="ultimate" })
                 event.hits[#event.hits + 1] = hit
                 event.damage = (event.damage or 0) + hit.damage

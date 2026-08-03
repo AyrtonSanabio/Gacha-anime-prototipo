@@ -30,3 +30,18 @@ test("mailbox_data_driven_triggers", function()
         assert(template.trigger.dedupeKey, "gatilho sem deduplicacao")
     end
 end)
+
+test("daily_login_emits_mail_outside_scene", function()
+    local Mailbox = require("app.logic.Mailbox")
+    local DailyLogin = require("app.logic.DailyLogin")
+    local state = {
+        dailyLogin = { lastClaimDate = "", dayIndex = 0 },
+        mail = Mailbox.defaultState(),
+    }
+    local ok, day = DailyLogin.claim(state)
+    assert(ok and day == 1)
+    local messages = Mailbox.list(state, "inbox")
+    assert(#messages == 1)
+    assert(messages[1].subject == "Login diario concluido")
+    assert(messages[1].body:find("dia 1", 1, true))
+end)

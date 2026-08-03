@@ -166,7 +166,6 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
         end
     end
     if target.id == 20023 and attacker and attacker.hp > 0 then effect(attacker, "contract", true, 3) end
-    if target.id == 20034 and active(target, "possessing") then mult = mult * 2 end
     if active(target, "borrowedBody") then mult = mult * 1.30 end
     if active(target, "pairLink") then mult = mult * (1 - (active(target, "pairLink").value or .30)) end
     if target.id == 20099 and active(target, "sageMode") and attacker and attacker.hp > 0
