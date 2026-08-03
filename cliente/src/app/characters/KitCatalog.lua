@@ -81,7 +81,7 @@ K[20057] = kit("tank",
     { "Mente Inabalavel", "Imune a efeitos negativos. Cada efeito impedido concede 8 SP e cura 4% da vida maxima, no maximo uma vez por acao inimiga." })
 K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. Cada golpe que acerta dobra permanentemente o multiplicador, sem limite.", 55, { muayScale = true, hits = { 55, 55 } }),
     skill("Cotovelada Crescente", "Causa 165% do ATK multiplicado pela escalada atual e depois dobra a escalada.", 165, { muayScale = true }),
-    skill("Joelhada do Ultimo Round", "Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35 }),
+    skill("Joelhada do Ultimo Round", "Custa 200 SP, o dobro do normal. Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35, spCost = 200 }),
     { "Rounds Sem Limite", "Comeca no dano normal e cada GOLPE que acerta dobra a escala, sem teto e sem reiniciar durante a luta. Golpes multiplos dobram varias vezes no mesmo turno." })
 K[20065] = kit("suporte", skill("Presente Pequeno", "Causa 80% do ATK e ganha 1 Presente.", 80, { gifts = 1 }),
     skill("Saco de Presentes", "Causa 145% do ATK e ganha 2 Presentes.", 145, { gifts = 2 }),

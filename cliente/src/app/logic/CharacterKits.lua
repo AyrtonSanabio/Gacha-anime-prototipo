@@ -1426,7 +1426,7 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                     local incoming = M.beforeIncoming(battle, attacker, victim, action)
                     local hit
                     if incoming and incoming.prevented then
-                        hit = { damage = 0, prevented = true }
+                        hit = { damage = 0, prevented = true, reason = incoming.reason }
                         local counter = incoming.counterBy or victim
                         if counter and counter.hp > 0 then combat.strike(counter, attacker, incoming.counterRatio or 100, false, { battle = battle, action = "counter" }); addSp(counter, 10) end
                     else

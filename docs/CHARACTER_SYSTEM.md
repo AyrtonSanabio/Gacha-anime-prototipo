@@ -31,6 +31,8 @@ Characters.classes()
 
 Posse, concessao e fragmentos de duplicata pertencem a
 `app.services.CharacterCollectionService`, nao ao registro de leitura.
+O mesmo servico oferece `searchOwned(shared, query, excludedIds)` para seletores
+de personagens pesquisarem a colecao sem remontar indices dentro das views.
 
 `CharacterData.getDefinitionById(id)` existe como ponte para codigo legado.
 

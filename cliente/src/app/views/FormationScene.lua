@@ -48,6 +48,7 @@ function FormationScene:onCreate()
     local shared = require("app.shared_state")
     local Formation = require("app.logic.Formation")
     local CharacterRegistry = require("app.characters.CharacterRegistry")
+    local CharacterCollectionService = require("app.services.CharacterCollectionService")
     local Progression = require("app.logic.Progression")
 
     local W, H = display.width, display.height
@@ -189,8 +190,8 @@ function FormationScene:onCreate()
         slotActionNode = cc.Node:create()
         self:addChild(slotActionNode, 120)
         local character = CharacterRegistry.identity(id)
-        local buttonW, buttonH, gap = 104, 32, 7
-        local toolbarW = buttonW * 3 + gap * 2
+        local buttonW, buttonH, gap = 92, 32, 6
+        local toolbarW = buttonW * 4 + gap * 3
         local toolbarRight = display.right - 18
         local toolbarLeft = toolbarRight - toolbarW
         local firstX = toolbarLeft + buttonW / 2
@@ -198,11 +199,23 @@ function FormationScene:onCreate()
         plaque(slotActionNode,
             "Slot " .. slotIndex .. " - " .. ui.compactCharacterName(character),
             toolbarLeft + toolbarW / 2, display.bottom + 56, toolbarW, 21, true, 1)
-        mangaButton(slotActionNode, "Trocar", firstX, actionY, buttonW, buttonH, function()
+        local moveLabel = slotIndex <= 3 and "Mover p/ tras" or "Mover p/ frente"
+        mangaButton(slotActionNode, moveLabel, firstX, actionY, buttonW, buttonH, function()
+            ui.playClick()
+            Formation.moveToOppositeRow(shared, slotIndex)
+            slotActionNode:removeFromParent()
+            slotActionNode = nil
+            focusedSlot = nil
+            instructionLabel:setVisible(true)
+            refreshGrid()
+        end, 10)
+        mangaButton(slotActionNode, "Trocar", firstX + buttonW + gap,
+            actionY, buttonW, buttonH, function()
             ui.playClick()
             openPicker(slotIndex)
         end, 10)
-        mangaButton(slotActionNode, "Remover", firstX + buttonW + gap, actionY, buttonW, buttonH, function()
+        mangaButton(slotActionNode, "Remover", firstX + (buttonW + gap) * 2,
+            actionY, buttonW, buttonH, function()
             ui.playClick()
             Formation.clear(shared, slotIndex)
             slotActionNode:removeFromParent()
@@ -211,7 +224,7 @@ function FormationScene:onCreate()
             instructionLabel:setVisible(true)
             refreshGrid()
         end, 10)
-        mangaButton(slotActionNode, "Cancelar", firstX + (buttonW + gap) * 2,
+        mangaButton(slotActionNode, "Cancelar", firstX + (buttonW + gap) * 3,
             actionY, buttonW, buttonH, function()
             ui.playClick()
             slotActionNode:removeFromParent()

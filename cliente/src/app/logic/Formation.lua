@@ -159,4 +159,21 @@ function M.rowLabel(pos)
     return pos <= 3 and "Frente" or "Trás"
 end
 
+function M.pairedPosition(pos)
+    if not validPosition(pos) then return nil end
+    return pos <= 3 and (pos + 3) or (pos - 3)
+end
+
+-- Move o ocupante para a mesma coluna da outra linha. Se o destino estiver
+-- ocupado, os dois personagens trocam de lugar em uma unica operacao.
+function M.moveToOppositeRow(shared, pos)
+    local paired = M.pairedPosition(pos)
+    if not paired then return false end
+    local slots = M.slots(shared)
+    if slots[pos] == 0 then return false end
+    slots[pos], slots[paired] = slots[paired], slots[pos]
+    M.syncSelected(shared)
+    return true, paired
+end
+
 return M

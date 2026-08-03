@@ -467,7 +467,10 @@ function M.resolveAction(battle, attacker, action, forcedTarget)
     local incoming = CharacterKits.beforeIncoming(battle, attacker, target, action)
     local hit
     if incoming and incoming.prevented then
-        hit = { damage = 0, prevented = true }
+        -- `reason` identifica QUAL defesa anulou o golpe (instinto, infinity,
+        -- sans, parasol, dodge, counter...). Sem isso a apresentacao nao tem
+        -- como distinguir uma esquiva de um golpe que simplesmente zerou.
+        hit = { damage = 0, prevented = true, reason = incoming.reason }
         local counter = incoming.counterBy or target
         if counter and M.isAlive(counter) then
             M.strike(counter, attacker, incoming.counterRatio or 100, false,
