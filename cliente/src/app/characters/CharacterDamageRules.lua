@@ -90,6 +90,22 @@ function M.outgoingMultiplier(attacker, target)
             end
         end
     end
+    -- Sala de Operacao: o inimigo com maior ATK ja esta sendo dissecado.
+    if attacker._battle then
+        local defensores = target.team == "player" and attacker._battle.player or attacker._battle.enemy
+        local temLaw = false
+        for _, ally in ipairs(defensores) do
+            if ally.id == 20038 and ally.hp > 0 then temLaw = true; break end
+        end
+        if temLaw then
+            local atacantes = attacker.team == "player" and attacker._battle.player or attacker._battle.enemy
+            local maior
+            for _, unit in ipairs(atacantes) do
+                if unit.hp > 0 and (not maior or (unit.atk or 0) > (maior.atk or 0)) then maior = unit end
+            end
+            if maior == attacker then mult = mult * .80 end
+        end
+    end
     if active(target, "graceMark") then mult = mult * 1.20 end
     if active(target, "wetMark") then mult = mult * 1.15 end
     if active(attacker, "damageBuff") then mult = mult * (1 + active(attacker, "damageBuff").value) end
@@ -117,6 +133,7 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
         if active(target, "blueTaunt") and action ~= "dot" then addSp(target, 8) end
     end
     if target.id == 20019 and active(target, "disguised") then mult = mult * .70 end
+    if target.id == 20111 and (target._shield or 0) <= 0 then mult = mult * 1.50 end
     if target.id == 20007 and action ~= "dot" then mult = mult * .70 end
     if target.id == 20056 and action ~= "dot" and action ~= "counter" then
         mult = mult * 1.20

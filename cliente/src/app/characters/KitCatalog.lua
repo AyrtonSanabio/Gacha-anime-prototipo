@@ -550,6 +550,42 @@ K[20018] = kit("atk",
     skill("Potencial Desperto", "Causa 260% do ATK magico.", 260, { magic = true }),
     { "Crianca Relutante", "Comeca com 20% menos ATK. Cada vez que sofre um golpe ganha 24% de ATK permanente, sem teto: quanto mais apanha, mais perigoso fica." })
 
+-- ============================================================
+-- Lote 2026-08-03 (c)
+-- ============================================================
+
+-- Sasuke Cavaleiro: o Susanoo dobra a cada carregado/ultimate e cobra 10% da
+-- vida maxima. E uma armadura que cresce enquanto o corpo se esgota.
+K[20111] = kit("tank",
+    skill("Corte do Espectro", "Causa 105% do ATK. Com o Susanoo de pe, causa 150%.", 105,
+        { susanooRatio = 150 }),
+    skill("Costelas do Susanoo", "Causa 130% do ATK e DOBRA o Susanoo, ao custo de 10% da vida maxima. Sem escudo, ergue com 25% da vida maxima.", 130,
+        { susanooGrow = true }),
+    skill("Susanoo Completo: Yasaka", "Causa 300% do ATK e DOBRA o Susanoo, ao custo de 10% da vida maxima.", 300,
+        { susanooGrow = true }),
+    { "Armadura de Chakra", "Enquanto o Susanoo estiver de pe, Sasuke e imune a controle e o escudo nao expira por tempo. Quando ele quebra, METADE de todo o dano que absorveu na batalha e despejado no inimigo com a maior defesa. Sem Susanoo, Sasuke sofre 50% mais dano." })
+
+-- Katakuri: tank ofensivo. Nao morre porque enxerga o golpe antes, e converte
+-- cada esquiva em dano.
+K[20036] = kit("tank",
+    skill("Mogura Mochi", "Causa 115% do ATK. Se esquivou desde a ultima acao, causa 200% com critico garantido.", 115,
+        { afterDodge = 200, critAfterDodge = true }),
+    skill("Ryu Mochi", "Causa 180% do ATK e o corpo se remodela: escudo de 12% da vida maxima.", 180,
+        { selfShield = .12 }),
+    skill("Zangiri Mochi", "Causa 300% do ATK mais 70% para cada Visao acumulada. Consome todas.", 300,
+        { consumeVisions = 70 }),
+    { "Presciencia", "Esquiva por completo o primeiro ataque de cada rodada, sem rolagem. Cada esquiva cura 5% da vida maxima e acumula 1 Visao. Nunca cai de costas: a primeira vez que morreria, sobrevive com 1 de vida." })
+
+-- Law: a ultimate rouba os atributos de quem estiver batendo mais forte em campo.
+K[20038] = kit("skill",
+    skill("Injection Shot", "Causa 100% do ATK e cura 20% do dano causado.", 100,
+        { healDamage = .20, healCap = .15 }),
+    skill("Gamma Knife", "Causa 170% do ATK ignorando toda a defesa e atravessando escudo: o corte e interno.", 170,
+        { ignoreDef = 1, bypassShield = true }),
+    skill("Shambles", "Custa 150 SP. Troca ATK e defesas de Law com os do personagem de MAIOR ATK em campo, dos dois times, pelo resto da batalha.", 0,
+        { spCost = 150, swapStats = true }),
+    { "Sala de Operacao", "Enquanto Law estiver vivo, o inimigo com maior ATK causa 20% menos dano: ele ja esta sendo dissecado." })
+
 M.KITS = K
 
 

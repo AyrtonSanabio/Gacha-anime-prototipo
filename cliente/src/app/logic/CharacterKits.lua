@@ -61,6 +61,11 @@ end
 
 function M.transformEffect(target, key, opts)
     if monkWard(target, key) then return "__blocked", opts end
+    -- Armadura de Chakra: com o Susanoo de pe, controle nao pega.
+    if target.id == 20111 and (target._shield or 0) > 0
+            and (key == "stun" or key == "silence" or key == "control" or key == "confused") then
+        return "__blocked", opts
+    end
     -- Mahoraga: adaptacao permanente ao ultimo tipo sofrido
     local adapted = target.special and target.special.mahoraga
     if adapted and adapted.value == key then return "__blocked", opts end
@@ -155,6 +160,7 @@ function M.prepareBattle(battle)
                     unit.special.modularArmed = true
                 end
                 if unit.id == 20032 then unit.special.gentleStep = 1 end
+                if unit.id == 20111 then unit.special.susanooAbsorbed = 0 end
                 if unit.id == 20018 then
                     unit.special.gohanBase = unit.atk or 0
                     unit.atk = math.floor((unit.atk or 0) * .80)
@@ -270,6 +276,7 @@ local function tickNewKits(unit)
     unit.special.debtPaidThisAction = nil
     if unit.id == 20131 then unit.special.infinityUsed = 0 end
     if unit.id == 20037 then unit.special.lightUsed = nil end
+    if unit.id == 20036 then unit.special.visionUsed = nil end
 
     -- Santuario Malevolente: o dominio corta sozinho, toda rodada, sem acao.
     if active(unit, "shrine") then
@@ -508,6 +515,34 @@ local function afterActionNewKits(battle)
                     end
                 end
             end
+            -- Susanoo: soma o que o escudo absorveu e, ao quebrar, despeja
+            -- metade no inimigo com a maior defesa.
+            if unit.id == 20111 and unit.special then
+                local antes = unit.special.susanooShield or 0
+                local agora = unit._shield or 0
+                if agora < antes then
+                    unit.special.susanooAbsorbed = (unit.special.susanooAbsorbed or 0) + (antes - agora)
+                end
+                unit.special.susanooShield = agora
+                if agora <= 0 and active(unit, "susanoo") then
+                    unit.special.susanoo = nil
+                    local guardado = math.floor((unit.special.susanooAbsorbed or 0) * .50)
+                    unit.special.susanooAbsorbed = 0
+                    if guardado > 0 then
+                        local foes = unit.team == "player" and battle.enemy or battle.player
+                        local duro
+                        for _, foe in ipairs(foes) do
+                            if foe.hp > 0 and (not duro or (foe.defPhysical or 0) > (duro.defPhysical or 0)) then
+                                duro = foe
+                            end
+                        end
+                        if duro then
+                            duro.hp = math.max(0, duro.hp - guardado)
+                            unit.special.susanooDump = guardado
+                        end
+                    end
+                end
+            end
             -- Zoro Ronin Negro: cada queda em campo o deixa mais forte
             if unit.id == 20136 and unit.hp > 0 then
                 local fallen = 0
@@ -582,7 +617,10 @@ local function afterActionNewKits(battle)
             end
             -- Sobrevivencias de uma vez: Usopp mente, Orochimaru troca de corpo
             if unit.hp <= 0 and not unit.special.cheatedDeath then
-                if unit.id == 20121 then
+                if unit.id == 20036 then
+                    unit.special.cheatedDeath = true
+                    unit.hp = 1
+                elseif unit.id == 20121 then
                     unit.special.cheatedDeath = true
                     unit.hp = 1
                 elseif unit.id == 20102 then
@@ -714,6 +752,16 @@ function M.beforeIncoming(battle, attacker, target, action)
             return { prevented = true, reason = "infinity" }
         end
     end
+    -- Presciencia do Katakuri: ele enxerga o golpe antes. O primeiro ataque de
+    -- cada rodada simplesmente nao acerta -- sem rolagem.
+    if not unstoppable and target.id == 20036 and not (target.special or {}).visionUsed then
+        target.special = target.special or {}
+        target.special.visionUsed = true
+        target.special.dodgedRecently = true
+        addStack(target, "visions", 1)
+        target.hp = math.min(target.maxHp, target.hp + math.floor(target.maxHp * .05))
+        return { prevented = true, reason = "presciencia" }
+    end
     -- Instinto Superior: esquiva que cresce a cada esquiva
     if not unstoppable and target.id == 20030 and attacker.id ~= 20099 then
         local chance = .50 + stackValue(target, "dodges") * .01
@@ -810,6 +858,13 @@ local function customRatio(attacker, target, action, sk, combat)
         clearStack(attacker, "hype")
     end
     if sk.perFallen then ratio = ratio + fallenEnemies(attacker) * sk.perFallen end
+    -- Sasuke Cavaleiro bate mais forte com a armadura de pe
+    if sk.susanooRatio and (attacker._shield or 0) > 0 then ratio = sk.susanooRatio end
+    -- Katakuri converte Visoes em dano
+    if sk.consumeVisions then
+        ratio = ratio + stackValue(attacker, "visions") * sk.consumeVisions
+        clearStack(attacker, "visions")
+    end
     -- Kizaru: o laser tripla contra quem esta atras de escudo
     if sk.vsShield and (target._shield or 0) > 0 then ratio = ratio * sk.vsShield end
     -- Luffy Futebol: soma o ATK de TODOS os aliados vivos, nao so o maior
@@ -895,6 +950,16 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local allies = alive(combat, combat.teamOf(battle, attacker.team))
         local ally = lowest(allies, function(unit) return unit.sp or 0 end)
         if ally then addSp(ally, sk.contractDrain) end
+    end
+    -- Susanoo: dobra e cobra 10% da vida maxima
+    if sk.susanooGrow and not event._susanoo then
+        event._susanoo = true
+        local atual = attacker._shield or 0
+        local novo = atual > 0 and atual * 2 or math.floor(attacker.maxHp * .25)
+        attacker._shield = novo
+        attacker._shieldTurns = 999
+        attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .10))
+        effect(attacker, "susanoo", true, 999)
     end
     if sk.soak then effect(target, "soaked", true, sk.soak) end
     if sk.soakAll then
@@ -1183,6 +1248,26 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             addBluePressure(attacker, sk.bluePressureLow)
         end
         if sk.blueTaunt then effect(attacker, "blueTaunt", true, 2) end
+        -- Shambles: Law assume os atributos de quem esta batendo mais forte em
+        -- campo, dos dois times. E a resposta natural a quem escala sozinho.
+        if sk.swapStats and battle then
+            local melhor
+            for _, lado in ipairs({ battle.player, battle.enemy }) do
+                for _, unit in ipairs(lado) do
+                    if unit.hp > 0 and unit ~= attacker
+                            and (not melhor or (unit.atk or 0) > (melhor.atk or 0)) then
+                        melhor = unit
+                    end
+                end
+            end
+            if melhor then
+                attacker.atk, melhor.atk = melhor.atk, attacker.atk
+                attacker.defPhysical, melhor.defPhysical = melhor.defPhysical, attacker.defPhysical
+                attacker.defMagical, melhor.defMagical = melhor.defMagical, attacker.defMagical
+                attacker.def, melhor.def = attacker.defPhysical, melhor.defPhysical
+                event.swapped = melhor.name
+            end
+        end
         if sk.selfSp then addSp(attacker, sk.selfSp) end
         if sk.remeditate then heal(attacker, .10); effect(attacker, "meditate", sk.remeditate, 2) end
         if sk.concentrate then effect(attacker, "concentrate", 1.20, 3) end
@@ -1498,6 +1583,8 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                         consumeFury = first and sk.consumeFury or nil,
                         consumeHype = first and sk.consumeHype or nil,
                         perFallen = first and sk.perFallen or nil,
+                        susanooRatio = sk.susanooRatio,
+                        consumeVisions = first and sk.consumeVisions or nil,
                         vsShield = sk.vsShield, allyAtkSum = sk.allyAtkSum,
                         dryRatio = sk.dryRatio,
                         spendSoaked = first and sk.spendSoaked or nil,
@@ -1520,7 +1607,8 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                             ignoreDef = hitIgnoreDef,
                             bypassShield = sk.bypassShield or attacker.id == 20032,
                             forceCrit = sk.forceCrit
-                                or (attacker.id == 20116 and active(victim, "hateMark") ~= nil),
+                                or (attacker.id == 20116 and active(victim, "hateMark") ~= nil)
+                                or (sk.critAfterDodge and (attacker.special or {}).dodgedRecently ~= nil),
                             critMult = sk.critMult,
                             critBonus = (sk.critBonus or 0) + (attacker.id == 20133 and .15 or 0) })
                     end

@@ -56,6 +56,8 @@ local SPECIAL_STATUS = {
     parasol = { label="Guarda-Sol", short="SOL", polarity="positive", color={255,220,120} },
     shrine = { label="Santuario", short="SAN", polarity="negative", color={190,60,70} },
     hate = { label="Odio Acumulado", short="ODI+", polarity="positive", color={200,70,90} },
+    susanoo = { label="Susanoo", short="SUS", polarity="positive", color={150,110,220} },
+    visions = { label="Visoes", short="VIS", polarity="positive", color={225,150,200} },
     soaked = { label="Encharcado", short="AGU", polarity="negative", color={110,190,240} },
     hateMark = { label="Alvo do Odio", short="ODI", polarity="negative", color={200,70,90} },
 }
