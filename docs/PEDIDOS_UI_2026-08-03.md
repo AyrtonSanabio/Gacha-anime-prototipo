@@ -266,6 +266,11 @@ imediatamente. Nenhum valor de poder aparece escrito na tela.
 
 ## B7. ProfileScene — Áudio e Aparência sem efeito
 
+**Status 2026-08-03:** concluído. O histórico confirmou que as duas seções já
+estavam reunidas em `SettingsScene`, aberta por Configurações no perfil. Faixa,
+fundo e volumes são aplicados imediatamente e persistem em `settings`; a suíte
+agora cobre explicitamente esses campos no merge de save antigo.
+
 **Estado atual:** os botões Áudio e Aparência não abrem nada. Segundo o usuário,
 ali era possível trocar a música do jogo e o fundo.
 

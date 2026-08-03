@@ -45,12 +45,22 @@ test("state_merge", function()
     local saved = {
         owned = { 5, 6 },
         formation = { selectedIds = { 6 } },
-        settings = { volume = 0.4 },
+        settings = {
+            volume = 0.4,
+            trackIndex = 7,
+            backgroundIndex = 3,
+            musicVolume = 0.6,
+            soundVolume = 0.8,
+        },
     }
     local merged = Merge.deepMerge(defaults, saved)
     assert(#merged.owned == 2 and merged.owned[3] == nil)
     assert(#merged.formation.selectedIds == 1 and merged.formation.selectedIds[2] == nil)
     assert(merged.settings.volume == 0.4 and merged.settings.newField == true)
+    assert(merged.settings.trackIndex == 7 and merged.settings.backgroundIndex == 3,
+        "musica e fundo escolhidos nao sobreviveram ao merge do save")
+    assert(merged.settings.musicVolume == 0.6 and merged.settings.soundVolume == 0.8,
+        "volumes escolhidos nao sobreviveram ao merge do save")
     local emptied = Merge.deepMerge({ ids = { 1, 2, 3 } }, { ids = {} })
     assert(#emptied.ids == 0 and emptied.ids[1] == nil)
 end)
@@ -417,4 +427,3 @@ test("tower_roguelike_and_explore_battles", function()
         "expedicao extra deve descontar diamantes ao resolver a batalha")
     assert(saves > 0)
 end)
-
