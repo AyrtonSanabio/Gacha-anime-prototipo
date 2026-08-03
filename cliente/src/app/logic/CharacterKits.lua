@@ -224,20 +224,18 @@ function M.prepareBattle(battle)
             end
         end
     end
+    -- Zoro Gutts: a passiva antiga tomava emprestado 25% da DEF dos aliados da
+    -- frente e convertia parte em ATK. Como o numero vinha de fora, multiplicar
+    -- os atributos dele nao mudava quase nada (inclinacao de dano 0,47 contra
+    -- 0,85 do elenco). Agora a escada e propria: dano sofrido vira ATK.
     for _, team in ipairs({ battle.player, battle.enemy }) do
-        local frontDef = 0
-        for _, unit in ipairs(team) do
-            if unit.slot <= 3 and unit.id ~= 20127 and unit.hp > 0 then
-                frontDef = frontDef + (unit.defPhysical or unit.def or 0)
-            end
-        end
         for _, unit in ipairs(team) do
             if unit.id == 20127 then
-                local borrowed = math.floor(frontDef * .25)
-                unit.defPhysical = (unit.defPhysical or unit.def or 0) + borrowed
-                unit.defMagical = (unit.defMagical or unit.def or 0) + borrowed
-                unit.def = unit.defPhysical
-                unit.atk = unit.atk + math.floor(borrowed * .40)
+                unit.special.gutsBaseAtk = unit.atk or 0
+                unit.special.gutsLastHp = unit.hp
+                unit.special.gutsLoss = 0
+                unit.special.gutsAbsorbed = 0
+                unit.special.gutsShield = 0
             end
         end
     end
@@ -378,6 +376,14 @@ function M.beforeAction(battle, unit, action, combat)
     end
     -- Ino esta com a mente fora do corpo: perde a proxima acao.
     if active(unit, "possessing") then return false, "possessing" end
+    -- Zoro Gutts: guarda quem ja estava caido ANTES da acao dele, para o
+    -- contador de Furia creditar so os abates desta acao.
+    if unit.id == 20127 then
+        local mortos = {}
+        local foes = unit._battle and (unit.team == "player" and unit._battle.enemy or unit._battle.player)
+        for _, foe in ipairs(foes or {}) do if foe.hp <= 0 then mortos[foe.slot] = true end end
+        unit.special.gutsDeadBefore = mortos
+    end
     -- Goku exausto: gasta um turno se recuperando depois da transformacao.
     -- tickUnit nao roda quando a acao e bloqueada, entao a exaustao se consome
     -- aqui mesmo -- do contrario ela nunca expiraria e ele travava de vez.
@@ -703,6 +709,40 @@ function M.afterAction(battle, event)
     -- Vegeta SSJ Blue: converte vida perdida acumulada em DEF/ATK permanentes
     for _, team in ipairs({ battle.player, battle.enemy }) do
         for _, unit in ipairs(team) do
+            if unit.id == 20127 and unit.special then
+                -- Armadura Cobra o Preco: 10% da vida maxima perdida (acumulada,
+                -- nao atual) vira +15% do ATK base. Sem teto: ele ja e o kit que
+                -- menos morre cedo no elenco, entao apanhar e o recurso dele.
+                local last = unit.special.gutsLastHp or unit.hp
+                if unit.hp < last then
+                    unit.special.gutsLoss = (unit.special.gutsLoss or 0) + (last - unit.hp)
+                end
+                unit.special.gutsLastHp = unit.hp
+                local passo = math.max(1, math.floor(unit.maxHp * .10))
+                while (unit.special.gutsLoss or 0) >= passo do
+                    unit.special.gutsLoss = unit.special.gutsLoss - passo
+                    unit.atk = (unit.atk or 0) + math.floor((unit.special.gutsBaseAtk or 0) * .15)
+                end
+                -- Furia do Berserker: o escudo devolve o que absorveu quando quebra
+                local antes = unit.special.gutsShield or 0
+                local agora = unit._shield or 0
+                if agora < antes then
+                    unit.special.gutsAbsorbed = (unit.special.gutsAbsorbed or 0) + (antes - agora)
+                end
+                unit.special.gutsShield = agora
+                if agora <= 0 and (unit.special.gutsAbsorbed or 0) > 0 then
+                    local guardado = unit.special.gutsAbsorbed
+                    unit.special.gutsAbsorbed = 0
+                    local foes = unit.team == "player" and battle.enemy or battle.player
+                    local frente = {}
+                    for _, foe in ipairs(foes) do
+                        if foe.hp > 0 and (foe.row or "front") == "front" then frente[#frente + 1] = foe end
+                    end
+                    if #frente == 0 then for _, foe in ipairs(foes) do if foe.hp > 0 then frente[#frente + 1] = foe end end end
+                    local fatia = math.floor(guardado / math.max(1, #frente))
+                    for _, foe in ipairs(frente) do foe.hp = math.max(0, foe.hp - fatia) end
+                end
+            end
             if unit.id == 20123 and unit.special then
                 local last = unit.special.blueLastHp or unit.hp
                 if unit.hp < last then
@@ -970,6 +1010,23 @@ local function lastHitDamage(event)
 end
 
 local function applyAfterHit(combat, Effects, battle, attacker, target, action, sk, event)
+    -- Furia do Berserker: 1 carga por inimigo abatido nesta acao, ate 5.
+    if attacker.id == 20127 and attacker.special then
+        local antes = attacker.special.gutsDeadBefore or {}
+        local foes = attacker.team == "player" and battle.enemy or battle.player
+        local novos = 0
+        for _, foe in ipairs(foes) do
+            if foe.hp <= 0 and not antes[foe.slot] then
+                novos = novos + 1
+                antes[foe.slot] = true
+            end
+        end
+        if novos > 0 then
+            local atual = stackValue(attacker, "berserk")
+            addStack(attacker, "berserk", math.min(novos, 5 - atual))
+            event.berserkRage = stackValue(attacker, "berserk")
+        end
+    end
     if sk.trueMaxHp and target.hp > 0 then
         local extra = math.floor(target.maxHp * sk.trueMaxHp)
         target.hp = math.max(0, target.hp - extra)
@@ -1556,6 +1613,12 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     end
     local targets = {}
     if sk.allEnemies then targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+    elseif sk.rowAll and target then
+        -- toda a fileira do alvo. nao move ninguem de lugar: so escolhe quem leva.
+        for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+            if (foe.row or "front") == (target.row or "front") then targets[#targets + 1] = foe end
+        end
+        if #targets == 0 then targets[1] = target end
     elseif target then targets[1] = target end
     if #targets == 0 and (sk.ratio or 0) > 0 then event.noTarget = true; return event end
     local total = 0
@@ -1659,8 +1722,9 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     end
     if (sk.ratio or 0) > 0 or sk.hits or sk.bounce or sk.comboChances then
         for index, hitRatio in ipairs(ratios) do
-            local hitTarget = sk.allEnemies and nil or targets[index] or targets[1]
-            local hitTargets = sk.allEnemies and targets or { hitTarget }
+            local varios = sk.allEnemies or sk.rowAll
+            local hitTarget = varios and nil or targets[index] or targets[1]
+            local hitTargets = varios and targets or { hitTarget }
             for _, victim in ipairs(hitTargets) do
                 if victim and victim.hp > 0 then
                     local first = index == 1
@@ -1750,6 +1814,12 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                 event.damage = (event.damage or 0) + hit.damage
                 event.copiedUltimate = singer.name
             end
+        end
+        if sk.selfShield then
+            -- escudo sobre a propria vida: numero proprio, ao contrario do
+            -- enemyAtkShield antigo, que dependia do ATK dos inimigos.
+            attacker._shield = math.max(attacker._shield or 0, math.floor(attacker.maxHp * sk.selfShield))
+            attacker._shieldTurns = math.max(attacker._shieldTurns or 0, 3)
         end
         if sk.enemyAtkShield then
             local totalAtk = 0

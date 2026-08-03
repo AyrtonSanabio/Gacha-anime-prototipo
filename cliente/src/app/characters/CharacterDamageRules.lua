@@ -38,7 +38,7 @@ function M.outgoingMultiplier(attacker, target)
     elseif attacker.id == 20027 and target.type == "skill" then
         mult = mult * 1.25
     end
-    if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 11.0 end
+    if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 4.0 end
     if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .25) end
     if attacker.id == 20113 and active(target, "soaked") then mult = mult * 1.30 end
     if attacker.id == 20134 and attacker.special then
