@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Preview de Combate — animações e sons do jogo</title>
+<style>
+  :root{
+    --bg:#0d1016; --panel:#151a23; --panel2:#1b2230; --line:#28313f;
+    --txt:#e6ecf5; --dim:#8b98ab; --accent:#5bb3ff; --dodge:#a5e1ff;
+    --hit:#ff5f50; --ok:#5fd39a;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+  header{padding:26px 32px 20px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#141b26,#0d1016)}
+  h1{margin:0 0 6px;font-size:21px;letter-spacing:.2px}
+  .sub{color:var(--dim);font-size:13px;max-width:70ch}
+  .consts{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11.5px}
+  .consts b{color:var(--accent);font-weight:600}
+  .consts span{color:var(--dim)}
+  main{padding:26px 32px 60px;max-width:1500px}
+  section{margin-bottom:44px}
+  h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .bar{width:3px;height:17px;background:var(--accent);border-radius:2px}
+  .note{color:var(--dim);font-size:13px;margin:0 0 18px;max-width:78ch}
+
+  .stage-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:1080px){.stage-wrap{grid-template-columns:1fr}}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .stage-head{padding:11px 15px;border-bottom:1px solid var(--line);
+              display:flex;justify-content:space-between;align-items:center}
+  .stage-head strong{font-size:13.5px;font-weight:600}
+  .tag{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:20px;
+       border:1px solid var(--line);color:var(--dim)}
+  .tag.hit{color:var(--hit);border-color:#4a2622}
+  .tag.dodge{color:var(--dodge);border-color:#25455c}
+  .field{position:relative;height:330px;
+         background:radial-gradient(ellipse at 50% 86%,#1e2735 0%,#11151d 70%)}
+  .ground{position:absolute;left:6%;right:6%;bottom:52px;height:1px;background:var(--line)}
+  .actor,.target{position:absolute;bottom:52px;width:190px;height:250px}
+  .actor{left:8%}
+  .target{right:8%}
+  .actor img,.target img,.tint,.fx{position:absolute;inset:0;width:100%;height:100%;
+        object-fit:contain;object-position:bottom center}
+  .tint{pointer-events:none;opacity:0;
+        -webkit-mask-size:contain;mask-size:contain;
+        -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+        -webkit-mask-position:bottom center;mask-position:bottom center}
+  .fx{opacity:0;transform:scale(1.15);pointer-events:none;z-index:5}
+  .callout{position:absolute;left:50%;top:26px;transform:translateX(-50%);
+           font-family:var(--mono);font-size:15px;letter-spacing:2.5px;font-weight:700;
+           opacity:0;white-space:nowrap}
+  .panelbar{padding:10px 15px;border-top:1px solid var(--line);
+            font-family:var(--mono);font-size:11.5px;color:var(--dim);min-height:38px}
+  .panelbar b{color:var(--txt);font-weight:600}
+
+  .controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
+  button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+         padding:8px 15px;border-radius:7px;cursor:pointer;font-size:13px;font-family:inherit}
+  button:hover{border-color:var(--accent);color:#fff}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#08121c;font-weight:600}
+  button.on{border-color:var(--accent);color:var(--accent)}
+  label.chk{color:var(--dim);font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:13px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .card .box{height:196px;position:relative;background:#11151d;cursor:pointer}
+  .card .box img{position:absolute;inset:0;width:100%;height:100%;
+                 object-fit:contain;object-position:bottom center}
+  .card .cap{padding:8px 11px 10px;border-top:1px solid var(--line)}
+  .card .cap .nm{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .cap .id{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px}
+  .seqs{display:flex;gap:4px;padding:0 11px 10px;flex-wrap:wrap}
+  .seqs button{padding:3px 7px;font-size:10.5px;border-radius:5px}
+  .search{background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+          padding:9px 13px;border-radius:7px;width:290px;font-family:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Preview de Combate</h1>
+  <p class="sub">Lê os quadros, efeitos e sons diretamente de <code>cliente/res</code> — os mesmos
+  arquivos que o jogo carrega — e reproduz a coreografia com os tempos exatos do
+  <code>BattleScene</code>. Nada aqui é reconstituição aproximada.</p>
+  <div class="consts" id="consts"></div>
+</header>
+
+<main>
+  <section>
+    <h2><span class="bar"></span>Esquiva — Goku Instinto Superior</h2>
+    <p class="note">Os dois lados usam o mesmo atacante e o mesmo instante de contato. A diferença é
+    só o que acontece com o alvo: à esquerda ele apanha, à direita ele esquiva. Se o feedback de
+    esquiva estiver funcionando, os dois têm que ser inconfundíveis à primeira vista.</p>
+
+    <div class="stage-wrap">
+      <div class="stage">
+        <div class="stage-head"><strong>Acerto normal</strong><span class="tag hit">recua + clarão vermelho</span></div>
+        <div class="field" id="fieldHit">
+          <div class="ground"></div>
+          <div class="actor"><img id="hitActor"><div class="tint" id="hitActorTint"></div></div>
+          <div class="target"><img id="hitTarget"><div class="tint" id="hitTargetTint"></div><div class="fx" id="hitFx"></div></div>
+          <div class="callout" id="hitCallout" style="color:var(--hit)"></div>
+        </div>
+        <div class="panelbar" id="hitPanel">&nbsp;</div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head"><strong>Esquiva</strong><span class="tag dodge">desliza + clareia em azul</span></div>
+        <div class="field" id="fieldDodge">
+          <div class="ground"></div>
+          <div class="actor"><img id="dodgeActor"><div class="tint" id="dodgeActorTint"></div></div>
+          <div class="target"><img id="dodgeTarget"><div class="tint" id="dodgeTargetTint"></div><div class="fx" id="dodgeFx"></div></div>
+          <div class="callout" id="dodgeCallout" style="color:var(--dodge)"></div>
+        </div>
+        <div class="panelbar" id="dodgePanel">&nbsp;</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="playBoth">Reproduzir os dois</button>
+      <button id="playDodge">Só a esquiva</button>
+      <button data-speed="1" class="spd on">1x</button>
+      <button data-speed="0.35" class="spd">0,35x</button>
+      <button data-speed="0.15" class="spd">0,15x</button>
+      <label class="chk"><input type="checkbox" id="loop"> repetir</label>
+      <label class="chk"><input type="checkbox" id="som" checked> som</label>
+      <span style="color:var(--dim);font-size:12px" id="atacanteInfo"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>Elenco</h2>
+    <p class="note">Todas as sequências que o jogo tem em disco, no ritmo real do palco
+    (ida e volta pelo quadro 5, que é o de contato). Clique num personagem para tocar.</p>
+    <div class="controls" style="margin-bottom:16px">
+      <input class="search" id="busca" placeholder="filtrar por nome ou id...">
+      <span style="color:var(--dim);font-size:12px" id="contador"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<script src="preview_combate.js"></script>
+<script>
+const T = DADOS.tempos;
+const FRAME = T.frameDelay / T.stageSpeed;      // 0,0921 s por quadro no palco
+const SEQ = T.sequencia;                        // 1,2,3,4,5,6,5,4,3,2,1
+const IMPACTO_HIT = 0.37, IMPACTO_DODGE = 0.30; // atrasos do BattleScene
+let velocidade = 1;
+
+const $ = id => document.getElementById(id);
+const dorme = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => (velocidade > 0 ? s / velocidade : s) * 1000;
+
+$("consts").innerHTML = [
+  ["quadro no palco", FRAME.toFixed(4) + "s"],
+  ["sequência", SEQ.join(" ")],
+  ["contato", "quadro 5 · " + (4 * FRAME).toFixed(3) + "s"],
+  ["idle da HUD", T.idleFrameSeconds + "s"],
+  ["personagens", DADOS.personagens.length],
+  ["efeitos", Object.keys(DADOS.fx).length],
+  ["sons", Object.keys(DADOS.sons).length],
+].map(([k, v]) => `<div><span>${k}</span> <b>${v}</b></div>`).join("");
+
+function tocar(chave){
+  if(!$("som").checked) return;
+  const src = DADOS.sons[chave];
+  if(!src) return;
+  const a = new Audio(src); a.volume = .55; a.play().catch(()=>{});
+}
+
+// Cocos aplica TintTo multiplicando a textura. Aqui a mesma leitura sai de uma
+// camada colorida recortada pela silhueta do proprio quadro.
+function pintar(el, quadro, cor, subida, descida){
+  el.style.webkitMaskImage = `url("${quadro}")`;
+  el.style.maskImage = `url("${quadro}")`;
+  el.style.background = cor;
+  el.style.transition = `opacity ${subida/velocidade}s linear`;
+  el.style.opacity = .75;
+  setTimeout(()=>{
+    el.style.transition = `opacity ${descida/velocidade}s linear`;
+    el.style.opacity = 0;
+  }, esc(subida));
+}
+
+async function animar(img, tint, quadros, seq, porQuadro, cor){
+  for(const idx of seq){
+    const q = quadros[Math.min(idx, quadros.length) - 1];
+    if(!q) continue;
+    img.src = q;
+    if(tint && tint.style.opacity > 0){ tint.style.webkitMaskImage = `url("${q}")`; tint.style.maskImage = `url("${q}")`; }
+    await dorme(esc(porQuadro));
+  }
+}
+
+async function playFx(el, cue){
+  const conf = DADOS.fx[cue];
+  if(!conf) return;
+  el.style.opacity = 1;
+  for(const q of conf.frames){
+    el.style.backgroundImage = `url("${q}")`;
+    el.style.backgroundSize = "contain";
+    el.style.backgroundRepeat = "no-repeat";
+    el.style.backgroundPosition = "center";
+    await dorme(esc(T.frameDelay / T.fxSpeed));
+  }
+  el.style.opacity = 0;
+}
+
+function deslocar(el, dx, dur, easing){
+  el.style.transition = `transform ${dur/velocidade}s ${easing}`;
+  el.style.transform = `translateX(${dx}px)`;
+}
+
+// escolhe o atacante: alguem com ataque basico pronto
+const ATACANTE = DADOS.personagens.find(p => p.sequencias.atk_basico) || DADOS.personagens[0];
+const GOKU = DADOS.personagens.find(p => p.id === 20030) || DADOS.personagens[1] || ATACANTE;
+$("atacanteInfo").textContent = `atacante: ${ATACANTE.nome} · alvo: ${GOKU.nome}`;
+
+function montar(prefixo, atacante, alvo){
+  $(prefixo + "Actor").src = atacante.sequencias.atk_basico[0];
+  $(prefixo + "Target").src = (alvo.sequencias.hud_main || alvo.sequencias.atk_basico)[0];
+}
+
+async function cena(prefixo, esquiva){
+  const alvoBody = $(prefixo + "Target").parentElement;
+  const callout = $(prefixo + "Callout");
+  const painel = $(prefixo + "Panel");
+  const alvoQuadros = GOKU.sequencias.hud_main || GOKU.sequencias.atk_basico;
+
+  alvoBody.style.transition = "none"; alvoBody.style.transform = "translateX(0)";
+  callout.style.transition = "none"; callout.style.opacity = 0;
+  painel.innerHTML = "&nbsp;";
+  montar(prefixo, ATACANTE, GOKU);
+  await dorme(30);
+
+  tocar("swing");                                  // som de inicio do golpe
+  const atacar = animar($(prefixo + "Actor"), $(prefixo + "ActorTint"),
+                        ATACANTE.sequencias.atk_basico, SEQ, FRAME);
+
+  await dorme(esc(esquiva ? IMPACTO_DODGE : IMPACTO_HIT));
+
+  if(esquiva){
+    // BattleScene: desliza -34px em 0,10s (ease-out) e volta em 0,20s (ease-in);
+    // clareia em azul 165,225,255; FX speed_trail; som sfx_swing; painel ESQUIVOU
+    deslocar(alvoBody, -34, .10, "cubic-bezier(.22,.61,.36,1)");
+    setTimeout(()=>deslocar(alvoBody, 0, .20, "cubic-bezier(.55,.06,.68,.19)"), esc(.10));
+    pintar($(prefixo + "TargetTint"), alvoQuadros[0], "rgb(165,225,255)", .06, .22);
+    tocar("swing");
+    playFx($(prefixo + "Fx"), "speed_trail");
+    callout.textContent = "ESQUIVOU";
+    callout.style.transition = `opacity .12s linear`; callout.style.opacity = 1;
+    painel.innerHTML = `<b>Reação Automática</b> &nbsp;|&nbsp; Alvo: ${GOKU.nome} &nbsp;|&nbsp; <b>ESQUIVOU</b>`;
+    setTimeout(()=>{ callout.style.transition = `opacity .5s linear`; callout.style.opacity = 0; }, esc(.75));
+  }else{
+    // BattleScene: +13px, -20px, volta; clarao vermelho 255,95,80; FX de impacto
+    deslocar(alvoBody, 13, .05, "linear");
+    setTimeout(()=>deslocar(alvoBody, -7, .06, "linear"), esc(.05));
+    setTimeout(()=>deslocar(alvoBody, 0, .14, "cubic-bezier(.39,.58,.57,1)"), esc(.11));
+    pintar($(prefixo + "TargetTint"), alvoQuadros[0], "rgb(255,95,80)", .04, .16);
+    tocar("impact");
+    playFx($(prefixo + "Fx"), "impact_physical");
+    callout.textContent = "-12.480";
+    callout.style.transition = `opacity .12s linear`; callout.style.opacity = 1;
+    painel.innerHTML = `<b>Reação Automática</b> &nbsp;|&nbsp; Alvo: ${GOKU.nome} &nbsp;|&nbsp; 1 acerto`;
+    setTimeout(()=>{ callout.style.transition = `opacity .5s linear`; callout.style.opacity = 0; }, esc(.75));
+  }
+  await atacar;
+}
+
+async function rodar(ambos){
+  do{
+    if(ambos) await Promise.all([cena("hit", false), cena("dodge", true)]);
+    else await cena("dodge", true);
+    await dorme(esc(.45));
+  }while($("loop").checked);
+}
+
+$("playBoth").onclick = () => rodar(true);
+$("playDodge").onclick = () => rodar(false);
+document.querySelectorAll(".spd").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".spd").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); velocidade = parseFloat(b.dataset.speed);
+});
+montar("hit", ATACANTE, GOKU); montar("dodge", ATACANTE, GOKU);
+
+// ---------- galeria ----------
+const grid = $("grid");
+function cartao(p){
+  const div = document.createElement("div");
+  div.className = "card";
+  const seqs = Object.keys(p.sequencias);
+  const primeira = p.sequencias.hud_main || p.sequencias[seqs[0]];
+  div.innerHTML = `<div class="box"><img src="${primeira[0]}"></div>
+    <div class="cap"><div class="nm">${p.nome}</div><div class="id">${p.id}</div></div>
+    <div class="seqs">${seqs.map(s=>`<button data-seq="${s}">${DADOS.rotulos[s]||s}</button>`).join("")}</div>`;
+  const img = div.querySelector("img");
+  const tocarSeq = async (seq) => {
+    const quadros = p.sequencias[seq];
+    const idle = seq === "hud_main";
+    const ordem = idle ? [...quadros.keys()].map(i=>i+1).concat([...quadros.keys()].reverse().map(i=>i+1)) : SEQ;
+    if(!idle) tocar("swing");
+    await animar(img, null, quadros, ordem, idle ? T.idleFrameSeconds : FRAME);
+    if(!idle) tocar("impact");
+  };
+  div.querySelector(".box").onclick = () => tocarSeq(seqs.includes("atk_basico") ? "atk_basico" : seqs[0]);
+  div.querySelectorAll(".seqs button").forEach(b => b.onclick = () => tocarSeq(b.dataset.seq));
+  return div;
+}
+function render(filtro){
+  grid.innerHTML = "";
+  const f = (filtro||"").toLowerCase().trim();
+  const lista = DADOS.personagens.filter(p => !f || p.nome.toLowerCase().includes(f) || String(p.id).includes(f));
+  lista.forEach(p => grid.appendChild(cartao(p)));
+  $("contador").textContent = `${lista.length} de ${DADOS.personagens.length}`;
+}
+$("busca").oninput = e => render(e.target.value);
+render("");
+</script>
+</body>
+</html>
