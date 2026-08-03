@@ -38,6 +38,10 @@ function M.restore(state, messageId)
     return commitIfChanged(state, Mailbox.restore(state, messageId))
 end
 
+function M.moveToInbox(state, messageId)
+    return commitIfChanged(state, Mailbox.moveToInbox(state, messageId))
+end
+
 function M.emptyTrash(state)
     local removed = Mailbox.emptyTrash(state)
     if removed > 0 then StateService.commit(state) end

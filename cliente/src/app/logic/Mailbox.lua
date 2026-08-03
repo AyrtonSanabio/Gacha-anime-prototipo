@@ -263,6 +263,13 @@ function M.restore(state, messageId)
     return true
 end
 
+function M.moveToInbox(state, messageId)
+    local message = M.find(state, messageId)
+    if not message or message.state ~= M.STATE.ARCHIVED then return false end
+    message.state = M.STATE.READ
+    return true
+end
+
 function M.emptyTrash(state)
     local mail = mailbox(state)
     local kept = {}

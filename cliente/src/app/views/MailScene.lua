@@ -1,134 +1,270 @@
-local StateService = require("app.services.StateService")
-
 local MailScene = class("MailScene", cc.load("mvc").ViewBase)
+
 local ui = require("app.ui")
+local Mailbox = require("app.logic.Mailbox")
+local MailService = require("app.services.MailService")
 
--- Tela de correio, acessível pelo ícone de envelope no topo-direita do HUD.
--- Estrutura genérica (lista de mensagens + botão de resgate), sem referência
--- .csb específica mapeada ainda - layout inspirado no padrão comum de listas
--- de mensagem do gênero (linha: ícone + assunto + ação).
+local PAGE_SIZE = 6
+local BUCKETS = {
+    { id = "inbox", label = "CAIXA" },
+    { id = "archived", label = "ARQUIVADOS" },
+    { id = "trash", label = "LIXEIRA" },
+}
 
-local function label(parent, text, x, y, size, color)
-    return ui.label(parent, text, x, y, size or 18,
-        color or cc.c3b(255, 255, 255))
+local function panel(parent, x, y, width, height, color)
+    local node = cc.LayerColor:create(color or cc.c4b(245, 242, 232, 244), width, height)
+    node:setPosition(x, y)
+    parent:addChild(node)
+    ui.blackBorder(parent, x, y, width, height, 2)
+    return node
 end
 
-local function icon(parent, file, x, y, scale)
-    local s = display.newSprite("hud/" .. file, x, y):addTo(parent)
-    if scale then s:setScale(scale) end
-    return s
+local function formatDate(timestamp)
+    return os.date("%d/%m/%Y %H:%M", tonumber(timestamp) or os.time())
 end
 
-local function playClick()
-    audio.playSound("sounds/btn_click.mp3")
+local function attachmentText(attachment)
+    local names = {
+        coin = "moedas",
+        diamond = "diamantes",
+        energy = "stamina",
+        food = "comida",
+    }
+    return string.format("%dx %s%s", attachment.amount,
+        names[attachment.key] or attachment.key,
+        attachment.claimed and " (resgatado)" or "")
 end
 
-local function toast(parent, text)
-    local cx, cy = display.cx, display.cy
-    -- fecha o toast anterior na hora (sem isso, cliques rápidos empilhavam
-    -- vários avisos um em cima do outro)
-    if parent._activeToast then
-        parent._activeToast.bg:stopAllActions()
-        parent._activeToast.label:stopAllActions()
-        parent._activeToast.bg:removeFromParent()
-        parent._activeToast.label:removeFromParent()
-        parent._activeToast = nil
+local function hasPendingAttachments(message)
+    for _, attachment in ipairs(message.attachments or {}) do
+        if not attachment.claimed and attachment.amount > 0 then return true end
     end
-    local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
-    bg:setPosition(cx - 360/2, cy - 60/2)
-    parent:addChild(bg, ui.LAYER.ETIQUETA)
-    local l = require("app.fonts").createBodyLabel(text, 18, true)
-    l:setPosition(cx, cy)
-    parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
-    parent._activeToast = { bg = bg, label = l }
-    local fadeOut = cc.Sequence:create(
-        cc.DelayTime:create(1.3),
-        cc.Spawn:create(cc.FadeOut:create(0.4), cc.FadeOut:create(0.4)),
-        cc.CallFunc:create(function()
-            bg:removeFromParent()
-            l:removeFromParent()
-            if parent._activeToast and parent._activeToast.bg == bg then
-                parent._activeToast = nil
-            end
-        end)
-    )
-    bg:runAction(fadeOut:clone())
-    l:runAction(fadeOut:clone())
+    return false
 end
 
 function MailScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").currentHubTrack(), true)
+
     local shared = require("app.shared_state")
     local W, H = display.width, display.height
-    local cx, cy = display.cx, display.cy
+    local cx = display.cx
 
-    local bg = display.newSprite("hud/bg_mail.png"):addTo(self)
-    bg:setPosition(cx, cy)
-    local bgSize = bg:getContentSize()
-    bg:setScaleX(W / bgSize.width)
-    bg:setScaleY(H / bgSize.height)
-    local dim = cc.LayerColor:create(cc.c4b(5, 8, 15, 150), W, H)
-    dim:setPosition(display.left, display.bottom)
-    self:addChild(dim)
-
+    ui.background(self, "bg_mail.png")
+    ui.dim(self, 150)
     ui.topBar(self, 90, "CORREIO")
 
-    local mails = {
-        { subject = "Welcome Gift",        info = "From: System",  reward = 10000 },
-        { subject = "Maintenance Reward",  info = "From: System",  reward = 5000 },
-        { subject = "Server 1 Anniversary",info = "From: Events",  reward = 20000 },
-        { subject = "Friend Request",      info = "From: Player",  reward = nil },
-    }
-    local rowH = 78
-    local outerH = (#mails - 1) * rowH + 88
-    -- Container centralizado matematicamente no eixo Y.
-    local panelY = display.cy - outerH / 2
-    local topY = panelY + outerH - 44
-    -- Painel centralizado e translucido: a arte do Luffy continua legivel por
-    -- tras, sem perder a borda e a separacao visual da lista.
-    local panelX = cx - 372
-    local panel = cc.LayerColor:create(cc.c4b(238, 233, 220, 238), 744, outerH)
-    panel:setPosition(panelX, panelY)
-    self:addChild(panel)
-    ui.blackBorder(self, panelX, panelY, 744, outerH)
-    for i, m in ipairs(mails) do
-        local y = topY - (i - 1) * rowH
-        local row = cc.LayerColor:create(cc.c4b(30, 31, 34, 238), 720, 64)
-        row:setPosition(cx - 360, y - 32)
-        self:addChild(row)
-        icon(self, "icon_mail.png", cx - 322, y, 0.42)
-        local textX = cx - 286
-        local subject = label(self, m.subject, textX, y + 10, 16)
-        subject:setAnchorPoint(0, 0.5)
-        local info = label(self, m.info, textX, y - 12, 12, cc.c3b(180, 180, 190))
-        info:setAnchorPoint(0, 0.5)
-        if m.reward then
-            local claimLabel = label(self, shared.mail.claimed[i] and "Claimed" or "Claim", cx + 300, y, 12,
-                shared.mail.claimed[i] and cc.c3b(140, 140, 150) or cc.c3b(255, 255, 255))
-            local claim = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
-                :onClicked(function()
-                    playClick()
-                    if shared.mail.claimed[i] then
-                        toast(self, "Já resgatado")
-                        return
-                    end
-                    shared.mail.claimed[i] = true
-                    StateService.addCurrency(shared, "coin", m.reward)
-                    StateService.commit(shared)
-                    audio.playSound("sounds/sfx_notify.mp3")
-                    toast(self, "Recompensa resgatada! +" .. m.reward .. " moeda")
-                    claimLabel:setString("Claimed")
-                    claimLabel:setColor(cc.c3b(140, 140, 150))
-                end)
-            claim:setScaleX(0.17)
-            claim:setScaleY(0.18)
-            cc.Menu:create(claim):move(cx + 300, y):addTo(self)
+    local body = cc.Node:create():addTo(self)
+    local currentBucket = "inbox"
+    local selectedId = nil
+    local page = 1
+
+    local function render()
+        body:removeAllChildren()
+        local all = MailService.messages(shared, currentBucket)
+        local totalPages = math.max(1, math.ceil(#all / PAGE_SIZE))
+        page = math.max(1, math.min(page, totalPages))
+
+        local contentTop = display.top - 110
+        local contentBottom = display.bottom + 34
+        local contentH = contentTop - contentBottom
+        local gap = 18
+        local listW = math.floor(W * 0.42)
+        local detailW = math.floor(W * 0.47)
+        local totalW = listW + detailW + gap
+        local startX = cx - totalW / 2
+        local listX = startX
+        local detailX = listX + listW + gap
+        local panelTop = contentTop - 48
+        local panelH = panelTop - contentBottom
+
+        for index, bucket in ipairs(BUCKETS) do
+            local tabW = 138
+            local tabX = cx - (#BUCKETS * tabW + (#BUCKETS - 1) * 8) / 2
+                + (index - 1) * (tabW + 8) + tabW / 2
+            ui.actionButton(body, bucket.label, tabX, contentTop - 21, tabW, 38, function()
+                currentBucket = bucket.id
+                selectedId = nil
+                page = 1
+                render()
+            end, {
+                secondary = currentBucket ~= bucket.id,
+                size = 11,
+                tint = currentBucket == bucket.id and cc.c3b(255, 208, 55) or nil,
+            })
+        end
+
+        panel(body, listX, contentBottom, listW, panelH)
+        panel(body, detailX, contentBottom, detailW, panelH)
+
+        local listTitle = currentBucket == "inbox" and ("Mensagens  |  " .. Mailbox.unreadCount(shared) .. " novas")
+            or (currentBucket == "archived" and "Mensagens arquivadas" or "Mensagens excluidas")
+        ui.label(body, listTitle, listX + 18, panelTop - 22, 14, ui.HIFI_BLACK, "left")
+
+        local first = (page - 1) * PAGE_SIZE + 1
+        local last = math.min(#all, first + PAGE_SIZE - 1)
+        local rowsTop = panelTop - 50
+        local rowH = math.min(64, (panelH - 92) / PAGE_SIZE)
+
+        if #all == 0 then
+            ui.label(body, "Nenhuma mensagem nesta pasta.", listX + listW / 2,
+                contentBottom + panelH / 2, 14, cc.c3b(90, 92, 98))
         else
-            label(self, "Read", cx + 300, y, 13, cc.c3b(170, 170, 180))
+            for visibleIndex = first, last do
+                local message = all[visibleIndex]
+                local rowIndex = visibleIndex - first
+                local rowY = rowsTop - rowIndex * rowH
+                local selected = selectedId == message.id
+                local unread = message.state == Mailbox.STATE.UNREAD
+                local row = cc.LayerColor:create(
+                    selected and cc.c4b(255, 214, 70, 255)
+                        or (unread and cc.c4b(220, 235, 252, 255) or cc.c4b(236, 234, 226, 255)),
+                    listW - 20, rowH - 5)
+                row:setPosition(listX + 10, rowY - rowH + 4)
+                body:addChild(row)
+                ui.blackBorder(body, listX + 10, rowY - rowH + 4, listW - 20, rowH - 5, 1)
+
+                local dotColor = unread and cc.c4f(45 / 255, 125 / 255, 220 / 255, 1)
+                    or cc.c4f(0.55, 0.55, 0.55, 1)
+                local dot = cc.DrawNode:create()
+                dot:drawDot(cc.p(0, 0), unread and 5 or 3, dotColor)
+                dot:setPosition(listX + 25, rowY - rowH / 2 + 1)
+                body:addChild(dot, 2)
+
+                ui.label(body, message.subject, listX + 40, rowY - 17, 13,
+                    ui.HIFI_BLACK, "left", unread and "semibold" or nil)
+                ui.label(body, message.sender .. "  -  " .. formatDate(message.date),
+                    listX + 40, rowY - 37, 10, cc.c3b(80, 82, 88), "left")
+
+                local hit = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
+                hit:setOpacity(0)
+                ui.fitNode(hit, listW - 20, rowH - 5)
+                hit:onClicked(function()
+                    selectedId = message.id
+                    MailService.open(shared, message.id)
+                    render()
+                end)
+                cc.Menu:create(hit):move(listX + listW / 2, rowY - rowH / 2 + 1):addTo(body, 5)
+            end
+        end
+
+        if totalPages > 1 then
+            ui.actionButton(body, "<", listX + 34, contentBottom + 24, 48, 30, function()
+                page = math.max(1, page - 1)
+                selectedId = nil
+                render()
+            end, { secondary = true, size = 12, enabled = page > 1 })
+            ui.label(body, string.format("Pagina %d/%d", page, totalPages),
+                listX + listW / 2, contentBottom + 24, 11, ui.HIFI_BLACK)
+            ui.actionButton(body, ">", listX + listW - 34, contentBottom + 24, 48, 30, function()
+                page = math.min(totalPages, page + 1)
+                selectedId = nil
+                render()
+            end, { secondary = true, size = 12, enabled = page < totalPages })
+        end
+
+        if currentBucket == "trash" and #all > 0 then
+            ui.actionButton(body, "ESVAZIAR", listX + listW / 2, contentBottom + 24,
+                130, 30, function()
+                    MailService.emptyTrash(shared)
+                    selectedId = nil
+                    page = 1
+                    render()
+                end, { secondary = true, size = 10 })
+        end
+
+        local selected = selectedId and Mailbox.find(shared, selectedId) or nil
+        if not selected then
+            ui.label(body, "Selecione uma mensagem", detailX + detailW / 2,
+                contentBottom + panelH / 2 + 12, 17, ui.HIFI_BLACK)
+            ui.label(body, "O conteudo completo aparecera aqui.", detailX + detailW / 2,
+                contentBottom + panelH / 2 - 16, 11, cc.c3b(100, 102, 108))
+            return
+        end
+
+        ui.label(body, selected.subject, detailX + 22, panelTop - 28, 18,
+            ui.HIFI_BLACK, "left", "semibold")
+        ui.label(body, "De: " .. selected.sender, detailX + 22, panelTop - 56,
+            11, cc.c3b(75, 78, 84), "left")
+        ui.label(body, "Recebida: " .. formatDate(selected.date), detailX + 22, panelTop - 76,
+            10, cc.c3b(105, 108, 114), "left")
+        ui.label(body, "Expira: " .. formatDate(selected.expiresAt), detailX + detailW - 22,
+            panelTop - 76, 10, cc.c3b(150, 70, 55), "right")
+
+        local divider = cc.DrawNode:create()
+        divider:drawLine(cc.p(detailX + 20, panelTop - 92),
+            cc.p(detailX + detailW - 20, panelTop - 92), cc.c4f(0.1, 0.1, 0.1, 0.7))
+        body:addChild(divider)
+
+        local bodyLabel = ui.label(body, selected.body, detailX + 24, panelTop - 114,
+            13, ui.HIFI_BLACK, "left")
+        bodyLabel:setAnchorPoint(0, 1)
+        bodyLabel:setDimensions(detailW - 48, 118)
+        bodyLabel:setHorizontalAlignment(cc.TEXT_ALIGNMENT_LEFT)
+        bodyLabel:setVerticalAlignment(cc.VERTICAL_TEXT_ALIGNMENT_TOP)
+
+        local attachmentsY = contentBottom + 104
+        if #(selected.attachments or {}) > 0 then
+            ui.label(body, "ANEXOS", detailX + 24, attachmentsY + 48, 11,
+                ui.HIFI_BLACK, "left", "semibold")
+            local parts = {}
+            for _, attachment in ipairs(selected.attachments) do
+                parts[#parts + 1] = attachmentText(attachment)
+            end
+            ui.label(body, table.concat(parts, "  |  "), detailX + 24, attachmentsY + 26,
+                11, cc.c3b(55, 90, 55), "left")
+        end
+
+        local buttonY = contentBottom + 38
+        local buttonW = 116
+        local buttonGap = 12
+        local actions = {}
+        if hasPendingAttachments(selected) then
+            actions[#actions + 1] = { "RESGATAR", function()
+                local ok = MailService.claim(shared, selected.id)
+                if ok then audio.playSound("sounds/sfx_notify.mp3") end
+                render()
+            end }
+        end
+        if currentBucket == "inbox" then
+            actions[#actions + 1] = { "ARQUIVAR", function()
+                MailService.archive(shared, selected.id)
+                selectedId = nil
+                render()
+            end }
+            actions[#actions + 1] = { "LIXEIRA", function()
+                MailService.trash(shared, selected.id)
+                selectedId = nil
+                render()
+            end }
+        elseif currentBucket == "archived" then
+            actions[#actions + 1] = { "RESTAURAR", function()
+                MailService.moveToInbox(shared, selected.id)
+                selectedId = nil
+                render()
+            end }
+            actions[#actions + 1] = { "LIXEIRA", function()
+                MailService.trash(shared, selected.id)
+                selectedId = nil
+                render()
+            end }
+        else
+            actions[#actions + 1] = { "RESTAURAR", function()
+                MailService.restore(shared, selected.id)
+                selectedId = nil
+                render()
+            end }
+        end
+
+        local actionTotal = #actions * buttonW + math.max(0, #actions - 1) * buttonGap
+        local actionStart = detailX + detailW / 2 - actionTotal / 2 + buttonW / 2
+        for index, action in ipairs(actions) do
+            ui.actionButton(body, action[1], actionStart + (index - 1) * (buttonW + buttonGap),
+                buttonY, buttonW, 34, action[2], { secondary = index > 1, size = 10 })
         end
     end
 
+    render()
     ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 
