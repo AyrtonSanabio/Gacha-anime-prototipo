@@ -10,6 +10,7 @@ local Persistence = require("app.persistence")
 local StateMerge = require("app.logic.StateMerge")
 local CharacterData = require("app.logic.CharacterData")
 local PlayerStatistics = require("app.logic.PlayerStatistics")
+local Mailbox = require("app.logic.Mailbox")
 
 local state = {
     selectedCharacter = nil,
@@ -145,9 +146,7 @@ local state = {
     mining = { date = "", freeUsed = 0, paidUsed = 0 },
 
     -- correio: resgate persistente por índice de mensagem
-    mail = {
-        claimed = { false, false, false, false },
-    },
+    mail = Mailbox.defaultState(),
 
     -- amigos: presente diário por índice de amigo
     friends = {
@@ -411,6 +410,9 @@ end
 
 local saved = Persistence.load()
 local statisticsNeedsLegacySeed = saved ~= nil and type(saved.statistics) ~= "table"
+local mailNeedsLegacySeed = saved == nil
+    or type(saved.mail) ~= "table"
+    or type(saved.mail.messages) ~= "table"
 if saved then
     StateMerge.deepMerge(state, saved)
 end
@@ -419,6 +421,13 @@ local bootNeedsSave = false
 
 if PlayerStatistics.migrate(state, {
     seedLegacy = statisticsNeedsLegacySeed,
+    now = os.time(),
+}) then
+    bootNeedsSave = true
+end
+
+if Mailbox.migrate(state, {
+    seedDefaults = mailNeedsLegacySeed,
     now = os.time(),
 }) then
     bootNeedsSave = true

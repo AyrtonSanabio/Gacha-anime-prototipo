@@ -1,0 +1,15 @@
+test("mailbox_legacy_migration", function()
+    local Mailbox = require("app.logic.Mailbox")
+    assert(Mailbox.selfTest())
+
+    local now = 3000000
+    local state = { mail = { claimed = { false, true, false, false } } }
+    assert(Mailbox.migrate(state, { seedDefaults = true, now = now }))
+    local messages = state.mail.messages
+    assert(#messages == 4)
+    assert(messages[1].id == "legacy_welcome")
+    assert(messages[2].attachments[1].claimed == true)
+    assert(messages[1].state == Mailbox.STATE.UNREAD)
+    assert(messages[1].expiresAt > now)
+    assert(state.mail.claimed == nil)
+end)
