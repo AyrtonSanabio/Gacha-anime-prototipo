@@ -32,6 +32,7 @@ local BattleFacing = require("app.logic.BattleFacing")
 local BattleTeamBuilder = require("app.battle.BattleTeamBuilder")
 local BattleHudFactory = require("app.battle.BattleHudFactory")
 local BattleReport = require("app.logic.BattleReport")
+local PlayerStatistics = require("app.logic.PlayerStatistics")
 local BattleReportOverlay = require("app.views.BattleReportOverlay")
 local HudIdle = require("app.hud_idle_data")
 
@@ -1250,12 +1251,14 @@ function BattleScene:onCreate()
         else
             resultText = "Ajuste a formacao ou fortaleca a equipe."
         end
+        local reportSnapshot = battleReport:snapshot()
+        PlayerStatistics.recordBattle(shared, reportSnapshot, playerWon, round)
         shared.events.taskProgress.battlesFought = shared.events.taskProgress.battlesFought + 1
         StateService.commit(shared)
         BattleReportOverlay.show(self, ui, {
             playerWon = playerWon,
             resultText = resultText,
-            report = battleReport:snapshot(),
+            report = reportSnapshot,
             onContinue = function() ui.enterPageScene(self, nextScene) end,
         })
     end

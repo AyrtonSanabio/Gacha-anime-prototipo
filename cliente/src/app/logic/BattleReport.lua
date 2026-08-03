@@ -24,6 +24,7 @@ function BattleReport.new(playerUnits, enemyUnits)
         entries = { player = {}, enemy = {} },
         byUnit = {},
         byKey = {},
+        maxHit = { damage = 0, characterId = 0, team = nil },
     }, BattleReport)
 
     for _, team in ipairs({ "player", "enemy" }) do
@@ -56,12 +57,28 @@ function BattleReport:record(actor, hpChanges)
         end
         if damage > 0 and actorEntry and target and actor.team ~= target.team then
             actorEntry.damageDealt = actorEntry.damageDealt + damage
+            if damage > self.maxHit.damage then
+                self.maxHit = {
+                    damage = damage,
+                    characterId = actorEntry.id,
+                    team = actorEntry.team,
+                }
+            end
         end
     end
 end
 
 function BattleReport:snapshot()
-    local out = { player = {}, enemy = {}, maxValue = 1 }
+    local out = {
+        player = {},
+        enemy = {},
+        maxValue = 1,
+        maxHit = {
+            damage = self.maxHit.damage,
+            characterId = self.maxHit.characterId,
+            team = self.maxHit.team,
+        },
+    }
     for _, team in ipairs({ "player", "enemy" }) do
         for _, entry in ipairs(self.entries[team]) do
             local copy = {}

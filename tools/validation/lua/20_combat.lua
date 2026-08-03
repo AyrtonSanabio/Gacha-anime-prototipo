@@ -407,4 +407,6 @@ test("battle_report_stats", function()
     assert(snapshot.enemy[1].damageReceived == 260)
     assert(snapshot.enemy[1].remainingHp == 740)
     assert(snapshot.maxValue == 300)
+    assert(snapshot.maxHit.damage == 260 and snapshot.maxHit.characterId == 1
+        and snapshot.maxHit.team == "player")
 end)
