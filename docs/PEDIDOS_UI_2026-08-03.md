@@ -354,6 +354,10 @@ Em ordem de custo:
 
 ## B11. CharacterDetailScene — ícones de habilidade com arte
 
+**Status 2026-08-03:** pipeline concluído. A tela deriva o caminho de cada ícone
+por id e slot e usa fallback seguro enquanto o PNG não foi produzido. O contrato
+de nome, recorte e prompt-base está em `docs/SKILL_ICON_PIPELINE.md`.
+
 **Estado atual:** as habilidades aparecem sem ilustração.
 
 **Esperado:** quatro ícones quadrados pequenos por personagem — básico, carregado,

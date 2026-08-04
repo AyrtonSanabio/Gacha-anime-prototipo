@@ -297,6 +297,14 @@ def validate_ui_comfort_contract() -> str:
         and "local silhouette = M.safeSprite" in ui_source
         and "silhouette:setColor" in ui_source
     ), "Recruit deve antecipar o resultado com colecao e silhueta"
+    assert (
+        'SkillIcons.path(character.id, skillDef.slot)' in (
+            views / "CharacterDetailScene.lua"
+        ).read_text(encoding="utf-8-sig")
+        and 'ui.safeSprite(sd.icon, sd.fallback)' in (
+            views / "CharacterDetailScene.lua"
+        ).read_text(encoding="utf-8-sig")
+    ), "icones de habilidade devem usar caminho derivado e fallback"
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"

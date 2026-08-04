@@ -12,6 +12,7 @@ local CharacterDetailScene = class("CharacterDetailScene", cc.load("mvc").ViewBa
 
 local ui = require("app.ui")
 local Layout = require("app.layout")
+local SkillIcons = require("app.logic.SkillIcons")
 
 -- ícone por categoria de skill (assets existentes -- medalhas de classe)
 local CAT_ICON = {
@@ -315,11 +316,17 @@ function CharacterDetailScene:onCreate()
         panelW - 24, "HABILIDADES")
     local kit = definition.combat.kit
     local skillDefs = {
-        { sk = kit.basic,   tag = "Basico",  icon = "type_atk.png" },
-        { sk = kit.charged, tag = "Carga",   icon = "status_combo.png" },
-        { sk = kit.ultimate, tag = "ULT",    icon = CAT_ICON[kit.ultimate.cat] or "type_skill.png" },
-        { sk = kit.passive, tag = "Passiva", icon = "roster_star_small.png" },
+        { sk = kit.basic,    tag = "Basico",  slot = "basic" },
+        { sk = kit.charged,  tag = "Carga",   slot = "charged" },
+        { sk = kit.ultimate, tag = "ULT",     slot = "ultimate" },
+        { sk = kit.passive,  tag = "Passiva", slot = "passive" },
     }
+    for _, skillDef in ipairs(skillDefs) do
+        skillDef.icon = SkillIcons.path(character.id, skillDef.slot)
+        skillDef.fallback = skillDef.slot == "ultimate"
+            and (CAT_ICON[skillDef.sk.cat] or SkillIcons.fallback(skillDef.slot))
+            or SkillIcons.fallback(skillDef.slot)
+    end
 
     local function showSkillDetails(sd)
         local root = cc.Node:create()
@@ -350,8 +357,10 @@ function CharacterDetailScene:onCreate()
             cc.c4b(246, 243, 232, 255), 4)
         rect(root, iconBoxX + 4, iconBoxY + 94, 96, 6,
             cc.c4b(250, 199, 0, 255), 5)
-        local modalIcon = ui.icon(root, sd.icon, iconBoxX + 52, iconBoxY + 52,
-            sd.icon == "roster_star_small.png" and 1.65 or 1.25)
+        local modalIcon = ui.safeSprite(sd.icon, sd.fallback)
+        modalIcon:setPosition(iconBoxX + 52, iconBoxY + 52)
+        ui.fitNode(modalIcon, 78, 78)
+        root:addChild(modalIcon)
         modalIcon:setLocalZOrder(6)
 
         local textX = iconBoxX + 128
@@ -401,8 +410,10 @@ function CharacterDetailScene:onCreate()
             cc.c4b(35, 35, 35, 255), 5)
         ui.label(self, string.upper(sd.tag), x, y + cardH / 2 - 11,
             9, ui.HIFI_WHITE):setLocalZOrder(6)
-        local skillIcon = ui.icon(self, sd.icon, x, y - 6,
-            sd.icon == "roster_star_small.png" and 1.15 or 0.82)
+        local skillIcon = ui.safeSprite(sd.icon, sd.fallback)
+        skillIcon:setPosition(x, y - 6)
+        ui.fitNode(skillIcon, 34, 34)
+        self:addChild(skillIcon)
         skillIcon:setLocalZOrder(6)
         local hit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
         hit:setOpacity(0)

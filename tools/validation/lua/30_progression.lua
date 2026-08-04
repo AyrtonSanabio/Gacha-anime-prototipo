@@ -144,4 +144,8 @@ test("lookup_indexes_and_formatting", function()
         "nivel medio da formacao divergiu")
     assert(Progression.teamLevel(levelShared, {}) == 0,
         "formacao vazia deve ter nivel zero")
+
+    local SkillIcons = require("app.logic.SkillIcons")
+    assert(SkillIcons.path(20018, "ultimate") == "skills/20018_ultimate.png")
+    assert(SkillIcons.fallback("passive") == "roster_star_small.png")
 end)
