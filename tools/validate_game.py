@@ -348,6 +348,10 @@ def validate_ui_comfort_contract() -> str:
     )
     assert "if enemyUnits[slot] then" in battle_scene, (
         "BattleScene deve aceitar equipes inimigas menores que seis unidades")
+    assert "STATUS_SHORT" not in battle_scene and "StatusCatalog.activeMarkers" in battle_scene, (
+        "BattleScene deve consumir apresentacao e marcas dos catalogos")
+    assert "controlRoot" in battle_scene and "hudBaseColor" in battle_scene, (
+        "BattleScene deve diferenciar controle e polaridade no retrato")
     campaign_logic = (SRC / "app" / "logic" / "Campaign.lua").read_text(encoding="utf-8-sig")
     campaign_backgrounds = (SRC / "app" / "logic" / "CampaignBackgroundData.lua").read_text(
         encoding="utf-8-sig"

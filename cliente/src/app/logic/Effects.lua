@@ -53,6 +53,28 @@ M.KEYWORDS = {
 }
 
 -- valores-padrão de DESIGN por keyword (usados quando a skill não especifica)
+-- A cena consome estes metadados em vez de inferir polaridade ou abreviacao.
+-- Manter a apresentacao junto da keyword evita tabelas paralelas na UI.
+local PRESENTATION = {
+    stun = { short="ST", icon="!", polarity="negative" },
+    silence = { short="SL", icon="X", polarity="negative" },
+    control = { short="CT", icon="CT", polarity="negative" },
+    burn = { short="BR", icon="BR", polarity="negative" },
+    poison = { short="VN", icon="VN", polarity="negative" },
+    bleed = { short="SG", icon="SG", polarity="negative" },
+    heal = { short="CR", icon="+", polarity="positive" },
+    shield = { short="ES", icon="ES", polarity="positive" },
+    rage = { short="FU", icon="SP", polarity="positive" },
+    buff = { short="BF", icon="+", polarity="positive" },
+    debuff = { short="DB", icon="-", polarity="negative" },
+    crit = { short="CR", icon="*", polarity="positive" },
+    combo = { short="CB", icon="CB", polarity="positive" },
+}
+for key, visual in pairs(PRESENTATION) do
+    local meta = M.KEYWORDS[key]
+    for field, value in pairs(visual) do meta[field] = value end
+end
+
 M.DEFAULTS = {
     stun    = { dur = 1 },
     silence = { dur = 2 },
@@ -270,13 +292,17 @@ function M.activeList(c)
     local out = {}
     for _, e in ipairs(c._fx or {}) do
         if e.dur == nil or e.dur > 0 then
+            local meta = M.KEYWORDS[e.key] or {}
             out[#out + 1] = { key = e.key, dur = e.dur, mag = e.mag,
-                label = (M.KEYWORDS[e.key] or {}).label or e.key }
+                label = meta.label or e.key, short = meta.short, icon = meta.icon,
+                polarity = meta.polarity, color = meta.color }
         end
     end
     if (c._shield or 0) > 0 then
+        local meta = M.KEYWORDS.shield
         out[#out + 1] = { key = "shield", mag = c._shield, dur = c._shieldTurns,
-            label = "Escudo" }
+            label = meta.label, short = meta.short, icon = meta.icon,
+            polarity = meta.polarity, color = meta.color }
     end
     for _, status in ipairs(CharacterKits.statusList(c)) do out[#out + 1] = status end
     return out

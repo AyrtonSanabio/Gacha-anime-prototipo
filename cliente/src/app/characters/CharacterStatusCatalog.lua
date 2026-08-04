@@ -67,6 +67,39 @@ local SPECIAL_STATUS = {
     hateMark = { label="Alvo do Odio", short="ODI", polarity="negative", color={200,70,90} },
 }
 
+-- Metadados visuais vivem no catalogo, nunca na BattleScene. Um estado novo
+-- recebe apresentacao padrao automaticamente; estados que representam uma
+-- marca no alvo ganham um marcador proprio sobre a figura.
+local MARKERS = {
+    hateMark = { glyph = "ODI", shape = "flame", asset = "status_amaterasu.png" },
+    contract = { glyph = "CTR", shape = "square" },
+    devilContract = { glyph = "CTR", shape = "square" },
+    debt = { glyph = "$", shape = "coin" },
+    parasite = { glyph = "PAR", shape = "diamond" },
+    ember = { glyph = "BRA", shape = "flame" },
+    homework = { glyph = "LIC", shape = "page" },
+}
+
+local ICONS = {
+    dodgeNext = "ESQ", counterGuard = "REV", teamCounter = "PRO",
+    meditate = "MED", damageBuff = "ATK", amplifyBuff = "AMP",
+    guardianBasic = "G1", guardianWall = "G2", guardianFortress = "G3",
+    plates = "PLC", warMachine = "WAR", susanoo = "SUS",
+    damageDown = "DAN", weakenIncoming = "FRA", ultTax = "SP+",
+    basicOnly = "BAS", confused = "CON", spGainDown = "SP-",
+    noResource = "0SP", healDown = "CUR", shieldDown = "ESC",
+    healBlock = "XCU", knockdown = "KO", exhausted = "EXA",
+}
+
+for key, meta in pairs(SPECIAL_STATUS) do
+    meta.icon = ICONS[key] or meta.short or (meta.polarity == "negative" and "-" or "+")
+    meta.marker = MARKERS[key]
+end
+
+function M.definition(key)
+    return SPECIAL_STATUS[key]
+end
+
 function M.statusList(unit)
     local out = {}
     for key, state in pairs(unit.special or {}) do
@@ -74,11 +107,20 @@ function M.statusList(unit)
         if meta and type(state) == "table" and (state.turns == nil or state.turns > 0) then
             out[#out + 1] = {
                 key = key, label = meta.label, short = meta.short,
-                polarity = meta.polarity, color = meta.color, dur = state.turns,
+                polarity = meta.polarity, color = meta.color, icon = meta.icon,
+                marker = meta.marker, dur = state.turns,
             }
         end
     end
     table.sort(out, function(a, b) return a.label < b.label end)
+    return out
+end
+
+function M.activeMarkers(unit)
+    local out = {}
+    for _, status in ipairs(M.statusList(unit)) do
+        if status.marker then out[#out + 1] = status end
+    end
     return out
 end
 

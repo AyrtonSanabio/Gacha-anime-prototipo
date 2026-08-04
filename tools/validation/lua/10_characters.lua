@@ -92,8 +92,28 @@ test("character_kit_utils", function()
     local statuses = StatusCatalog.statusList({ special = {
         graceMark = { turns = 2 },
         dodgeNext = { turns = 1 },
+        hateMark = { turns = 3 },
+        debt = { turns = 2 },
     } })
-    assert(#statuses == 2 and statuses[1].label < statuses[2].label)
+    assert(#statuses == 4 and statuses[1].label < statuses[2].label)
+    for _, status in ipairs(statuses) do
+        assert(status.icon and status.polarity and status.color,
+            "estado especial sem apresentacao no catalogo")
+    end
+    local markers = StatusCatalog.activeMarkers({ special = {
+        hateMark = { turns = 3 }, debt = { turns = 2 },
+    } })
+    assert(#markers == 2 and markers[1].marker and markers[2].marker,
+        "marcas de combate sem arte dedicada")
+
+    local Effects = require("app.logic.Effects")
+    local controlled = { hp = 100, maxHp = 100 }
+    Effects.clear(controlled)
+    Effects.apply(controlled, "stun")
+    Effects.apply(controlled, "burn")
+    local active = Effects.activeList(controlled)
+    assert(#active == 2 and active[1].icon and active[1].polarity and active[1].color,
+        "keyword sem metadados visuais centralizados")
 end)
 
 test("sasuke_the_last_ultimate_is_offensive", function()

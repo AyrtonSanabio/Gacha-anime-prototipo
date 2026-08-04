@@ -478,6 +478,11 @@ para ficar atrás da UI — área central limpa e contraste baixo.
 
 ## B18. BattleScene — legibilidade dos estados
 
+**Status 2026-08-03:** concluido. Keywords e estados especiais agora carregam
+icone, polaridade e cor na fonte de dados; atordoamento/silencio possuem leitura
+propria, o retrato destaca a polaridade e seis familias de marcas sao desenhadas
+sobre o alvo sem tabela paralela na cena.
+
 **Estado atual:** buff, debuff, atordoamento e marcas passam despercebidos. O jogo
 tem hoje mais de 60 estados declarados em `characters/CharacterStatusCatalog.lua`,
 todos renderizados do mesmo jeito.
