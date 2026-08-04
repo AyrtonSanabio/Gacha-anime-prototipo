@@ -6,6 +6,7 @@ local active = KitUtils.active
 local stackValue = KitUtils.stackValue
 local fallenEnemies = KitUtils.fallenEnemies
 local addSp = KitUtils.addSp
+local addStack = KitUtils.addStack
 local effect = KitUtils.effect
 
 local function bluePressure(unit)
@@ -144,7 +145,7 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
         if active(target, "blueTaunt") and action ~= "dot" then addSp(target, 8) end
     end
     if target.id == 20019 and active(target, "disguised") then mult = mult * .70 end
-    if target.id == 20111 and (target._shield or 0) <= 0 then mult = mult * 1.35 end
+    if target.id == 20111 and (target._shield or 0) <= 0 then mult = mult * 1.20 end
     if target.id == 20007 and action ~= "dot" then mult = mult * .70 end
     if target.id == 20056 and action ~= "dot" and action ~= "counter" then
         mult = mult * 1.20
@@ -233,6 +234,18 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
 end
 
 function M.splitIncomingDamage(target, raw)
+    -- Instinto Superior, limiar de morte: golpe que tiraria mais de 40% da vida
+    -- maxima e lido antes de acertar e esquivado de forma automatica, sem rolar
+    -- dado. E o que faz dele o counter natural de quem mata de uma vez: quanto
+    -- maior o golpe, mais certa fica a esquiva. Precisa ficar aqui, e nao em
+    -- beforeIncoming, porque so aqui o dano ja esta calculado.
+    if target.id == 20030 and raw > math.floor((target.maxHp or 1) * .40) then
+        target.special = target.special or {}
+        addStack(target, "dodges", 1)
+        target.special.dodgedRecently = true
+        addSp(target, 15)
+        return { targetDamage = 0, dodged = true, reason = "instinto" }
+    end
     -- Luffy Molhado guarda tudo que absorveu; a ultimate devolve em area.
     if target.id == 20056 and raw > 0 then
         target.special = target.special or {}

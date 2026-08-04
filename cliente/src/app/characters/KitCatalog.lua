@@ -232,7 +232,7 @@ K[20030] = kit("assassino",
         { dodgeNext = 1, counterOnDodge = 100 }),
     skill("Punho Prateado", "Causa 280% do ATK mais 50% para cada esquiva acumulada na batalha. Zera a contagem.", 280,
         { consumeDodges = 50 }),
-    { "Instinto Superior", "50% de chance de anular qualquer ataque recebido. Cada esquiva aumenta a chance em 1%, sem teto, e concede 15 SP." })
+    { "Instinto Superior", "50% de chance de anular qualquer ataque recebido. Cada esquiva aumenta a chance em 1%, sem teto, e concede 15 SP. Alem disso, qualquer golpe que tiraria mais de 40% da vida maxima dele e esquivado automaticamente, sem rolagem." })
 K[20020] = kit("atk",
     skill("Golpe Contido", "Causa 95% do ATK. Dano baixo de proposito.", 95),
     skill("Masenko", "Causa 150% do ATK magico.", 150, { magic = true }),
@@ -557,11 +557,11 @@ K[20018] = kit("atk",
 K[20111] = kit("tank",
     skill("Corte do Espectro", "Causa 130% do ATK. Com o Susanoo de pe, causa 195%.", 130,
         { susanooRatio = 195 }),
-    skill("Costelas do Susanoo", "Causa 165% do ATK e DOBRA o Susanoo, ao custo de 6% da vida maxima. Sem escudo, ergue com 35% da vida maxima.", 165,
+    skill("Costelas do Susanoo", "Causa 165% do ATK e DOBRA o Susanoo. O custo de 6% sai do proprio escudo; sem escudo, ergue com 35% da vida maxima, custa 6% de vida e cura 15%.", 165,
         { susanooGrow = true }),
-    skill("Susanoo Completo: Yasaka", "Causa 360% do ATK e DOBRA o Susanoo, ao custo de 6% da vida maxima.", 360,
+    skill("Susanoo Completo: Yasaka", "Causa 360% do ATK e DOBRA o Susanoo, ao custo de 6% tirado do proprio escudo.", 360,
         { susanooGrow = true }),
-    { "Armadura de Chakra", "Enquanto o Susanoo estiver de pe, Sasuke e imune a controle e o escudo nao expira por tempo. Quando ele quebra, METADE de todo o dano que absorveu na batalha e despejado no inimigo com a maior defesa. Sem Susanoo, Sasuke sofre 35% mais dano." })
+    { "Armadura de Chakra", "Enquanto o Susanoo estiver de pe, Sasuke e imune a controle e o escudo nao expira por tempo. Quando ele quebra, METADE de todo o dano que absorveu na batalha e despejado no inimigo com a maior defesa. Sem Susanoo, Sasuke sofre 20% mais dano." })
 
 -- Katakuri: tank ofensivo. Nao morre porque enxerga o golpe antes, e converte
 -- cada esquiva em dano.

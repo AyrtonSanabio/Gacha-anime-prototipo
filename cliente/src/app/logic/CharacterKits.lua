@@ -1113,14 +1113,27 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local ally = lowest(allies, function(unit) return unit.sp or 0 end)
         if ally then addSp(ally, sk.contractDrain) end
     end
-    -- Susanoo: dobra e cobra 10% da vida maxima
+    -- Susanoo: dobra o escudo. O custo de 6% da vida maxima sai do PROPRIO
+    -- ESCUDO quando ha escudo de pe, e so cai na vida quando nao ha. Antes o
+    -- custo era sempre na vida, e como a punicao por ficar sem escudo e sofrer
+    -- mais dano, dobrar virava espiral de morte: 33,5% das batalhas ele morria
+    -- antes da rodada 3.
     if sk.susanooGrow and not event._susanoo then
         event._susanoo = true
         local atual = attacker._shield or 0
+        local custo = math.floor(attacker.maxHp * .06)
+        local primeiro = atual <= 0
         local novo = atual > 0 and atual * 2 or math.floor(attacker.maxHp * .35)
+        if primeiro then
+            -- erguer do zero custa vida, mas devolve folego: sem isso ele nunca
+            -- sobrevive ao proprio ciclo de reerguer o Susanoo.
+            attacker.hp = math.max(1, attacker.hp - custo)
+            attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(attacker.maxHp * .15))
+        else
+            novo = math.max(0, novo - custo)
+        end
         attacker._shield = novo
         attacker._shieldTurns = 999
-        attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .06))
         effect(attacker, "susanoo", true, 999)
     end
     if sk.soak then effect(target, "soaked", true, sk.soak) end
