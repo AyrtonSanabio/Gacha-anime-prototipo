@@ -413,6 +413,19 @@ function BattleScene:onCreate()
         return ICONE_STATUS[effect.key]
     end
 
+    -- Numero que vai no chip. Acumulo guarda { value = N } e estado booleano
+    -- guarda value = true -- pegar `value` cru imprimia "SSJtrue" no chip e, no
+    -- caminho do icone, comparava booleano com numero e derrubava o refreshCard
+    -- inteiro: sem brilho de alvo e sem toque, a batalha travava.
+    -- Duracoes de 90+ sao "ate o fim da batalha" e nao viram numero.
+    local function contagemDe(effect)
+        if type(effect.value) == "number" and effect.value > 1 then return effect.value end
+        if type(effect.dur) == "number" and effect.dur > 0 and effect.dur < 90 then
+            return effect.dur
+        end
+        return nil
+    end
+
     local function addStatusBadges(card, unit)
         card.statusRoot:removeAllChildren()
         local effects = Effects.activeList(unit)
@@ -434,10 +447,8 @@ function BattleScene:onCreate()
                 sprite:setScale(22 / math.max(1, sprite:getContentSize().height))
                 sprite:setPosition(x, 0)
                 card.statusRoot:addChild(sprite)
-                -- contagem tem prioridade sobre duracao: em acumulo o que
-                -- importa e QUANTOS, nao por quanto tempo.
-                local numero = effect.value or (effect.dur and effect.dur < 90 and effect.dur)
-                if numero and numero > 1 then
+                local numero = contagemDe(effect)
+                if numero then
                     ui.titleLabel(card.statusRoot, tostring(numero), x + 10, -8, 8,
                         cc.c3b(250, 250, 250))
                 end
@@ -446,7 +457,7 @@ function BattleScene:onCreate()
                 local chip = cc.LayerColor:create(cc.c4b(color[1], color[2], color[3], 238), 28, 18)
                 chip:setPosition(x - 14, -9)
                 card.statusRoot:addChild(chip)
-                local numero = effect.value or effect.dur
+                local numero = contagemDe(effect)
                 local text = (effect.icon or effect.short or "FX")
                     .. (numero and tostring(numero) or "")
                 ui.titleLabel(card.statusRoot, text, x, 0, 8, cc.c3b(18, 18, 18))
