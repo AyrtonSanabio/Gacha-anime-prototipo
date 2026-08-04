@@ -15,6 +15,7 @@ devolve um reward kind="character" que a cena resolve (grant/shards + reveal).
 ]]
 
 local M = {}
+local RewardData = require("app.data.LoginRewardData")
 
 -- chave de data local do dia atual ("YYYY-MM-DD")
 function M.todayKey()
@@ -70,32 +71,24 @@ function M.ensureWeek(state, now)
     return false
 end
 
--- prêmio do dia 7 desta semana: { character, full, shards }
--- Determinístico pela semana do ano (todo jogador vê o mesmo personagem).
-function M.weekPrize(state, now)
+function M.characterForAccountWeek(state, now)
     local CharacterRegistry = require("app.characters.CharacterRegistry")
     local aw = M.accountWeek(state, now)
-    local full = aw <= 3 -- primeiro mês da conta (4 semanas)
-    local targetRarity
-    if full then
-        -- semanas 1-3 da conta: Verde, Azul, Azul; semana 4: Roxo (tier máximo)
-        local seq = { 1, 2, 2, 3 }
-        targetRarity = seq[math.min(aw + 1, 4)]
-    else
-        -- pós-1º mês: alterna Azul/Roxo, só fragmentos
-        targetRarity = (M.weekNumber() % 2 == 0) and 2 or 3
-    end
-    local pool = {}
-    for _, c in ipairs(CharacterRegistry.roster()) do
-        if c.recruitable and c.rarityCode == targetRarity then pool[#pool + 1] = c end
-    end
-    if #pool == 0 then
-        for _, c in ipairs(CharacterRegistry.roster()) do
-            if c.recruitable then pool[#pool + 1] = c end
-        end
-    end
-    local pick = pool[(M.weekNumber() % #pool) + 1]
-    return { character = pick, full = full, shards = full and 0 or 10 }
+    local ids = aw <= 3 and RewardData.firstMonthWeeklyCharacterIds
+        or RewardData.recurringCharacterIds
+    local index = aw <= 3 and (aw + 1) or ((aw - 4) % #ids + 1)
+    return CharacterRegistry.identity(ids[index])
+end
+
+-- prêmio do dia 7 desta semana: { character, full, shards }
+function M.weekPrize(state, now)
+    local aw = M.accountWeek(state, now)
+    local full = aw <= 3
+    return {
+        character = assert(M.characterForAccountWeek(state, now), "premio de login inexistente"),
+        full = full,
+        shards = full and 0 or RewardData.recurringShards,
+    }
 end
 
 -- recompensa do dia d (1..7): dias 1-6 = M.REWARDS; dia 7 = o personagem
@@ -114,15 +107,7 @@ end
 
 -- 7 recompensas do ciclo de login (progressão: cosméticos/moeda -> baús ->
 -- diamante). Cada uma no formato que Events.applyReward entende.
-M.REWARDS = {
-    { kind = "item",    item = "food_01",     amount = 3, label = "3x Comida" },
-    { kind = "coin",    amount = 10000,       label = "10.000 moedas" },
-    { kind = "item",    item = "stamina_1",   amount = 2, label = "2x Poção de Stamina" },
-    { kind = "diamond", amount = 20,          label = "20 diamantes" },
-    { kind = "item",    item = "stone_blue1", amount = 3, label = "3x Pedra Azul" },
-    { kind = "diamond", amount = 40,          label = "40 diamantes" },
-    { kind = "item",    item = "xp_giant",    amount = 1, label = "Essência de XP (Gigante)" },
-}
+M.REWARDS = RewardData.dailyRewards
 
 -- já resgatou hoje?
 function M.claimedToday(state)

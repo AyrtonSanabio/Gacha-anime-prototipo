@@ -618,6 +618,10 @@ período, sem alteração de código.
 
 ## B23. Login diário — recompensa inconsistente e navegação errada
 
+**Status 2026-08-03:** concluído. Calendário semanal e visão mensal consomem o
+mesmo catálogo de personagens iniciantes e recompensas diárias. O elenco fica
+em dados, e voltar de qualquer uma das duas telas retorna à MainScene.
+
 **Estado atual:** três problemas.
 
 1. **Inconsistência:** a tela anuncia um personagem como recompensa, mas ao abrir

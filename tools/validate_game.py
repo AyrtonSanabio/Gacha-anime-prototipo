@@ -167,6 +167,8 @@ def validate_ui_comfort_contract() -> str:
         encoding="utf-8-sig"
     )
     recruit_banner = (views / "RecruitBannerScene.lua").read_text(encoding="utf-8-sig")
+    weekly_login = (views / "WeeklyLoginScene.lua").read_text(encoding="utf-8-sig")
+    monthly_login = (views / "MonthlyLoginScene.lua").read_text(encoding="utf-8-sig")
     main = (views / "MainScene.lua").read_text(encoding="utf-8-sig")
     market = (views / "BellyMarketScene.lua").read_text(encoding="utf-8-sig")
     shop_offer_art = (SRC / "app" / "shop_offer_art.lua").read_text(encoding="utf-8-sig")
@@ -385,6 +387,8 @@ def validate_ui_comfort_contract() -> str:
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"
     )
+    assert 'enterScene("MainScene")' in weekly_login and 'enterScene("MainScene")' in monthly_login, (
+        "telas de login diario devem voltar para a MainScene")
     assert all(token in market for token in (
         "MarketShowcaseData.nextEntry()", "showcase.background",
         "showcase.characterId", "showcase.sequence", "ui.plantHudIdle",

@@ -84,7 +84,7 @@ function MonthlyLoginScene:onCreate()
     ui.actionButton(self, "Abrir semana atual", cx, display.bottom + H * 0.06,
         250, 46, function() self:getApp():enterScene("WeeklyLoginScene") end, { size = 13 })
 
-    ui.backButton(self, function() self:getApp():enterScene("EventsScene") end)
+    ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 
 return MonthlyLoginScene

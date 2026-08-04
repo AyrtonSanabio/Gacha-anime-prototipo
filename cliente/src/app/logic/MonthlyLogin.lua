@@ -13,11 +13,8 @@ previsto, só pra o jogador ver o caminho do mês.
 ]]
 
 local M = {}
+local RewardData = require("app.data.LoginRewardData")
 
-local RARITY_NAME = { [0] = "Branco", [1] = "Verde", [2] = "Azul", [3] = "Roxo" }
--- tier previsto por semana no 1º mês (mesma sequência de DailyLogin.weekPrize:
--- semanas 1-3 = Verde/Azul/Azul, semana 4 = Roxo)
-M.WEEK_RARITY = { 1, 2, 2, 3 }
 M.WEEKS = 4
 
 -- semana da conta (0-based) e se ainda está no 1º mês
@@ -31,14 +28,10 @@ end
 
 -- representante de um tier (personagem recrutável daquela raridade), escolhido
 -- de forma distinta por semana pra não repetir a mesma arte nas 4 células
-local function representative(rarityCode, weekIndex)
+local function configuredCharacter(weekIndex)
     local CharacterRegistry = require("app.characters.CharacterRegistry")
-    local pool = {}
-    for _, c in ipairs(CharacterRegistry.roster()) do
-        if c.recruitable and c.rarityCode == rarityCode then pool[#pool + 1] = c end
-    end
-    if #pool == 0 then return CharacterRegistry.roster()[1] end
-    return pool[((weekIndex - 1) % #pool) + 1]
+    return assert(CharacterRegistry.identity(RewardData.firstMonthWeeklyCharacterIds[weekIndex]),
+        "personagem mensal inexistente")
 end
 
 -- plano das 4 semanas: cada entrada
@@ -48,12 +41,13 @@ function M.plan(state)
     local firstMonth = aw <= 3
     local out = {}
     for w = 1, M.WEEKS do
-        local rc = M.WEEK_RARITY[w]
+        local character = configuredCharacter(w)
+        local rc = character.rarityCode
         out[w] = {
             week = w,
             rarityCode = rc,
-            rarityName = RARITY_NAME[rc],
-            character = representative(rc, w),
+            rarityName = character.rarityName,
+            character = character,
             full = firstMonth,           -- 1º mês: personagem COMPLETO no dia 7
             isBest = (w == 4),           -- 4ª semana = melhor recompensa
             current = firstMonth and (aw + 1 == w),

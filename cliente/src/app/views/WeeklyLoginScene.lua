@@ -201,7 +201,7 @@ function WeeklyLoginScene:onCreate()
 
     refresh()
 
-    ui.backButton(self, function() self:getApp():enterScene("EventsScene") end)
+    ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 
 return WeeklyLoginScene

@@ -360,6 +360,8 @@ end)
 
 test("daily_and_market", function()
     local Daily = require("app.logic.DailyLogin")
+    local Monthly = require("app.logic.MonthlyLogin")
+    local LoginRewards = require("app.data.LoginRewardData")
     local Market = require("app.logic.BellyMarket")
     local shared = {
         accountCreatedAt=os.time(), dailyLogin={weekKey=Daily.weekKey(),dayIndex=0,lastClaimDate=""},
@@ -384,6 +386,18 @@ test("daily_and_market", function()
     assert(migrationSaves == 1)
     migrated.dailyLogin.weekKey = "account-W0"
     assert(Daily.ensureWeek(migrated, weekLater) and migrated.dailyLogin.dayIndex == 0)
+
+    local plan = Monthly.plan({ accountCreatedAt=os.time(), dailyLogin={dayIndex=0} })
+    for week, entry in ipairs(plan) do
+        assert(entry.character.id == LoginRewards.firstMonthWeeklyCharacterIds[week],
+            "calendario mensal divergiu da fonte de recompensas")
+        local weeklyState = {
+            accountCreatedAt=os.time() - (week - 1) * 7 * 86400,
+            dailyLogin={dayIndex=0},
+        }
+        assert(Daily.weekPrize(weeklyState).character.id == entry.character.id,
+            "premio anunciado divergiu do calendario mensal")
+    end
 end)
 
 test("guild_limits", function()
