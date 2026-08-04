@@ -362,12 +362,12 @@ K[20102] = kit("skill",
 
 -- Sabo -------------------------------------------------------
 K[20105] = kit("atk",
-    skill("Jab Incandescente", "Causa 100% do ATK e aplica 1 Brasa no alvo, ou 2 se critar. A partir de 3 Brasas o alvo queima 3% da vida maxima por Brasa a cada turno e nao pode ser curado.", 100,
+    skill("Jab Incandescente", "Causa 100% do ATK e aplica 1 Brasa no alvo, ou 2 se critar. Cada Brasa acesa queima 5% da vida maxima do alvo todo inicio de turno; a partir de 3 ele tambem nao pode ser curado.", 100,
         { ember = 1 }),
     skill("Cruzado em Chamas", "Causa 175% do ATK e aplica 2 Brasas, ou 4 se critar.", 175, { ember = 2 }),
     skill("Punho da Revolucao", "Golpes de 100% do ATK em cadeia: cada um aplica 1 Brasa e tem 75% de chance de encadear outro. Nao para enquanto Sabo acertar.", 100,
         { emberChain = .75 }),
-    { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 50% o dano de Sabo contra aquele alvo, sem teto, e faz o alvo queimar mais 3% da vida maxima por turno. Golpe critico acende o dobro de Brasas. A queimadura nao pode ser removida." })
+    { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 50% o dano de Sabo contra aquele alvo e queima mais 5% da vida maxima dele todo inicio de turno, sem teto e desde a primeira Brasa. Golpe critico acende o dobro de Brasas. A queimadura nao pode ser removida." })
 K[20107] = kit("suporte",
     skill("Ordem Direta", "Causa 85% do ATK e concede 12 SP ao aliado com maior ATK.", 85, { spStrongest = 12 }),
     skill("Plano de Batalha", "Causa 140% do ATK e concede +30% de dano ao aliado com maior ATK por 2 turnos.", 140,

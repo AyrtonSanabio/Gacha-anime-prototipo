@@ -1182,10 +1182,13 @@ end
 -- formula de defesa.
 local function atualizaQueimadura(Effects, target)
     local brasas = stackValue(target, "ember")
-    if brasas < 3 then return end
+    if brasas <= 0 then return end
+    -- Queima desde a PRIMEIRA Brasa, todo inicio de turno: 5% da vida maxima por
+    -- Brasa acesa. Nao ha patamar minimo -- o portao de 3 era do kit antigo.
     effect(target, "emberBurn", true, 3)
-    effect(target, "healBlock", true, 2)
-    Effects.apply(target, "burn", { mag = .03 * brasas, dur = 3 })
+    Effects.apply(target, "burn", { mag = .05 * brasas, dur = 3 })
+    -- o bloqueio de cura continua exigindo 3, que e o unico limiar que sobrou
+    if brasas >= 3 then effect(target, "healBlock", true, 2) end
 end
 
 local function applyAfterHit(combat, Effects, battle, attacker, target, action, sk, event)
