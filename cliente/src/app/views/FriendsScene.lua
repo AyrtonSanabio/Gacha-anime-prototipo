@@ -1,11 +1,8 @@
+local Friends = require("app.logic.Friends")
 local StateService = require("app.services.StateService")
 
 local FriendsScene = class("FriendsScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
-
--- Tela de amigos, acessível pelo ícone Friends da coluna lateral do HUD.
--- Lista genérica (avatar/silhueta + nome + nível + ação), sem dados reais
--- de backend (mockado).
 
 local function label(parent, text, x, y, size, color)
     return ui.label(parent, text, x, y, size or 18,
@@ -13,46 +10,22 @@ local function label(parent, text, x, y, size, color)
 end
 
 local function icon(parent, file, x, y, scale)
-    local s = display.newSprite("hud/" .. file, x, y):addTo(parent)
-    if scale then s:setScale(scale) end
-    return s
-end
-
-local function playClick()
-    audio.playSound("sounds/btn_click.mp3")
+    local sprite = display.newSprite("hud/" .. file, x, y):addTo(parent)
+    if scale then sprite:setScale(scale) end
+    return sprite
 end
 
 local function toast(parent, text)
-    local cx, cy = display.cx, display.cy
-    -- fecha o toast anterior na hora (sem isso, cliques rápidos empilhavam
-    -- vários avisos um em cima do outro)
-    if parent._activeToast then
-        parent._activeToast.bg:stopAllActions()
-        parent._activeToast.label:stopAllActions()
-        parent._activeToast.bg:removeFromParent()
-        parent._activeToast.label:removeFromParent()
-        parent._activeToast = nil
-    end
-    local bg = cc.LayerColor:create(cc.c4b(20, 20, 30, 210), 360, 60)
-    bg:setPosition(cx - 360/2, cy - 60/2)
-    parent:addChild(bg, ui.LAYER.ETIQUETA)
-    local l = require("app.fonts").createBodyLabel(text, 18, true)
-    l:setPosition(cx, cy)
-    parent:addChild(l, ui.LAYER.ETIQUETA_TEXTO)
-    parent._activeToast = { bg = bg, label = l }
-    local fadeOut = cc.Sequence:create(
-        cc.DelayTime:create(1.3),
-        cc.Spawn:create(cc.FadeOut:create(0.4), cc.FadeOut:create(0.4)),
-        cc.CallFunc:create(function()
-            bg:removeFromParent()
-            l:removeFromParent()
-            if parent._activeToast and parent._activeToast.bg == bg then
-                parent._activeToast = nil
-            end
-        end)
-    )
-    bg:runAction(fadeOut:clone())
-    l:runAction(fadeOut:clone())
+    ui.toast(parent, text, { w = 440, duration = 1.8 })
+end
+
+local function smallButton(parent, caption, x, y, callback)
+    local item = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
+        :onClicked(function() ui.playClick(); callback() end)
+    item:setScaleX(0.13)
+    item:setScaleY(0.16)
+    cc.Menu:create(item):move(x, y):addTo(parent, 4)
+    label(parent, caption, x, y, 10):setLocalZOrder(5)
 end
 
 function FriendsScene:onCreate()
@@ -60,79 +33,107 @@ function FriendsScene:onCreate()
     audio.playMusic(require("app.music").sectionTrack("social"), true)
     local shared = require("app.shared_state")
     local CharacterRegistry = require("app.characters.CharacterRegistry")
-    local W, H = display.width, display.height
-    local cx, cy = display.cx, display.cy
+    local Persistence = require("app.persistence")
+    local W, H, cx, cy = display.width, display.height, display.cx, display.cy
+    local now = os.time()
 
-    local today = os.date("%Y-%m-%d")
-    if shared.friends.giftDate ~= today then
-        shared.friends.giftDate = today
-        shared.friends.giftClaimed = {}
-        StateService.commit(shared)
-    end
+    local _, migrated = Friends.ensure(shared, now)
+    if migrated then StateService.commit(shared) end
 
     local bg = display.newSprite("hud/bg_friends_luffy_naruto.png"):addTo(self)
     bg:setPosition(cx, cy)
     local bgSize = bg:getContentSize()
     bg:setScaleX(W / bgSize.width)
     bg:setScaleY(H / bgSize.height)
-    local dim = cc.LayerColor:create(cc.c4b(5, 8, 15, 150), W, H)
-    dim:setPosition(display.left, display.bottom)
-    self:addChild(dim)
-
+    ui.dim(self, 150)
     ui.topBar(self, 90, "AMIGOS")
 
-    local roster = CharacterRegistry.roster()
-    local friends = {
-        { name = "Ryan",   lv = 62, online = true,  portrait = roster[1] and roster[1].portrait },
-        { name = "Ana",    lv = 47, online = true,  portrait = roster[2] and roster[2].portrait },
-        { name = "Bruno",  lv = 88, online = false, portrait = roster[3] and roster[3].portrait },
-        { name = "Carla",  lv = 33, online = false, portrait = roster[4] and roster[4].portrait },
-    }
+    local friends = Friends.localFriends(shared, Persistence, CharacterRegistry, now)
+    for _, friend in ipairs(friends) do
+        local lead = CharacterRegistry.identity(friend.formation and friend.formation[1])
+        friend.portrait = lead and lead.portrait
+    end
+
     local rowH = 78
-    local outerH = (#friends - 1) * rowH + 88
-    local panelY = cy - outerH / 2
+    local outerH = math.max(166, (#friends - 1) * rowH + 88)
+    local panelY = cy - outerH / 2 + 20
     local topY = panelY + outerH - 44
-    -- Mesmo tratamento translucido do Mail: preserva a leitura da lista sem
-    -- esconder a futura arte de amizade ao fundo.
     local panelX = cx - 372
     local panel = cc.LayerColor:create(cc.c4b(238, 233, 220, 238), 744, outerH)
     panel:setPosition(panelX, panelY)
     self:addChild(panel)
     ui.blackBorder(self, panelX, panelY, 744, outerH)
-    for i, f in ipairs(friends) do
-        local y = topY - (i - 1) * rowH
+
+    if #friends == 0 then
+        label(self, "Nenhuma outra conta local encontrada", cx, cy + 12, 16,
+            cc.c3b(40, 42, 48))
+        label(self, "Crie outro slot no Perfil para adicionar um amigo.", cx, cy - 18, 12,
+            cc.c3b(80, 82, 88))
+    end
+
+    for index, friend in ipairs(friends) do
+        local y = topY - (index - 1) * rowH
         local row = cc.LayerColor:create(cc.c4b(30, 31, 34, 238), 720, 64)
         row:setPosition(cx - 360, y - 32)
         self:addChild(row)
-        icon(self, f.portrait or "roster_silhouette.png", cx - 320, y, 0.28)
-        label(self, f.name, cx - 260, y + 10, 16)
-        label(self, "Lv." .. f.lv, cx - 260, y - 12, 12, cc.c3b(180, 180, 190))
-        label(self, f.online and "Online" or "Offline", cx + 250, y,
-            13, f.online and cc.c3b(120, 220, 130) or cc.c3b(150, 150, 155))
-        -- presente diário local: um resgate por amigo e por data do sistema.
-        local GIFT_REWARD_COIN = 1000
-        local visitLabel = label(self, shared.friends.giftClaimed[i] and "Claimed" or "Gift", cx + 320, y, 11,
-            shared.friends.giftClaimed[i] and cc.c3b(140, 140, 150) or cc.c3b(255, 255, 255))
-        local visit = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
-            :onClicked(function()
-                playClick()
-                if shared.friends.giftClaimed[i] then
-                    toast(self, "Presente de " .. f.name .. " já resgatado nesta sessão")
-                    return
+        icon(self, friend.portrait or "roster_silhouette.png", cx - 320, y, 0.28)
+        label(self, friend.name, cx - 260, y + 10, 16)
+        label(self, friend.slot and ("Conta local " .. friend.slot) or ("Lv." .. (friend.level or 1)),
+            cx - 260, y - 12, 12, cc.c3b(180, 180, 190))
+        label(self, friend.online and "Online" or "Offline", cx + 90, y, 12,
+            friend.online and cc.c3b(120, 220, 130) or cc.c3b(150, 150, 155))
+
+        smallButton(self, "Lutar", cx + 185, y, function()
+            local setup = Friends.battleSetup(friend)
+            if not setup or #setup.enemyTeam < 1 then
+                toast(self, "Amigo sem formação salva")
+                return
+            end
+            shared.pendingBattle = setup
+            self:getApp():enterScene("BattleScene")
+        end)
+
+        smallButton(self, "Enviar", cx + 285, y, function()
+            local deliver
+            if friend.slot then
+                deliver = function(targetFriend, sender, sentAt)
+                    local target = Persistence.loadSlot(targetFriend.slot)
+                    if not target then return false end
+                    Friends.receive(target, sender, sentAt)
+                    return Persistence.saveSlot(targetFriend.slot, target)
                 end
-                shared.friends.giftClaimed[i] = true
-                StateService.addCurrency(shared, "coin", GIFT_REWARD_COIN)
-                StateService.commit(shared)
-                audio.playSound("sounds/sfx_coin.mp3")
-                toast(self, "Presente de " .. f.name .. "! +" .. GIFT_REWARD_COIN .. " moeda")
-                visitLabel:setString("Claimed")
-                visitLabel:setColor(cc.c3b(140, 140, 150))
-            end)
-        visit:setScaleX(0.17)
-        visit:setScaleY(0.18)
-        cc.Menu:create(visit):move(cx + 320, y):addTo(self)
+            end
+            local ok, reason = Friends.send(shared, friend, os.time(), deliver)
+            if not ok then
+                toast(self, reason == "friend_limit" and "Presente diário já enviado"
+                    or reason == "daily_limit" and "Limite diário de presentes atingido"
+                    or "Não foi possível entregar o presente")
+                return
+            end
+            StateService.commit(shared)
+            toast(self, "Presente enviado para " .. friend.name)
+        end)
     end
 
+    local pending = Friends.pending(shared, now)
+    if #pending > 0 then
+        local gift = pending[1]
+        ui.actionButton(self, "Resgatar " .. gift.reward.label .. " de " .. gift.fromName,
+            cx, panelY - 34, 390, 38, function()
+                local ok, reward = Friends.claim(shared, gift.id, os.time())
+                if not ok then toast(self, "Presente indisponível"); return end
+                StateService.commit(shared)
+                audio.playSound("sounds/sfx_coin.mp3")
+                toast(self, "Resgatado: " .. reward.label)
+            end, { size = 11 })
+    else
+        label(self, "Nenhum presente pendente", cx, panelY - 32, 12,
+            cc.c3b(185, 190, 200))
+    end
+
+    label(self, "Envios hoje: " .. shared.friends.sentToday .. "/"
+        .. Friends.config.dailySendLimit, cx, panelY + outerH + 18, 11,
+        cc.c3b(230, 210, 130))
     ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
 end
 

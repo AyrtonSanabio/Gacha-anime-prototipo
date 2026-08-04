@@ -140,7 +140,8 @@ function BattleScene:onCreate()
     local isBossBattle = pending and pending.enemy and pending.enemy.boss == true
     local enemyBaseStats, enemyBasePower = {}, 0
     for slot, character in ipairs(enemyChars) do
-        enemyBaseStats[slot] = CharacterData.getStatAtLevel(character, playerLevels[slot])
+        local enemyLevel = pending.enemyLevels and pending.enemyLevels[slot] or playerLevels[slot]
+        enemyBaseStats[slot] = CharacterData.getStatAtLevel(character, enemyLevel)
         enemyBasePower = enemyBasePower + CharacterData.combatPowerFromStats(enemyBaseStats[slot])
     end
     -- Poder-alvo do MODO vale pra toda batalha que o fornecer (campanha comum,
@@ -167,7 +168,7 @@ function BattleScene:onCreate()
         scaled.slot = slot
         scaled.team = "enemy"
         scaled.boss = boss
-        scaled.level = playerLevels[slot]
+        scaled.level = pending.enemyLevels and pending.enemyLevels[slot] or playerLevels[slot]
         scaled.kit = Skills.kitFor(character)
         enemyUnits[slot] = Combat.makeRawUnit(scaled)
     end
@@ -1413,6 +1414,9 @@ function BattleScene:onCreate()
             else
                 resultText = "Limite diario da Arena atingido"
             end
+        elseif pending.mode == "friend" then
+            resultText = playerWon and ("Vitoria amistosa contra " .. (pending.friendName or "amigo"))
+                or ("Derrota amistosa contra " .. (pending.friendName or "amigo"))
         elseif playerWon and pending.mode == "campaign" and pending.stageId then
             local reward, firstClear = require("app.logic.Campaign").completeStage(shared, pending.stageId, true)
             if firstClear and reward then

@@ -419,6 +419,20 @@ test("guild_limits", function()
     assert(guild.warPoints == Guild.WAR_MAX_ROUNDS * Guild.WAR_WIN_POINTS)
 end)
 
+test("friends_local_accounts", function()
+    local Friends = require("app.logic.Friends")
+    assert(Friends.selfTest())
+    local CharacterData = require("app.logic.CharacterData")
+    local BattleTeamBuilder = require("app.battle.BattleTeamBuilder")
+    local ids = {}
+    for index = 1, 6 do ids[index] = CharacterData.sampleRoster[index].id end
+    local team = BattleTeamBuilder.enemy(CharacterData, {
+        mode = "friend", enemyTeam = ids,
+    }, 1, 6)
+    assert(#team == 6 and team[1].id == ids[1] and team[6].id == ids[6],
+        "batalha amistosa deve preservar a formacao salva")
+end)
+
 test("shop_tower_boss_campaign", function()
     local Shop = require("app.logic.ShopStock")
     local Tower = require("app.logic.TrialTower")

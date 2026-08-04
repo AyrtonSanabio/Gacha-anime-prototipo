@@ -31,6 +31,12 @@ end
 
 function M.enemy(CharacterData, pending, seed, teamSize)
     local team, used = {}, {}
+    if pending and type(pending.enemyTeam) == "table" then
+        for slot, id in ipairs(pending.enemyTeam) do
+            addUnique(team, used, CharacterData.getById(id), slot)
+        end
+        if pending.mode == "friend" then return team end
+    end
     if pending and pending.enemy then
         local enemy = pending.enemy
         local character = enemy.id and CharacterData.getById(enemy.id) or nil

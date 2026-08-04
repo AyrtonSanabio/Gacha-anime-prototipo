@@ -100,11 +100,14 @@ function M.setSlot(n)
     return true
 end
 
-local function savePath()
+local function savePathForSlot(slot)
     -- slot 1 mantém o nome antigo (compatível com o save existente)
-    local slot = M.currentSlot()
     local suffix = slot == 1 and "" or ("_slot" .. slot)
     return writablePath() .. "gacha_save" .. suffix .. ".lua"
+end
+
+local function savePath()
+    return savePathForSlot(M.currentSlot())
 end
 
 local function readSavedTable(path, quiet)
@@ -293,6 +296,60 @@ function M.load()
         return backup
     end
     return nil
+end
+
+-- Leitura/escrita de outro slot local sem trocar a conta ativa. Friends usa
+-- esta fronteira para entregar presentes e ler a formação salva do amigo.
+function M.loadSlot(slot)
+    slot = tonumber(slot)
+    if not slot or slot % 1 ~= 0 or slot < 1 or slot > M.SLOT_COUNT then return nil end
+    local path = savePathForSlot(slot)
+    local result = readSavedTable(path, true)
+    if result then return result end
+    return readSavedTable(path .. ".bak", true)
+end
+
+function M.saveSlot(slot, data)
+    slot = tonumber(slot)
+    if not slot or slot % 1 ~= 0 or slot < 1 or slot > M.SLOT_COUNT then return false end
+    if slot == M.currentSlot() then return M.save(data) end
+
+    local ok, body = pcall(serialize, data, "")
+    if not ok then return false end
+    local content = "return " .. body .. "\n"
+    if not loadstring(content) then return false end
+
+    local path = savePathForSlot(slot)
+    local tempPath, backupPath = path .. ".tmp", path .. ".bak"
+    local file = io.open(tempPath, "w")
+    if not file then return false end
+    local writeOk = pcall(function()
+        file:write(content)
+        file:flush()
+        file:close()
+    end)
+    if not writeOk then
+        pcall(function() file:close() end)
+        os.remove(tempPath)
+        return false
+    end
+
+    local existing = io.open(path, "r")
+    local hadPrevious = existing ~= nil
+    if existing then existing:close() end
+    if hadPrevious then
+        os.remove(backupPath)
+        if not os.rename(path, backupPath) then
+            os.remove(tempPath)
+            return false
+        end
+    end
+    if not os.rename(tempPath, path) then
+        if hadPrevious then os.rename(backupPath, path) end
+        os.remove(tempPath)
+        return false
+    end
+    return true
 end
 
 -- apaga o save (útil pra "resetar progresso" ou em teste)

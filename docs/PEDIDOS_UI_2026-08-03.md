@@ -659,6 +659,13 @@ voltar de Sign In leva à MainScene.
 
 ## B24. FriendsScene — batalha e presentes
 
+**Implementado em 2026-08-03:** a lista agora descobre os outros slots locais,
+usa a formação salva deles no confronto amistoso sem recompensa econômica e
+entrega presentes diretamente no save destinatário. Limites global e por amigo,
+reset diário, caixa de entrada e estado pendente/resgatado ficam em `friends`
+com migração do formato legado. Perfis demonstrativos continuam preenchendo a
+lista quando ainda não existem duas contas locais.
+
 **Estado atual:** a tela de amigos não tem interação.
 
 **Esperado:**
