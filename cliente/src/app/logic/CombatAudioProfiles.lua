@@ -28,6 +28,8 @@ local S = {
     wind = "sounds/sfx_wind.mp3",
     heal = "sounds/sfx_heal.mp3",
     shield = "sounds/sfx_shield.mp3",
+    critical = "sounds/sfx_star_up.mp3",
+    miss = "sounds/sfx_swing.mp3",
 
     dbEnergy = "sounds/franchise/dragon_ball/energy_blast.mp3",
     -- energy_blast recortado em 3 disparos (0 / 0.45 / 0.90 s) com audiofx.
@@ -400,7 +402,13 @@ end
 -- o som certo e o do golpe cortando o ar. `reason` fica disponivel para dar
 -- timbres diferentes a cada defesa no futuro (Infinito, Guarda-Sol, Sans...).
 function M.dodgePlan(reason)
-    return { S.swing }
+    return { S.miss }
+end
+
+function M.feedbackPlan(kind)
+    if kind == "critical" then return { S.critical } end
+    if kind == "miss" then return { S.miss } end
+    return {}
 end
 
 function M.allSounds()

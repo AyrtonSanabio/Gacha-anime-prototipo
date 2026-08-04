@@ -352,6 +352,10 @@ def validate_ui_comfort_contract() -> str:
         "BattleScene deve consumir apresentacao e marcas dos catalogos")
     assert "controlRoot" in battle_scene and "hudBaseColor" in battle_scene, (
         "BattleScene deve diferenciar controle e polaridade no retrato")
+    assert 'floatNumber(targetCard, "ERROU"' in battle_scene, (
+        "erro precisa de leitura propria sobre o alvo")
+    assert 'CombatAudio.feedback("critical")' in battle_scene, (
+        "critico precisa de assinatura sonora no contato")
     campaign_logic = (SRC / "app" / "logic" / "Campaign.lua").read_text(encoding="utf-8-sig")
     campaign_backgrounds = (SRC / "app" / "logic" / "CampaignBackgroundData.lua").read_text(
         encoding="utf-8-sig"

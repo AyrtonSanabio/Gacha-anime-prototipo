@@ -503,6 +503,10 @@ identificar cada um; estado novo aparece sem exigir alteração de tela.
 
 ## B19. BattleScene — feedback de crítico e de erro
 
+**Status 2026-08-03:** concluído. O contato crítico acrescenta assinatura sonora
+e rótulo próprio; golpe integralmente anulado toca somente a assinatura de erro
+e mostra ERROU, sem reproduzir impacto de um acerto inexistente.
+
 **Estado atual:** crítico e erro não têm leitura própria.
 
 **Esperado:**

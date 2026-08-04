@@ -51,6 +51,11 @@ function M.dodge(reason)
     for _, sound in ipairs(Profiles.dodgePlan(reason)) do play(sound) end
 end
 
+function M.feedback(kind)
+    if not audio then return end
+    for _, sound in ipairs(Profiles.feedbackPlan(kind)) do play(sound) end
+end
+
 function M.hasFramePlan(unit, event)
     return FrameAudio.has(unit, event)
 end
@@ -107,6 +112,8 @@ function M.preload(battleTeams)
                 local event = { action = action, actorId = unit.id }
                 for _, sound in ipairs(M.startPlan(event, unit)) do preload(sound) end
                 for _, sound in ipairs(M.impactPlan(nil, event, unit)) do preload(sound) end
+                for _, sound in ipairs(Profiles.feedbackPlan("critical")) do preload(sound) end
+                for _, sound in ipairs(Profiles.feedbackPlan("miss")) do preload(sound) end
                 for _, entry in ipairs(FrameAudio.timelineFor(unit, event) or {}) do
                     for _, sound in ipairs(entry.sounds or {}) do preload(sound) end
                 end

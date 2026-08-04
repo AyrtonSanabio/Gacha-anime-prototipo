@@ -114,6 +114,16 @@ test("character_kit_utils", function()
     local active = Effects.activeList(controlled)
     assert(#active == 2 and active[1].icon and active[1].polarity and active[1].color,
         "keyword sem metadados visuais centralizados")
+
+    local AudioProfiles = require("app.logic.CombatAudioProfiles")
+    local normal = AudioProfiles.impactPlan("impact_physical", { action="basic" },
+        { id=1, anime="One Piece" })
+    local critical = AudioProfiles.feedbackPlan("critical")
+    local miss = AudioProfiles.feedbackPlan("miss")
+    assert(#normal > 0 and #critical == 1 and #miss == 1,
+        "assinaturas sonoras de contato incompletas")
+    assert(normal[1] ~= critical[1] and critical[1] ~= miss[1] and normal[1] ~= miss[1],
+        "normal, critico e erro precisam soar diferentes")
 end)
 
 test("sasuke_the_last_ultimate_is_offensive", function()
