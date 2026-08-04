@@ -116,6 +116,15 @@ M.CLASSES = {
 --   skill > atk       (guerreiro não tem resistência mágica)
 --   atk > suporte     (dano bruto esmaga o frágil)
 --   suporte > tank    (atrito: cura supera o dano baixo do tank)
+-- Critico por classe. As duas classes de dano sao as unicas que dependem do
+-- golpe grande para existir; suporte e tank ganham por outras vias. Medido:
+-- atk e a classe mais fraca do elenco (48,2% de forca media) apesar de ser a
+-- maior, com 33 kits.
+M.CLASS_CRIT_BONUS = {
+    assassino = 0.15,
+    atk = 0.08,
+}
+
 M.CLASS_BEATS = {
     tank = "assassino",
     assassino = "skill",

@@ -20,6 +20,7 @@ local Skills = require("app.logic.Skills")
 local Effects = require("app.logic.Effects")
 local CharacterKits = require("app.logic.CharacterKits")
 local BEATS = require("app.logic.CharacterData").CLASS_BEATS
+local CLASS_CRIT = require("app.logic.CharacterData").CLASS_CRIT_BONUS
 
 M.CONFIG = Config
 M.BALANCE = {
@@ -368,7 +369,9 @@ function M.strike(attacker, target, ratioPct, magic, opts)
     local base = DamageFormula.computeCommonDamage({ atk = attack }, { def = defense },
         ratioPct, nil, false, false)
 
-    local critRate = (attacker.critRate or 0) + Effects.critBonus(attacker) + (opts.critBonus or 0)
+    local classCrit = CLASS_CRIT[attacker.type or ""] or 0
+    local critRate = (attacker.critRate or 0) + Effects.critBonus(attacker)
+        + (opts.critBonus or 0) + classCrit
     local _, critMult = Economy.rollCritical(critRate)
     if opts.forceCrit then critMult = opts.critMult or math.max(1.5, critMult) end
     -- passiva de dano critico definida NO KIT (ex.: Luffy Box, "Punhos de
@@ -389,6 +392,11 @@ function M.strike(attacker, target, ratioPct, magic, opts)
     local uncapped = math.max(1, math.floor(base * critMult * typeMult * comboMult * specialMult))
     local raw = uncapped
     local split = CharacterKits.splitIncomingDamage(target, raw)
+    if split and split.dodged then
+        -- esquiva decidida depois do calculo do dano: sai como golpe anulado,
+        -- e nao como golpe de zero, para a cena mostrar ESQUIVOU.
+        return { damage = 0, absorbed = 0, prevented = true, reason = split.reason }
+    end
     if split then raw = split.targetDamage end
     local passed, absorbed
     if opts.bypassShield then passed, absorbed = raw, 0

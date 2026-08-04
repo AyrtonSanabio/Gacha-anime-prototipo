@@ -82,7 +82,7 @@ K[20057] = kit("tank",
 K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. O basico dobra a escada uma vez por acao, nao por golpe.", 55, { muayScaleOnce = true, hits = { 55, 55 } }),
     skill("Cotovelada Crescente", "Causa 165% do ATK multiplicado pela escalada atual e depois dobra a escalada.", 165, { muayScale = true }),
     skill("Joelhada do Ultimo Round", "Custa 200 SP, o dobro do normal. Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35, spCost = 200 }),
-    { "Rounds Sem Limite", "Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado corta a escada PELA METADE." })
+    { "Rounds Sem Limite", "Golpe critico vale DUAS duplicacoes. Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado corta a escada PELA METADE." })
 K[20065] = kit("suporte", skill("Presente Pequeno", "Causa 80% do ATK e ganha 1 Presente.", 80, { gifts = 1 }),
     skill("Saco de Presentes", "Causa 145% do ATK e ganha 2 Presentes.", 145, { gifts = 2 }),
     skill("Noite de Entregas", "Causa 230% do ATK e ganha 2 Presentes adicionais.", 230, { gifts = 2 }),

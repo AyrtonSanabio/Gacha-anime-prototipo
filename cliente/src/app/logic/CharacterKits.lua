@@ -1920,8 +1920,15 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local dobra = sk.muayScale or (sk.muayScaleOnce and not event._muayOnce)
         if sk.muayScaleOnce then event._muayOnce = true end
         if dobra then
-            attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
-            attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
+            -- golpe critico vale DUAS duplicacoes em vez de uma: o ritmo do Nak
+            -- Muay acelera quando o golpe entra limpo. O custo de vida tambem
+            -- dobra, entao acelerar continua cobrando.
+            local ultimo = event.hits and event.hits[#event.hits]
+            local vezes = (ultimo and ultimo.crit) and 2 or 1
+            for _ = 1, vezes do
+                attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
+                attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
+            end
         end
     end
     -- Quebra de ritmo: golpe esquivado, bloqueado ou anulado zera a escada.
