@@ -321,27 +321,40 @@ function BattleScene:onCreate()
     end
 
     -- Troca a figura dentro do idleNode ja existente, sem remontar o card.
+    -- CRITICO: card.figure precisa passar a apontar para a figura nova. As
+    -- animacoes de ataque e de reacao a golpe rodam runAction em card.figure --
+    -- se ele continuar apontando para o no que removeAllChildren destruiu, o
+    -- primeiro golpe depois da troca trava a batalha.
     local function trocarArte(card, arquivo)
         if card.arteAtual == arquivo then return end
         card.arteAtual = arquivo
-        card.idleNode:removeAllChildren()
         card.idleNode:stopAllActions()
+        card.idleNode:removeAllChildren()
         card.idleNode:setScale(1)
+        card.idleNode:setOpacity(255)
         local spec = card.spec
+        local figura
         if arquivo then
-            ui.plantFigure(card.idleNode, arquivo, 0, 0, spec.height,
+            figura = ui.plantFigure(card.idleNode, arquivo, 0, 0, spec.height,
                 { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
         else
             local idleData = Stage.MOTION.idleFrames and HudIdle[tonumber(card.unit.id)] or nil
             if idleData then
-                ui.plantHudIdle(card.idleNode, idleData, 0, 0, spec.height,
+                figura = ui.plantHudIdle(card.idleNode, idleData, 0, 0, spec.height,
                     { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
-            else
-                ui.plantFigure(card.idleNode, card.unit.fullbody or card.unit.portrait
+            end
+            if not figura then
+                figura = ui.plantFigure(card.idleNode, card.unit.fullbody or card.unit.portrait
                     or "roster_silhouette.png", 0, 0, spec.height,
                     { maxWidth = spec.maxWidth, mirrored = spec.mirrored })
             end
+            if figura and Stage.MOTION.breathe then
+                ui.animateMainHudFigure(card.idleNode, 1, spec.slot * 0.13)
+            end
         end
+        -- se a arte nova falhar, e melhor manter a figura antiga viva do que
+        -- deixar card.figure apontando para nada
+        if figura then card.figure = figura end
     end
 
     -- Chama negra do Alvo do Odio (Sasuke Valentine) flutuando sobre o marcado.
