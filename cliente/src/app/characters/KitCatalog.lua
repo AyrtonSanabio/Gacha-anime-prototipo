@@ -82,7 +82,7 @@ K[20057] = kit("tank",
 K[20064] = kit("atk", skill("Round Crescente", "Dois golpes de 55% do ATK. O basico dobra a escada uma vez por acao, nao por golpe.", 55, { muayScaleOnce = true, hits = { 55, 55 } }),
     skill("Cotovelada Crescente", "Causa 165% do ATK multiplicado pela escalada atual e depois dobra a escalada.", 165, { muayScale = true }),
     skill("Joelhada do Ultimo Round", "Custa 200 SP, o dobro do normal. Tres joelhadas de 130% do ATK multiplicadas pela escalada atual, ignorando 35% da defesa. Cada uma dobra a escala.", 130, { muayScale = true, hits = { 130, 130, 130 }, ignoreDef = .35, spCost = 200 }),
-    { "Rounds Sem Limite", "Golpe critico vale DUAS duplicacoes. Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado corta a escada PELA METADE." })
+    { "Rounds Sem Limite", "Comeca no dano normal. O carregado e a ultimate dobram a escada A CADA GOLPE, o basico uma vez por acao. Nao ha teto. Cada duplicacao custa 2% da vida maxima, e um golpe esquivado, bloqueado ou anulado corta a escada PELA METADE." })
 K[20065] = kit("suporte", skill("Presente Pequeno", "Causa 80% do ATK e ganha 1 Presente.", 80, { gifts = 1 }),
     skill("Saco de Presentes", "Causa 145% do ATK e ganha 2 Presentes.", 145, { gifts = 2 }),
     skill("Noite de Entregas", "Causa 230% do ATK e ganha 2 Presentes adicionais.", 230, { gifts = 2 }),
@@ -162,7 +162,7 @@ K[20127] = kit("tank", skill("Espada Pesada", "Causa 70% do ATK mais 60% da DEF.
 K[20128] = kit("atk", skill("Corte do Presente", "Causa 100% e rouba o primeiro bonus do alvo.",100,{stealBuff=1}), skill("Saque Natalino", "Causa 170% e rouba ate 2 bonus.",170,{stealBuff=2}), skill("Banquete Roubado", "Causa 240%, quebra 20% da defesa e concede ao time +15% dano e +15% critico por 2 turnos.",240,{ignoreDef=.20,allAtkBuff=.15,allCrit=.15}), {"Ladrao de Buffs","O primeiro inimigo com bonus atingido a cada acao perde um bonus para Zoro. Alvo sem bonus perde 10 SP para ele. Ao juntar 5 bonus roubados, o proximo golpe atinge TODOS os inimigos e consome o saque."})
 
 -- Nami
-K[29] = kit("skill", skill("Bastao Climatico", "Causa 90% do ATK.",90), skill("Rajada", "Causa 150% e reduz 10% do ATK do alvo por 1 turno.",150,{weaken=.10}), skill("Trovao Simples", "Causa 230% a todos os inimigos.",230,{allEnemies=true}), {"Boa Pontaria","Recebe 10% de precisao. E o clima gira a cada rodada sobre toda a equipe: chuva cura 4% da vida maxima, vento prepara uma esquiva de 35% e trovao concede 15% de critico."})
+K[29] = kit("skill", skill("Bastao Climatico", "Causa 90% do ATK.",90, { element = "eletrico" }), skill("Rajada", "Causa 150% e reduz 10% do ATK do alvo por 1 turno.",150, { element = "eletrico", weaken=.10}), skill("Trovao Simples", "Causa 230% a todos os inimigos.",230, { element = "eletrico", allEnemies=true}), {"Boa Pontaria","Recebe 10% de precisao. E o clima gira a cada rodada sobre toda a equipe: chuva cura 4% da vida maxima, vento prepara uma esquiva de 35% e trovao concede 15% de critico."})
 K[20078] = kit("skill", skill("Coelho Branco", "Causa 90% do ATK.",90), skill("Beba-me", "Causa 145% do ATK.",145), skill("Regra do Pais das Maravilhas", "Custa 130 SP. Por uma rodada, inimigos so podem usar ataques basicos; por 2 turnos causam 10% menos dano.",0,{spCost=130,aliceLock=true,allEnemyWeaken=.10}), {"Atrasada para o Cha","Cada ataque carregado ou ultimate convertido em basico concede 10 SP, uma vez por inimigo."})
 K[20079] = kit("skill", skill("Fagulha da Bruxa", "Causa 90% do ATK.",90), skill("Pocao Invertida", "Causa 140%; o proximo bonus numerico do alvo vira penalidade. Se ele nao tiver bonus algum, a bruxa oferece a pocao: aplica -25% direto.",140,{invertBuff=true}), skill("Caldeirao Reverso", "Por 2 rodadas, os tres primeiros bonus dos inimigos viram penalidades. Neste turno, bonus numericos dos aliados ficam 25% maiores.",0,{teamInvert=3,amplifyBuff=.25}), {"Alquimia Favoravel","Durante o turno da ultimate, aumenta em 25% os bonus numericos recebidos por aliados."})
 K[20080] = kit("suporte", skill("Nota Aguda", "Causa 110% do ATK.",110), skill("Refrao", "Causa 130% e concede 10 SP ao aliado com menos SP.",130,{spLowest=10}), skill("Bis", "Custa 80 SP e repete integralmente a ultimate do aliado de MAIOR ATK, mais bonus igual ao ATK da Nami, sem gastar o SP dele.",0,{spCost=80,repeatAllyUlt=1.00}), {"Ritmo Acelerado","Gera 25% mais SP por ataques."})
@@ -185,8 +185,8 @@ K[20131] = kit("skill",
         { magic = true, drainCharge = .40 }),
     skill("Vermelho: Repulsao", "Causa 145% do ATK magico no alvo e 55% nos dois inimigos vizinhos.", 145,
         { magic = true, adjacentSplash = 55 }),
-    skill("Roxo", "Causa 265% do ATK magico, atravessa escudos, ignora 40% da defesa magica e nao pode ser esquivado nem anulado.", 265,
-        { magic = true, bypassShield = true, ignoreDef = .40, unstoppable = true }),
+    skill("Roxo", "Atravessa a formacao: causa 265% do ATK magico no alvo e 265% em um inimigo da fileira oposta, atravessa escudos, ignora 40% da defesa magica e nao pode ser esquivado nem anulado.", 265,
+        { magic = true, bypassShield = true, ignoreDef = .40, unstoppable = true, pierceRow = 265 }),
     { "Infinito", "Os DOIS primeiros ataques recebidos em cada rodada tem 70% de chance de serem anulados por completo. Cada anulacao concede 10 SP." })
 K[20023] = kit("skill",
     skill("Recado", "Causa 85% do ATK e marca o alvo com Contrato por 3 turnos.", 85, { contract = 3 }),
@@ -248,11 +248,9 @@ K[20019] = kit("skill",
 
 -- One Piece --------------------------------------------------
 K[20037] = kit("assassino",
-    skill("Yasakani no Magatama", "Seis lasers de 35% do ATK distribuidos entre inimigos diferentes, cada um critando sozinho.", 35,
-        { magic = true, bounce = { 35, 35, 35, 35, 35, 35 } }),
-    skill("Ama no Murakumo", "Causa 190% do ATK ignorando 30% da defesa. Contra alvo protegido por escudo, o dano triplica.", 190,
-        { ignoreDef = .30, vsShield = 3 }),
-    skill("Yata no Kagami", "Causa 320% do ATK no alvo e 40% em todos os outros inimigos.", 320, { othersSplash = 40 }),
+    skill("Yasakani no Magatama", "Seis lasers de 35% do ATK distribuidos entre inimigos diferentes, cada um critando sozinho.", 35, { element = "eletrico",  magic = true, bounce = { 35, 35, 35, 35, 35, 35 } }),
+    skill("Ama no Murakumo", "Causa 190% do ATK ignorando 30% da defesa. Contra alvo protegido por escudo, o dano triplica.", 190, { element = "eletrico",  ignoreDef = .30, vsShield = 3 }),
+    skill("Yata no Kagami", "Causa 320% do ATK no alvo e 40% em todos os outros inimigos.", 320, { element = "eletrico",  othersSplash = 40 }),
     { "Velocidade da Luz", "Sempre que um inimigo for usar a ultimate, Kizaru dispara antes por 150% do ATK. Se o alvo morrer, a ultimate nao acontece. Uma vez por rodada." })
 K[20121] = kit("assassino",
     skill("Estrela de Chumbo", "Causa 100% do ATK e mira a linha de tras inimiga enquanto houver alguem viva la.", 100),
@@ -326,11 +324,9 @@ K[20035] = kit("assassino",
     skill("Amaterasu", "Causa 260% do ATK magico e aplica 3 Chamas Negras.", 260, { magic = true, amaterasu = 3 }),
     { "Chamas que Nao se Apagam", "Cada Chama Negra causa 4% da vida maxima do alvo por turno, dobra a cada rodada e nao pode ser removida. Em troca, Itachi perde 6% da propria vida maxima por rodada." })
 K[20032] = kit("assassino",
-    skill("Palmas em Sequencia", "Comeca com 2 golpes de 35% do ATK. Cada basico seguido dobra a quantidade: 2, 4, 8, 16, 32 e 64; ao completar 64 reinicia em 2.", 35,
-        { gentleFist = 35 }),
-    skill("Pirueta Cortante", "Causa 160% do ATK e o alvo perde 20 SP.", 160, { drainSp = 20 }),
-    skill("64 Palmas dos Oito Trigramas", "64 golpes de 8% do ATK; cada um rouba 2 SP. Por 2 turnos o alvo nao ganha SP de forma alguma.", 8,
-        { sixtyFour = 8, spPerHitDrain = 2, noResource = true }),
+    skill("Palmas em Sequencia", "Comeca com 2 golpes de 35% do ATK. Cada basico seguido dobra a quantidade: 2, 4, 8, 16, 32 e 64; ao completar 64 reinicia em 2.", 35, { element = "gelo",  gentleFist = 35 }),
+    skill("Pirueta Cortante", "Causa 160% do ATK e o alvo perde 20 SP.", 160, { element = "gelo",  drainSp = 20 }),
+    skill("64 Palmas dos Oito Trigramas", "64 golpes de 8% do ATK; cada um rouba 2 SP. Por 2 turnos o alvo nao ganha SP de forma alguma.", 8, { element = "gelo",  sixtyFour = 8, spPerHitDrain = 2, noResource = true }),
     { "Punho Gentil", "Todo dano dela atravessa escudo e ignora 25% da defesa." })
 K[20034] = kit("skill",
     skill("Petalas Cortantes", "Causa 90% do ATK magico.", 90, { magic = true }),
@@ -339,11 +335,9 @@ K[20034] = kit("skill",
         { possess = true }),
     { "Rede Mental Yamanaka", "Enquanto Ino estiver viva, a equipe e imune a confusao, ilusao e controle mental. Cada acao de aliado concede 5 SP a ela." })
 K[20119] = kit("skill",
-    skill("Uma Lua", "Causa 90% do ATK em todos os inimigos da linha de frente e abre 1 Lua, ate 3.", 90,
-        { frontAll = true, moon = 1 }),
-    skill("Duas Luas", "Causa 115% do ATK em todos os inimigos e abre mais 1 Lua.", 115, { allEnemies = true, moon = 1 }),
-    skill("Kamaitachi: Tres Luas", "Causa 120% do ATK em todos e arranca todos os bonus deles. Com 3 Luas abertas, aumenta o dano em 60% e ninguem pode receber bonus por 2 turnos.", 90,
-        { allEnemies = true, stripBuffs = true, moonFinisher = true }),
+    skill("Uma Lua", "Causa 90% do ATK em todos os inimigos da linha de frente e abre 1 Lua, ate 3.", 90, { element = "vento",  frontAll = true, moon = 1 }),
+    skill("Duas Luas", "Causa 115% do ATK em todos os inimigos e abre mais 1 Lua.", 115, { element = "vento",  allEnemies = true, moon = 1 }),
+    skill("Kamaitachi: Tres Luas", "Causa 120% do ATK em todos e arranca todos os bonus deles. Com 3 Luas abertas, aumenta o dano em 60% e ninguem pode receber bonus por 2 turnos.", 90, { element = "vento",  allEnemies = true, stripBuffs = true, moonFinisher = true }),
     { "Vento Contrario", "Cada Lua aberta reduz em 15% a carga que os inimigos acumulam." })
 K[20102] = kit("skill",
     skill("Serpentes da Manga", "Tres mordidas de 35% do ATK e envenena 4% da vida maxima por 3 turnos.", 35,
@@ -362,11 +356,9 @@ K[20102] = kit("skill",
 
 -- Sabo -------------------------------------------------------
 K[20105] = kit("atk",
-    skill("Jab Incandescente", "Causa 100% do ATK e aplica 1 Brasa no alvo, ou 2 se critar. Cada Brasa acesa queima 5% da vida maxima do alvo todo inicio de turno; a partir de 3 ele tambem nao pode ser curado.", 100,
-        { ember = 1 }),
-    skill("Cruzado em Chamas", "Causa 175% do ATK e aplica 2 Brasas, ou 4 se critar.", 175, { ember = 2 }),
-    skill("Punho da Revolucao", "Golpes de 100% do ATK em cadeia: cada um aplica 1 Brasa e tem 75% de chance de encadear outro. Nao para enquanto Sabo acertar.", 100,
-        { emberChain = .75 }),
+    skill("Jab Incandescente", "Causa 100% do ATK e aplica 1 Brasa no alvo, ou 2 se critar. Cada Brasa acesa queima 5% da vida maxima do alvo todo inicio de turno; a partir de 3 ele tambem nao pode ser curado.", 100, { element = "fogo",  ember = 1 }),
+    skill("Cruzado em Chamas", "Causa 175% do ATK e aplica 2 Brasas, ou 4 se critar.", 175, { element = "fogo",  ember = 2 }),
+    skill("Punho da Revolucao", "Golpes de 100% do ATK em cadeia: cada um aplica 1 Brasa e tem 75% de chance de encadear outro. Nao para enquanto Sabo acertar.", 100, { element = "fogo",  emberChain = .75 }),
     { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 50% o dano de Sabo contra aquele alvo e queima mais 5% da vida maxima dele todo inicio de turno, sem teto e desde a primeira Brasa. Golpe critico acende o dobro de Brasas. A queimadura nao pode ser removida." })
 K[20107] = kit("suporte",
     skill("Ordem Direta", "Causa 85% do ATK e concede 12 SP ao aliado com maior ATK.", 85, { spStrongest = 12 }),
@@ -442,12 +434,9 @@ K[20031] = kit("skill",
         { magic = true, allEnemies = true, petrifyAll = true }),
     { "Ninguem Resiste", "Quem entra em campo confiante vira pedra: qualquer inimigo com bonus ativo perde a acao." })
 K[20002] = kit("atk",
-    skill("Punho de Fogo", "Causa 100% do ATK e queima 5% da vida maxima por 3 turnos.", 100,
-        { burn = { mag = .05, dur = 3 } }),
-    skill("Pistola de Fogo", "Causa 170% do ATK e queima 6% da vida maxima por 3 turnos.", 170,
-        { burn = { mag = .06, dur = 3 } }),
-    skill("Entei", "Causa 300% do ATK e queima 8% da vida maxima por 3 turnos.", 300,
-        { burn = { mag = .08, dur = 3 } }),
+    skill("Punho de Fogo", "Causa 100% do ATK e queima 5% da vida maxima por 3 turnos.", 100, { element = "fogo",  burn = { mag = .05, dur = 3 } }),
+    skill("Pistola de Fogo", "Causa 170% do ATK e queima 6% da vida maxima por 3 turnos.", 170, { element = "fogo",  burn = { mag = .06, dur = 3 } }),
+    skill("Entei", "Causa 300% do ATK e queima 8% da vida maxima por 3 turnos.", 300, { element = "fogo",  burn = { mag = .08, dur = 3 } }),
     { "Fogo que Alastra", "Quando um inimigo queimado morre, a queimadura salta para o inimigo vivo mais proximo com a mesma intensidade." })
 
 -- Zoro -------------------------------------------------------
@@ -491,11 +480,9 @@ K[20056] = kit("tank",
 
 -- Nami -------------------------------------------------------
 K[20088] = kit("suporte",
-    skill("Brisa do Mar", "Causa 85% do ATK e concede 10 SP ao aliado com menos SP.", 85, { spLowest = 10 }),
-    skill("Guarda-Sol", "Nao ataca: o aliado mais ferido fica imune a proxima ultimate inimiga por 2 rodadas.", 0,
-        { parasol = 1 }),
-    skill("Toldo da Tripulacao", "Causa 170% do ATK e concede a toda a equipe imunidade a proxima ultimate inimiga por 2 rodadas.", 170,
-        { parasolAll = true }),
+    skill("Brisa do Mar", "Causa 85% do ATK e concede 10 SP ao aliado com menos SP.", 85, { element = "agua",  spLowest = 10 }),
+    skill("Guarda-Sol", "Nao ataca: o aliado mais ferido fica imune a proxima ultimate inimiga por 2 rodadas.", 0, { element = "agua",  parasol = 1 }),
+    skill("Toldo da Tripulacao", "Causa 170% do ATK e concede a toda a equipe imunidade a proxima ultimate inimiga por 2 rodadas.", 170, { element = "agua",  parasolAll = true }),
     { "Sombra Protetora", "Cada ultimate inimiga anulada pelo Guarda-Sol concede 20 SP a Nami e cura 8% da equipe." })
 K[20089] = kit("skill",
     skill("Chamada Oral", "Causa 90% do ATK e aplica Licao de Casa por 3 turnos.", 90, { homework = 3 }),
@@ -507,21 +494,16 @@ K[20089] = kit("skill",
 
 -- Naruto -----------------------------------------------------
 K[20112] = kit("assassino",
-    skill("Chidori de Contato", "Causa 105% do ATK ignorando 60% da defesa, mas so atinge a linha de frente.", 105,
-        { ignoreDef = .60 }),
-    skill("Chidori Nagashi", "Causa 175% do ATK ignorando toda a defesa.", 175, { ignoreDef = 1 }),
-    skill("Kirin", "Causa 265% do ATK ignorando toda a defesa e atravessando escudo.", 265,
-        { ignoreDef = .60, bypassShield = true }),
+    skill("Chidori de Contato", "Causa 105% do ATK ignorando 60% da defesa, mas so atinge a linha de frente.", 105, { element = "eletrico",  ignoreDef = .60 }),
+    skill("Chidori Nagashi", "Causa 175% do ATK ignorando toda a defesa.", 175, { element = "eletrico",  ignoreDef = 1 }),
+    skill("Kirin", "Causa 265% do ATK ignorando toda a defesa e atravessando escudo.", 265, { element = "eletrico",  ignoreDef = .60, bypassShield = true }),
     { "Corrente Direta", "Nenhuma defesa reduz o dano dele, mas ele nunca alcanca a linha de tras inimiga." })
 -- Praia + Chidori: agua conduz eletricidade. Nada de queimadura, que nao tinha
 -- relacao nenhuma nem com a skin nem com o personagem.
 K[20113] = kit("skill",
-    skill("Respingo", "Causa 95% do ATK magico e deixa o alvo Encharcado por 3 turnos.", 95,
-        { magic = true, soak = 3 }),
-    skill("Chidori na Agua", "Causa 170% do ATK magico. Se o alvo estiver Encharcado, a corrente salta para todos os outros Encharcados por 80%.", 170,
-        { magic = true, soak = 3, chainSoaked = 80 }),
-    skill("Kirin da Mare", "Causa 320% do ATK magico no alvo e 140% em ate 2 outros Encharcados. Contra alvo seco, causa 190%.", 320,
-        { magic = true, chainSoaked = 140, dryRatio = 190, soak = 3 }),
+    skill("Respingo", "Causa 95% do ATK magico e deixa o alvo Encharcado por 3 turnos.", 95, { element = "agua",  magic = true, soak = 3 }),
+    skill("Chidori na Agua", "Causa 170% do ATK magico. Se o alvo estiver Encharcado, a corrente salta para todos os outros Encharcados por 80%.", 170, { element = "agua",  magic = true, soak = 3, chainSoaked = 80 }),
+    skill("Kirin da Mare", "Causa 320% do ATK magico no alvo e 140% em ate 2 outros Encharcados. Contra alvo seco, causa 190%.", 320, { element = "agua",  magic = true, chainSoaked = 140, dryRatio = 190, soak = 3 }),
     { "A Agua Conduz", "Causa 30% mais dano contra alvos Encharcados. Todo golpe dele molha o alvo." })
 K[20116] = kit("assassino",
     skill("Marca do Odio", "Causa 100% do ATK e marca o alvo como Alvo do Odio.", 100, { hateMark = true }),

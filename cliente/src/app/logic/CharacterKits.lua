@@ -533,6 +533,22 @@ function M.tickUnit(unit)
     end
 end
 
+local ElementMark = require("app.logic.CharacterData").ELEMENT_MARK
+local ElementReact = require("app.logic.CharacterData").ELEMENT_REACTIONS
+
+-- Reacao elemental: multiplica o ratio quando o elemento do golpe encontra a
+-- marca certa no alvo. Fica no ratio e nao no multiplicador de dano porque
+-- assim aparece no numero da skill e o jogador consegue ler o efeito.
+local function reacaoElemental(sk, target)
+    if not sk or not sk.element or not target then return 1 end
+    local tabela = ElementReact[sk.element]
+    if not tabela then return 1 end
+    for marca, mult in pairs(tabela) do
+        if active(target, marca) then return mult end
+    end
+    return 1
+end
+
 local DamageRules = require("app.characters.CharacterDamageRules")
 M.outgoingMultiplier = DamageRules.outgoingMultiplier
 M.incomingMultiplier = DamageRules.incomingMultiplier
@@ -1235,6 +1251,7 @@ local function customRatio(attacker, target, action, sk, combat)
     if attacker.id == 20127 and action == "basic" and stackValue(attacker, "berserk") >= 1 then
         ratio = math.max(ratio, 100)
     end
+    ratio = ratio * reacaoElemental(sk, target)
     if sk.hateStrike and active(target, "hateMark") then ratio = sk.hateStrike end
     if sk.avenge and attacker.special and attacker.special.bondLost then ratio = sk.avenge end
     if sk.gokuBond and attacker._battle then
@@ -1388,6 +1405,11 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         attacker._shield = novo
         attacker._shieldTurns = 999
         effect(attacker, "susanoo", true, 999)
+    end
+    -- A marca do elemento entra junto com o golpe.
+    if sk.element and target and target.hp > 0 then
+        local marca = ElementMark[sk.element]
+        if marca then effect(target, marca, true, 3) end
     end
     if sk.soak then effect(target, "soaked", true, sk.soak) end
     if sk.soakAll then
@@ -1920,15 +1942,8 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local dobra = sk.muayScale or (sk.muayScaleOnce and not event._muayOnce)
         if sk.muayScaleOnce then event._muayOnce = true end
         if dobra then
-            -- golpe critico vale DUAS duplicacoes em vez de uma: o ritmo do Nak
-            -- Muay acelera quando o golpe entra limpo. O custo de vida tambem
-            -- dobra, entao acelerar continua cobrando.
-            local ultimo = event.hits and event.hits[#event.hits]
-            local vezes = (ultimo and ultimo.crit) and 2 or 1
-            for _ = 1, vezes do
-                attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
-                attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
-            end
+            attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
+            attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
         end
     end
     -- Quebra de ritmo: golpe esquivado, bloqueado ou anulado zera a escada.
@@ -2038,6 +2053,19 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     -- virarem 16, e o contrato do kit dele pegou isso.
     local areaNoMesmoGolpe = sk.allEnemies or sk.rowAll or false
     if sk.allEnemies then targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+    elseif sk.pierceRow and target then
+        -- Roxo atravessa: pega o alvo e alguem da fileira oposta, entao sempre
+        -- acerta um da frente e um do fundo.
+        targets[1] = target
+        local oposta = (target.row or "front") == "front" and "back" or "front"
+        for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+            if foe ~= target and (foe.row or "front") == oposta then targets[2] = foe; break end
+        end
+        if not targets[2] then
+            for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+                if foe ~= target then targets[2] = foe; break end
+            end
+        end
     elseif sk.lineSplash and target then
         -- alvo principal mais UM da mesma fileira, cada um com o proprio ratio.
         targets[1] = target
@@ -2066,6 +2094,7 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     local total = 0
     local ratios = sk.hits or { sk.ratio or 0 }
     if sk.lineSplash then ratios = { sk.ratio or 0, sk.lineSplash } end
+    if sk.pierceRow then ratios = { sk.ratio or 0, sk.pierceRow } end
     -- Ciclo das Tres Espadas: Wado nao erra, Kitetsu crita mais, Enma fura
     -- defesa. A flag estava no kit e nenhuma linha a lia -- o basico dele era um
     -- golpe comum de 100%, sem ciclo nenhum.

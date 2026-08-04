@@ -125,6 +125,37 @@ M.CLASS_CRIT_BONUS = {
     atk = 0.08,
 }
 
+-- ============================================================
+-- ELEMENTOS
+-- ============================================================
+-- Uma skill pode declarar `element`. O elemento faz duas coisas:
+--
+--   1. MARCA. Ao acertar, aplica no alvo o estado da tabela abaixo. Agua deixa
+--      Molhado, gelo deixa Congelado, e assim por diante.
+--   2. REACAO. Se o alvo ja carrega a marca certa, o golpe rende mais. Eletrico
+--      contra Molhado e o caso classico: +50%.
+--
+-- A marca da agua reaproveita `soaked`, que ja existia no kit do Sasuke Praia --
+-- assim o que ele ja fazia passa a alimentar o sistema sem precisar de estado
+-- novo nem de reescrever o kit dele.
+--
+-- Para criar reacao nova basta acrescentar uma linha aqui: nenhum codigo de
+-- combate precisa mudar.
+M.ELEMENT_MARK = {
+    agua = "soaked",
+    gelo = "congelado",
+    fogo = nil,          -- fogo ja tem a queimadura propria dos kits
+    eletrico = "estatica",
+    vento = nil,
+}
+
+M.ELEMENT_REACTIONS = {
+    eletrico = { soaked = 1.50 },        -- corrente na agua
+    fogo     = { estatica = 1.30 },      -- faisca acende
+    gelo     = { soaked = 1.40 },        -- congela quem esta encharcado
+    vento    = { congelado = 1.35 },     -- vento cortante em corpo rigido
+}
+
 M.CLASS_BEATS = {
     tank = "assassino",
     assassino = "skill",

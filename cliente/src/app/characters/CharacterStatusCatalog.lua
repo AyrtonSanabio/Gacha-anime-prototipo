@@ -64,6 +64,8 @@ local SPECIAL_STATUS = {
     loot = { label="Saque", short="SAQ", polarity="positive", color={230,200,90} },
     undying = { label="Nao Cai", short="IMO", polarity="positive", color={225,180,70} },
     cityBoost = { label="Dono da Cidade", short="CID", polarity="positive", color={215,175,90} },
+    congelado = { label="Congelado", short="GEL", polarity="negative", color={140,215,245} },
+    estatica = { label="Estatica", short="EST", polarity="negative", color={245,225,120} },
     berserk = { label="Furia Berserker", short="FUR", polarity="positive", color={200,60,55} },
     exhausted = { label="Exausto", short="EXA", polarity="negative", color={190,150,90} },
     borrowedBody = { label="Corpo emprestado", short="CRP", polarity="negative", color={200,110,180} },
