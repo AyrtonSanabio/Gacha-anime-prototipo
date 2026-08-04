@@ -293,7 +293,9 @@ function M.activeList(c)
     for _, e in ipairs(c._fx or {}) do
         if e.dur == nil or e.dur > 0 then
             local meta = M.KEYWORDS[e.key] or {}
-            out[#out + 1] = { key = e.key, dur = e.dur, mag = e.mag,
+            -- stat vai junto: sem ele a cena nao consegue separar um reforco de
+            -- DEF de um de ATK, e os dois cairiam no mesmo icone.
+            out[#out + 1] = { key = e.key, dur = e.dur, mag = e.mag, stat = e.stat,
                 label = meta.label or e.key, short = meta.short, icon = meta.icon,
                 polarity = meta.polarity, color = meta.color }
         end

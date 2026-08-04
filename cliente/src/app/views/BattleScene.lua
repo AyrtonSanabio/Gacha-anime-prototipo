@@ -400,6 +400,24 @@ function BattleScene:onCreate()
         card.markNode = root
     end
 
+    -- Estados defensivos ganham arte propria em vez do quadradinho colorido.
+    -- A chave e o key do efeito; buff so cai em def_up quando o atributo e DEF.
+    local ICONE_STATUS = {
+        shield = "status_shield.png",
+        frankyRebuild = "status_shield.png",
+        susanoo = "status_shield.png",
+        shieldDown = "status_shield_broken.png",
+        undying = "status_immune.png",
+        deathWard = "status_immune.png",
+    }
+    local function iconeDe(effect)
+        if effect.key == "buff" and (effect.stat == "def" or effect.stat == "defPhysical"
+                or effect.stat == "defMagical") then
+            return "status_def_up.png"
+        end
+        return ICONE_STATUS[effect.key]
+    end
+
     local function addStatusBadges(card, unit)
         card.statusRoot:removeAllChildren()
         local effects = Effects.activeList(unit)
@@ -412,14 +430,28 @@ function BattleScene:onCreate()
             if negative then negativeCount = negativeCount + 1 else positiveCount = positiveCount + 1 end
             stunned = stunned or effect.key == "stun" or effect.key == "control"
             silenced = silenced or effect.key == "silence"
-            local color = effect.color or (negative and { 225, 105, 105 } or { 115, 210, 150 })
             local x = (index - (count + 1) / 2) * 30
-            local chip = cc.LayerColor:create(cc.c4b(color[1], color[2], color[3], 238), 28, 18)
-            chip:setPosition(x - 14, -9)
-            card.statusRoot:addChild(chip)
-            local text = (effect.icon or effect.short or "FX")
-                .. (effect.dur and tostring(effect.dur) or "")
-            ui.titleLabel(card.statusRoot, text, x, 0, 8, cc.c3b(18, 18, 18))
+            -- Lua 5.1 nao tem goto: o caminho do sprite e o do chip ficam num
+            -- if/else, e o sprite so vence se o asset existir de fato.
+            local arquivo = iconeDe(effect)
+            local sprite = arquivo and ui.assetUsable(arquivo) and ui.safeSprite(arquivo) or nil
+            if sprite then
+                sprite:setScale(22 / math.max(1, sprite:getContentSize().height))
+                sprite:setPosition(x, 0)
+                card.statusRoot:addChild(sprite)
+                if effect.dur and effect.dur < 90 then
+                    ui.titleLabel(card.statusRoot, tostring(effect.dur), x + 10, -8, 8,
+                        cc.c3b(250, 250, 250))
+                end
+            else
+                local color = effect.color or (negative and { 225, 105, 105 } or { 115, 210, 150 })
+                local chip = cc.LayerColor:create(cc.c4b(color[1], color[2], color[3], 238), 28, 18)
+                chip:setPosition(x - 14, -9)
+                card.statusRoot:addChild(chip)
+                local text = (effect.icon or effect.short or "FX")
+                    .. (effect.dur and tostring(effect.dur) or "")
+                ui.titleLabel(card.statusRoot, text, x, 0, 8, cc.c3b(18, 18, 18))
+            end
         end
 
         if negativeCount > 0 then
@@ -1008,8 +1040,11 @@ function BattleScene:onCreate()
         if event.target then details[#details + 1] = "Alvo: " .. event.target end
         local esquiva = dodgedReason(event)
         if esquiva then
-            details[#details + 1] = DODGE_LABEL[esquiva] or "ESQUIVOU"
+            details[#details + 1] = "ERROU (" .. (DODGE_LABEL[esquiva] or "ESQUIVOU") .. ")"
         elseif hitCount > 1 then details[#details + 1] = tostring(hitCount) .. " acertos" end
+        local hasCritical = false
+        for _, hit in ipairs(event.hits or {}) do hasCritical = hasCritical or hit.crit == true end
+        if hasCritical then details[#details + 1] = "CRITICO" end
         if absorbed > 0 then details[#details + 1] = "Escudo absorveu " .. formatCombatNumber(absorbed) end
         if event.executed then details[#details + 1] = "EXECUCAO" end
         if event.revived then details[#details + 1] = event.revived .. " reviveu" end
@@ -1144,16 +1179,20 @@ function BattleScene:onCreate()
 
         local critical = false
         for _, hit in ipairs(event.hits or {}) do critical = critical or hit.crit == true end
+        local missReason = dodgedReason(event)
         local impactCommitted = false
         local function showFeedback()
             if not targetCard then return end
-            if event.support then
+            if missReason then
+                floatNumber(targetCard, "ERROU", cc.c3b(120, 205, 255), true)
+            elseif event.support then
                 local meta = Effects.KEYWORDS[event.support.keyword] or {}
                 floatNumber(targetCard,
                     "+" .. string.upper(meta.label or event.support.keyword or "EFEITO"),
                     cc.c3b(120, 245, 160), false)
             elseif (event.damage or 0) > 0 then
-                floatNumber(targetCard, "-" .. formatCombatNumber(event.damage),
+                floatNumber(targetCard, (critical and "CRITICO  -" or "-")
+                    .. formatCombatNumber(event.damage),
                     critical and cc.c3b(255, 208, 60) or cc.c3b(255, 116, 96), critical)
             elseif event.stunned then
                 floatNumber(targetCard, "ATORDOADO", cc.c3b(198, 180, 255), false)
@@ -1162,6 +1201,11 @@ function BattleScene:onCreate()
         local function commitImpact(marker)
             if impactCommitted then return end
             impactCommitted = true
+            if missReason then
+                CombatAudio.feedback("miss")
+            elseif critical then
+                CombatAudio.feedback("critical")
+            end
             for _, change in ipairs(hpChanges or {}) do
                 presentHpChange(change.card, change.before, change.after)
                 if change.after <= 0 and not change.card.dead then
@@ -1294,8 +1338,7 @@ function BattleScene:onCreate()
                 targetCard.root:runAction(cc.Sequence:create(
                     cc.DelayTime:create(esquivaFx and 0.30 or (event.support and 0.22 or 0.37)),
                     cc.CallFunc:create(function()
-                        if esquivaFx then CombatAudio.dodge(esquivaFx)
-                        else CombatAudio.impact(effect, event, unit) end
+                        if not esquivaFx then CombatAudio.impact(effect, event, unit) end
                         if effect then
                             CombatAnimation.playFx(targetCard.root, effect, 0,
                                 targetCard.figH * 0.52, fxSize, 30, dir > 0)
