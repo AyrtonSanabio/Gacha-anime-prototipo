@@ -177,4 +177,16 @@ function M.moveToOppositeRow(shared, pos)
     return true, paired
 end
 
+function M.adjacentActiveId(shared, currentId, delta)
+    local active = M.activeIds(shared)
+    if #active == 0 then return nil end
+    local currentIndex = 1
+    for index, id in ipairs(active) do
+        if id == currentId then currentIndex = index break end
+    end
+    local direction = (tonumber(delta) or 1) < 0 and -1 or 1
+    local targetIndex = ((currentIndex - 1 + direction) % #active) + 1
+    return active[targetIndex]
+end
+
 return M

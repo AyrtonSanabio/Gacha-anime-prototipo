@@ -65,6 +65,22 @@ test("state_merge", function()
     assert(#emptied.ids == 0 and emptied.ids[1] == nil)
 end)
 
+test("formation_detail_navigation", function()
+    local Formation = require("app.logic.Formation")
+    local ids = {
+        CharacterData.sampleRoster[1].id,
+        CharacterData.sampleRoster[2].id,
+        CharacterData.sampleRoster[3].id,
+    }
+    local shared = {
+        formation = { slots = { ids[1], 0, ids[2], 0, ids[3], 0 } },
+        ownedCharacters = ids,
+    }
+    assert(Formation.adjacentActiveId(shared, ids[1], 1) == ids[2])
+    assert(Formation.adjacentActiveId(shared, ids[1], -1) == ids[3])
+    assert(Formation.adjacentActiveId(shared, ids[3], 1) == ids[1])
+end)
+
 test("item_schema", function()
     local keys = {}
     for _, item in ipairs(ITEMS) do

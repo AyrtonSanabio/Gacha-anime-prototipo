@@ -67,6 +67,7 @@ function CharacterDetailScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
+    local Formation = require("app.logic.Formation")
     local ITEMS = require("app.items")
     local shared = require("app.shared_state")
     local params = shared.selectedCharacter or {}
@@ -326,6 +327,28 @@ function CharacterDetailScene:onCreate()
         skillDef.fallback = skillDef.slot == "ultimate"
             and (CAT_ICON[skillDef.sk.cat] or SkillIcons.fallback(skillDef.slot))
             or SkillIcons.fallback(skillDef.slot)
+    end
+
+
+    local function navigateFormation(delta)
+        local nextId = Formation.adjacentActiveId(shared, character.id, delta)
+        if not nextId or nextId == character.id then return end
+        shared.selectedCharacter = { id = nextId, returnScene = params.returnScene or "MainScene" }
+        ui.playClick()
+        self:getApp():enterScene("CharacterDetailScene")
+    end
+    local arrowY = display.bottom + H * 0.51
+    for _, arrowDef in ipairs({
+        { delta = -1, x = display.left + W * 0.12, rotation = 0 },
+        { delta = 1, x = display.left + W * 0.54, rotation = 180 },
+    }) do
+        ui.circleBackdrop(self, arrowDef.x, arrowY, 27,
+            cc.c4f(0.02, 0.02, 0.03, 0.88), cc.c4f(0.96, 0.78, 0.08, 0.96), 2)
+        local arrow = cc.MenuItemImage:create("hud/login_arrow.png", "hud/login_arrow.png")
+        arrow:setScale(0.48)
+        arrow:setRotation(arrowDef.rotation)
+        arrow:onClicked(function() navigateFormation(arrowDef.delta) end)
+        cc.Menu:create(arrow):move(arrowDef.x, arrowY):addTo(self, 3)
     end
 
     local function showSkillDetails(sd)

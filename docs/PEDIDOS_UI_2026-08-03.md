@@ -376,6 +376,9 @@ tabela escrita à mão.
 
 ## B12. CharacterDetailScene — navegar entre membros da equipe
 
+**Status 2026-08-03:** concluído. Setas contrastadas percorrem os slots ocupados
+na ordem da formação, ignoram vazios e dão a volta nas extremidades.
+
 **Estado atual:** para ver outro personagem é preciso voltar e clicar de novo.
 
 **Esperado:** setas de anterior/próximo percorrendo a **formação atual**, sem sair
