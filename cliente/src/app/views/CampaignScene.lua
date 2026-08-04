@@ -24,7 +24,9 @@ function CampaignScene:onCreate()
 
     local W, H = display.width, display.height
     local cx = display.cx
-    ui.background(self, "bg_conquest.png")
+    local currentEntry = Campaign.stageByIndex(Campaign.currentIndex(shared))
+    local campaignBackground = Campaign.backgroundFor(currentEntry)
+    ui.background(self, campaignBackground.file)
     ui.dim(self, 160)
     ui.topBar(self, 90, "Campanha")
 

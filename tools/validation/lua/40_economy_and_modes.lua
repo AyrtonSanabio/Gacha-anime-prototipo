@@ -375,6 +375,7 @@ test("shop_tower_boss_campaign", function()
     local BossData = require("app.logic.WorldBossData")
     local Formation = require("app.logic.Formation")
     local Campaign = require("app.logic.Campaign")
+    local CampaignBackgroundData = require("app.logic.CampaignBackgroundData")
     local saves = 0
     local shared = {
         playerCurrency={coin=0,diamond=100000,energy=0}, inventory={},
@@ -426,6 +427,13 @@ test("shop_tower_boss_campaign", function()
     Tower.ensure(shared)
     assert(shared.trialTower.floor == 1 and Tower.floorPower(-2) == Tower.floorPower(1))
     local firstId = Campaign.flatStages()[1].stage.id
+    local originalBackgroundCount = #CampaignBackgroundData.POOL
+    CampaignBackgroundData.POOL[#CampaignBackgroundData.POOL + 1] = {
+        id = "test_background", group = "test", file = "test.png",
+    }
+    assert(Campaign.backgroundForIndex(originalBackgroundCount + 1).id == "test_background",
+        "nova paisagem deve entrar no rodizio sem alterar codigo")
+    CampaignBackgroundData.POOL[#CampaignBackgroundData.POOL] = nil
     assert(Campaign.battleSetupFor(Campaign.flatStages()[1]).targetPower == Campaign.flatStages()[1].stage.power)
     local reward, first = Campaign.completeStage(shared, firstId)
     assert(first and reward)

@@ -343,6 +343,14 @@ def validate_ui_comfort_contract() -> str:
         "escala da Arena deve vir de config")
     assert 'pending.mode == "arena" and team[1]' in team_builder, (
         "Arena deve manter apenas o personagem escolhido no time rival")
+    campaign_logic = (SRC / "app" / "logic" / "Campaign.lua").read_text(encoding="utf-8-sig")
+    campaign_backgrounds = (SRC / "app" / "logic" / "CampaignBackgroundData.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    assert "BackgroundData.POOL" in campaign_logic and "M.POOL" in campaign_backgrounds, (
+        "paisagens da Campanha devem vir de pool em dados")
+    assert "Campaign.backgroundFor(currentEntry)" in campaign, (
+        "CampaignScene deve usar a paisagem selecionada pelo dominio")
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"

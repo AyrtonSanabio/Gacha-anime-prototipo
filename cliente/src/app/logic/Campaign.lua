@@ -14,6 +14,17 @@ inimigo/dificuldade dali e, na vitória, chama Campaign.completeStage.
 local M = {}
 
 M.CHAPTERS = require("app.logic.campaign_data")
+local BackgroundData = require("app.logic.CampaignBackgroundData")
+
+function M.backgroundForIndex(index)
+    assert(#BackgroundData.POOL > 0, "CampaignBackgroundData.POOL nao pode ficar vazio")
+    index = math.max(1, math.floor(tonumber(index) or 1))
+    return BackgroundData.POOL[((index - 1) % #BackgroundData.POOL) + 1]
+end
+
+function M.backgroundFor(entry)
+    return M.backgroundForIndex(entry and entry.globalIndex or 1)
+end
 
 -- ============================================================
 -- Achatamento em sequência global de fases

@@ -459,6 +459,11 @@ o multiplicador no config muda o desafio.
 
 ## B17. CampaignScene — fundos de paisagem rotativos
 
+**Status 2026-08-03:** concluído. A campanha alterna deterministicamente entre
+os dois grupos do pool em `CampaignBackgroundData`; novos registros entram no
+rodízio sem código. Os prompts para novas artes estão em
+`docs/PROMPTS_PAISAGENS_CAMPANHA.md`.
+
 **Estado atual:** fundo fixo.
 
 **Esperado:** paisagens alternando, vindas de **pool em arquivo de dados**. Dois
