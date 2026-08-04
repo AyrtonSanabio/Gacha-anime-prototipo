@@ -558,6 +558,11 @@ ganha e quantas tentativas tem.
 
 ## B21. Eventos — missões de recompensa por persistência
 
+**Status 2026-08-03:** concluído. Cada evento registra tentativas acumuladas,
+faz um sorteio ponderado de personagem no intervalo declarado e concede uma
+garantia na meta longa. Intervalos, pesos, elenco e garantias vivem em dados;
+saves antigos são migrados de forma preguiçosa e o guia mostra o progresso.
+
 **Estado atual:** os minijogos não têm objetivo de médio prazo. Jogar muitas vezes
 não constrói nada.
 

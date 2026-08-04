@@ -18,7 +18,7 @@ function EventLuckyCatScene:onCreate()
     ui.background(self, "bg_home.png")
     ui.dim(self, 170)
     ui.topBar(self, 90, "Gato da Sorte")
-    EventGuide.mount(self, ui, Events, "luckycat")
+    EventGuide.mount(self, ui, Events, shared, "luckycat")
 
     -- brilho pulsante atrás do gato
     local glow = display.newSprite("hud/glow_sparkle.png", cx, cy + 20):addTo(self)

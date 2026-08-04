@@ -20,7 +20,7 @@ function EventTreasureScene:onCreate()
     ui.background(self, "bg_fga_treasure.png")
     ui.dim(self, 155)
     ui.topBar(self, 90, "Caça ao Tesouro")
-    EventGuide.mount(self, ui, Events, "treasure")
+    EventGuide.mount(self, ui, Events, shared, "treasure")
     ui.sectionBand(self, cx - 260, cy + 178, 520, "Expedição de alto risco")
     ui.mangaPanel(self, cx - 280, display.bottom + 36, 560, 96,
         { z = 0, shadowAlpha = 72 })

@@ -241,6 +241,7 @@ end)
 
 test("event_limits", function()
     local Events = require("app.logic.Events")
+    local EventMissions = require("app.logic.EventMissions")
     local saves = 0
     local shared = {
         eventState={}, playerCurrency={coin=0,diamond=1000,energy=0}, inventory={},
@@ -285,6 +286,23 @@ test("event_limits", function()
         assert(presentation and presentation.rule ~= "" and #presentation.prizes > 0,
             key .. " sem regra ou premios visiveis")
     end
+    assert(EventMissions.validateDefinitions())
+    local legacy = { ownedCharacters={}, characterShards={} }
+    local initial = EventMissions.progress(legacy, "dice")
+    assert(initial.attempts == 0 and initial.untilDraw == 10 and legacy.eventMissions,
+        "save antigo nao migrou o progresso de evento")
+    for i = 1, 9 do
+        assert(#EventMissions.recordAttempt(legacy, "dice", function() return 0 end) == 0)
+    end
+    local draw = EventMissions.recordAttempt(legacy, "dice", function() return 0 end)
+    assert(#draw == 1 and draw[1].source == "draw" and draw[1].characterId == 20003,
+        "sorteio persistente nao respeitou intervalo e peso")
+    legacy.eventMissions.dice.attempts = 99
+    local guarantee = EventMissions.recordAttempt(legacy, "dice", function() return 0 end)
+    assert(#guarantee == 2 and guarantee[2].source == "guarantee"
+        and guarantee[2].characterId == EventMissions.definition("dice").guarantee.characterId,
+        "meta longa nao concedeu personagem garantido")
+    assert(EventMissions.progress(legacy, "dice").untilGuarantee == 0)
 end)
 
 test("arena_and_disassemble_guards", function()

@@ -12,6 +12,7 @@ engenharia reversa, então os pesos abaixo são de design, não copiados.
 
 local M = {}
 local StateService = require("app.services.StateService")
+local EventMissions = require("app.logic.EventMissions")
 
 -- ############################################################
 -- Crédito de recompensa (fonte única -- login e eventos usam)
@@ -142,9 +143,10 @@ function M.commitAttempt(shared, reward)
     end
     eventState.used = eventState.used + 1
     if reward then M.applyReward(shared, reward, true) end
+    local missionRewards = EventMissions.recordAttempt(shared, pending.key)
     shared._pendingEventAttempt = nil
     shared.save()
-    return true
+    return true, missionRewards
 end
 
 function M.cancelAttempt(shared)

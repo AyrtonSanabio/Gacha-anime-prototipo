@@ -26,7 +26,7 @@ function EventHiLoScene:onCreate()
     ui.background(self, "bg_home.png")
     ui.dim(self, 165)
     ui.topBar(self, 90, "Maior ou Menor")
-    EventGuide.mount(self, ui, Events, "hilo")
+    EventGuide.mount(self, ui, Events, shared, "hilo")
 
     local cardLabel = cardNode(self, cx, cy + 40)
     local potLabel = ui.label(self, "", cx, cy + 140, 20, cc.c3b(255, 225, 120))

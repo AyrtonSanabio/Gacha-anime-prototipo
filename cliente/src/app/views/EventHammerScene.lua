@@ -19,7 +19,7 @@ function EventHammerScene:onCreate()
     ui.background(self, "bg_home.png")
     ui.dim(self, 165)
     ui.topBar(self, 90, "Esmaga-Baú")
-    EventGuide.mount(self, ui, Events, "hammer")
+    EventGuide.mount(self, ui, Events, shared, "hammer")
 
     ui.sectionBand(self, cx - 250, cy + 150, 500, "Escolha um baú e esmague")
     local resultLabel = ui.label(self, "", cx, cy + 118, 16, cc.c3b(255, 230, 150))
