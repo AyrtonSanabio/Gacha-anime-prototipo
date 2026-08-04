@@ -939,7 +939,11 @@ end
 function M.beforeIncoming(battle, attacker, target, action)
     -- Roxo do Gojo Batalha nao pode ser esquivado nem anulado
     -- Mihawk nunca erra: esquiva, bloqueio e anulacao nao funcionam contra ele.
+    local skAtual = attacker.kit and attacker.kit[action]
+    -- Wado, o primeiro passo do Ciclo das Tres Espadas, nao erra.
+    local wado = attacker.id == 56 and (attacker.special or {}).zoroStep == 1
     local unstoppable = (attacker.id == 20131 and action == "ultimate") or attacker.id == 20077
+        or (skAtual and (skAtual.flawless or skAtual.unstoppable)) == true or wado
     -- Guarda-Sol da Nami Praia: anula a proxima ultimate inimiga.
     if action == "ultimate" and active(target, "parasol") then
         target.special.parasol = nil
@@ -1017,14 +1021,19 @@ function M.beforeIncoming(battle, attacker, target, action)
     if active(target, "dodgeNext") and math.random() < active(target, "dodgeNext").value then
         target.special.dodgeNext = nil
         if target.id == 20030 then addStack(target, "dodges", 1); target.special.dodgedRecently = true end
+        -- o contra-ataque vinha de um id hardcoded; agora sai da propria flag do
+        -- kit, entao qualquer personagem com counterOnDodge responde ao esquivar.
+        local resposta = active(target, "dodgeNext")
         return { prevented = true, reason = "dodge", counterBy = target,
-            counterRatio = target.id == 20030 and 100 or nil }
+            counterRatio = (resposta and resposta.counterRatio)
+                or (target.id == 20030 and 100 or nil) }
     end
     local guard = active(target, "counterGuard")
     if guard and action == "basic" then
         target.special.counterGuard = nil
         return { prevented = true, counterRatio = guard.counterRatio or 100 }
     end
+
     local team = target.team == "player" and battle.player or battle.enemy
     for _, ally in ipairs(team) do
         local teamCounter = active(ally, "teamCounter")
@@ -1057,6 +1066,9 @@ end
 
 local function customRatio(attacker, target, action, sk, combat)
     local ratio = sk.ratio or 0
+    -- Ciclo das Tres Espadas: Wado nao erra, Kitetsu crita mais, Enma fura
+    -- defesa. A flag existia no kit e nada a lia -- o basico dele era um golpe
+    -- comum de 100%, sem ciclo nenhum.
     if sk.alternating then
         local step = attacker.special.capoeiraStep or 1
         ratio = sk.alternating[step]
@@ -1278,7 +1290,10 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             effect(foe, "soaked", true, sk.soakAll)
         end
     end
-    if sk.emberChain then addStack(target, "ember", 1) end
+    if sk.emberChain then
+        local ultimo = event.hits and event.hits[#event.hits]
+        addStack(target, "ember", (ultimo and ultimo.crit) and 2 or 1)
+    end
     if sk.rerival and target.hp <= 0 and attacker.special then
         local foes = alive(combat, combat.enemyTeamOf(battle, attacker.team))
         local novo
@@ -1287,12 +1302,40 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         end
         attacker.special.rivalSlot = novo and novo.slot or nil
     end
+    -- Furia Super Saiyajin: "se ainda nao transformou, transforma na hora e
+    -- ataca de novo". A transformacao acontecia por outro caminho (o tick), mas
+    -- o golpe extra prometido no texto nunca existiu.
+    if sk.ssjTrigger and attacker.id == 20029 and target and target.hp > 0 then
+        if not active(attacker, "ssjForm") and not active(attacker, "exhausted") then
+            effect(attacker, "ssjForm", true, 99)
+            attacker.special.ssjRounds = 0
+            attacker.special.ssjBaseCrit = attacker.special.ssjBaseCrit or attacker.critRate
+            attacker.critRate = 1.0
+            local extra = combat.strike(attacker, target, sk.ratio or 335, sk.magic,
+                { battle = battle, action = action, actionToken = event })
+            event.hits[#event.hits + 1] = extra
+            event.damage = (event.damage or 0) + (extra.damage or 0)
+            event.ssjBurst = true
+        end
+    end
+    if sk.temperatureAll then
+        for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+            addStack(foe, "temperature", sk.temperatureAll)
+        end
+    end
     if sk.ember then
-        addStack(target, "ember", sk.ember)
-        if stackValue(target, "ember") >= 3 and not active(target, "emberBurn") then
+        -- critico acende o dobro de Brasas
+        local ultimo = event.hits and event.hits[#event.hits]
+        local quantas = sk.ember * ((ultimo and ultimo.crit) and 2 or 1)
+        addStack(target, "ember", quantas)
+        local brasas = stackValue(target, "ember")
+        if brasas >= 3 then
+            -- a queimadura acumula 3% da vida maxima POR BRASA, entao ela cresce
+            -- junto com a marca em vez de ser um patamar fixo de 6%. reaplicada
+            -- a cada acao para o valor acompanhar o numero atual de Brasas.
             effect(target, "emberBurn", true, 3)
             effect(target, "healBlock", true, 2)
-            Effects.apply(target, "burn", { mag = .06, dur = 3 })
+            Effects.apply(target, "burn", { mag = .03 * brasas, dur = 3 })
         end
     end
     if sk.spStrongest or sk.buffStrongest or sk.royalOrder then
@@ -1526,8 +1569,32 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.weaken then effect(target, "damageDown", sk.weaken, 1) end
     if sk.reflectWeaken then effect(target, "weakenIncoming", sk.reflectWeaken, 2) end
+    if sk.counterOnDodge and sk.dodgeNext then
+        effect(attacker, "dodgeNext", sk.dodgeNext, 3)
+        attacker.special.dodgeNext.counterRatio = sk.counterOnDodge
+    end
     if sk.dodgeNext then effect(attacker, "dodgeNext", sk.dodgeNext, 2) end
-    if sk.counterGuard then effect(attacker, "counterGuard", sk.counterRatio or 100, 3); attacker.special.counterGuard.counterRatio = sk.counterRatio end
+    -- Interposicao: escolhe o aliado mais ferido e intercepta o proximo golpe
+    -- dele. A flag existia no kit desde sempre e nenhuma linha a lia: o
+    -- carregado do Zoro Gutts era um passe de turno, sem dano e sem efeito.
+    if sk.guardAlly then
+        local allies = alive(combat, combat.teamOf(battle, attacker.team))
+        local ferido
+        for _, ally in ipairs(allies) do
+            if ally ~= attacker and (not ferido or ally.hp / ally.maxHp < ferido.hp / ferido.maxHp) then
+                ferido = ally
+            end
+        end
+        if ferido then
+            effect(attacker, "guardingAlly", ferido.slot, 3)
+            attacker.special.guardingAlly.slot = ferido.slot
+        end
+    end
+    if sk.counterGuard then
+        effect(attacker, "counterGuard", sk.counterRatio or 100, 3)
+        attacker.special.counterGuard.counterRatio = sk.counterRatio
+        attacker.special.counterGuard.reduction = sk.counterReduction
+    end
     if sk.teamCounter then effect(attacker, "teamCounter", true, 6) end
     if sk.meditate then effect(attacker, "meditate", sk.meditate, 2) end
     if sk.preyThreshold and target.slot == attacker.special.preySlot then
@@ -1838,6 +1905,15 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     -- virarem 16, e o contrato do kit dele pegou isso.
     local areaNoMesmoGolpe = sk.allEnemies or sk.rowAll or false
     if sk.allEnemies then targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+    elseif sk.lineSplash and target then
+        -- alvo principal mais UM da mesma fileira, cada um com o proprio ratio.
+        targets[1] = target
+        for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+            if foe ~= target and (foe.row or "front") == (target.row or "front") then
+                targets[2] = foe
+                break
+            end
+        end
     elseif attacker.id == 20128 and stackValue(attacker, "loot") >= 5 and target then
         areaNoMesmoGolpe = true
         -- cinco bonus roubados viram um banquete: o golpe atinge todo mundo.
@@ -1856,6 +1932,17 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     if #targets == 0 and (sk.ratio or 0) > 0 then event.noTarget = true; return event end
     local total = 0
     local ratios = sk.hits or { sk.ratio or 0 }
+    if sk.lineSplash then ratios = { sk.ratio or 0, sk.lineSplash } end
+    -- Ciclo das Tres Espadas: Wado nao erra, Kitetsu crita mais, Enma fura
+    -- defesa. A flag estava no kit e nenhuma linha a lia -- o basico dele era um
+    -- golpe comum de 100%, sem ciclo nenhum.
+    local zoroCritBonus, zoroIgnoreDef = 0, nil
+    if sk.zoroCycle and attacker.special then
+        local passo = ((attacker.special.zoroStep or 0) % 3) + 1
+        attacker.special.zoroStep = passo
+        if passo == 2 then zoroCritBonus = .20
+        elseif passo == 3 then ratios = { 120 }; zoroIgnoreDef = .20 end
+    end
     -- Golpes extras. Copia obrigatoria: sk.hits e a tabela COMPARTILHADA do
     -- catalogo -- crescer nela vazaria para todas as batalhas seguintes.
     local function comExtras(base, quantos, valor)
@@ -1981,12 +2068,24 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     if (sk.ratio or 0) > 0 or sk.hits or sk.bounce or sk.comboChances then
         for index, hitRatio in ipairs(ratios) do
             local varios = areaNoMesmoGolpe
+            -- Desfile de Laminas: o alvo escolhido leva um bonus, e esse bonus
+            -- cresce com quantos outros inimigos foram atingidos. As duas flags
+            -- estavam no kit e nenhuma linha as lia.
+            local bonusEscolhido = 0
+            if index == 1 and (sk.selectedBonus or sk.perOtherHit) then
+                bonusEscolhido = (sk.selectedBonus or 0)
+                    + (sk.perOtherHit or 0) * math.max(0, #targets - 1)
+            end
             local hitTarget = varios and nil or targets[index] or targets[1]
             local hitTargets = varios and targets or { hitTarget }
             for _, victim in ipairs(hitTargets) do
                 if victim and victim.hp > 0 then
                     local first = index == 1
-                    local ratio = customRatio(attacker, victim, action, { ratio = hitRatio,
+                    local ratioBase = hitRatio
+                    if bonusEscolhido > 0 and target and victim == target then
+                        ratioBase = ratioBase + bonusEscolhido
+                    end
+                    local ratio = customRatio(attacker, victim, action, { ratio = ratioBase,
                         alternating = sk.alternating, consumeFreedom = first and sk.consumeFreedom or nil,
                         perAliveAlly = sk.perAliveAlly, perAliveEnemy = sk.perAliveEnemy,
                         targetAtk = sk.targetAtk, allyAtk = sk.allyAtk, defRatio = sk.defRatio,
@@ -2018,13 +2117,14 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                     else
                         hit = combat.strike(attacker, victim, ratio, sk.magic, { battle = battle, action = action,
                             actionToken = event,
-                            ignoreDef = hitIgnoreDef,
+                            ignoreDef = hitIgnoreDef or zoroIgnoreDef,
                             bypassShield = sk.bypassShield or attacker.id == 20032,
                             forceCrit = sk.forceCrit
                                 or (attacker.id == 20116 and active(victim, "hateMark") ~= nil)
                                 or (sk.critAfterDodge and (attacker.special or {}).dodgedRecently ~= nil),
                             critMult = sk.critMult,
-                            critBonus = (sk.critBonus or 0) + (attacker.id == 20133 and .15 or 0) })
+                            critBonus = (sk.critBonus or 0) + zoroCritBonus
+                                + (attacker.id == 20133 and .15 or 0) })
                     end
                     event.hits[#event.hits + 1] = hit
                     total = total + (hit.damage or 0)

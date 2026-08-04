@@ -49,7 +49,7 @@ function M.outgoingMultiplier(attacker, target)
     if attacker.id == 20029 and active(attacker, "ssjForm") then mult = mult * 4.0 end
     -- Furia 1: +25% de ATK.
     if berserkRage(attacker) >= 1 then mult = mult * 1.25 end
-    if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .25) end
+    if attacker.id == 20105 then mult = mult * (1 + stackValue(target, "ember") * .50) end
     if attacker.id == 20113 and active(target, "soaked") then mult = mult * 1.30 end
     if attacker.id == 20134 and attacker.special then
         mult = mult * (target.slot == attacker.special.rivalSlot and 1.80 or .85)
@@ -133,6 +133,11 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
     -- Furia 3 (Armadura Rasgada): ele passa a sofrer 20% mais dano. E o preco do
     -- degrau que dobra a conversao de vida perdida em ATK.
     local mult = berserkRage(target) >= 3 and 1.20 or 1
+    -- Postura de Revide: enquanto a postura esta de pe, o dano recebido cai.
+    -- Precisa ficar aqui e nao em beforeIncoming, porque aquele hook so sabe
+    -- ANULAR um golpe -- quem trata reducao parcial e este.
+    local postura = active(target, "counterGuard")
+    if postura and postura.reduction then mult = mult * (1 - postura.reduction) end
     -- Crianca Relutante: enquanto o ATK dele for menor que o do inimigo mais
     -- forte, sofre 30% menos dano. A protecao se desliga sozinha conforme a
     -- escada dele sobe -- quanto mais perigoso fica, menos e protegido.
@@ -272,6 +277,21 @@ function M.splitIncomingDamage(target, raw)
         end
     end
     local team = target.team == "player" and battle.player or battle.enemy
+    -- Interposicao do Zoro Gutts: transfere 40% e reduz a parcela em 40%.
+    for _, ally in ipairs(team) do
+        if ally.id == 20127 and ally.hp > 0 and ally ~= target then
+            local guarda = active(ally, "guardingAlly")
+            if guarda and guarda.slot == target.slot then
+                ally.special.guardingAlly = nil
+                local levado = math.max(1, math.floor(raw * .40 * .60))
+                return {
+                    guardian = ally,
+                    targetDamage = math.floor(raw * .60),
+                    guardianDamage = levado,
+                }
+            end
+        end
+    end
     local guardian
     for _, ally in ipairs(team) do
         if ally.id == 20130 and ally.hp > 0 and ally ~= target then guardian = ally; break end
