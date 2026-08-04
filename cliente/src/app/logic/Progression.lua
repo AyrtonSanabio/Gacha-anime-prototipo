@@ -145,17 +145,11 @@ end
 -- ARTEFATOS equipados (6 slots TIPADOS por personagem, decisão do usuário
 -- 2026-07-16): cada slot aceita SÓ itens do seu tipo (item.gearSlot). Cada
 -- artefato dá % em HP/ATK/DEF conforme a raridade. Estado em shared.charEquip
--- ([charId] = { [slotIdx 1..6] = itemKey }).
+-- ([charId] = { [slotIdx 1..6] = instanceId }).
 -- ============================================================
-M.EQUIP_PCT = { Branco = 0.01, Verde = 0.02, Azul = 0.035, Roxo = 0.05 }
-M.GEAR_SLOTS = {
-    { key = "anel",     label = "Anel" },
-    { key = "capacete", label = "Capacete" },
-    { key = "bota",     label = "Bota" },
-    { key = "peitoral", label = "Peitoral" },
-    { key = "luva",     label = "Luva" },
-    { key = "colar",    label = "Colar" },
-}
+local EquipmentInstances = require("app.logic.EquipmentInstances")
+M.EQUIP_PCT = EquipmentInstances.config.rarityPct
+M.GEAR_SLOTS = EquipmentInstances.GEAR_SLOTS
 M.EQUIP_SLOTS = #M.GEAR_SLOTS
 M.GEAR_LABEL = {}
 for _, slot in ipairs(M.GEAR_SLOTS) do M.GEAR_LABEL[slot.key] = slot.label end
@@ -179,68 +173,17 @@ M.itemByKey = itemByKey
 
 -- índice do slot que aceita este tipo (nil = tipo desconhecido)
 function M.gearSlotIndex(gearSlot)
-    for index, slot in ipairs(M.GEAR_SLOTS) do
-        if slot.key == gearSlot then return index end
-    end
+    return EquipmentInstances.gearSlotIndex(gearSlot)
 end
 
 -- true se o item pode ocupar o slot idx
 function M.itemFitsSlot(item, idx)
-    local slot = M.GEAR_SLOTS[idx]
-    return slot ~= nil and item ~= nil and item.gearSlot == slot.key
-end
-
--- MIGRAÇÃO (idempotente, roda no boot): saves antigos tinham 4 slots
--- genéricos com qualquer artefato. Reposiciona cada item equipado no slot do
--- seu tipo; sem vaga ou sem tipo, devolve pro inventário. Devolve true se
--- mudou algo (pra quem chamou decidir salvar).
-function M.migrateCharEquip(shared, ITEMS)
-    local byKey = {}
-    for _, it in ipairs(ITEMS) do byKey[it.key] = it end
-    local changed = false
-    for charId, eq in pairs(shared.charEquip or {}) do
-        -- fase 1: tira TODOS os deslocados dos slots (senão um destino ainda
-        -- ocupado por item que também vai sair causaria devolução indevida)
-        local moved = {}
-        for slotIdx, key in pairs(eq) do
-            local item = byKey[key]
-            local wanted = item and M.gearSlotIndex(item.gearSlot) or nil
-            if item == nil or wanted == nil then
-                -- item sumiu do catálogo ou sem tipo: devolve
-                if item ~= nil then
-                    shared.inventory[key] = (shared.inventory[key] or 0) + 1
-                end
-                eq[slotIdx] = nil
-                changed = true
-            elseif wanted ~= slotIdx then
-                moved[#moved + 1] = { to = wanted, key = key }
-                eq[slotIdx] = nil
-                changed = true
-            end
-        end
-        -- fase 2: realoca no slot do tipo; sem vaga, devolve pro inventário
-        for _, mv in ipairs(moved) do
-            if eq[mv.to] == nil then
-                eq[mv.to] = mv.key
-            else
-                shared.inventory[mv.key] = (shared.inventory[mv.key] or 0) + 1
-            end
-        end
-        if next(eq) == nil then shared.charEquip[charId] = nil end
-    end
-    return changed
+    return EquipmentInstances.itemFitsSlot(item, idx)
 end
 
 function M.equipBonusPct(shared, id)
-    local eq = shared.charEquip and shared.charEquip[id]
-    if not eq then return 0 end
-    local porChave = itemByKey()
-    local pct = 0
-    for _, key in pairs(eq) do
-        local it = porChave[key]
-        if it then pct = pct + (M.EQUIP_PCT[it.rarity] or 0.01) end
-    end
-    return pct
+    EquipmentInstances.migrate(shared)
+    return EquipmentInstances.characterBonus(shared, id).pct
 end
 
 -- stats EFETIVOS (nível + estrelas + pedras + vínculos + artefatos + passiva).
@@ -265,13 +208,18 @@ function M.effectiveStats(shared, character)
     st.defPhysical = st.defPhysical + bdef
     st.defMagical = st.defMagical + bdef
     -- ARTEFATOS equipados (% em HP/ATK/DEF)
-    local epct = M.equipBonusPct(shared, character.id)
-    if epct > 0 then
-        st.hp = st.hp * (1 + epct)
-        st.atk = st.atk * (1 + epct)
-        st.defPhysical = st.defPhysical * (1 + epct)
-        st.defMagical = st.defMagical * (1 + epct)
+    EquipmentInstances.migrate(shared)
+    local equipBonus = EquipmentInstances.characterBonus(shared, character.id)
+    if equipBonus.pct > 0 then
+        st.hp = st.hp * (1 + equipBonus.pct)
+        st.atk = st.atk * (1 + equipBonus.pct)
+        st.defPhysical = st.defPhysical * (1 + equipBonus.pct)
+        st.defMagical = st.defMagical * (1 + equipBonus.pct)
     end
+    st.hp = st.hp + equipBonus.hp
+    st.atk = st.atk + equipBonus.atk
+    st.defPhysical = st.defPhysical + equipBonus.def
+    st.defMagical = st.defMagical + equipBonus.def
     -- PASSIVA do kit, deterministica por id.
     local pv = require("app.logic.Skills").passiveFor(character)
     if pv.stat == "hp" then st.hp = st.hp * (1 + pv.pct)
@@ -293,21 +241,14 @@ function M.charPower(shared, character)
     return CharacterData.combatPowerFromStats((M.effectiveStats(shared, character)))
 end
 
--- poder somado de uma lista de ids (equipe) + bônus global de EQUIPAMENTO.
--- O BattleScene aplica Equipment.getTotalBonus nos stats reais de combate,
--- então o poder da conta inclui esse bônus AQUI (fonte única) -- HUD,
--- Ranking, Formação, Arena, Torre, WorldBoss e Campanha leem o mesmo número.
+-- Poder somado da equipe. effectiveStats já inclui exatamente as mesmas peças
+-- individuais que o combate usa; não existe mais bônus global duplicado.
 function M.teamPower(shared, ids)
-    local CharacterData = require("app.logic.CharacterData")
     local CharacterRegistry = require("app.characters.CharacterRegistry")
     local total = 0
     for _, id in ipairs(ids) do
         local c = CharacterRegistry.identity(id)
         if c then total = total + M.charPower(shared, c) end
-    end
-    if total > 0 and shared.equipment then
-        local Equipment = require("app.logic.Equipment")
-        total = total + CharacterData.getBonusCombatPower(Equipment.getTotalBonus(shared.equipment))
     end
     return total
 end

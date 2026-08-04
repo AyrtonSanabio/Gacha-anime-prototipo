@@ -706,6 +706,13 @@ formação limpa o slot em vez de quebrar; `validate_game.py` passa.
 
 ## B26. EquipmentScene — artefatos individuais com nível próprio
 
+**Implementado em 2026-08-03:** artefatos agora são instâncias persistentes com
+`id`, `key`, `level` e `owner`. Inventário fungível e `charEquip` por chave são
+migrados no boot; tiers globais viram peças individuais com o bônus legado
+absorvido e são aposentados. Loja, recompensas, mochila, detalhe do personagem,
+desmontagem, perfil, formação e combate usam a mesma fonte. A tela de equipamentos
+permite escolher o personagem da formação e evoluir cada peça separadamente.
+
 O usuário escolheu o modelo de **peças individuais**: cada artefato é um objeto
 com nível próprio, que se equipa em um personagem específico, para concentrar
 investimento em quem mais compensa.

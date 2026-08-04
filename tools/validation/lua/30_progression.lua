@@ -29,6 +29,7 @@ end)
 
 test("equipment_progression", function()
     local Equipment = require("app.logic.Equipment")
+    local EquipmentInstances = require("app.logic.EquipmentInstances")
     local Progression = require("app.logic.Progression")
     local previous = -1
     for tier = 0, Equipment.TIER_MAX do
@@ -54,6 +55,57 @@ test("equipment_progression", function()
     assert(upgrades >= 1 and Progression.totalStars(shared, c.id, c.stars) == Progression.MAX_STARS)
     local capped, _, capReason = Progression.starUp(shared, c)
     assert(not capped and capReason == "max")
+
+    local items = require("app.items")
+    local artifact
+    for _, item in ipairs(items) do
+        if item.category == "Artefatos" then artifact = item break end
+    end
+    assert(artifact, "catalogo sem artefato para testar migracao")
+    local legacy = {
+        inventory = { [artifact.key] = 2 },
+        charEquip = { [c.id] = { [1] = artifact.key } },
+        equipment = {
+            Weapon={tier=5,awaken=0}, Armor={tier=4,awaken=0},
+            Helmet={tier=3,awaken=0}, Boots={tier=2,awaken=0},
+            Accessory={tier=1,awaken=0}, Ring={tier=0,awaken=0},
+        },
+        formation = { selectedIds = { c.id } },
+        ownedCharacters = { c.id },
+        playerCurrency = { coin = 1000000 },
+        charProgress = {}, characterShards = {},
+    }
+    local legacyAccountBonus = CharacterData.getBonusCombatPower(
+        Equipment.getTotalBonus(legacy.equipment))
+    local basePower = Progression.charPower({
+        inventory={}, charEquip={}, equipmentInstances={version=1,nextId=1,items={}},
+        charProgress={}, characterShards={}, ownedCharacters={},
+    }, c)
+    assert(EquipmentInstances.migrate(legacy), "save antigo nao foi migrado")
+    assert(legacy.equipment == nil and legacy.equipmentInstances.version == 1)
+    local all = EquipmentInstances.all(legacy)
+    assert(#all >= 7, "nenhum item antigo pode sumir na conversao")
+    assert(Progression.teamPower(legacy, { c.id }) >= basePower + legacyAccountBonus,
+        "poder total caiu apos absorver tiers antigos")
+
+    local sameKey = {}
+    for _, instance in ipairs(all) do
+        if instance.key == artifact.key then sameKey[#sameKey + 1] = instance end
+    end
+    assert(#sameKey >= 2, "contagem fungivel nao virou instancias")
+    sameKey[1].level, sameKey[2].level = 3, 9
+    assert(sameKey[1].level ~= sameKey[2].level,
+        "pecas da mesma chave precisam aceitar niveis diferentes")
+    local targetSlot = EquipmentInstances.gearSlotIndex(artifact.gearSlot)
+    local targetId = CharacterData.sampleRoster[2].id
+    local originalLevel = sameKey[2].level
+    assert(EquipmentInstances.equip(legacy, sameKey[2].id, targetId, targetSlot))
+    assert(sameKey[2].owner == targetId and sameKey[2].level == originalLevel,
+        "mover peca alterou o nivel")
+    local beforeUpgrade = Progression.charPower(legacy, CharacterData.sampleRoster[2])
+    assert(EquipmentInstances.upgrade(legacy, sameKey[2].id))
+    local afterUpgrade = Progression.charPower(legacy, CharacterData.sampleRoster[2])
+    assert(afterUpgrade > beforeUpgrade, "upgrade nao alterou o poder exibido")
 end)
 
 test("formation", function()
@@ -117,7 +169,11 @@ test("lookup_indexes_and_formatting", function()
 
     -- equipBonusPct: soma a % de cada artefato equipado, ignorando chave morta
     local alvo = CharacterData.sampleRoster[1]
-    local primeiro = ITENS[1]
+    local primeiro
+    for _, item in ipairs(ITENS) do
+        if item.category == "Artefatos" then primeiro = item break end
+    end
+    assert(primeiro, "catalogo sem artefato")
     local shared = { charEquip = { [alvo.id] = { [1] = primeiro.key, [2] = "__morto__" } } }
     local esperado = Progression.EQUIP_PCT[primeiro.rarity] or 0.01
     local obtido = Progression.equipBonusPct(shared, alvo.id)

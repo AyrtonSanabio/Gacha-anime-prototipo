@@ -63,7 +63,6 @@ end
 
 function BattleScene:onCreate()
     local CharacterData = require("app.logic.CharacterData")
-    local Equipment = require("app.logic.Equipment")
     local Formation = require("app.logic.Formation")
     local Progression = require("app.logic.Progression")
     local shared = require("app.shared_state")
@@ -114,7 +113,6 @@ function BattleScene:onCreate()
     shared.pendingBattle = nil
 
     local playerChars = BattleTeamBuilder.player(shared, Formation, CharacterData)
-    local equip = Equipment.getTotalBonus(shared.equipment)
     local playerUnits, playerLevels = {}, {}
     -- playerPower e enemyBasePower precisam da MESMA base (stats de ficha):
     -- medir o jogador pela unidade de combate inflava o poder com o
@@ -127,10 +125,6 @@ function BattleScene:onCreate()
             require("app.logic.TrialTower").applyBlessings(shared, stats)
         end
         playerLevels[slot] = level
-        stats.hp = stats.hp + (equip.hp or 0) / Config.teamSize
-        stats.atk = stats.atk + (equip.atk or 0) / Config.teamSize
-        stats.defPhysical = stats.defPhysical + (equip.def or 0) / Config.teamSize
-        stats.defMagical = stats.defMagical + (equip.def or 0) / Config.teamSize
         playerPower = playerPower + CharacterData.combatPowerFromStats(stats)
         playerUnits[slot] = Combat.makeUnit(character, stats, "player", slot)
     end

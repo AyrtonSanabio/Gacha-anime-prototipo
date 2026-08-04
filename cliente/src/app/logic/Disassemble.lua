@@ -98,11 +98,13 @@ function M.execute(shared, chars)
         totals.stones = totals.stones + r.stones
         totals.count = totals.count + 1
 
-        -- artefatos equipados voltam inteiros
+        -- Artefatos são instâncias: desmontar só remove o dono, preservando
+        -- nível e identidade da peça no inventário.
         local eq = shared.charEquip[char.id]
         if eq then
-            for _, key in pairs(eq) do
-                shared.inventory[key] = (shared.inventory[key] or 0) + 1
+            local EquipmentInstances = require("app.logic.EquipmentInstances")
+            for _, instanceId in pairs(eq) do
+                EquipmentInstances.unequip(shared, instanceId)
             end
             shared.charEquip[char.id] = nil
         end

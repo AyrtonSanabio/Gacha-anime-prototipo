@@ -70,6 +70,7 @@ function ShopScene:onCreate()
     audio.playSound("sounds/sfx_transition.mp3")
     audio.playMusic(require("app.music").sectionTrack("market"), true)
     local ITEMS = require("app.items")
+    local EquipmentInstances = require("app.logic.EquipmentInstances")
     local shared = require("app.shared_state")
     local ShopStock = require("app.logic.ShopStock")
     ShopStock.ensureDay(shared, ITEMS)
@@ -178,7 +179,9 @@ function ShopScene:onCreate()
                         return
                     end
                     StateService.spendCurrency(shared, it.currency, it.price)
-                    shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
+                    if not EquipmentInstances.grant(shared, it.key, 1) then
+                        shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
+                    end
                     if it.currency == "coin" then
                         coinLabel:setString(ui.formatAmount(shared.playerCurrency.coin))
                     else
@@ -189,7 +192,9 @@ function ShopScene:onCreate()
                     audio.playSound("sounds/sfx_coin.mp3")
                     audio.playSound("sounds/sfx_purchase.mp3")
                     StateService.commit(shared)
-                    toast(self, "Comprou " .. it.name .. "! (" .. shared.inventory[it.key] .. " no inventário)")
+                    local owned = it.gearSlot and EquipmentInstances.countByKey(shared, it.key)
+                        or shared.inventory[it.key]
+                    toast(self, "Comprou " .. it.name .. "! (" .. owned .. " no inventário)")
                 end)
             card:setOpacity(0)
             card:setScaleX(cardW / 130)
@@ -273,7 +278,9 @@ function ShopScene:onCreate()
             if shared.playerCurrency.diamond < COST then toast(self, "Precisa de 100 diamantes"); return end
             StateService.spendCurrency(shared, "diamond", COST)
             local it = ITEMS[math.random(#ITEMS)]
-            shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
+            if not EquipmentInstances.grant(shared, it.key, 1) then
+                shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
+            end
             diamondLabel:setString(ui.formatAmount(shared.playerCurrency.diamond))
             StateService.commit(shared)
             audio.playSound("sounds/sfx_purchase.mp3")

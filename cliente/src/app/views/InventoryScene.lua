@@ -126,7 +126,13 @@ function InventoryScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local ITEMS = require("app.items")
     local InventoryActions = require("app.logic.InventoryActions")
+    local EquipmentInstances = require("app.logic.EquipmentInstances")
     local shared = require("app.shared_state")
+    EquipmentInstances.migrate(shared)
+    local function itemCount(item)
+        if item.gearSlot then return EquipmentInstances.countByKey(shared, item.key) end
+        return shared.inventory[item.key] or 0
+    end
     local W, H = display.width, display.height
     local cx, cy = display.cx, display.cy
 
@@ -183,7 +189,7 @@ function InventoryScene:onCreate()
     local function filteredItems()
         local out = {}
         for _, it in ipairs(ITEMS) do
-            local count = shared.inventory[it.key] or 0
+            local count = itemCount(it)
             if count > 0 and (activeCategory == "Todos" or it.category == activeCategory) then
                 out[#out + 1] = it
             end
@@ -193,7 +199,7 @@ function InventoryScene:onCreate()
                 local ra, rb = RARITY_ORDER[a.rarity] or 0, RARITY_ORDER[b.rarity] or 0
                 if ra ~= rb then return ra > rb end
             elseif sortMode == 2 then
-                local ca, cb = shared.inventory[a.key] or 0, shared.inventory[b.key] or 0
+                local ca, cb = itemCount(a), itemCount(b)
                 if ca ~= cb then return ca > cb end
             end
             return a.name < b.name
@@ -244,7 +250,7 @@ function InventoryScene:onCreate()
             { w = 138, h = 126 })
         detailIcon:setLocalZOrder(2)
         animateItemIcon(detailIcon, pcx, detailIconY, 0, true)
-        local count = shared.inventory[it.key] or 0
+        local count = itemCount(it)
         rect(detailContainer, artX + artW - 58, artY, 58, 24, cc.c4b(20, 20, 20, 235), 3)
         ui.label(detailContainer, "x" .. count, artX + artW - 8, artY + 12, 12,
             ui.HIFI_YELLOW, "right"):setLocalZOrder(4)
@@ -302,7 +308,11 @@ function InventoryScene:onCreate()
             hit:setScaleY(0.33)
             hit:onClicked(function()
                 ui.playClick()
-                local c = shared.inventory[it.key] or 0
+                if it.gearSlot then
+                    self:getApp():enterScene("EquipmentScene")
+                    return
+                end
+                local c = itemCount(it)
                 if c <= 0 then
                     ui.toast(self, bd.main and "Você não tem esse item" or "Nada pra vender")
                     return
@@ -471,7 +481,7 @@ function InventoryScene:onCreate()
             local row = math.floor(posInPage / cols)
             local x = startX + col * spacingX
             local y = startY - row * spacingY
-            local count = shared.inventory[it.key] or 0
+            local count = itemCount(it)
             local isSelected = it.key == selectedKey
             local cardColor = isSelected and mixColor(ui.HIFI_WHITE, ui.HIFI_YELLOW, 0.24) or ui.HIFI_WHITE
             local cardBg = cc.LayerColor:create(ui.withAlpha(cardColor, 248), cardW, cardH)

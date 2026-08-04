@@ -60,17 +60,9 @@ local state = {
     -- 1..4 -> chave do item }; equipar consome do inventário, tirar devolve
     charEquip = {},
 
-    -- equipamento por slot: tier 0-18 (branco->lendário, Equipment.lua),
-    -- awaken 0-5 (despertar). Valores iniciais batem com o que a
-    -- EquipmentScene já mostrava hardcoded antes da Fase 3.
-    equipment = {
-        Weapon    = { tier = 5, awaken = 0 },
-        Armor     = { tier = 4, awaken = 0 },
-        Helmet    = { tier = 3, awaken = 0 },
-        Boots     = { tier = 2, awaken = 0 },
-        Accessory = { tier = 1, awaken = 0 },
-        Ring      = { tier = 0, awaken = 0 },
-    },
+    -- Peças individuais: cada artefato tem id, nível e dono próprios.
+    -- O formato legado em equipment/charEquip é absorvido no boot.
+    equipmentInstances = { version = 0, nextId = 1, items = {} },
 
     -- sistemas avançados de guilda (Guild.lua, numeros reais do union_config.txt)
     guild = {
@@ -394,8 +386,8 @@ local state = {
 -- então atualizar o jogo nunca zera nem perde progresso já salvo.
 -- só este subconjunto vai pro disco (nada de funções nem estado efêmero de UI)
 local PERSISTED_KEYS = {
-    "playerCurrency", "settings", "gachaPity", "recruit", "accountCreatedAt", "bellyMarket", "profile", "charEquip", "equipment",
-    "inventory", "events", "mail", "friends", "guild", "formation",
+    "playerCurrency", "settings", "gachaPity", "recruit", "accountCreatedAt", "bellyMarket", "profile", "charEquip",
+    "inventory", "events", "mail", "friends", "guild", "formation", "equipmentInstances",
     "dailyLogin", "eventState", "ownedCharacters", "characterShards",
     "missions", "quests", "charProgress", "characterLocks", "shopStock", "mining", "factionWar",
     "arena", "worldBoss", "trialTower", "explore", "campaign", "offline", "statistics",
@@ -475,9 +467,8 @@ end
 -- tinham 4 slots genéricos; reposiciona cada artefato no slot do seu tipo
 -- (anel/capacete/bota/peitoral/luva/colar) ou devolve pro inventário.
 do
-    local Progression = require("app.logic.Progression")
-    local ITEMS = require("app.items")
-    if Progression.migrateCharEquip(state, ITEMS) then bootNeedsSave = true end
+    local EquipmentInstances = require("app.logic.EquipmentInstances")
+    if EquipmentInstances.migrate(state) then bootNeedsSave = true end
 end
 
 -- data de criação da conta (login semanal: 1º mês = personagem completo por

@@ -38,7 +38,10 @@ function M.applyReward(shared, reward, deferSave)
     elseif reward.kind == "energy" then
         shared.playerCurrency.energy = shared.playerCurrency.energy + amount
     elseif reward.kind == "item" then
-        shared.inventory[reward.item] = (shared.inventory[reward.item] or 0) + amount
+        local EquipmentInstances = require("app.logic.EquipmentInstances")
+        if not EquipmentInstances.grant(shared, reward.item, amount) then
+            shared.inventory[reward.item] = (shared.inventory[reward.item] or 0) + amount
+        end
     end
     if not deferSave then shared.save() end
     return true

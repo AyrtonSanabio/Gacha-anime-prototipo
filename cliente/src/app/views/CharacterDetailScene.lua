@@ -67,6 +67,7 @@ function CharacterDetailScene:onCreate()
     audio.playMusic(require("app.music").currentHubTrack(), true)
     local CharacterRegistry = require("app.characters.CharacterRegistry")
     local Progression = require("app.logic.Progression")
+    local EquipmentInstances = require("app.logic.EquipmentInstances")
     local Formation = require("app.logic.Formation")
     local ITEMS = require("app.items")
     local shared = require("app.shared_state")
@@ -151,14 +152,9 @@ function CharacterDetailScene:onCreate()
     local slotIconNodes = {}
     local refresh -- forward (os slots redesenham stats/pwr ao equipar)
 
-    local function equippedKey(idx)
+    local function equippedInstanceId(idx)
         local eq = shared.charEquip[character.id]
         return eq and eq[idx] or nil
-    end
-
-    local function setEquipped(idx, key)
-        shared.charEquip[character.id] = shared.charEquip[character.id] or {}
-        shared.charEquip[character.id][idx] = key
     end
 
     -- overlay de escolha de artefato pro slot idx (só itens do TIPO do slot)
@@ -172,20 +168,15 @@ function CharacterDetailScene:onCreate()
         ui.label(root, "Escolha um item pro slot " .. string.upper(gear.label),
             cx, display.top - 60, 17, ui.HIFI_YELLOW)
 
-        local artifacts = {}
-        for _, it in ipairs(ITEMS) do
-            if it.category == "Artefatos" and it.gearSlot == gear.key
-                and (shared.inventory[it.key] or 0) > 0 then
-                artifacts[#artifacts + 1] = it
-            end
-        end
+        local artifacts = EquipmentInstances.availableForSlot(shared, idx)
         if #artifacts == 0 then
             ui.label(root, "Nenhum item de " .. gear.label .. " no inventário (compre na Loja)",
                 cx, cy, 15, cc.c3b(220, 180, 150))
         end
         local cols = 6
-        for i, it in ipairs(artifacts) do
+        for i, instance in ipairs(artifacts) do
             if i > 18 then break end
+            local it = EquipmentInstances.itemFor(instance)
             local col = (i - 1) % cols
             local row = math.floor((i - 1) / cols)
             local x = cx - (cols - 1) * 72 + col * 144
@@ -196,8 +187,8 @@ function CharacterDetailScene:onCreate()
             p:setScale(0.5)
             p:addTo(root)
             ui.label(root, it.name, x, y - 22, 11, ui.INK_TEXT)
-            ui.label(root, "x" .. (shared.inventory[it.key] or 0) ..
-                "  (+" .. math.floor((Progression.EQUIP_PCT[it.rarity] or 0.01) * 100 + 0.5) .. "%)",
+            ui.label(root, "Nv." .. instance.level ..
+                "  (+" .. math.floor(EquipmentInstances.bonusPct(instance) * 100 + 0.5) .. "%)",
                 x, y - 34, 9, cc.c3b(38, 110, 58))
             local hit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
             hit:setOpacity(0)
@@ -205,8 +196,7 @@ function CharacterDetailScene:onCreate()
             hit:setScaleY(86 / 110)
             hit:onClicked(function()
                 ui.playClick()
-                shared.inventory[it.key] = shared.inventory[it.key] - 1
-                setEquipped(idx, it.key)
+                EquipmentInstances.equip(shared, instance.id, character.id, idx)
                 StateService.commit(shared)
                 audio.playSound("sounds/sfx_equip.mp3")
                 root:removeFromParent()
@@ -234,14 +224,12 @@ function CharacterDetailScene:onCreate()
         hit:setScaleY(SLOT / 110)
         hit:onClicked(function()
             ui.playClick()
-            local key = equippedKey(sd.idx)
-            if key then
-                -- desequipa: devolve pro inventário
-                shared.inventory[key] = (shared.inventory[key] or 0) + 1
-                setEquipped(sd.idx, nil)
+            local instanceId = equippedInstanceId(sd.idx)
+            if instanceId then
+                EquipmentInstances.unequip(shared, instanceId)
                 StateService.commit(shared)
                 refresh(true)
-                ui.toast(self, gear.label .. " removido (voltou pro inventário)")
+                ui.toast(self, gear.label .. " removido (nível preservado)")
             else
                 openArtifactPicker(sd.idx)
             end
@@ -513,15 +501,16 @@ function CharacterDetailScene:onCreate()
         -- ícones dos slots de equipamento
         for idx, info in pairs(slotIconNodes) do
             if info.node then info.node:removeFromParent(); info.node = nil end
-            local key = equippedKey(idx)
-            if key then
-                local it = findItem(key)
+            local instanceId = equippedInstanceId(idx)
+            if instanceId then
+                local instance = EquipmentInstances.get(shared, instanceId)
+                local it = EquipmentInstances.itemFor(instance)
                 local p = ui.safeSprite(it and it.img or "roster_silhouette.png")
                 p:setPosition(info.x, info.y)
                 p:setScale(0.42)
                 p:addTo(self)
                 info.node = p
-                info.plus:setString("")
+                info.plus:setString(instance and tostring(instance.level) or "")
             else
                 info.plus:setString("+")
             end
