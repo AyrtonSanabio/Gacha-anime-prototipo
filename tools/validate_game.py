@@ -343,6 +343,11 @@ def validate_ui_comfort_contract() -> str:
         "escala da Arena deve vir de config")
     assert 'pending.mode == "arena" and team[1]' in team_builder, (
         "Arena deve manter apenas o personagem escolhido no time rival")
+    battle_scene = (SRC / "app" / "views" / "BattleScene.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    assert "if enemyUnits[slot] then" in battle_scene, (
+        "BattleScene deve aceitar equipes inimigas menores que seis unidades")
     campaign_logic = (SRC / "app" / "logic" / "Campaign.lua").read_text(encoding="utf-8-sig")
     campaign_backgrounds = (SRC / "app" / "logic" / "CampaignBackgroundData.lua").read_text(
         encoding="utf-8-sig"

@@ -675,7 +675,11 @@ function BattleScene:onCreate()
     local enemySpecs = Stage.slots("enemy", screen, Config.teamSize)
     for slot = 1, Config.teamSize do
         cards.player[slot] = createFighter(playerUnits[slot], playerSpecs[slot], false)
-        cards.enemy[slot] = createFighter(enemyUnits[slot], enemySpecs[slot], true)
+        -- Modos como Arena podem trazer menos de seis oponentes. O palco deve
+        -- refletir a equipe real, sem tentar criar um lutador a partir de nil.
+        if enemyUnits[slot] then
+            cards.enemy[slot] = createFighter(enemyUnits[slot], enemySpecs[slot], true)
+        end
     end
 
     local function floatNumber(card, text, color, big)
