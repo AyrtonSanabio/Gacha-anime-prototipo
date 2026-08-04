@@ -334,6 +334,15 @@ def validate_ui_comfort_contract() -> str:
         "World Boss deve persistir formacao dedicada")
     assert "Equipe do World Boss" in formation_scene_source and "_formationContext" in formation_scene_source, (
         "editor de formacao deve aceitar o contexto do World Boss")
+    arena_logic = (SRC / "app" / "logic" / "Arena.lua").read_text(encoding="utf-8-sig")
+    arena_config = (SRC / "app" / "logic" / "ArenaConfig.lua").read_text(encoding="utf-8-sig")
+    team_builder = (SRC / "app" / "battle" / "BattleTeamBuilder.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    assert "Config.DIFFICULTIES" in arena_logic and "M.DIFFICULTIES" in arena_config, (
+        "escala da Arena deve vir de config")
+    assert 'pending.mode == "arena" and team[1]' in team_builder, (
+        "Arena deve manter apenas o personagem escolhido no time rival")
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"

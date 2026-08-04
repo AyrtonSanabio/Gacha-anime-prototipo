@@ -34,10 +34,15 @@ function M.enemy(CharacterData, pending, seed, teamSize)
     if pending and pending.enemy then
         local enemy = pending.enemy
         local character = enemy.id and CharacterData.getById(enemy.id) or nil
-        if character and (enemy.boss == true or KitCatalog.has(character.id)) then
+        if character and (pending.mode == "arena" or enemy.boss == true
+            or KitCatalog.has(character.id)) then
             addUnique(team, used, character, 1)
         end
     end
+
+    -- A Arena é um duelo da equipe contra o personagem escolhido. Não preenche
+    -- as outras vagas com rivais aleatórios como nas batalhas 6x6.
+    if pending and pending.mode == "arena" and team[1] then return team end
 
     local roster = {}
     for _, character in ipairs(CharacterData.sampleRoster) do

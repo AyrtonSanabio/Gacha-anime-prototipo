@@ -42,7 +42,8 @@ function ArenaScene:onCreate()
         shared.pendingBattle = {
             mode = "arena",
             returnScene = "ArenaScene",
-            arena = { name = rival.character.name, power = rival.power },
+            arena = { name = rival.character.name, power = rival.power,
+                difficulty = rival.difficulty.key },
             enemy = {
                 id = rival.character.id,
                 name = rival.character.name,
@@ -64,18 +65,19 @@ function ArenaScene:onCreate()
     end
     local seed = (tonumber(os.date("%j")) or 1) + (shared.arena.rank or 1)
     local risks = Arena.RISKS
-    local riskColors = { cc.c4b(66, 145, 92, 255), cc.c4b(190, 143, 45, 255), cc.c4b(176, 62, 62, 255) }
     local cardW, cardH, cardY = 180, 350, display.bottom + 126
     local cardCenters = { cx - 210, cx, cx + 210 }
     for index, risk in ipairs(risks) do
         local character = candidates[((seed + index * 47) % #candidates) + 1]
-        local rival = { character = character, power = math.floor(teamPower * risk.multiplier) }
+        local rival = { character = character,
+            power = Arena.challengePower(teamPower, risk.key), difficulty = risk }
+        local riskColor = cc.c4b(risk.color[1], risk.color[2], risk.color[3], 255)
         local centerX = cardCenters[index]
         local cardX = centerX - cardW / 2
         ui.mangaPanel(self, cardX, cardY, cardW, cardH,
             { z = 1, title = risk.label, titleSize = 10, titleHeight = 26,
-                accent = riskColors[index] })
-        local accent = cc.LayerColor:create(riskColors[index], 6, cardH)
+                accent = riskColor })
+        local accent = cc.LayerColor:create(riskColor, 6, cardH)
         accent:setPosition(cardX, cardY)
         self:addChild(accent, 3)
 
@@ -86,7 +88,8 @@ function ArenaScene:onCreate()
         ui.plantFigure(artClip, character.fullbody or character.portrait,
             artW / 2, 0, artH * 1.02)
 
-        ui.label(self, "PWR " .. rival.power, centerX, cardY + 70, 14, ui.HIFI_BLACK)
+        ui.label(self, "1 PERSONAGEM  ·  PWR " .. rival.power,
+            centerX, cardY + 70, 12, ui.HIFI_BLACK)
             :setLocalZOrder(4)
         local buttonY = cardY + 22
         ui.actionButton(self, "Desafiar", centerX, buttonY, 150, 38,

@@ -445,6 +445,10 @@ chefe ao arquivo de dados o coloca no rodízio sem tocar em código.
 
 ## B16. ArenaScene — desafiar um personagem, não uma equipe
 
+**Status 2026-08-03:** concluído. Cada opção enfrenta apenas o personagem do
+card. Chaves, rótulos, cores e multiplicadores estão em `ArenaConfig`; o poder
+do desafio é determinístico para a mesma equipe e dificuldade.
+
 **Estado atual:** o desafio é contra uma equipe inteira.
 
 **Esperado:** o confronto passa a ser contra **o personagem escolhido**, com

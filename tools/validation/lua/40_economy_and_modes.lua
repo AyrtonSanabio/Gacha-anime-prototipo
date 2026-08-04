@@ -284,6 +284,7 @@ end)
 
 test("arena_and_disassemble_guards", function()
     local Arena = require("app.logic.Arena")
+    local BattleTeamBuilder = require("app.battle.BattleTeamBuilder")
     local Dis = require("app.logic.Disassemble")
     local saves = 0
     local c1, c2 = CharacterData.sampleRoster[1], CharacterData.sampleRoster[2]
@@ -301,6 +302,16 @@ test("arena_and_disassemble_guards", function()
     local migrated = { arena={date=os.date("%Y-%m-%d"),attemptsToday=0,winsToday=3,rank=50} }
     Arena.ensureDay(migrated)
     assert(migrated.arena.attemptsToday == 3 and migrated.arena.winsToday == nil)
+    local balancedA = Arena.challengePower(123456, "balanced")
+    local balancedB = Arena.challengePower(123456, "balanced")
+    assert(balancedA == balancedB and balancedA == math.floor(123456 * Arena.RISKS[2].multiplier),
+        "mesma dificuldade deve produzir poder reproduzivel")
+    local rival = CharacterData.sampleRoster[1]
+    local arenaTeam = BattleTeamBuilder.enemy(CharacterData, {
+        mode = "arena", enemy = { id = rival.id },
+    }, 9, 6)
+    assert(#arenaTeam == 1 and arenaTeam[1].id == rival.id,
+        "Arena deve enfrentar somente o personagem escolhido")
     assert(#Dis.quickSelect(shared) == 0)
     local blocked, lockReason = Dis.execute(shared, {c2})
     assert(not blocked and lockReason:find("protegido"))

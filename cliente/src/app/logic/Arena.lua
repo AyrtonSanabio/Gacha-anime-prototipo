@@ -1,4 +1,5 @@
 local M = {}
+local Config = require("app.logic.ArenaConfig")
 
 M.FREE_PER_DAY = 5
 M.RANK_WIN_MIN = 50
@@ -7,11 +8,21 @@ M.RANK_LOSS_MIN = 10
 M.RANK_LOSS_MAX = 60
 M.COIN_MIN = 3000
 M.COIN_MAX = 12000
-M.RISKS = {
-    { multiplier = 0.78, label = "Acessivel" },
-    { multiplier = 0.98, label = "Equilibrado" },
-    { multiplier = 1.16, label = "Alto risco" },
-}
+M.RISKS = Config.DIFFICULTIES
+
+function M.difficulty(key)
+    for _, difficulty in ipairs(Config.DIFFICULTIES) do
+        if difficulty.key == key then return difficulty end
+    end
+    return nil
+end
+
+function M.challengePower(teamPower, difficultyKey)
+    local difficulty = M.difficulty(difficultyKey)
+    if not difficulty then return nil end
+    teamPower = math.max(1, math.floor(tonumber(teamPower) or 1))
+    return math.max(1, math.floor(teamPower * difficulty.multiplier))
+end
 
 function M.ensureDay(shared, now)
     shared.arena = shared.arena or {}

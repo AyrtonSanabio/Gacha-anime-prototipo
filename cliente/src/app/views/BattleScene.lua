@@ -144,8 +144,8 @@ function BattleScene:onCreate()
     local enemyChars = BattleTeamBuilder.enemy(CharacterData, pending, seed, Config.teamSize)
     local isBossBattle = pending and pending.enemy and pending.enemy.boss == true
     local enemyBaseStats, enemyBasePower = {}, 0
-    for slot = 1, Config.teamSize do
-        enemyBaseStats[slot] = CharacterData.getStatAtLevel(enemyChars[slot], playerLevels[slot])
+    for slot, character in ipairs(enemyChars) do
+        enemyBaseStats[slot] = CharacterData.getStatAtLevel(character, playerLevels[slot])
         enemyBasePower = enemyBasePower + CharacterData.combatPowerFromStats(enemyBaseStats[slot])
     end
     -- Poder-alvo do MODO vale pra toda batalha que o fornecer (campanha comum,
@@ -154,8 +154,7 @@ function BattleScene:onCreate()
     local targetPower = (pending.enemy and pending.enemy.targetPower) or playerPower
     local enemyStatScale = targetPower / math.max(1, enemyBasePower)
     local enemyUnits = {}
-    for slot = 1, Config.teamSize do
-        local character = enemyChars[slot]
+    for slot, character in ipairs(enemyChars) do
         local boss = isBossBattle and slot == 1
         local slotScale = boss and enemyStatScale
             or enemyStatScale * (isBossBattle and Config.enemy.bossMinionDifficultyFactor or 1)
