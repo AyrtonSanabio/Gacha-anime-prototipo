@@ -114,6 +114,10 @@ function M.statusList(unit)
                 key = key, label = meta.label, short = meta.short,
                 polarity = meta.polarity, color = meta.color, icon = meta.icon,
                 marker = meta.marker, dur = state.turns,
+                -- acumulos sao guardados como { value = N } SEM turns, entao ate
+                -- aqui o chip so tinha a duracao para mostrar -- e ela e nil.
+                -- Resultado: um alvo com 1 Brasa e um com 8 apareciam iguais.
+                value = state.value,
             }
         end
     end

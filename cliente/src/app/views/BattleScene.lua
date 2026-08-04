@@ -434,8 +434,11 @@ function BattleScene:onCreate()
                 sprite:setScale(22 / math.max(1, sprite:getContentSize().height))
                 sprite:setPosition(x, 0)
                 card.statusRoot:addChild(sprite)
-                if effect.dur and effect.dur < 90 then
-                    ui.titleLabel(card.statusRoot, tostring(effect.dur), x + 10, -8, 8,
+                -- contagem tem prioridade sobre duracao: em acumulo o que
+                -- importa e QUANTOS, nao por quanto tempo.
+                local numero = effect.value or (effect.dur and effect.dur < 90 and effect.dur)
+                if numero and numero > 1 then
+                    ui.titleLabel(card.statusRoot, tostring(numero), x + 10, -8, 8,
                         cc.c3b(250, 250, 250))
                 end
             else
@@ -443,8 +446,9 @@ function BattleScene:onCreate()
                 local chip = cc.LayerColor:create(cc.c4b(color[1], color[2], color[3], 238), 28, 18)
                 chip:setPosition(x - 14, -9)
                 card.statusRoot:addChild(chip)
+                local numero = effect.value or effect.dur
                 local text = (effect.icon or effect.short or "FX")
-                    .. (effect.dur and tostring(effect.dur) or "")
+                    .. (numero and tostring(numero) or "")
                 ui.titleLabel(card.statusRoot, text, x, 0, 8, cc.c3b(18, 18, 18))
             end
         end
@@ -1256,6 +1260,15 @@ function BattleScene:onCreate()
             actorCard.figure:runAction(cc.Sequence:create(
                 cc.TintTo:create(.08, 255, 220, 120), cc.TintTo:create(.18, 255, 255, 255)))
         elseif not actorCard.dead then
+            -- Som do dano continuo: um por tipo, mesmo que varios efeitos
+            -- tenham queimado no mesmo tick, para nao empilhar audio.
+            local jaSoou = {}
+            for _, dot in ipairs((event.tick and event.tick.events) or {}) do
+                if not jaSoou[dot.key] then
+                    jaSoou[dot.key] = true
+                    CombatAudio.feedback(dot.key)
+                end
+            end
             local acting = not event.stunned and not event.diedToDot
             actorCard.body:stopAllActions()
             actorCard.body:setPosition(0, 0)

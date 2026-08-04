@@ -1174,6 +1174,20 @@ local function lastHitDamage(event)
     return (hit and hit.damage) or 0
 end
 
+-- A queimadura das Brasas vale 3% da vida maxima POR BRASA e precisa ser
+-- reaplicada sempre que a contagem muda -- inclusive na cadeia da ultimate, que
+-- antes so empilhava Brasa e deixava a queimadura no valor antigo. Era por isso
+-- que ele acumulava 7 Brasas e continuava queimando como se tivesse 3.
+-- E dano verdadeiro: Effects.tick desconta direto da vida, sem passar pela
+-- formula de defesa.
+local function atualizaQueimadura(Effects, target)
+    local brasas = stackValue(target, "ember")
+    if brasas < 3 then return end
+    effect(target, "emberBurn", true, 3)
+    effect(target, "healBlock", true, 2)
+    Effects.apply(target, "burn", { mag = .03 * brasas, dur = 3 })
+end
+
 local function applyAfterHit(combat, Effects, battle, attacker, target, action, sk, event)
     -- Furia do Berserker: 1 carga por inimigo abatido nesta acao, ate 5.
     if attacker.id == 20127 and attacker.special then
@@ -1293,6 +1307,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.emberChain then
         local ultimo = event.hits and event.hits[#event.hits]
         addStack(target, "ember", (ultimo and ultimo.crit) and 2 or 1)
+        atualizaQueimadura(Effects, target)
     end
     if sk.rerival and target.hp <= 0 and attacker.special then
         local foes = alive(combat, combat.enemyTeamOf(battle, attacker.team))
@@ -1326,17 +1341,8 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.ember then
         -- critico acende o dobro de Brasas
         local ultimo = event.hits and event.hits[#event.hits]
-        local quantas = sk.ember * ((ultimo and ultimo.crit) and 2 or 1)
-        addStack(target, "ember", quantas)
-        local brasas = stackValue(target, "ember")
-        if brasas >= 3 then
-            -- a queimadura acumula 3% da vida maxima POR BRASA, entao ela cresce
-            -- junto com a marca em vez de ser um patamar fixo de 6%. reaplicada
-            -- a cada acao para o valor acompanhar o numero atual de Brasas.
-            effect(target, "emberBurn", true, 3)
-            effect(target, "healBlock", true, 2)
-            Effects.apply(target, "burn", { mag = .03 * brasas, dur = 3 })
-        end
+        addStack(target, "ember", sk.ember * ((ultimo and ultimo.crit) and 2 or 1))
+        atualizaQueimadura(Effects, target)
     end
     if sk.spStrongest or sk.buffStrongest or sk.royalOrder then
         local allies = alive(combat, combat.teamOf(battle, attacker.team))

@@ -408,6 +408,10 @@ end
 function M.feedbackPlan(kind)
     if kind == "critical" then return { S.critical } end
     if kind == "miss" then return { S.miss } end
+    -- dano por efeito continuo tinha zero retorno sonoro: a vida caia sozinha no
+    -- inicio do turno e nada avisava de onde vinha.
+    if kind == "burn" then return { S.fire } end
+    if kind == "poison" or kind == "bleed" then return { S.hitLight } end
     return {}
 end
 
