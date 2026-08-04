@@ -11,12 +11,14 @@ function EventLuckyCatScene:onCreate()
     audio.playMusic(require("app.music").sectionTrack("events"), true)
     local shared = require("app.shared_state")
     local Events = require("app.logic.Events")
+    local EventGuide = require("app.widgets.EventGuide")
     Events.ensureDay(shared)
 
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_home.png")
     ui.dim(self, 170)
     ui.topBar(self, 90, "Gato da Sorte")
+    EventGuide.mount(self, ui, Events, "luckycat")
 
     -- brilho pulsante atrás do gato
     local glow = display.newSprite("hud/glow_sparkle.png", cx, cy + 20):addTo(self)

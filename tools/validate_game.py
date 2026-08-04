@@ -356,6 +356,21 @@ def validate_ui_comfort_contract() -> str:
         "erro precisa de leitura propria sobre o alvo")
     assert 'CombatAudio.feedback("critical")' in battle_scene, (
         "critico precisa de assinatura sonora no contato")
+    event_guide = (SRC / "app" / "widgets" / "EventGuide.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    assert "Events.presentationFor(key)" in event_guide, (
+        "guia dos minijogos deve consumir regras e premios do dominio")
+    for scene_name, event_key in (
+        ("EventDiceScene.lua", "dice"),
+        ("EventHammerScene.lua", "hammer"),
+        ("EventLuckyCatScene.lua", "luckycat"),
+        ("EventTreasureScene.lua", "treasure"),
+        ("EventHiLoScene.lua", "hilo"),
+    ):
+        event_scene = (SRC / "app" / "views" / scene_name).read_text(encoding="utf-8-sig")
+        assert f'EventGuide.mount(self, ui, Events, "{event_key}")' in event_scene, (
+            f"{scene_name} sem regra e premios antes da jogada")
     campaign_logic = (SRC / "app" / "logic" / "Campaign.lua").read_text(encoding="utf-8-sig")
     campaign_backgrounds = (SRC / "app" / "logic" / "CampaignBackgroundData.lua").read_text(
         encoding="utf-8-sig"

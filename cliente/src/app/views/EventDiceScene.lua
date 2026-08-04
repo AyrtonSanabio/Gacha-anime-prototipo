@@ -32,12 +32,14 @@ function EventDiceScene:onCreate()
     audio.playMusic(require("app.music").sectionTrack("events"), true)
     local shared = require("app.shared_state")
     local Events = require("app.logic.Events")
+    local EventGuide = require("app.widgets.EventGuide")
     Events.ensureDay(shared)
 
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_home.png")
     ui.dim(self, 165)
     ui.topBar(self, 90, "Dados da Sorte")
+    EventGuide.mount(self, ui, Events, "dice")
     ui.sectionBand(self, cx - 250, cy + 128, 500, "Duelo de dados")
 
     ui.label(self, "VOCÊ", cx - 150, cy + 96, 15, cc.c3b(150, 220, 255))

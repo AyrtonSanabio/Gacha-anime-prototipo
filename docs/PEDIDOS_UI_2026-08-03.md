@@ -523,6 +523,11 @@ pelo som.
 
 ## B20. Eventos — legibilidade e mecânica confusa (transversal aos minijogos)
 
+**Status 2026-08-03:** concluído. Dados, martelo, gato da sorte, tesouro e
+maior/menor compartilham uma faixa legível com regra curta e prêmios derivados
+das mesmas tabelas que creditam a recompensa. Tentativas e resultado nomeado
+permanecem visíveis em cada fluxo, usando as artes reais já presentes no jogo.
+
 **Estado atual:** os minijogos de evento têm dois problemas recorrentes.
 
 *Legibilidade:*

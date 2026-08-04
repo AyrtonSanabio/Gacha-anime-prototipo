@@ -274,4 +274,53 @@ function M.hiloGuess(currentCard, nextCard, higher)
     return nextCard < currentCard
 end
 
+-- Texto de orientacao derivado das mesmas tabelas que pagam a recompensa.
+-- Cenas apenas apresentam este contrato; valores nunca sao redigitados nelas.
+M.PRESENTATION = {
+    dice = { rule = "Maior soma vence; uma dupla acrescenta bonus." },
+    hammer = { rule = "Escolha um bau: cada martelada revela um premio." },
+    luckycat = { rule = "Toque no gato uma vez para receber uma fortuna." },
+    treasure = { rule = "Abra para aumentar o pote ou saque antes da bomba." },
+    hilo = { rule = "Adivinhe se a proxima carta sera maior ou menor." },
+}
+
+local function rewardLabel(reward)
+    local amount = tostring(math.floor(tonumber(reward.amount) or 1))
+    if reward.kind == "coin" then return amount .. " moedas" end
+    if reward.kind == "diamond" then return amount .. " diamantes" end
+    if reward.kind == "energy" then return amount .. " stamina" end
+    return reward.label or ((reward.item or "item") .. " x" .. amount)
+end
+
+local function uniqueRewardLabels(prizes)
+    local out, seen = {}, {}
+    for _, prize in ipairs(prizes or {}) do
+        local label = rewardLabel(prize):gsub("\n", " ")
+        if not seen[label] then seen[label] = true; out[#out + 1] = label end
+    end
+    return out
+end
+
+function M.presentationFor(key)
+    local definition = M.PRESENTATION[key]
+    if not definition then return nil end
+    local prizes = {}
+    if key == "dice" then
+        local maximum = 12 * M.DICE.perPip + M.DICE.bonusDouble
+        prizes = { M.DICE.loseConsolation .. " a " .. maximum .. " moedas" }
+    elseif key == "hammer" then
+        prizes = uniqueRewardLabels(M.HAMMER_PRIZES)
+    elseif key == "luckycat" then
+        prizes = uniqueRewardLabels(M.LUCKYCAT_PRIZES)
+    elseif key == "treasure" then
+        for index = 1, M.TREASURE.maxChests do
+            prizes[#prizes + 1] = M.treasureChestValue(index) .. " moedas"
+        end
+    elseif key == "hilo" then
+        prizes = { "pote inicial " .. M.HILO.startPot .. " moedas",
+            "ate " .. M.HILO.maxStreak .. " acertos" }
+    end
+    return { rule = definition.rule, prizes = prizes }
+end
+
 return M

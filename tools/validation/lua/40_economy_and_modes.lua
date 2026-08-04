@@ -280,6 +280,11 @@ test("event_limits", function()
     assert(not Events.hiloGuess(6, 9, false))
     assert(Events.hiloGuess(6, 6, true) and Events.hiloGuess(6, 6, false))
     assert(not Events.hiloGuess(nil, 6, true))
+    for _, key in ipairs({ "dice", "hammer", "luckycat", "treasure", "hilo" }) do
+        local presentation = Events.presentationFor(key)
+        assert(presentation and presentation.rule ~= "" and #presentation.prizes > 0,
+            key .. " sem regra ou premios visiveis")
+    end
 end)
 
 test("arena_and_disassemble_guards", function()

@@ -12,12 +12,14 @@ function EventHammerScene:onCreate()
     audio.playMusic(require("app.music").sectionTrack("events"), true)
     local shared = require("app.shared_state")
     local Events = require("app.logic.Events")
+    local EventGuide = require("app.widgets.EventGuide")
     Events.ensureDay(shared)
 
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_home.png")
     ui.dim(self, 165)
     ui.topBar(self, 90, "Esmaga-Baú")
+    EventGuide.mount(self, ui, Events, "hammer")
 
     ui.sectionBand(self, cx - 250, cy + 150, 500, "Escolha um baú e esmague")
     local resultLabel = ui.label(self, "", cx, cy + 118, 16, cc.c3b(255, 230, 150))

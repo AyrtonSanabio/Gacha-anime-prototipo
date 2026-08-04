@@ -13,12 +13,14 @@ function EventTreasureScene:onCreate()
     audio.playMusic(require("app.music").sectionTrack("events"), true)
     local shared = require("app.shared_state")
     local Events = require("app.logic.Events")
+    local EventGuide = require("app.widgets.EventGuide")
     Events.ensureDay(shared)
 
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_fga_treasure.png")
     ui.dim(self, 155)
     ui.topBar(self, 90, "Caça ao Tesouro")
+    EventGuide.mount(self, ui, Events, "treasure")
     ui.sectionBand(self, cx - 260, cy + 178, 520, "Expedição de alto risco")
     ui.mangaPanel(self, cx - 280, display.bottom + 36, 560, 96,
         { z = 0, shadowAlpha = 72 })
