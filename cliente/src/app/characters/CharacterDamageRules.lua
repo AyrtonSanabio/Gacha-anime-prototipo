@@ -133,6 +133,17 @@ function M.incomingMultiplier(target, attacker, action, actionToken)
     -- Furia 3 (Armadura Rasgada): ele passa a sofrer 20% mais dano. E o preco do
     -- degrau que dobra a conversao de vida perdida em ATK.
     local mult = berserkRage(target) >= 3 and 1.20 or 1
+    -- Crianca Relutante: enquanto o ATK dele for menor que o do inimigo mais
+    -- forte, sofre 30% menos dano. A protecao se desliga sozinha conforme a
+    -- escada dele sobe -- quanto mais perigoso fica, menos e protegido.
+    if target.id == 20018 and target._battle then
+        local foes = target.team == "player" and target._battle.enemy or target._battle.player
+        local maior = 0
+        for _, foe in ipairs(foes) do
+            if foe.hp > 0 and (foe.atk or 0) > maior then maior = foe.atk or 0 end
+        end
+        if (target.atk or 0) < maior then mult = mult * .70 end
+    end
     local enemyCount = 0
     if target.id == 20125 and target._battle then
         for _, unit in ipairs(target.team == "player" and target._battle.enemy or target._battle.player) do

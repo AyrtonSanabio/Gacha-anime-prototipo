@@ -130,6 +130,25 @@ function M.adjustHealing(target, amount)
         target.special.healedThisRound = true
     end
     local battle = target._battle
+    -- Etiqueta Reversa nos DOIS sentidos: quando um ALIADO da Nami e curado, o
+    -- inimigo de mais vida devolve a gentileza. O gatilho antigo dependia de o
+    -- inimigo curar, o que podia nunca acontecer.
+    if battle and amount > 0 then
+        local proprios = target.team == "player" and battle.player or battle.enemy
+        for _, nami in ipairs(proprios) do
+            if nami.id == 20085 and nami.hp > 0 and nami ~= target then
+                local foes = nami.team == "player" and battle.enemy or battle.player
+                local maisVida
+                for _, foe in ipairs(foes) do
+                    if foe.hp > 0 and (not maisVida or foe.hp > maisVida.hp) then maisVida = foe end
+                end
+                if maisVida then
+                    maisVida.hp = math.max(0, maisVida.hp - math.floor(amount * .25))
+                end
+                break
+            end
+        end
+    end
     if battle and amount > 0 then
         local enemy = target.team == "player" and battle.enemy or battle.player
         for _, nami in ipairs(enemy) do
@@ -329,6 +348,61 @@ local function tickNewKits(unit)
     if unit.id == 20100 and unit.hp / unit.maxHp <= .50 then
         unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .10))
     end
+    -- Comeco da Jornada: tres acoes acendem o Gear Second por 2 rodadas. Dentro
+    -- dele cada acao sai dobrada e cobra 5% da vida (o custo esta no calculo dos
+    -- golpes, junto com os cortes extras do Zoro Pre-Timeskip).
+    if unit.id == 20043 and unit.hp > 0 then
+        unit.special.gearCount = (unit.special.gearCount or 0) + 1
+        if unit.special.gearCount >= 3 and not active(unit, "gear2") then
+            unit.special.gearCount = 0
+            effect(unit, "gear2", true, 4)
+        end
+    end
+    -- Bastao Climatico: o clima gira por rodada e da identidade a um kit que
+    -- se descrevia como "propositalmente simples" e morria em 53% das batalhas
+    -- antes da rodada 3.
+    if unit.id == 29 and unit.hp > 0 and unit._battle then
+        local rodada = unit._battle.round or 1
+        if unit.special.climaRodada ~= rodada then
+            unit.special.climaRodada = rodada
+            local aliados = unit.team == "player" and unit._battle.player or unit._battle.enemy
+            local clima = ((rodada - 1) % 3) + 1
+            for _, a in ipairs(aliados) do
+                if a.hp > 0 then
+                    if clima == 1 then
+                        a.hp = math.min(a.maxHp, a.hp + math.floor(a.maxHp * .04))
+                    elseif clima == 2 then
+                        effect(a, "dodgeNext", .35, 1)
+                    else
+                        effect(a, "crit", .15, 1)
+                    end
+                end
+            end
+        end
+    end
+    -- Bateria da Tripulacao: cada aliado que AGE enquanto o desfile esta ativo
+    -- soma 5% ao proprio buff. E a primeira mecanica do jogo em que a escolha de
+    -- companheiros muda o resultado -- ate aqui o combate era estritamente
+    -- aditivo e nenhuma dupla rendia mais junta.
+    if unit.hp > 0 and unit._battle then
+        local aliados = unit.team == "player" and unit._battle.player or unit._battle.enemy
+        local temDesfile = false
+        for _, a in ipairs(aliados) do
+            if a.id == 20047 and a.hp > 0 then temDesfile = true; break end
+        end
+        if temDesfile then
+            for _, a in ipairs(aliados) do
+                local buff = active(a, "damageBuff")
+                if buff then buff.value = math.min(1.0, (buff.value or 0) + .05) end
+            end
+        end
+    end
+    -- Kage Bunshin: cada acao soma 1 Clone, ate 3. O clone e um numero, nao uma
+    -- unidade em campo -- ao receber um golpe, um clone e gasto e o golpe some.
+    if unit.id == 20095 and unit.hp > 0 then
+        local atual = stackValue(unit, "clones")
+        if atual < 3 then addStack(unit, "clones", 1) end
+    end
     if unit.id == 20029 then
         if active(unit, "ssjForm") then
             -- Custo escalonado: 8%, 16%, 32%, 64%. Os primeiros turnos sao
@@ -392,6 +466,12 @@ function M.beforeAction(battle, unit, action, combat)
     end
     -- Ino esta com a mente fora do corpo: perde a proxima acao.
     if active(unit, "possessing") then return false, "possessing" end
+    -- O embrulho do Luffy Natal estoura na cara de quem ia agir.
+    if active(unit, "giftTrap") then
+        unit.special.giftTrap = nil
+        unit.hp = math.max(0, unit.hp - math.floor(unit.maxHp * .12))
+        if unit.hp <= 0 then return false, "presente" end
+    end
     -- Zoro Gutts: guarda quem ja estava caido ANTES da acao dele, para o
     -- contador de Furia creditar so os abates desta acao.
     if unit.id == 20127 then
@@ -429,6 +509,16 @@ function M.beforeAction(battle, unit, action, combat)
 end
 
 function M.targetOverride(battle, attacker, action)
+    -- Jiu Jitsu: o dano dele e "proprio + parte do ATK do alvo". O kit inteiro
+    -- foi desenhado para o alvo forte e ate agora batia em quem calhasse.
+    if attacker.id == 20054 then
+        local foes = attacker.team == "player" and battle.enemy or battle.player
+        local melhor
+        for _, foe in ipairs(foes) do
+            if foe.hp > 0 and (not melhor or (foe.atk or 0) > (melhor.atk or 0)) then melhor = foe end
+        end
+        if melhor then return melhor end
+    end
     if action == "basic" or action == "charged" then
         local foes = attacker.team == "player" and battle.enemy or battle.player
         for _, foe in ipairs(foes) do
@@ -863,6 +953,16 @@ function M.beforeIncoming(battle, attacker, target, action)
         end
         return { prevented = true, reason = "parasol" }
     end
+    -- Naruto gasta um Clone para anular o golpe.
+    if not unstoppable and target.id == 20095 and stackValue(target, "clones") > 0 then
+        addStack(target, "clones", -1)
+        return { prevented = true, reason = "clone" }
+    end
+    -- Sasuke The Last some do lugar ate a propria proxima acao.
+    if not unstoppable and target.id == 20115 and active(target, "phased") then
+        target.special.phased = nil
+        return { prevented = true, reason = "passo dimensional" }
+    end
     -- Brook Sans esquiva o PRIMEIRO ataque de cada inimigo, uma vez por inimigo.
     if not unstoppable and target.id == 20006 and attacker then
         target.special = target.special or {}
@@ -1121,6 +1221,9 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         end
     end
     if sk.freedom then attacker.special.freedom = math.min(5, (attacker.special.freedom or 0) + sk.freedom) end
+    -- Passo Dimensional: o basico dele "teleporta ate o alvo" e isso nunca
+    -- significou nada. Agora ele some ate a propria proxima acao.
+    if attacker.id == 20115 and action == "basic" then effect(attacker, "phased", true, 9) end
     if sk.gifts then
         attacker.special.gifts = (attacker.special.gifts or 0) + sk.gifts
         while attacker.special.gifts >= 3 do
@@ -1128,6 +1231,13 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             local allies = alive(combat, combat.teamOf(battle, attacker.team))
             local ally = lowest(allies, function(unit) return unit.hp / unit.maxHp end)
             if ally then applyShield(Effects, ally, .12); addSp(ally, 15) end
+            -- Lista do bom e do mau: o mesmo lote de presentes deixa um embrulho
+            -- no inimigo mais perigoso, que estoura quando ele for agir.
+            local alvo
+            for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+                if not alvo or (foe.atk or 0) > (alvo.atk or 0) then alvo = foe end
+            end
+            if alvo then effect(alvo, "giftTrap", true, 9) end
         end
     end
     -- ---- lote 2026-08-02 ----
@@ -1399,6 +1509,14 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 stolen = stolen + 1
                 if stolen >= sk.stealBuff then break end
             end
+        end
+        -- Banquete: o saque acumula em vez de virar efeito solto. E se o alvo
+        -- nao tinha bonus nenhum, ele leva SP -- o kit deixa de sair vazio.
+        if stolen > 0 then
+            addStack(attacker, "loot", stolen)
+        else
+            addSp(target, -10)
+            addSp(attacker, 10)
         end
     end
     if sk.ultTax then target.maxSp = target.maxSp + sk.ultTax end
@@ -1715,9 +1833,20 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
         if not canUse then action = "basic"; sk = custom.basic; event.action = action; event.skillName = sk.name end
     end
     local targets = {}
+    -- "varios alvos no MESMO golpe" (area) e coisa diferente de "um alvo por
+    -- golpe" (bounce). Confundir os dois fazia os 4 golpes do Sasuke The Last
+    -- virarem 16, e o contrato do kit dele pegou isso.
+    local areaNoMesmoGolpe = sk.allEnemies or sk.rowAll or false
     if sk.allEnemies then targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+    elseif attacker.id == 20128 and stackValue(attacker, "loot") >= 5 and target then
+        areaNoMesmoGolpe = true
+        -- cinco bonus roubados viram um banquete: o golpe atinge todo mundo.
+        clearStack(attacker, "loot")
+        targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
+        if #targets == 0 then targets[1] = target end
     elseif (sk.rowAll or (attacker.id == 20127 and stackValue(attacker, "berserk") >= 4
             and (action == "basic" or action == "charged"))) and target then
+        areaNoMesmoGolpe = true
         -- toda a fileira do alvo. nao move ninguem de lugar: so escolhe quem leva.
         for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
             if (foe.row or "front") == (target.row or "front") then targets[#targets + 1] = foe end
@@ -1727,10 +1856,35 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     if #targets == 0 and (sk.ratio or 0) > 0 then event.noTarget = true; return event end
     local total = 0
     local ratios = sk.hits or { sk.ratio or 0 }
+    -- Golpes extras. Copia obrigatoria: sk.hits e a tabela COMPARTILHADA do
+    -- catalogo -- crescer nela vazaria para todas as batalhas seguintes.
+    local function comExtras(base, quantos, valor)
+        local out = {}
+        for i, r in ipairs(base) do out[i] = r end
+        for _ = 1, quantos do out[#out + 1] = valor end
+        return out
+    end
+    -- Espadachim Iniciante: cada 25% da vida perdida ensina um corte novo.
+    if attacker.id == 14 and action == "basic" then
+        local perdido = 1 - (attacker.hp / math.max(1, attacker.maxHp))
+        ratios = comExtras(ratios, math.min(3, math.floor(perdido / .25)), 35)
+    end
+    -- Gear Second: enquanto ativo, cada acao sai dobrada e cobra 5% da vida.
+    if attacker.id == 20043 and active(attacker, "gear2") then
+        local dobrado = {}
+        for _, r in ipairs(ratios) do dobrado[#dobrado + 1] = r; dobrado[#dobrado + 1] = r end
+        ratios = dobrado
+        attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .05))
+    end
     if sk.bounce then ratios = sk.bounce end
     if sk.comboChances then
         ratios = { sk.ratio }
-        for _, chance in ipairs(sk.comboChances) do if math.random() <= chance then ratios[#ratios + 1] = 90 else break end end
+        -- a ginga continua tambem pelo critico: liga a passiva dele (cada golpe
+        -- extra rola critico proprio) a algo, o que antes nao acontecia.
+        local extra = attacker.id == 20046 and (attacker.critRate or 0) or 0
+        for _, chance in ipairs(sk.comboChances) do
+            if math.random() <= chance + extra then ratios[#ratios + 1] = 90 else break end
+        end
     end
     if sk.bounce then
         local foes = alive(combat, combat.enemyTeamOf(battle, attacker.team))
@@ -1826,7 +1980,7 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     end
     if (sk.ratio or 0) > 0 or sk.hits or sk.bounce or sk.comboChances then
         for index, hitRatio in ipairs(ratios) do
-            local varios = sk.allEnemies or sk.rowAll
+            local varios = areaNoMesmoGolpe
             local hitTarget = varios and nil or targets[index] or targets[1]
             local hitTargets = varios and targets or { hitTarget }
             for _, victim in ipairs(hitTargets) do
@@ -1946,7 +2100,18 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
         for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do effect(foe, "invertBuff", true, 2) end
         effect(attacker, "amplifyBuff", sk.amplifyBuff or .25, 1)
     elseif sk.invertBuff and target then
-        effect(target, "invertBuff", true, 2)
+        -- Se o alvo nao tem bonus nenhum para inverter, a bruxa OFERECE a pocao:
+        -- aplica o bonus e inverte na mesma acao. Sem isso o kit inteiro dependia
+        -- de o inimigo se buffar sozinho, e ela era a pior do elenco.
+        local temBonus = false
+        for _, state in ipairs(target._fx or {}) do
+            if state.key == "buff" or state.key == "crit" then temBonus = true; break end
+        end
+        if temBonus then
+            effect(target, "invertBuff", true, 2)
+        else
+            effect(target, "debuff", .25, 2)
+        end
     end
     if sk.stealHealing then effect(attacker, "stealHealing", sk.stealHealing, 2) end
     consume(attacker, action, sk, Config)
