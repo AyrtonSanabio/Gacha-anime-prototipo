@@ -125,7 +125,7 @@ const GAME_IDLE_FRAME_SECONDS = 0.24;
     novo_texto = cabecalho + "const CHARACTERS = " + json.dumps(saida, ensure_ascii=False, indent=1) + ";\n"
     # preserva tudo que vinha depois da lista (constantes de tempo, helpers)
     depois = texto[texto.find("\n];", texto.find("const CHARACTERS")) + 3:]
-    ANIM_JS.write_text(novo_texto + depois, encoding="utf-8")
+    ANIM_JS.write_text((novo_texto + depois).rstrip() + "\n", encoding="utf-8")
 
     print(f"no jogo: {no_jogo}  |  so prompt: {sem_arte}  |  total: {len(saida)}")
     print(f"backup: {backup.name}")
