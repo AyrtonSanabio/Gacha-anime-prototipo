@@ -34,9 +34,23 @@ function M.applyShield(Effects, unit, pct)
     return Effects.apply(unit, "shield", { mag = pct, dur = 2 })
 end
 
-function M.effect(unit, key, value, turns)
+function M.sourceRef(source)
+    if type(source) ~= "table" then return source end
+    return {
+        id = source.id,
+        team = source.team,
+        slot = source.slot,
+        name = source.name,
+    }
+end
+
+function M.effect(unit, key, value, turns, source)
     unit.special = unit.special or {}
-    unit.special[key] = { value = value, turns = turns or 1 }
+    unit.special[key] = {
+        value = value,
+        turns = turns or 1,
+        source = M.sourceRef(source),
+    }
 end
 
 function M.active(unit, key)
@@ -65,12 +79,13 @@ function M.stackValue(unit, key)
     return state and state.value or 0
 end
 
-function M.addStack(unit, key, amount, cap)
+function M.addStack(unit, key, amount, cap, source)
     if not amount or amount == 0 then return end
     unit.special = unit.special or {}
     local state = unit.special[key]
     if not state then state = { value = 0 }; unit.special[key] = state end
     state.value = state.value + amount
+    if source ~= nil then state.source = M.sourceRef(source) end
     if cap then state.value = math.min(cap, state.value) end
     if state.value < 0 then state.value = 0 end
 end

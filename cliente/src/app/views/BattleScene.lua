@@ -196,7 +196,7 @@ function BattleScene:onCreate()
         if socket and socket.gettime then testNow = socket.gettime end
     end)
     local function testTrace(...)
-        if not testSequenceActive then return end
+        if not testSequenceActive and not autoPlay then return end
         local now = testNow()
         testStartedAt = testStartedAt or now
         require("app.log").write("COMBAT_TEST", string.format("%.3f", now - testStartedAt), ...)
@@ -737,6 +737,7 @@ function BattleScene:onCreate()
             idleNode = idleNode,
             figure = figure,
             figH = figH,
+            figW = figW,
             plateW = plateW,
             readRoot = readRoot,
             plateBg = hudBg,
@@ -759,6 +760,7 @@ function BattleScene:onCreate()
             hudMenu = hudMenu,
             bodyHit = hitArea,
             bodyMenu = bodyMenu,
+            onTap = onTap,
             statusRoot = statusRoot,
             controlRoot = controlRoot,
             glowReady = glowReady,
@@ -787,6 +789,86 @@ function BattleScene:onCreate()
             cards.enemy[slot] = createFighter(enemyUnits[slot], enemySpecs[slot], true)
         end
     end
+
+    -- Um unico listener decide os toques de combate. Os Menu transparentes dos
+    -- doze lutadores podem se sobrepor conforme a pose/escala do asset e, nesse
+    -- runtime antigo do Cocos, um Menu sem item valido ainda pode ganhar a disputa
+    -- do toque. A camada central so captura quando existe uma escolha ativa e
+    -- resolve exclusivamente cards que a regra atual permite selecionar.
+    local battleInputCard
+    local function selectableCards()
+        if paused or battleOver then return nil end
+        if awaitingTargetChoice then return cards.enemy end
+        if awaitingPlayerChoice then return cards.player end
+        return nil
+    end
+
+    local function cardIsSelectable(card)
+        if not card or card.dead or not Combat.isAlive(card.unit) then return false end
+        if awaitingTargetChoice then return card.enemy and validTargetSet[card.unit] == true end
+        if awaitingPlayerChoice then
+            return not card.enemy and not playerActed[card.unit.slot]
+        end
+        return false
+    end
+
+    local function pointInside(node, worldPoint, centerX, centerY, width, height)
+        local point = node:convertToNodeSpace(worldPoint)
+        return math.abs(point.x - centerX) <= width * .5
+            and math.abs(point.y - centerY) <= height * .5, point
+    end
+
+    local function cardAt(worldPoint)
+        local team = selectableCards()
+        if not team then return nil end
+
+        -- O retrato tem limites exatos e nao se sobrepoe ao vizinho.
+        for _, card in ipairs(team) do
+            if cardIsSelectable(card) then
+                local inside = pointInside(card.hudRoot, worldPoint, 0, 0,
+                    hudCardW + 10, hudCardH + 10)
+                if inside then return card end
+            end
+        end
+
+        -- No palco as artes podem se cruzar. Entre todos os retangulos que
+        -- contiverem o toque, vence o tronco cujo centro estiver mais proximo.
+        local best, bestDistance
+        for _, card in ipairs(team) do
+            if cardIsSelectable(card) then
+                local width = math.max(card.figW * .72, 66)
+                local height = math.max(card.figH * .82, 72)
+                local centerY = card.figH * .45
+                local inside, point = pointInside(card.root, worldPoint, 0, centerY,
+                    width, height)
+                if inside then
+                    local distance = (point.x / width) ^ 2
+                        + ((point.y - centerY) / height) ^ 2
+                    if not bestDistance or distance < bestDistance then
+                        best, bestDistance = card, distance
+                    end
+                end
+            end
+        end
+        return best
+    end
+
+    local inputNode = cc.Node:create()
+    self:addChild(inputNode, 200)
+    local battleInput = cc.EventListenerTouchOneByOne:create()
+    battleInput:setSwallowTouches(true)
+    battleInput:registerScriptHandler(function(touch)
+        battleInputCard = cardAt(touch:getLocation())
+        return battleInputCard ~= nil
+    end, cc.Handler.EVENT_TOUCH_BEGAN)
+    battleInput:registerScriptHandler(function(touch)
+        local card = battleInputCard
+        battleInputCard = nil
+        if not card or cardAt(touch:getLocation()) ~= card then return end
+        card.onTap()
+    end, cc.Handler.EVENT_TOUCH_ENDED)
+    cc.Director:getInstance():getEventDispatcher()
+        :addEventListenerWithSceneGraphPriority(battleInput, inputNode)
 
     local function floatNumber(card, text, color, big)
         if card.feedbackLabel and card.feedbackLabel:getParent() then
@@ -997,6 +1079,32 @@ function BattleScene:onCreate()
             end
         end
         return changes
+    end
+
+    local function collectIndirectDamage(event, actingUnit)
+        local collected = {}
+        for _, dot in ipairs((event and event.tick and event.tick.events) or {}) do
+            collected[#collected + 1] = {
+                source = dot.source,
+                target = actingUnit,
+                amount = dot.amount,
+                kind = dot.key,
+            }
+        end
+        for _, team in ipairs({ battle.player, battle.enemy }) do
+            for _, target in ipairs(team) do
+                for _, damage in ipairs(target._indirectDamageEvents or {}) do
+                    collected[#collected + 1] = {
+                        source = damage.source,
+                        target = target,
+                        amount = damage.amount,
+                        kind = damage.kind,
+                    }
+                end
+                target._indirectDamageEvents = nil
+            end
+        end
+        return collected
     end
 
     local function addHistory(text, color)
@@ -1509,7 +1617,7 @@ function BattleScene:onCreate()
         if event then
             testTrace(event.action or forcedAction or "none", "ACTION_START", unit.name)
             local hpChanges = holdResolvedHp(hpSnapshot)
-            battleReport:record(unit, hpChanges)
+            battleReport:record(unit, hpChanges, collectIndirectDamage(event, unit))
             local text = eventText(event)
             actionLabel:setString(text)
             addHistory(text, unit.team == "player" and cc.c3b(150, 205, 255) or cc.c3b(255, 155, 150))
@@ -1591,6 +1699,7 @@ function BattleScene:onCreate()
                 local choices = Combat.availableActors(battle, "player", playerActed)
                 if #choices > 0 then
                     awaitingPlayerChoice = true
+                    testTrace("CHOICE_READY", "actors", #choices)
                     actionLabel:setString("SUA VEZ: toque em quem vai atacar")
                     activePlayerChoice = function(chosen)
                         if not awaitingPlayerChoice or paused or battleOver
@@ -1605,6 +1714,7 @@ function BattleScene:onCreate()
                             awaitingPlayerChoice = false
                             awaitingTargetChoice = true
                             selectedAttacker = chosen
+                            testTrace("ATTACKER_SELECTED", chosen.name)
                             validTargetSet = {}
                             for _, candidate in ipairs(Combat.validTargets(battle, chosen)) do
                                 validTargetSet[candidate] = true
@@ -1624,6 +1734,7 @@ function BattleScene:onCreate()
                                 selectedAttacker = nil
                                 validTargetSet = {}
                                 playerActed[chosen.slot] = true
+                                testTrace("TARGET_SELECTED", target.name)
                                 refreshAll()
                                 resolveTurn(chosen, target)
                             end

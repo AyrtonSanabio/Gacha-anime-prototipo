@@ -164,6 +164,7 @@ function M.apply(c, key, opts)
             else
                 e.mag = math.max(e.mag or 0, mag or 0)
             end
+            if opts.source ~= nil then e.source = opts.source end
             e.sourceAtk = opts.sourceAtk or e.sourceAtk
             return { key = key, applied = true, refreshed = true }
         end
@@ -263,7 +264,11 @@ function M.tick(c)
             dmg = math.max(1, dmg)
             c.hp = math.max(0, (c.hp or 0) - dmg)
             res.dot = res.dot + dmg
-            res.events[#res.events + 1] = { key = e.key, amount = dmg }
+            res.events[#res.events + 1] = {
+                key = e.key,
+                amount = dmg,
+                source = e.source,
+            }
         end
         if e.dur ~= nil then
             e.dur = e.dur - 1

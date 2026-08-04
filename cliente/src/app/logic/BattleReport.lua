@@ -19,11 +19,16 @@ local function makeEntry(unit)
     }
 end
 
+local function oppositeTeam(team)
+    return team == "player" and "enemy" or "player"
+end
+
 function BattleReport.new(playerUnits, enemyUnits)
     local self = setmetatable({
         entries = { player = {}, enemy = {} },
         byUnit = {},
         byKey = {},
+        byName = { player = {}, enemy = {} },
         maxHit = { damage = 0, characterId = 0, team = nil },
     }, BattleReport)
 
@@ -34,14 +39,60 @@ function BattleReport.new(playerUnits, enemyUnits)
             self.entries[team][#self.entries[team] + 1] = entry
             self.byUnit[unit] = entry
             self.byKey[unitKey(team, unit.slot)] = entry
+            local nameEntries = self.byName[team][entry.name] or {}
+            nameEntries[#nameEntries + 1] = entry
+            self.byName[team][entry.name] = nameEntries
         end
     end
     return self
 end
 
-function BattleReport:record(actor, hpChanges)
+function BattleReport:entryForSource(source, target)
+    if type(source) == "table" then
+        local direct = self.byUnit[source]
+        if direct then return direct end
+        if source.team and source.slot then
+            local keyed = self.byKey[unitKey(source.team, source.slot)]
+            if keyed then return keyed end
+        end
+    end
+
+    local name = type(source) == "table" and source.name or source
+    if type(name) ~= "string" or name == "" then return nil end
+    local team = type(source) == "table" and source.team
+        or (target and oppositeTeam(target.team))
+    local candidates = team and self.byName[team] and self.byName[team][name] or nil
+    return candidates and candidates[1] or nil
+end
+
+function BattleReport:creditDamage(entry, amount)
+    amount = math.max(0, math.floor(tonumber(amount) or 0))
+    if not entry or amount <= 0 then return end
+    entry.damageDealt = entry.damageDealt + amount
+    if amount > self.maxHit.damage then
+        self.maxHit = {
+            damage = amount,
+            characterId = entry.id,
+            team = entry.team,
+        }
+    end
+end
+
+function BattleReport:record(actor, hpChanges, indirectDamage)
     local actorEntry = actor and (self.byUnit[actor]
         or self.byKey[unitKey(actor.team, actor.slot)]) or nil
+
+    local indirectByTarget = {}
+    for _, event in ipairs(indirectDamage or {}) do
+        local target = event.target
+        if target then
+            local key = unitKey(target.team, target.slot)
+            indirectByTarget[key] = (indirectByTarget[key] or 0)
+                + math.max(0, math.floor(tonumber(event.amount) or 0))
+        end
+    end
+
+    local actualDamageByTarget = {}
 
     for _, change in ipairs(hpChanges or {}) do
         local target = change.card and change.card.unit or change.unit
@@ -50,20 +101,33 @@ function BattleReport:record(actor, hpChanges)
         local damage = math.max(0, math.floor(before - after))
         local targetEntry = target and (self.byUnit[target]
             or self.byKey[unitKey(target.team, target.slot)]) or nil
+        local targetKey = target and unitKey(target.team, target.slot) or nil
 
         if targetEntry then
             targetEntry.remainingHp = math.max(0, math.floor(after))
             targetEntry.damageReceived = targetEntry.damageReceived + damage
         end
+        if targetKey then actualDamageByTarget[targetKey] = damage end
         if damage > 0 and actorEntry and target and actor.team ~= target.team then
-            actorEntry.damageDealt = actorEntry.damageDealt + damage
-            if damage > self.maxHit.damage then
-                self.maxHit = {
-                    damage = damage,
-                    characterId = actorEntry.id,
-                    team = actorEntry.team,
-                }
+            local indirect = math.min(damage, indirectByTarget[targetKey] or 0)
+            self:creditDamage(actorEntry, damage - indirect)
+        end
+    end
+
+    local creditedByTarget = {}
+    for _, event in ipairs(indirectDamage or {}) do
+        local target = event.target
+        if target then
+            local key = unitKey(target.team, target.slot)
+            local available = math.max(0, (actualDamageByTarget[key] or 0)
+                - (creditedByTarget[key] or 0))
+            local amount = math.min(available,
+                math.max(0, math.floor(tonumber(event.amount) or 0)))
+            local sourceEntry = self:entryForSource(event.source, target)
+            if sourceEntry and sourceEntry.team ~= target.team then
+                self:creditDamage(sourceEntry, amount)
             end
+            creditedByTarget[key] = (creditedByTarget[key] or 0) + amount
         end
     end
 end

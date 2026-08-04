@@ -267,7 +267,7 @@ def validate_ui_comfort_contract() -> str:
         and "onCancel = function() setCinematicStageVisible(true) end" in battle_scene
     ), "cinematica deve ocultar copias do palco e restaurar no cancelamento"
     assert (
-        "battleReport:record(unit, hpChanges)" in battle_scene
+        "battleReport:record(unit, hpChanges, collectIndirectDamage(event, unit))" in battle_scene
         and "BattleReportOverlay.show" in battle_scene
         and "DelayTime:create(3.0)" not in battle_scene
         and "damageDealt" in battle_report
@@ -358,6 +358,11 @@ def validate_ui_comfort_contract() -> str:
         "erro precisa de leitura propria sobre o alvo")
     assert 'CombatAudio.feedback("critical")' in battle_scene, (
         "critico precisa de assinatura sonora no contato")
+    assert "EventListenerTouchOneByOne:create()" in battle_scene and (
+        "addEventListenerWithSceneGraphPriority(battleInput, inputNode)" in battle_scene
+    ), "BattleScene deve centralizar a captura de atacante e alvo"
+    assert "validTargetSet[card.unit] == true" in battle_scene, (
+        "listener central nao pode aceitar inimigo fora dos alvos validos")
     event_guide = (SRC / "app" / "widgets" / "EventGuide.lua").read_text(
         encoding="utf-8-sig"
     )

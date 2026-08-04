@@ -410,3 +410,57 @@ test("battle_report_stats", function()
     assert(snapshot.maxHit.damage == 260 and snapshot.maxHit.characterId == 1
         and snapshot.maxHit.team == "player")
 end)
+
+test("indirect_damage_attribution", function()
+    local BattleReport = require("app.logic.BattleReport")
+    local Effects = require("app.logic.Effects")
+    local source = {
+        id=10, name="Aplicador", team="player", slot=1,
+        hp=1000, maxHp=1000, atk=500,
+    }
+    local victim = {
+        id=20, name="Vitima", team="enemy", slot=1,
+        hp=1000, maxHp=1000,
+    }
+    local report = BattleReport.new({source}, {victim})
+    Effects.apply(victim, "burn", {
+        mag=.10,
+        dur=2,
+        source={id=source.id, name=source.name, team=source.team, slot=source.slot},
+        sourceAtk=source.atk,
+    })
+    local before = victim.hp
+    local tick = Effects.tick(victim)
+    assert(tick.dot == 100 and tick.events[1].source.id == source.id)
+    report:record(victim, {
+        {unit=victim, before=before, after=victim.hp},
+    }, {
+        {source=tick.events[1].source, target=victim, amount=tick.events[1].amount},
+    })
+    local snapshot = report:snapshot()
+    assert(snapshot.player[1].damageDealt == 100,
+        "dano continuo deve creditar quem aplicou o efeito")
+    assert(snapshot.enemy[1].damageReceived == 100)
+    assert(snapshot.enemy[1].damageDealt == 0,
+        "vitima nao pode receber credito pelo proprio dano continuo")
+
+    local direct = {
+        id=11, name="Golpeador", team="player", slot=2,
+        hp=1000, maxHp=1000,
+    }
+    local mixedVictim = {
+        id=21, name="Alvo Misto", team="enemy", slot=1,
+        hp=800, maxHp=1000,
+    }
+    local mixed = BattleReport.new({source, direct}, {mixedVictim})
+    mixed:record(direct, {
+        {unit=mixedVictim, before=1000, after=800},
+    }, {
+        {source=source, target=mixedVictim, amount=50},
+    })
+    local mixedSnapshot = mixed:snapshot()
+    assert(mixedSnapshot.player[1].damageDealt == 50)
+    assert(mixedSnapshot.player[2].damageDealt == 150,
+        "parcela indireta nao pode ficar com o ator do golpe direto")
+    assert(mixedSnapshot.enemy[1].damageReceived == 200)
+end)
