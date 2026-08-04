@@ -28,6 +28,25 @@ local stackValue = KitUtils.stackValue
 local addStack = KitUtils.addStack
 local clearStack = KitUtils.clearStack
 local fallenEnemies = KitUtils.fallenEnemies
+
+local function queueIndirectDamage(target, source, amount, kind)
+    amount = math.max(0, math.floor(tonumber(amount) or 0))
+    if amount <= 0 or source == nil then return end
+    target._indirectDamageEvents = target._indirectDamageEvents or {}
+    target._indirectDamageEvents[#target._indirectDamageEvents + 1] = {
+        source = KitUtils.sourceRef(source),
+        amount = amount,
+        kind = kind or "indirect",
+    }
+end
+
+local function automaticDamage(target, amount, minimumHp, source, kind)
+    local before = math.max(0, target.hp or 0)
+    target.hp = math.max(minimumHp or 0, before - math.max(0, math.floor(amount or 0)))
+    local dealt = math.max(0, before - target.hp)
+    queueIndirectDamage(target, source, dealt, kind)
+    return dealt
+end
 -- Pressao Azul (Vegeta SSJ Blue): cargas permanentes, teto de 5
 local BLUE_MAX = 5
 
@@ -158,6 +177,55 @@ function M.adjustHealing(target, amount)
                 if recipient then
                     local share = active(nami, "stealHealing") and .30 or .50
                     recipient.hp = math.min(recipient.maxHp, recipient.hp + math.floor(amount * share))
+                end
+                break
+            end
+        end
+    end
+
+    -- ============================================================
+    -- Codigo da Familia (Crocodile Mafioso 2). Tres partes, todas aqui porque
+    -- adjustHealing e o funil unico por onde passa TODA cura do jogo.
+    -- ============================================================
+    if target.id == 20012 then
+        -- Enquanto O Dono da Cidade estiver de pe, a cura que ele recebe rende mais.
+        if active(target, "cityBoost") then amount = math.floor(amount * 1.25) end
+        target.special = target.special or {}
+        -- Transbordo: o que passaria da vida maxima vira escudo em vez de sumir.
+        local sobra = (target.hp or 0) + amount - (target.maxHp or 0)
+        if sobra > 0 then
+            target._shield = (target._shield or 0) + sobra
+            target._shieldTurns = math.max(target._shieldTurns or 0, 2)
+        end
+        -- Cobranca de juros: a cada 2x a propria vida em cura recebida, a vida
+        -- maxima cresce 50%. O limiar sobe junto com a vida, entao a escada
+        -- desacelera sozinha em vez de explodir.
+        local acumulado = (target.special.dizimo or 0) + amount
+        local limiar = (target.maxHp or 1) * 2
+        while acumulado >= limiar do
+            acumulado = acumulado - limiar
+            local ganho = math.floor((target.maxHp or 0) * .50)
+            target.maxHp = (target.maxHp or 0) + ganho
+            target.hp = (target.hp or 0) + ganho
+            limiar = (target.maxHp or 1) * 2
+        end
+        target.special.dizimo = acumulado
+    elseif battle and amount > 0 then
+        -- Dizimo: toda cura que um ALIADO recebe pinga 25% nele. Aplicado direto
+        -- na vida e nao por adjustHealing, senao o dizimo se realimentaria.
+        local proprios = target.team == "player" and battle.player or battle.enemy
+        for _, croc in ipairs(proprios) do
+            if croc.id == 20012 and croc.hp > 0 then
+                local pingo = math.floor(amount * .25)
+                if pingo > 0 then
+                    croc.special = croc.special or {}
+                    local sobraC = croc.hp + pingo - croc.maxHp
+                    if sobraC > 0 then
+                        croc._shield = (croc._shield or 0) + sobraC
+                        croc._shieldTurns = math.max(croc._shieldTurns or 0, 2)
+                    end
+                    croc.hp = math.min(croc.maxHp, croc.hp + pingo)
+                    croc.special.dizimo = (croc.special.dizimo or 0) + pingo
                 end
                 break
             end
@@ -314,19 +382,22 @@ local function tickNewKits(unit)
     -- Santuario Malevolente: o dominio corta sozinho, toda rodada, sem acao.
     -- 20% da vida maxima, direto -- nao passa pela formula de defesa nem por
     -- escudo, que e o ponto do dominio "sem barreira".
-    if active(unit, "shrine") then
-        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .20))
+    local shrine = active(unit, "shrine")
+    if shrine then
+        automaticDamage(unit, unit.maxHp * .20, 1, shrine.source, "shrine")
     end
     -- Licao de Casa: quem age sem ter estudado, paga na hora de responder.
-    if active(unit, "homework") then
-        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .04))
+    local homework = active(unit, "homework")
+    if homework then
+        automaticDamage(unit, unit.maxHp * .04, 1, homework.source, "homework")
     end
 
     -- Gojo Onsen: Temperatura queima e o dono se cura de parte
     local temp = stackValue(unit, "temperature")
     if temp > 0 then
         local burn = math.floor(unit.maxHp * .010 * temp)
-        unit.hp = math.max(1, unit.hp - burn)
+        local temperature = active(unit, "temperature")
+        automaticDamage(unit, burn, 1, temperature and temperature.source, "temperature")
         local battle = unit._battle
         if battle then
             local foes = unit.team == "player" and battle.enemy or battle.player
@@ -341,7 +412,9 @@ local function tickNewKits(unit)
     local flames = stackValue(unit, "amaterasu")
     if flames > 0 then
         local mult = unit.special.amaterasuMult or 1
-        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .04 * flames * mult))
+        local amaterasu = active(unit, "amaterasu")
+        automaticDamage(unit, unit.maxHp * .04 * flames * mult, 1,
+            amaterasu and amaterasu.source, "amaterasu")
         unit.special.amaterasuMult = math.min(16, mult * 2)
     end
     if unit.id == 20035 then
@@ -401,6 +474,14 @@ local function tickNewKits(unit)
     end
     -- Kage Bunshin: cada acao soma 1 Clone, ate 3. O clone e um numero, nao uma
     -- unidade em campo -- ao receber um golpe, um clone e gasto e o golpe some.
+    -- a vida inflada do Acordo volta quando o efeito cai
+    if unit.id == 20012 and unit.special and unit.special.cityHpBonus
+            and not active(unit, "cityBoost") then
+        local ganho = unit.special.cityHpBonus
+        unit.special.cityHpBonus = nil
+        unit.maxHp = math.max(1, (unit.maxHp or 1) - ganho)
+        unit.hp = math.max(1, math.min(unit.hp or 1, unit.maxHp))
+    end
     if unit.id == 20095 and unit.hp > 0 then
         local atual = stackValue(unit, "clones")
         if atual < 3 then addStack(unit, "clones", 1) end
@@ -1182,13 +1263,18 @@ end
 -- que ele acumulava 7 Brasas e continuava queimando como se tivesse 3.
 -- E dano verdadeiro: Effects.tick desconta direto da vida, sem passar pela
 -- formula de defesa.
-local function atualizaQueimadura(Effects, target)
+local function atualizaQueimadura(Effects, target, attacker)
     local brasas = stackValue(target, "ember")
     if brasas <= 0 then return end
     -- Queima desde a PRIMEIRA Brasa, todo inicio de turno: 5% da vida maxima por
     -- Brasa acesa. Nao ha patamar minimo -- o portao de 3 era do kit antigo.
     effect(target, "emberBurn", true, 3)
-    Effects.apply(target, "burn", { mag = .05 * brasas, dur = 3 })
+    Effects.apply(target, "burn", {
+        mag = .05 * brasas,
+        dur = 3,
+        source = KitUtils.sourceRef(attacker),
+        sourceAtk = attacker and attacker.atk or nil,
+    })
     -- o bloqueio de cura continua exigindo 3, que e o unico limiar que sobrou
     if brasas >= 3 then effect(target, "healBlock", true, 2) end
 end
@@ -1340,14 +1426,14 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.temperatureAll then
         for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
-            addStack(foe, "temperature", sk.temperatureAll)
+            addStack(foe, "temperature", sk.temperatureAll, nil, attacker)
         end
     end
     if sk.ember then
         -- critico acende o dobro de Brasas
         local ultimo = event.hits and event.hits[#event.hits]
         addStack(target, "ember", sk.ember * ((ultimo and ultimo.crit) and 2 or 1))
-        atualizaQueimadura(Effects, target)
+        atualizaQueimadura(Effects, target, attacker)
     end
     if sk.spStrongest or sk.buffStrongest or sk.royalOrder then
         local allies = alive(combat, combat.teamOf(battle, attacker.team))
@@ -1371,7 +1457,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.parasite then effect(target, "parasite", true, sk.parasite) end
     if sk.parasiteShare then effect(attacker, "parasiteShare", sk.parasiteShare, 3) end
-    if sk.homework then effect(target, "homework", true, sk.homework) end
+    if sk.homework then effect(target, "homework", true, sk.homework, attacker) end
     if sk.parasol then
         local allies = alive(combat, combat.teamOf(battle, attacker.team))
         local ally = lowest(allies, function(unit) return unit.hp / unit.maxHp end)
@@ -1384,7 +1470,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.shrine then
         for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
-            effect(foe, "shrine", true, sk.shrine)
+            effect(foe, "shrine", true, sk.shrine, attacker)
         end
         event.shrine = true
     end
@@ -1397,7 +1483,12 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.solarBurn and target.hp > 0 then
         local missing = 1 - (target.hp / target.maxHp)
-        Effects.apply(target, "burn", { mag = sk.solarBurn + math.min(4, math.floor(missing * 10)) * .005, dur = 3 })
+        Effects.apply(target, "burn", {
+            mag = sk.solarBurn + math.min(4, math.floor(missing * 10)) * .005,
+            dur = 3,
+            source = KitUtils.sourceRef(attacker),
+            sourceAtk = attacker.atk,
+        })
     end
     if sk.petrify or sk.petrifyAll then
         local list = sk.petrifyAll and alive(combat, combat.enemyTeamOf(battle, attacker.team)) or { target }
@@ -1408,6 +1499,18 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             end
             if hasBuff then Effects.apply(foe, "stun", { dur = 1 }) end
         end
+    end
+    -- Acordo Irrecusavel: infla a propria vida maxima por um turno. O ganho fica
+    -- guardado para ser desfeito quando o efeito cair -- sem isso a vida
+    -- inflaria de novo a cada carregado e nunca voltaria.
+    if sk.cityBoost and attacker.id == 20012 then
+        if not active(attacker, "cityBoost") then
+            local ganho = math.floor((attacker.maxHp or 0) * .10)
+            attacker.special.cityHpBonus = ganho
+            attacker.maxHp = (attacker.maxHp or 0) + ganho
+            attacker.hp = (attacker.hp or 0) + ganho
+        end
+        effect(attacker, "cityBoost", true, 2)
     end
     if sk.debt then addStack(target, "debt", sk.debt, 4) end
     if sk.debtEnforce and stackValue(target, "debt") >= 2 then effect(target, "debtForced", true, 2) end
@@ -1437,7 +1540,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         end
     end
     if sk.cityBoss then effect(attacker, "cityBoss", true, 2) end
-    if sk.temperature then addStack(target, "temperature", sk.temperature, 4) end
+    if sk.temperature then addStack(target, "temperature", sk.temperature, 4, attacker) end
     if sk.detonateTemp then
         local stacks = stackValue(target, "temperature")
         if stacks > 0 and target.hp > 0 then
@@ -1449,7 +1552,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         end
     end
     if sk.amaterasu then
-        addStack(target, "amaterasu", sk.amaterasu, 9)
+        addStack(target, "amaterasu", sk.amaterasu, 9, attacker)
         target.special.amaterasuMult = target.special.amaterasuMult or 1
     end
     if sk.shadows then addStack(attacker, "shadows", sk.shadows, 5) end
@@ -1523,13 +1626,25 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.spPerHitDrain then addSp(target, -sk.spPerHitDrain) end
     if sk.burn then
-        Effects.apply(target, "burn", { mag = sk.burn.mag, dur = sk.burn.dur })
+        Effects.apply(target, "burn", {
+            mag = sk.burn.mag,
+            dur = sk.burn.dur,
+            source = KitUtils.sourceRef(attacker),
+            sourceAtk = attacker.atk,
+        })
         if attacker.id == 20002 then
             target.special = target.special or {}
             target.special.burnedByAce = true
         end
     end
-    if sk.poison then Effects.apply(target, "poison", { mag = sk.poison.mag, dur = sk.poison.dur }) end
+    if sk.poison then
+        Effects.apply(target, "poison", {
+            mag = sk.poison.mag,
+            dur = sk.poison.dur,
+            source = KitUtils.sourceRef(attacker),
+            sourceAtk = attacker.atk,
+        })
+    end
     if sk.mateExecute and target.hp > 0 and target.hp / target.maxHp < sk.mateExecute then
         target.hp = 0
         event.executed = true
