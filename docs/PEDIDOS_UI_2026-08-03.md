@@ -586,6 +586,11 @@ comportamento sem tocar em Lua de tela; o progresso persiste entre sessões.
 
 ## B22. RecruitBannerScene — banners temáticos
 
+**Status 2026-08-03:** concluído. O Recruit ganhou um hub com oito eventos
+temáticos, arte, destaque, elenco cruzando animes e período semanal. O catálogo,
+ordem do rodízio, cores, capas e ids vivem em dados; cadastrar outra entrada a
+inclui na tela e no sorteio sem editar a cena.
+
 **Estado atual:** os banners não têm identidade temática nem arte própria.
 
 **Esperado:** banners como **evento com tema**, cada um com arte, elenco em

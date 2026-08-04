@@ -6,6 +6,11 @@ local RecruitScene = class("RecruitScene", ViewBase)
 local ui = require("app.ui")
 local ResourceStrip = require("app.ui.ResourceStrip")
 
+local function coverNode(node, width, height)
+    local size = node:getContentSize()
+    node:setScale(math.max(width / math.max(1, size.width), height / math.max(1, size.height)))
+end
+
 local ANIME_ACCENT = {
     ["One Piece"] = cc.c3b(245, 178, 48),
     ["Naruto"] = cc.c3b(245, 112, 38),
@@ -70,6 +75,7 @@ function RecruitScene:onCreate()
         animeOptions[#animeOptions + 1] = anime
     end
     animeOptions[#animeOptions + 1] = { name = Recruit.ALL_ANIME_NAME, slug = Recruit.ALL_ANIME_SLUG, all = true }
+    animeOptions[#animeOptions + 1] = { name = "Eventos Tematicos", slug = "themes", themeHub = true }
 
     local boardX = display.left + W * 0.13
     local boardW = W * 0.78
@@ -96,7 +102,7 @@ function RecruitScene:onCreate()
         boardX + boardW - 18, boardTop - 25, 10,
         cc.c3b(184, 184, 180), "right", "semibold"):setLocalZOrder(5)
 
-    local cardW = math.min(145, W * 0.15)
+    local cardW = math.min(145, (boardW - 14 * (#animeOptions - 1)) / #animeOptions)
     local cardH = math.min(300, H * 0.47)
     local centerY = display.bottom + H * 0.51
     local step = cardW + 7
@@ -108,7 +114,8 @@ function RecruitScene:onCreate()
 
     for i, anime in ipairs(animeOptions) do
         local x = firstX + (i - 1) * step
-        local roster = anime.all and CharacterRegistry.roster()
+        local roster = anime.themeHub and Recruit.themedBanners()
+            or anime.all and CharacterRegistry.roster()
             or CharacterRegistry.byAnime(anime.name)
         local hasCast = #roster > 0
         local rep = hasCast and pickRepresentative(CharacterRegistry, Recruit, anime) or nil
@@ -139,7 +146,20 @@ function RecruitScene:onCreate()
             )))
         end
 
-        if anime.all then
+        if anime.themeHub then
+            local active
+            for _, banner in ipairs(Recruit.themedBanners()) do
+                if banner.active then active = banner.definition; break end
+            end
+            local artClip = ui.rectClip(card, -cardW / 2 + 10, -cardH / 2 + 14,
+                cardW - 20, cardH - 28, 4)
+            if active then
+                local art = ui.safeSprite(active.background)
+                coverNode(art, cardW - 20, cardH - 28)
+                art:setPosition((cardW - 20) / 2, (cardH - 28) / 2)
+                artClip:addChild(art)
+            end
+        elseif anime.all then
             local artW, artH = cardW - 26, cardH - 28
             local artClip = ui.rectClip(card, -artW / 2, -cardH / 2 + 14, artW, artH, 4)
             local group = { "One Piece", "Naruto", "Dragon Ball", "Jujutsu Kaisen" }
@@ -169,7 +189,7 @@ function RecruitScene:onCreate()
         ui.label(self, anime.name, x, nameY, 13,
             hasCast and cc.c3b(244, 238, 218) or cc.c3b(130, 130, 136),
             nil, "semibold"):setLocalZOrder(20)
-        ui.label(self, hasCast and (#roster .. " personagens") or "Em breve",
+        ui.label(self, hasCast and (#roster .. (anime.themeHub and " banners" or " personagens")) or "Em breve",
             x, countY, 11, cc.c3b(220, 222, 230)):setLocalZOrder(20)
 
         local hit = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
@@ -180,6 +200,10 @@ function RecruitScene:onCreate()
             ui.playClick()
             if not hasCast then
                 ui.toast(self, anime.name .. " - elenco em breve")
+                return
+            end
+            if anime.themeHub then
+                ui.enterPageScene(self, "RecruitThemeScene")
                 return
             end
             shared.recruitAnime = anime.name

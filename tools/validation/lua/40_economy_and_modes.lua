@@ -187,6 +187,20 @@ test("recruit_featured_banner", function()
     assert(Recruit.pityConfigFor(Recruit.ALL_ANIME_NAME, t0 + 3600) == nil,
         "rate-up vazando fora do destaque")
 
+    local themes = Recruit.themedBanners(t0 + 3600)
+    assert(#themes == 8, "catalogo de banners tematicos incompleto")
+    local active = 0
+    for _, entry in ipairs(themes) do
+        if entry.active then active = active + 1 end
+        local selection = Recruit.themeSelection(entry.definition.key)
+        assert(Recruit.themeFor(selection) == entry.definition)
+        assert(#Recruit.rosterForSelection(selection) > 0,
+            entry.definition.key .. " sem elenco ativo")
+        assert(#Recruit.candidates(selection, nil, 0, nil) > 0,
+            entry.definition.key .. " nao entrou no sorteio")
+    end
+    assert(active == 1, "rodizio tematico deve ter exatamente um evento ativo")
+
     -- nenhum anime pode ficar BLOQUEADO pelo prazo: destaque muda taxa, nao acesso
     for _, anime in ipairs(CharacterData.ANIMES) do
         if Recruit.hasCandidates(anime.name, nil) then

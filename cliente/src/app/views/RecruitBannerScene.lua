@@ -177,8 +177,11 @@ function RecruitBannerScene:onCreate()
     local cx, cy = display.cx, display.cy
 
     local animeName = shared.recruitAnime or "One Piece"
+    local theme = Recruit.themeFor(animeName)
     local animeSlug = "one_piece"
-    if Recruit.isAllAnime(animeName) then
+    if theme then
+        animeSlug = "theme_" .. theme.key
+    elseif Recruit.isAllAnime(animeName) then
         animeName = Recruit.ALL_ANIME_NAME
         animeSlug = Recruit.ALL_ANIME_SLUG
     else
@@ -190,7 +193,7 @@ function RecruitBannerScene:onCreate()
     -- O salao de invocacao e neutro entre franquias e preserva uma paleta
     -- luminosa. Os personagens e acentos identificam o anime sem depender de
     -- uma capa gerada que possa representar o elenco errado.
-    local sceneBackground = "fundo_recruit_gacha.png"
+    local sceneBackground = theme and theme.background or "fundo_recruit_gacha.png"
     ui.background(self, sceneBackground)
     ui.dim(self, 86)
 
@@ -241,7 +244,8 @@ function RecruitBannerScene:onCreate()
     ui.label(self, "?", display.left + W * 0.945, topY, 18, ui.HIFI_WHITE):setLocalZOrder(3)
 
     ui.creamPanel(self, cx - W * 0.14, display.top - 42, W * 0.28, 34, 2)
-    ui.label(self, animeName, cx, display.top - 24, 18, cc.c3b(60, 42, 8)):setLocalZOrder(3)
+    ui.label(self, theme and theme.label or animeName, cx, display.top - 24, 18,
+        cc.c3b(60, 42, 8)):setLocalZOrder(3)
 
     ----------------------------------------------------------------
     -- barra de PITY central (fx 0.50, fy 0.21, largura 0.33 da ref) --
@@ -302,6 +306,16 @@ function RecruitBannerScene:onCreate()
         ui.HIFI_YELLOW, nil, "semibold")
     destaqueLabel:setLocalZOrder(6)
     local function refreshDestaque()
+        if theme then
+            local period = Recruit.themePeriod(animeName)
+            destaqueLabel:setString(period.active and ("EVENTO ATIVO · termina em "
+                .. Recruit.formatCountdown(period.remaining))
+                or (theme.subtitle .. " · proximo periodo em "
+                    .. Recruit.formatCountdown(math.max(0, period.startsAt - os.time()))))
+            destaqueLabel:setColor(period.active and cc.c3b(unpack(theme.accent))
+                or cc.c3b(176, 176, 184))
+            return
+        end
         local b = Recruit.featuredBanner()
         if not b then destaqueLabel:setString(""); return end
         if b.name == animeName then
@@ -581,7 +595,9 @@ function RecruitBannerScene:onCreate()
     end
     refreshChips()
 
-    ui.backButton(self, function() ui.enterPageScene(self, "RecruitScene") end)
+    ui.backButton(self, function()
+        ui.enterPageScene(self, theme and "RecruitThemeScene" or "RecruitScene")
+    end)
 end
 
 return RecruitBannerScene

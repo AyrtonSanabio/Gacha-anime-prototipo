@@ -16,6 +16,7 @@ local M = {}
 local Economy = require("app.logic.Economy")
 local CharacterRegistry = require("app.characters.CharacterRegistry")
 local CharacterCollection = require("app.services.CharacterCollectionService")
+local ThemeData = require("app.data.RecruitThemeData")
 
 M.FREE_COOLDOWN = 2 * 60 * 60 -- 2 horas (decisão do usuário)
 
@@ -57,6 +58,58 @@ local function animeList()
     return CharacterRegistry.animes() or {}
 end
 
+local function themeIndex()
+    local out = {}
+    for index, banner in ipairs(ThemeData.banners) do
+        out[banner.key] = { definition = banner, index = index }
+    end
+    return out
+end
+
+local THEMES = themeIndex()
+
+function M.themeSelection(key)
+    return "theme:" .. tostring(key)
+end
+
+function M.isThemeSelection(value)
+    return type(value) == "string" and value:sub(1, 6) == "theme:"
+end
+
+function M.themeFor(value)
+    local key = M.isThemeSelection(value) and value:sub(7) or value
+    return THEMES[key] and THEMES[key].definition or nil
+end
+
+function M.themedBanners(now)
+    now = now or os.time()
+    local duration = ThemeData.rotationDays * 86400
+    local epoch = os.time(ThemeData.epoch)
+    local cycle = math.floor((now - epoch) / duration)
+    local activeIndex = (cycle % #ThemeData.banners + #ThemeData.banners) % #ThemeData.banners + 1
+    local activeStart = epoch + cycle * duration
+    local out = {}
+    for index, definition in ipairs(ThemeData.banners) do
+        local offset = (index - activeIndex + #ThemeData.banners) % #ThemeData.banners
+        out[#out + 1] = {
+            definition = definition,
+            active = index == activeIndex,
+            startsAt = activeStart + offset * duration,
+            endsAt = activeStart + (offset + 1) * duration,
+            remaining = index == activeIndex and math.max(0, activeStart + duration - now) or nil,
+        }
+    end
+    return out
+end
+
+function M.themePeriod(value, now)
+    local theme = M.themeFor(value)
+    if not theme then return nil end
+    for _, entry in ipairs(M.themedBanners(now)) do
+        if entry.definition.key == theme.key then return entry end
+    end
+end
+
 -- indice (1-based) do anime em destaque agora, e quantos segundos faltam
 function M.featuredIndexAt(now)
     now = now or os.time()
@@ -82,6 +135,10 @@ function M.featuredBanner(now)
 end
 
 function M.isFeatured(animeName, now)
+    if M.isThemeSelection(animeName) then
+        local period = M.themePeriod(animeName, now)
+        return period and period.active or false
+    end
     if M.isAllAnime(animeName) then return false end
     local b = M.featuredBanner(now)
     return b ~= nil and b.name == animeName
@@ -119,10 +176,23 @@ function M.isAllAnime(animeName)
 end
 
 local function rosterFor(animeName)
+    local theme = M.themeFor(animeName)
+    if theme then
+        local roster = {}
+        for _, id in ipairs(theme.featuredIds or {}) do
+            local character = CharacterRegistry.identity(id)
+            if character and character.recruitable then roster[#roster + 1] = character end
+        end
+        return roster
+    end
     if M.isAllAnime(animeName) then
         return CharacterRegistry.roster()
     end
     return CharacterRegistry.byAnime(animeName)
+end
+
+function M.rosterForSelection(selection)
+    return rosterFor(selection)
 end
 
 function M.priceFor(poolKey, count)
