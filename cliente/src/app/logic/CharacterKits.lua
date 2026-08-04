@@ -166,7 +166,7 @@ function M.prepareBattle(battle)
                 if unit.id == 20046 then unit.special.capoeiraStep = 1 end
                 if unit.id == 20049 then unit.special.freedom = 0 end
                 if unit.id == 20065 then unit.special.gifts = 0 end
-                if unit.id == 20126 then unit.special.preyThreshold = 8 end
+                if unit.id == 20126 then unit.special.preyThreshold = 20 end
                 if unit.id == 20132 then
                     unit.special.plates = { value = 6 }
                     unit.special.modularArmed = true
@@ -242,6 +242,10 @@ function M.prepareBattle(battle)
     -- 0,85 do elenco). Agora a escada e propria: dano sofrido vira ATK.
     for _, team in ipairs({ battle.player, battle.enemy }) do
         for _, unit in ipairs(team) do
+            if unit.id == 20107 then
+                unit.special.royalBaseAtk = unit.atk or 0
+                unit.special.royalHp = unit.hp
+            end
             if unit.id == 20127 then
                 unit.special.gutsBaseAtk = unit.atk or 0
                 unit.special.gutsLastHp = unit.hp
@@ -729,6 +733,19 @@ function M.afterAction(battle, event)
     -- Vegeta SSJ Blue: converte vida perdida acumulada em DEF/ATK permanentes
     for _, team in ipairs({ battle.player, battle.enemy }) do
         for _, unit in ipairs(team) do
+            -- Comando Revolucionario: rodada fechada sem tomar dano vira ATK.
+            -- "nao ser atingido" e medido por vida que nao caiu, que e o sinal
+            -- que existe aqui sem instrumentar o caminho de dano.
+            if unit.id == 20107 and unit.special and unit.hp > 0 then
+                local rodada = battle.round or 1
+                if unit.special.royalRound ~= rodada then
+                    if unit.special.royalRound and unit.hp >= (unit.special.royalHp or unit.hp) then
+                        unit.atk = (unit.atk or 0) + math.floor((unit.special.royalBaseAtk or 0) * .20)
+                    end
+                    unit.special.royalRound = rodada
+                    unit.special.royalHp = unit.hp
+                end
+            end
             if unit.id == 20127 and unit.special then
                 -- Armadura Cobra o Preco: 10% da vida maxima perdida (acumulada,
                 -- nao atual) vira +15% do ATK base. Sem teto: ele ja e o kit que
@@ -851,6 +868,15 @@ function M.beforeIncoming(battle, attacker, target, action)
         target.special = target.special or {}
         target.special.sansSeen = target.special.sansSeen or {}
         local key = tostring(attacker.team) .. "_" .. tostring(attacker.slot)
+        -- as duas esquivas recarregam a cada 3 rodadas: antes acabavam nos
+        -- primeiros golpes da batalha e a passiva nunca mais existia.
+        local rodada = (target._battle and target._battle.round) or 1
+        local ciclo = math.floor((rodada - 1) / 3)
+        if target.special.sansCycle ~= ciclo then
+            target.special.sansCycle = ciclo
+            target.special.sansSeen = {}
+            target.special.sansCount = 0
+        end
         local used = target.special.sansCount or 0
         if not target.special.sansSeen[key] and used < 2 then
             target.special.sansSeen[key] = true
@@ -1220,7 +1246,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         end
     end
     if sk.debt then addStack(target, "debt", sk.debt, 4) end
-    if sk.debtEnforce and stackValue(target, "debt") >= 4 then effect(target, "debtForced", true, 2) end
+    if sk.debtEnforce and stackValue(target, "debt") >= 2 then effect(target, "debtForced", true, 2) end
     if sk.superGift then
         local allies = alive(combat, combat.teamOf(battle, attacker.team))
         local ally = lowest(allies, function(unit) return unit.hp / unit.maxHp end)
@@ -1391,6 +1417,17 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.preyExecute and target.slot == attacker.special.preySlot and target.hp / target.maxHp <= (attacker.special.preyThreshold or 8) / 100 then
         target.hp = 0; event.executed = true; heal(attacker, .25); addSp(attacker, 50)
+        -- "escolhe nova presa" estava so no texto do kit: a presa nunca era
+        -- trocada, entao depois da primeira execucao o preySlot apontava para um
+        -- morto e todo o kit condicional dele parava de funcionar pelo resto da
+        -- batalha. O limiar acumulado nao zera de proposito.
+        local vivos = {}
+        for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
+            if foe ~= target then vivos[#vivos + 1] = foe end
+        end
+        if #vivos > 0 then
+            attacker.special.preySlot = vivos[math.random(#vivos)].slot
+        end
     end
     if sk.executeReset and target.hp <= 0 then
         attacker.sp = attacker.maxSp
@@ -1517,7 +1554,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 -- calcula sobre o ATK de quem desfere, entao o bonus vira ratio
                 -- relativo ao possuido: com ATK alto ela faz a ultimate dele
                 -- bater MAIS FORTE do que ele mesmo bateria.
-                ratio = ratio + math.floor((attacker.atk or 0) / math.max(1, target.atk or 1) * 100)
+                ratio = ratio + math.floor((attacker.atk or 0) / math.max(1, target.atk or 1) * 200)
                 local hit = combat.strike(target, victim, ratio, borrowed and borrowed.magic,
                     { battle = battle, action = "ultimate", actionToken = event })
                 event.hits[#event.hits + 1] = hit
@@ -1525,7 +1562,9 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 event.possessed = target.name
                 target.sp = 0
             end
-            effect(attacker, "possessing", true, 2)
+            -- a Ino nao perde mais a acao: esse era o preco do dano dobrado,
+            -- que ja saiu do kit. sobrou so punicao sem contrapartida.
+            
         end
         -- Edo Tensei: levanta o primeiro caido do campo, no proprio slot dele.
         if sk.edoTensei then
@@ -1867,7 +1906,12 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
             local candidates = {}
             for _, ally in ipairs(allies) do if ally ~= attacker then candidates[#candidates + 1] = ally end end
             if #candidates > 0 then
-                local singer = candidates[math.random(#candidates)]
+                -- aliado de MAIOR ATK, nao sorteado. era loteria: podia copiar
+                -- a ultimate de um curandeiro ou de um kit de ratio 0.
+                local singer = candidates[1]
+                for _, ally in ipairs(candidates) do
+                    if (ally.atk or 0) > (singer.atk or 0) then singer = ally end
+                end
                 local copied = singer.kit and singer.kit.ultimate
                 local ratio = ((copied and (copied.ratio or combat.actionRatio("ultimate", copied))) or 220) * sk.repeatAllyUlt
                 -- Bonus igual ao ATK da Nami, convertido em ratio sobre o ATK do

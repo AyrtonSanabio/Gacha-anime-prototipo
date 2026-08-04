@@ -126,7 +126,7 @@ K[20123] = kit("tank",
 K[20012] = kit("tank",
     skill("Cobranca", "Causa 85% do ATK e aplica 1 Divida por 3 turnos, ate 4. Cada Divida reduz em 5% o dano do alvo contra os aliados de Crocodile, mas nao contra ele.", 85,
         { debt = 1 }),
-    skill("Acordo Irrecusavel", "Causa 150% do ATK e aplica 2 Dividas. Contra alvo com 4 Dividas causa 200% e obriga o proximo basico ou carregado dele a atingir Crocodile.", 150,
+    skill("Acordo Irrecusavel", "Causa 150% do ATK e aplica 2 Dividas. Contra alvo com 2 Dividas causa 200% e obriga o proximo basico ou carregado dele a atingir Crocodile.", 150,
         { debt = 2, debtEnforce = true }),
     skill("O Dono da Cidade", "Cria escudo de 35% da vida maxima por 2 turnos. Enquanto durar, transfere ao escudo 40% do dano dos aliados com 50% de reducao. Ao terminar, cada inimigo com Divida sofre 40% do ATK por carga.", 0,
         { selfShield = .35, cityBoss = true }),
@@ -157,7 +157,7 @@ K[14] = kit("atk", skill("Tres Cortes", "Tres cortes de 35% do ATK; cada um pode
 K[56] = kit("atk", skill("Ciclo das Tres Espadas", "Alterna Wado 100% sem erro, Kitetsu 100% com +20% critico e Enma 120% ignorando 20% da defesa.",100,{zoroCycle=true}), skill("Santoryu", "Causa 190% e herda o efeito da espada atual.",190), skill("Ashura", "Causa 350%, ignora 25% da defesa e recebe +20% critico.",350,{ignoreDef=.25,critBonus=.20}), {"Wado, Kitetsu e Enma","Os ataques basicos percorrem um ciclo fixo de tres espadas."})
 K[20124] = kit("atk", skill("Corte de Ano Novo", "Causa 100% do ATK.",100), skill("Postura de Revide", "Prepara um contra-ataque: reduz o proximo dano em 40% e responde com 180% do ATK.",0,{counterGuard=true,counterRatio=180,counterReduction=.40}), skill("Muralha de Contra-Ataques", "Custa 150 SP. Por uma rodada, anula ataques basicos e carregados contra toda a equipe e contra-ataca cada agressor por 40% do ATK.",0,{spCost=150,teamCounter=true}), {"Foco do Duelista","Cada contra-ataque concede 10 SP."})
 K[20125] = kit("atk", skill("Corte da Multidao", "Causa 80% do ATK mais 10% para cada inimigo vivo.",80,{perAliveEnemy=10}), skill("Ala Cortante", "Causa 170% ao alvo e 70% a outro inimigo da mesma linha.",170,{lineSplash=70}), skill("Desfile de Laminas", "Causa 120% a todos; o alvo escolhido recebe mais 100% e mais 25% para cada outro inimigo atingido.",120,{allEnemies=true,selectedBonus=100,perOtherHit=25}), {"No Meio da Multidao","Recebe 3% menos dano para cada inimigo vivo alem do primeiro."})
-K[20126] = kit("assassino", skill("Rastro da Presa", "Causa 110% do ATK. Se atingir a presa aleatoria, aumenta o limiar de execucao em 4 pontos.",110,{preyThreshold=4}), skill("Corte do Cacador", "Causa 190%, ignora 25% da defesa e aumenta em 8 pontos o limiar contra a presa.",190,{ignoreDef=.25,preyThreshold=8}), skill("Abate Sombrio", "Causa 320%, ignora 35% da defesa e executa a presa abaixo do limiar acumulado.",320,{ignoreDef=.35,preyExecute=true}), {"Cacada Aleatoria","Comeca com uma presa aleatoria e limiar de 8%, ate 40%. Ao executar, cura 25%, ganha 50 SP e escolhe nova presa."})
+K[20126] = kit("assassino", skill("Rastro da Presa", "Causa 110% do ATK. Se atingir a presa aleatoria, aumenta o limiar de execucao em 4 pontos.",110,{preyThreshold=4}), skill("Corte do Cacador", "Causa 190%, ignora 25% da defesa e aumenta em 8 pontos o limiar contra a presa.",190,{ignoreDef=.25,preyThreshold=8}), skill("Abate Sombrio", "Causa 320%, ignora 35% da defesa e executa a presa abaixo do limiar acumulado.",320,{ignoreDef=.35,preyExecute=true}), {"Cacada Aleatoria","Comeca com uma presa aleatoria e limiar de 20%, ate 40%. Ao executar, cura 25%, ganha 50 SP e escolhe nova presa mantendo o limiar acumulado."})
 K[20127] = kit("tank", skill("Espada Pesada", "Causa 70% do ATK mais 60% da DEF.",70,{defRatio=.60}), skill("Interposicao", "Protege o aliado com menos vida; intercepta o proximo golpe e reduz o dano em 40%.",0,{guardAlly=true}), skill("Furia do Berserker", "Custa 100 SP. Causa 200% do ATK em toda a fileira do alvo, cria escudo de 30% da vida maxima e, quando o escudo quebra, despeja todo o dano absorvido na fileira de frente inimiga.",200,{spCost=100,rowAll=true,selfShield=.30}), {"A Armadura Cobra o Preco","A cada 10% da vida maxima perdida acumulada, ganha +15% de ATK permanente, sem teto. Cada inimigo abatido concede 1 Furia Berserker, ate 5, e a Furia inteira se perde se ele cair. 1: +25% de ATK e o basico sobe para 100%. 2: imune a controle, mas so recebe metade da cura. 3: sofre 20% mais dano e a conversao de vida perdida em ATK dobra. 4: basico e carregado atingem a fileira inteira e ele nao pode mais ser curado. 5: nao cai por 3 rodadas, executa qualquer alvo abaixo de 20% da vida e golpeia outro inimigo na hora."})
 K[20128] = kit("atk", skill("Corte do Presente", "Causa 100% e rouba o primeiro bonus do alvo.",100,{stealBuff=1}), skill("Saque Natalino", "Causa 170% e rouba ate 2 bonus.",170,{stealBuff=2}), skill("Banquete Roubado", "Causa 240%, quebra 20% da defesa e concede ao time +15% dano e +15% critico por 2 turnos.",240,{ignoreDef=.20,allAtkBuff=.15,allCrit=.15}), {"Ladrao de Buffs","O primeiro inimigo com bonus atingido a cada acao perde um bonus para Zoro."})
 
@@ -165,7 +165,7 @@ K[20128] = kit("atk", skill("Corte do Presente", "Causa 100% e rouba o primeiro 
 K[29] = kit("skill", skill("Bastao Climatico", "Causa 90% do ATK.",90), skill("Rajada", "Causa 150% e reduz 10% do ATK do alvo por 1 turno.",150,{weaken=.10}), skill("Trovao Simples", "Causa 230% a todos os inimigos.",230,{allEnemies=true}), {"Boa Pontaria","Recebe 10% de precisao. Kit inicial propositalmente simples."})
 K[20078] = kit("skill", skill("Coelho Branco", "Causa 90% do ATK.",90), skill("Beba-me", "Causa 145% do ATK.",145), skill("Regra do Pais das Maravilhas", "Custa 130 SP. Por uma rodada, inimigos so podem usar ataques basicos; por 2 turnos causam 10% menos dano.",0,{spCost=130,aliceLock=true,allEnemyWeaken=.10}), {"Atrasada para o Cha","Cada ataque carregado ou ultimate convertido em basico concede 10 SP, uma vez por inimigo."})
 K[20079] = kit("skill", skill("Fagulha da Bruxa", "Causa 90% do ATK.",90), skill("Pocao Invertida", "Causa 140%; o proximo bonus numerico recebido pelo alvo vira penalidade.",140,{invertBuff=true}), skill("Caldeirao Reverso", "Por 2 rodadas, os tres primeiros bonus dos inimigos viram penalidades. Neste turno, bonus numericos dos aliados ficam 25% maiores.",0,{teamInvert=3,amplifyBuff=.25}), {"Alquimia Favoravel","Durante o turno da ultimate, aumenta em 25% os bonus numericos recebidos por aliados."})
-K[20080] = kit("suporte", skill("Nota Aguda", "Causa 80% do ATK.",80), skill("Refrao", "Causa 130% e concede 10 SP ao aliado com menos SP.",130,{spLowest=10}), skill("Bis", "Custa 80 SP e repete a ultimate de um aliado vivo aleatorio com 70% de eficacia mais bonus igual ao ATK da Nami, sem gastar o SP dele.",0,{spCost=80,repeatAllyUlt=.70}), {"Ritmo Acelerado","Gera 25% mais SP por ataques."})
+K[20080] = kit("suporte", skill("Nota Aguda", "Causa 110% do ATK.",110), skill("Refrao", "Causa 130% e concede 10 SP ao aliado com menos SP.",130,{spLowest=10}), skill("Bis", "Custa 80 SP e repete integralmente a ultimate do aliado de MAIOR ATK, mais bonus igual ao ATK da Nami, sem gastar o SP dele.",0,{spCost=80,repeatAllyUlt=1.00}), {"Ritmo Acelerado","Gera 25% mais SP por ataques."})
 K[20081] = kit("skill", skill("Clausula Dolorosa", "Causa 95% do ATK.",95), skill("Contrato Individual", "Causa 140% e marca por 2 turnos: carregado custa 10% da vida maxima e ultimate custa 20% antes de agir.",140,{devilContract=true}), skill("Contrato Coletivo", "Custa 120 SP. Por uma rodada, todos os inimigos pagam 8% da vida ao usar carregado e 15% ao usar ultimate; se morrerem, nao agem.",0,{spCost=120,allDevilContract=true}), {"Cobradora","Cura 20% da vida paga pelos inimigos e ganha 10 SP uma vez por acao inimiga."})
 K[20083] = kit("skill", skill("Susto", "Causa 90% e tem 30% de chance de fazer o proximo basico do alvo atingir um aliado.",90,{confuseChance=.30}), skill("Confusao Garantida", "Causa 150%; a proxima acao individual do alvo atinge um aliado dele.",150,{confuse=true}), skill("Noite do Caos", "Custa 150 SP. Por uma rodada, todos os ataques basicos e carregados inimigos atingem a propria equipe; ultimates funcionam normalmente.",0,{spCost=150,allConfuse=true}), {"Rir do Caos","Cada ataque entre inimigos concede 10 SP e cura 5% da vida maxima."})
 K[20085] = kit("suporte", skill("Servir Cha", "Causa 100% do ATK e cura 4% da vida do aliado mais ferido.",100,{healLowest=.04}), skill("Cha Restaurador", "So e consumido se um aliado estiver abaixo de 60%: cura 12% da vida e remove um efeito negativo.",0,{healBelow=.60,healLowest=.12,cleanse=true,holdIfNoHeal=true}), skill("Hora do Cha", "Custa 80 SP. Por 2 rodadas, 45% de toda cura recebida por inimigos e dividida entre aliados.",0,{spCost=80,stealHealing=.45}), {"Etiqueta Reversa","Quando um inimigo e curado, o aliado com menos vida recebe cura igual a 50% desse valor."})
@@ -335,7 +335,7 @@ K[20032] = kit("assassino",
 K[20034] = kit("skill",
     skill("Petalas Cortantes", "Causa 90% do ATK magico.", 90, { magic = true }),
     skill("Sinal Mental", "Causa 150% do ATK magico e a proxima acao do alvo causa 30% menos dano.", 150, { magic = true, weaken = .30 }),
-    skill("Shintenshin no Jutsu", "Assume o controle do alvo: ele usa a propria ultimate contra a equipe dele, com bonus igual ao ATK da Ino -- o golpe pode sair mais forte do que o original. Ino perde a proxima acao.", 0,
+    skill("Shintenshin no Jutsu", "Assume o controle do alvo: ele usa a propria ultimate contra a equipe dele, com bonus igual ao DOBRO do ATK da Ino -- o golpe sai bem mais forte do que o original.", 0,
         { possess = true }),
     { "Rede Mental Yamanaka", "Enquanto Ino estiver viva, a equipe e imune a confusao, ilusao e controle mental. Cada acao de aliado concede 5 SP a ela." })
 K[20119] = kit("skill",
@@ -365,8 +365,8 @@ K[20105] = kit("atk",
     skill("Jab Incandescente", "Causa 100% do ATK e aplica 1 Brasa no alvo. Ao acumular 3 Brasas, o alvo queima 6% da vida maxima por turno e nao pode ser curado por 2 turnos.", 100,
         { ember = 1 }),
     skill("Cruzado em Chamas", "Causa 175% do ATK e aplica 2 Brasas.", 175, { ember = 2 }),
-    skill("Punho da Revolucao", "Golpes de 100% do ATK em cadeia: cada um aplica 1 Brasa e tem 50% de chance de encadear outro. Nao para enquanto Sabo acertar.", 100,
-        { emberChain = .50 }),
+    skill("Punho da Revolucao", "Golpes de 100% do ATK em cadeia: cada um aplica 1 Brasa e tem 75% de chance de encadear outro. Nao para enquanto Sabo acertar.", 100,
+        { emberChain = .75 }),
     { "Chamas da Revolucao", "Cada Brasa acesa aumenta em 25% o dano de Sabo contra aquele alvo, sem teto de Brasas. A queimadura das 3 Brasas nao pode ser removida." })
 K[20107] = kit("suporte",
     skill("Ordem Direta", "Causa 85% do ATK e concede 12 SP ao aliado com maior ATK.", 85, { spStrongest = 12 }),
@@ -374,7 +374,7 @@ K[20107] = kit("suporte",
         { buffStrongest = .30 }),
     skill("Chefe de Estado-Maior", "Custa 120 SP. Causa 230% do ATK e enche por completo o SP do aliado com maior ATK. Sem limite de usos.", 230,
         { royalOrder = true, spCost = 120 }),
-    { "Comando Revolucionario", "Nao busca dano proprio: existe para o carregador da equipe agir antes e mais vezes." })
+    { "Comando Revolucionario", "Existe para o carregador da equipe agir antes e mais vezes. E a cada rodada em que Sabo nao for atingido, ele ganha +20% de ATK acumulado, sem teto." })
 K[20108] = kit("atk",
     skill("Golpe Fraterno", "Causa 100% do ATK.", 100),
     skill("Elo de Irmaos", "Causa 190% do ATK e cura 8% da vida maxima do Irmao vinculado.", 190, { healBond = .08 }),
@@ -416,7 +416,7 @@ K[20006] = kit("assassino",
     skill("Blaster Ossudo", "Causa 140% do ATK magico ignorando escudo.", 140, { magic = true, bypassShield = true }),
     skill("Voce Vai Passar Um Mau Bocado", "Causa 250% do ATK magico ignorando escudo e 25% da defesa magica.", 250,
         { magic = true, bypassShield = true, ignoreDef = .25 }),
-    { "Nao Vale a Pena", "Esquiva por completo do primeiro ataque dos DOIS primeiros inimigos que o atacarem. Cada esquiva concede 12 SP." })
+    { "Nao Vale a Pena", "Esquiva por completo do ataque dos DOIS primeiros inimigos que o atacarem. Recarrega a cada 3 rodadas. Cada esquiva concede 12 SP." })
 
 -- Crocodile, Mihawk, Hancock, Ace ----------------------------
 K[20011] = kit("skill",
