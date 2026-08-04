@@ -12,10 +12,46 @@ resetam por data; totalDamage/milestonesClaimed acumulam.
 ]]
 
 local M = {}
+local Data = require("app.logic.WorldBossData")
 
 M.BOSS_MAX = 50000000
 M.FREE_ATTACKS = 5
 M.KILL_BONUS_COIN = 200000
+
+local function dateSeed(date)
+    local seed = 0
+    for i = 1, #date do seed = (seed * 31 + date:byte(i)) % 2147483647 end
+    return seed
+end
+
+function M.bossForDate(date)
+    assert(#Data.BOSSES > 0, "WorldBossData.BOSSES nao pode ficar vazio")
+    date = tostring(date or os.date("%Y-%m-%d"))
+    return Data.BOSSES[(dateSeed(date) % #Data.BOSSES) + 1]
+end
+
+function M.currentBoss(shared)
+    local wb = shared.worldBoss or {}
+    local wantedId = tonumber(wb.bossId)
+    for _, boss in ipairs(Data.BOSSES) do
+        if boss.id == wantedId then return boss end
+    end
+    return M.bossForDate(wb.date)
+end
+
+local function copyMainFormation(shared)
+    local source = (shared.formation and (shared.formation.slots
+        or shared.formation.selectedIds)) or {}
+    local slots = {}
+    for i = 1, 6 do slots[i] = tonumber(source[i]) or 0 end
+    return { slots = slots }
+end
+
+function M.formationShared(shared)
+    local wb = shared.worldBoss
+    wb.formation = wb.formation or copyMainFormation(shared)
+    return setmetatable({ formation = wb.formation, save = shared.save }, { __index = shared })
+end
 
 -- marcos de DANO ACUMULADO (lifetime) -> recompensa única (Events.applyReward)
 M.MILESTONES = {
@@ -29,15 +65,23 @@ M.MILESTONES = {
 -- reset diário do HP e dos ataques grátis (por data real)
 function M.ensureDay(shared)
     local today = os.date("%Y-%m-%d")
+    shared.worldBoss = shared.worldBoss or {}
     local wb = shared.worldBoss
     wb.totalDamage = wb.totalDamage or 0
     wb.milestonesClaimed = wb.milestonesClaimed or {}
+    wb.formation = wb.formation or copyMainFormation(shared)
+    local changed = false
     if wb.date ~= today then
         wb.date = today
+        wb.bossId = M.bossForDate(today).id
         wb.bossHp = M.BOSS_MAX
         wb.attacksToday = 0
-        shared.save()
+        changed = true
+    elseif not wb.bossId then
+        wb.bossId = M.bossForDate(today).id
+        changed = true
     end
+    if changed then shared.save() end
 end
 
 function M.attacksLeft(shared)

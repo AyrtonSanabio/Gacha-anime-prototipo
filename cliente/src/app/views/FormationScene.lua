@@ -52,12 +52,23 @@ function FormationScene:onCreate()
     local CharacterRegistry = require("app.characters.CharacterRegistry")
     local CharacterCollectionService = require("app.services.CharacterCollectionService")
     local Progression = require("app.logic.Progression")
+    local formationContext = shared._formationContext
+    local formationShared = shared
+    local returnScene = "MainScene"
+    local sceneTitle = "Formação"
+    if formationContext and formationContext.key == "worldBoss" then
+        local WorldBoss = require("app.logic.WorldBoss")
+        WorldBoss.ensureDay(shared)
+        formationShared = WorldBoss.formationShared(shared)
+        returnScene = formationContext.returnScene or "WorldBossScene"
+        sceneTitle = "Equipe do World Boss"
+    end
 
     local W, H = display.width, display.height
     local cx, cy = display.cx, display.cy
     ui.background(self, "bg_formation_manga_deep.png")
     ui.dim(self, 38)
-    ui.topBar(self, 90, "Formação")
+    ui.topBar(self, 90, sceneTitle)
     local teamSummary = plaque(self, "", cx + 150, display.top - 59, 280, 23, false, 3)
     local instructionLabel = ui.label(self,
         "Selecione um slot vazio ou toque num personagem para trocar/remover",
@@ -97,8 +108,8 @@ function FormationScene:onCreate()
 
     refreshGrid = function()
         gridNode:removeAllChildren()
-        local slots = Formation.slots(shared)
-        local activeIds = Formation.activeIds(shared)
+        local slots = Formation.slots(formationShared)
+        local activeIds = Formation.activeIds(formationShared)
         teamSummary:setString("Equipe " .. #activeIds .. "/6  |  PWR "
             .. ui.formatAmount(Progression.teamPower(shared, activeIds)))
 
@@ -214,7 +225,7 @@ function FormationScene:onCreate()
         local moveLabel = slotIndex <= 3 and "Mover p/ tras" or "Mover p/ frente"
         mangaButton(slotActionNode, moveLabel, firstX, actionY, buttonW, buttonH, function()
             ui.playClick()
-            Formation.moveToOppositeRow(shared, slotIndex)
+            Formation.moveToOppositeRow(formationShared, slotIndex)
             slotActionNode:removeFromParent()
             slotActionNode = nil
             focusedSlot = nil
@@ -229,7 +240,7 @@ function FormationScene:onCreate()
         mangaButton(slotActionNode, "Remover", firstX + (buttonW + gap) * 2,
             actionY, buttonW, buttonH, function()
             ui.playClick()
-            Formation.clear(shared, slotIndex)
+            Formation.clear(formationShared, slotIndex)
             slotActionNode:removeFromParent()
             slotActionNode = nil
             focusedSlot = nil
@@ -266,7 +277,7 @@ function FormationScene:onCreate()
 
         -- possuídos que ainda não estão na formação
         local excludedIds = {}
-        for _, id in ipairs(Formation.slots(shared)) do
+        for _, id in ipairs(Formation.slots(formationShared)) do
             if id ~= 0 then excludedIds[id] = true end
         end
 
@@ -345,7 +356,7 @@ function FormationScene:onCreate()
                 local btn = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
                     :onClicked(function()
                         ui.playClick()
-                        Formation.place(shared, pos, c.id)
+                        Formation.place(formationShared, pos, c.id)
                         pickerNode:removeFromParent(); pickerNode = nil
                         focusedSlot = nil
                         instructionLabel:setVisible(true)
@@ -534,12 +545,17 @@ function FormationScene:onCreate()
         112, 28, function() ui.playClick(); selectTab("data") end, 100)
     formationTab:setColor(ui.HIFI_YELLOW)
 
-    crewButton = mangaButton(self, "Abrir Crew", cx, display.bottom + 40, 170, 40, function()
+    local bottomLabel = formationContext and "Voltar ao Boss" or "Abrir Crew"
+    crewButton = mangaButton(self, bottomLabel, cx, display.bottom + 40, 170, 40, function()
         ui.playClick()
-        self:getApp():enterScene("RosterScene")
+        if formationContext then shared._formationContext = nil end
+        self:getApp():enterScene(formationContext and returnScene or "RosterScene")
     end, 40)
 
-    ui.backButton(self, function() self:getApp():enterScene("MainScene") end)
+    ui.backButton(self, function()
+        shared._formationContext = nil
+        self:getApp():enterScene(returnScene)
+    end)
 end
 
 return FormationScene

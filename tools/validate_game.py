@@ -324,6 +324,16 @@ def validate_ui_comfort_contract() -> str:
         "preco da continuacao da Torre deve vir de config")
     assert "BENCAOS ATIVAS" in tower_scene and "ESCALADA INTERROMPIDA" in tower_scene, (
         "Torre deve exibir bencaos e oferta de continuacao")
+    boss_logic = (SRC / "app" / "logic" / "WorldBoss.lua").read_text(encoding="utf-8-sig")
+    boss_data = (SRC / "app" / "logic" / "WorldBossData.lua").read_text(encoding="utf-8-sig")
+    formation_scene_source = (views / "FormationScene.lua").read_text(encoding="utf-8-sig")
+    assert "Data.BOSSES" in boss_logic and "M.BOSSES" in boss_data, (
+        "rodizio do World Boss deve vir de arquivo de dados")
+    assert all(token in boss_logic for token in (
+        "formationShared", "wb.formation", "copyMainFormation")), (
+        "World Boss deve persistir formacao dedicada")
+    assert "Equipe do World Boss" in formation_scene_source and "_formationContext" in formation_scene_source, (
+        "editor de formacao deve aceitar o contexto do World Boss")
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"

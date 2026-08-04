@@ -20,6 +20,7 @@ function WorldBossScene:onCreate()
     local CombatAudio = require("app.logic.CombatAudio")
     local BattleFacing = require("app.logic.BattleFacing")
     WorldBoss.ensureDay(shared)
+    local bossFormationShared = WorldBoss.formationShared(shared)
 
     local W, H = display.width, display.height
     local cx, cy = display.cx, display.cy
@@ -33,7 +34,8 @@ function WorldBossScene:onCreate()
     ui.mangaPanel(self, panelX, panelY, panelW, panelH,
         { z = 1, title = "Relatório de incursão", titleSize = 11 })
 
-    local bossCharacter = CharacterRegistry.identity(55) or CharacterRegistry.roster()[1]
+    local bossDefinition = WorldBoss.currentBoss(shared)
+    local bossCharacter = CharacterRegistry.identity(bossDefinition.id) or CharacterRegistry.roster()[1]
     local glow = display.newSprite("hud/glow_sparkle.png", display.right - 210, cy + 24)
     glow:setScale(8)
     glow:setColor(cc.c3b(220, 64, 74))
@@ -44,7 +46,8 @@ function WorldBossScene:onCreate()
         display.right - 210, display.bottom + 118, H * 0.57,
         { maxWidth = W * 0.34, maxWidthMode = "clip", clipAspectMin = 0.85 })
     ui.breathe(boss, bossScale, 0.2)
-    ui.label(self, "CHEFE MUNDIAL", display.right - 210, display.top - 118, 18, cc.c3b(255, 196, 120))
+    ui.label(self, bossDefinition.title, display.right - 210, display.top - 118,
+        16, cc.c3b(255, 196, 120))
 
     -- barra de HP do boss
     local BW = panelW - 64
@@ -78,7 +81,7 @@ function WorldBossScene:onCreate()
 
     local raidBusy = false
     local function resolveAttack()
-        local pp = Progression.teamPower(shared, shared.formation.selectedIds)
+        local pp = Progression.teamPower(shared, Formation.activeIds(bossFormationShared))
         local res, err = WorldBoss.attack(shared, pp)
         if not res then
             local message = err == "dead" and "Boss já derrotado hoje -- volte amanhã"
@@ -99,7 +102,7 @@ function WorldBossScene:onCreate()
 
     local function attack()
         if raidBusy then return end
-        local ready, reason = Formation.validateForBattle(shared, CharacterRegistry)
+        local ready, reason = Formation.validateForBattle(bossFormationShared, CharacterRegistry)
         if not ready then ui.toast(self, reason, { w = 520 }); return end
         if WorldBoss.attacksLeft(shared) <= 0 then
             ui.toast(self, "Sem ataques gratis hoje")
@@ -133,7 +136,7 @@ function WorldBossScene:onCreate()
         local rosterStep = rosterWidth / 6
         local rosterStartX = display.left + math.max(38, W * 0.025) + rosterStep * 0.5
         local rosterY = display.bottom + math.max(40, H * 0.055)
-        for slot, id in ipairs(Formation.slots(shared)) do
+        for slot, id in ipairs(Formation.slots(bossFormationShared)) do
             local character = id and id ~= 0 and CharacterRegistry.identity(id) or nil
             if character then
                 local unit = {}
@@ -306,6 +309,11 @@ function WorldBossScene:onCreate()
     local claimX = panelX + panelW - 132
     ui.actionButton(self, "Resgatar marcos", claimX, actionY, 180, 46,
         claimMilestones, { size = 11, secondary = true })
+    ui.actionButton(self, "EDITAR EQUIPE DO BOSS", panelX + panelW / 2,
+        panelY + 112, 250, 36, function()
+            shared._formationContext = { key = "worldBoss", returnScene = "WorldBossScene" }
+            self:getApp():enterScene("FormationScene")
+        end, { size = 10, secondary = true })
 
     ui.backButton(self, function() self:getApp():enterScene("ModesScene") end)
 end

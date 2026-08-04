@@ -426,6 +426,10 @@ bênçãos; alterar o config muda o preço.
 
 ## B15. WorldBossScene — chefe rotativo e equipe própria
 
+**Status 2026-08-03:** concluído. O chefe diário vem do rodízio curado em
+`WorldBossData.BOSSES`. O modo possui seis slots próprios, migrados inicialmente
+da equipe principal e editáveis na mesma tela de Formação sem alterar o time comum.
+
 **Estado atual:** o chefe é fixo e usa a mesma formação das outras batalhas.
 
 **Esperado:**

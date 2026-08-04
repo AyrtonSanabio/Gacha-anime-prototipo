@@ -361,6 +361,8 @@ test("shop_tower_boss_campaign", function()
     local Shop = require("app.logic.ShopStock")
     local Tower = require("app.logic.TrialTower")
     local Boss = require("app.logic.WorldBoss")
+    local BossData = require("app.logic.WorldBossData")
+    local Formation = require("app.logic.Formation")
     local Campaign = require("app.logic.Campaign")
     local saves = 0
     local shared = {
@@ -371,6 +373,15 @@ test("shop_tower_boss_campaign", function()
         campaign={cleared={},unlockedIndex=1}, formation={selectedIds={CharacterData.sampleRoster[1].id}},
         charProgress={}, characterShards={}, save=function() saves=saves+1 end
     }
+    Boss.ensureDay(shared)
+    assert(Boss.currentBoss(shared).id == shared.worldBoss.bossId and #BossData.BOSSES >= 3,
+        "chefe diario deve vir do rodizio curado")
+    local mainId = shared.formation.selectedIds[1]
+    local bossFormation = Boss.formationShared(shared)
+    Formation.place(bossFormation, 1, CharacterData.sampleRoster[2].id)
+    assert(shared.formation.selectedIds[1] == mainId
+        and shared.worldBoss.formation.slots[1] == CharacterData.sampleRoster[2].id,
+        "formacao do World Boss nao pode alterar a principal")
     Shop.ensureDay(shared, ITEMS)
     assert(#shared.shopStock.items == math.min(Shop.SLOTS, #ITEMS))
     local oldDiamond = shared.playerCurrency.diamond
