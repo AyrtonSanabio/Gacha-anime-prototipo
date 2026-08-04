@@ -101,6 +101,13 @@ function M.classLabel(classKey)
     return CharacterData.CLASS_LABEL[classKey]
 end
 
+function M.classDefinition(classKey)
+    for _, definition in ipairs(CharacterData.CLASSES) do
+        if definition.key == classKey then return definition end
+    end
+    return nil
+end
+
 function M.rarityLetters()
     return CharacterData.RARITY_LETTER
 end

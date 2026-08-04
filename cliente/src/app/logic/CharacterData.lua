@@ -102,11 +102,11 @@ end
 -- 20260710) -- o usuário vai ditar a classe correta de cada um depois.
 -- ============================================================
 M.CLASSES = {
-    { key = "tank",      label = "Tank",         icon = "type_tank.png" },
-    { key = "atk",       label = "Ataque",       icon = "type_atk.png" },
-    { key = "skill",     label = "Skill/Magia",  icon = "type_skill.png" },
-    { key = "assassino", label = "Assassino",    icon = "type_assassino.png" },
-    { key = "suporte",   label = "Suporte",      icon = "type_suporte.png" },
+    { key = "tank",      label = "Tank",        icon = "type_tank.png",      color = { 74, 139, 214 } },
+    { key = "atk",       label = "Ataque",      icon = "type_atk.png",       color = { 222, 79, 62 } },
+    { key = "skill",     label = "Skill/Magia", icon = "type_skill.png",     color = { 173, 92, 214 } },
+    { key = "assassino", label = "Assassino",   icon = "type_assassino.png", color = { 82, 172, 112 } },
+    { key = "suporte",   label = "Suporte",     icon = "type_suporte.png",   color = { 224, 164, 52 } },
 }
 
 -- Pentágono de vantagem (cada classe vence UMA, perde pra UMA; multiplicadores

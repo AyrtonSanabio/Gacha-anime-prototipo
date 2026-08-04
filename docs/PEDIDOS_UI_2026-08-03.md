@@ -388,6 +388,10 @@ da tela. Mesmo padrão de contraste do item A1.
 
 ## B13. CharacterDetailScene e MainScene — evidenciar a classe
 
+**Status 2026-08-03:** concluído. Definições de classe agora incluem cor, além
+de ícone e rótulo. O detalhe ganhou faixa destacada e a HUD mostra o ícone ao
+lado do nome; ambas consultam `CharacterRegistry.classDefinition`.
+
 **Estado atual:** a classe (Tank, Ataque, Skill, Assassino, Suporte) tem pouco
 destaque; na HUD principal não aparece ao lado do nome.
 

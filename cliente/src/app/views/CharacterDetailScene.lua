@@ -279,10 +279,18 @@ function CharacterDetailScene:onCreate()
         13, ui.HIFI_YELLOW, "right")
     lvlLabel:setLocalZOrder(5)
 
-    -- Linha secundaria compacta: a classe fica legivel sem disputar espaco com
-    -- nome/level e repete a classificacao mostrada na placa do personagem.
-    ui.label(self, string.upper(CharacterRegistry.classLabel(character.charType) or "?"),
-        panelX + 16, headerY - 11, 9, ui.HIFI_DARK, "left")
+    local classDefinition = CharacterRegistry.classDefinition(character.charType)
+    local classColorData = classDefinition and classDefinition.color or { 70, 70, 70 }
+    local classColor = cc.c3b(classColorData[1], classColorData[2], classColorData[3])
+    rect(self, panelX + 9, headerY - 35, panelW - 18, 28,
+        cc.c4b(244, 241, 230, 245), 3)
+    if classDefinition then
+        local classIcon = ui.icon(self, classDefinition.icon, panelX + 27, headerY - 21, 0.54)
+        ui.fitNode(classIcon, 24, 24)
+        classIcon:setLocalZOrder(5)
+    end
+    ui.label(self, string.upper(classDefinition and classDefinition.label or "?"),
+        panelX + 47, headerY - 21, 12, classColor, "left", "semibold"):setLocalZOrder(5)
     local starsNode = cc.Node:create()
     self:addChild(starsNode)
 

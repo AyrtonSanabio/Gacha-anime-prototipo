@@ -60,6 +60,10 @@ end)
 
 test("character_registry", function()
     assert(CharacterRegistry.selfTest())
+    for _, classDefinition in ipairs(CharacterRegistry.classes()) do
+        assert(CharacterRegistry.classDefinition(classDefinition.key) == classDefinition)
+        assert(type(classDefinition.icon) == "string" and type(classDefinition.color) == "table")
+    end
     assert(#CharacterRegistry.all() == #CharacterData.sampleRoster)
     assert(#CharacterRegistry.roster() == #CharacterData.sampleRoster)
     assert(#CharacterRegistry.animes() > 0 and #CharacterRegistry.classes() == 5)

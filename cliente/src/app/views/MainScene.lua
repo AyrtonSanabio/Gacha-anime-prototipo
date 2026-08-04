@@ -430,6 +430,12 @@ function MainScene:onCreate()
             if nameLabel.enableOutline then
                 nameLabel:enableOutline(cc.c4b(5, 7, 12, 220), 1)
             end
+            local classDefinition = CharacterRegistry.classDefinition(c.charType)
+            if classDefinition then
+                local classIcon = icon(self, classDefinition.icon,
+                    x - nameLabel:getContentSize().width / 2 - 11, figureFeetY - 14, 1)
+                ui.fitNode(classIcon, 14, 14)
+            end
         end
     end
 

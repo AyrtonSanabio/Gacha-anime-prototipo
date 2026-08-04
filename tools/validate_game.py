@@ -305,6 +305,13 @@ def validate_ui_comfort_contract() -> str:
             views / "CharacterDetailScene.lua"
         ).read_text(encoding="utf-8-sig")
     ), "icones de habilidade devem usar caminho derivado e fallback"
+    assert (
+        "CharacterRegistry.classDefinition(character.charType)" in (
+            views / "CharacterDetailScene.lua"
+        ).read_text(encoding="utf-8-sig")
+        and "CharacterRegistry.classDefinition(c.charType)" in main
+        and "ui.fitNode(classIcon, 14, 14)" in main
+    ), "classe deve ter destaque derivado no detalhe e na HUD"
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"
