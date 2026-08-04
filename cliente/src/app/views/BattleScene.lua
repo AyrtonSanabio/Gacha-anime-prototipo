@@ -679,7 +679,8 @@ function BattleScene:onCreate()
             hudRoot:addChild(fill, 7)
             return fill
         end
-        local hpY = -hudCardH / 2 + 5
+        -- HP sobe 1px para abrir a faixa do escudo entre ela e o SP.
+        local hpY = -hudCardH / 2 + 6
         local hpFill = hudBar(hpY, 4, tint.hp)
         -- A faixa clara fica atras do HP atual e desce um pouco depois dele.
         -- Essa memoria visual deixa o tamanho do golpe legivel sem texto extra.
@@ -687,6 +688,17 @@ function BattleScene:onCreate()
         hpLagFill:setPosition(-plateW / 2, hpY)
         hudRoot:addChild(hpLagFill, 6)
         hpFill:setLocalZOrder(7)
+        -- Escudo: faixa branca fina logo abaixo da vida. So aparece quando ha
+        -- escudo, e a largura e proporcional ao escudo sobre a vida maxima --
+        -- assim da para comparar de bater o olho quanto ele esta absorvendo.
+        local shieldFrame = cc.LayerColor:create(cc.c4b(2, 3, 6, 255), plateW, 2)
+        shieldFrame:setPosition(-plateW / 2, -hudCardH / 2 + 4)
+        shieldFrame:setVisible(false)
+        hudRoot:addChild(shieldFrame, 6)
+        local shieldFill = cc.LayerColor:create(cc.c4b(240, 244, 250, 255), plateW, 2)
+        shieldFill:setPosition(-plateW / 2, -hudCardH / 2 + 4)
+        shieldFill:setVisible(false)
+        hudRoot:addChild(shieldFill, 7)
         local spFill = hudBar(-hudCardH / 2 + 1, 3, cc.c4b(85, 145, 255, 255))
         local hudDeadShade = cc.LayerColor:create(cc.c4b(12, 8, 10, 190),
             hudCardW, hudCardH)
@@ -719,6 +731,8 @@ function BattleScene:onCreate()
             plateBg = hudBg,
             barFrames = barFrames,
             hpFill = hpFill,
+            shieldFrame = shieldFrame,
+            shieldFill = shieldFill,
             hpLagFill = hpLagFill,
             spFill = spFill,
             portrait = portrait,
@@ -859,6 +873,13 @@ function BattleScene:onCreate()
         setHpWidth(card, card.hpLagFill, card.visualHp)
         card.spFill:setContentSize(cc.size(
             card.plateW * math.max(0, math.min(1, unit.sp / unit.maxSp)), 3))
+        local escudo = (alive and (unit._shield or 0)) or 0
+        card.shieldFrame:setVisible(escudo > 0)
+        card.shieldFill:setVisible(escudo > 0)
+        if escudo > 0 then
+            local fatia = math.max(0, math.min(1, escudo / math.max(1, unit.maxHp)))
+            card.shieldFill:setContentSize(cc.size(card.plateW * fatia, 2))
+        end
 
         if not alive then
             if not card.deathPending then killFighter(card) end
@@ -1638,6 +1659,26 @@ function BattleScene:onCreate()
         refreshQueue()
         scheduleNext()
     end
+
+    -- Desistir: encerra a batalha em andamento como DERROTA e abre o relatorio
+    -- com as estatisticas ate a rodada atual. Passa pelo mesmo showResult do fim
+    -- normal, entao registro em PlayerStatistics, contagem de batalhas e commit
+    -- do estado acontecem igual -- nada de caminho paralelo.
+    -- Confirmacao em dois toques porque a acao e irreversivel e custa a batalha.
+    local desistirArmado = false
+    makeTextButton(self, "DESISTIR", display.right - 256,
+        display.bottom + 28, 94, 48,
+        function(label)
+            if battleOver or resultPending then return end
+            if not desistirArmado then
+                desistirArmado = true
+                label:setString("CONFIRMA?")
+                return
+            end
+            label:setString("DESISTIR")
+            paused = false
+            showResult(false)
+        end)
 
     local pauseLabel
     pauseLabel = makeTextButton(self, "PAUSAR", display.right - 154,
