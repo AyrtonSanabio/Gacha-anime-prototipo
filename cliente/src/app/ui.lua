@@ -88,16 +88,48 @@ local COMPACT_CHARACTER_NAMES = {
     ["Ryomen Sukuna"] = "Sukuna",
 }
 
+-- Nomes curtos que MAIS DE UM personagem ativo produz. Sem isso as vinte skins
+-- do Luffy aparecem todas como "Luffy" e nao da para saber qual esta na tela --
+-- foi exatamente assim que uma skin sem kit passou por outra que tem kit.
+-- Montado sob demanda e em pcall: ui carrega antes do roster em algumas telas.
+local NOMES_REPETIDOS
+local function nomesRepetidos()
+    if NOMES_REPETIDOS then return NOMES_REPETIDOS end
+    NOMES_REPETIDOS = {}
+    local ok, CharacterData = pcall(require, "app.logic.CharacterData")
+    if ok and CharacterData and CharacterData.sampleRoster then
+        local contagem = {}
+        for _, c in ipairs(CharacterData.sampleRoster) do
+            local curto = tostring(c.baseCharacter or c.name or "")
+            curto = curto:gsub("%s*%b()%s*$", "")
+            curto = COMPACT_CHARACTER_NAMES[curto] or curto
+            contagem[curto] = (contagem[curto] or 0) + 1
+        end
+        for nome, quantos in pairs(contagem) do
+            if quantos > 1 then NOMES_REPETIDOS[nome] = true end
+        end
+    end
+    return NOMES_REPETIDOS
+end
+
 function M.compactCharacterName(character)
-    local value
+    local value, tema
     if type(character) == "table" then
         value = character.baseCharacter or character.name
+        tema = character.skinTheme
+        if not tema or tema == "" then
+            tema = tostring(character.name or ""):match("%((.-)%)%s*$")
+        end
     else
         value = character
     end
     value = tostring(value or "Personagem")
     value = value:gsub("%s*%b()%s*$", "")
-    return COMPACT_CHARACTER_NAMES[value] or value
+    value = COMPACT_CHARACTER_NAMES[value] or value
+    if tema and tema ~= "" and nomesRepetidos()[value] then
+        return value .. " (" .. tema .. ")"
+    end
+    return value
 end
 
 function M.toC4F(c)
