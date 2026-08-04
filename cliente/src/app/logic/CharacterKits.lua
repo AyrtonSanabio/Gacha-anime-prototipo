@@ -312,8 +312,10 @@ local function tickNewKits(unit)
     if unit.id == 20036 then unit.special.visionUsed = nil end
 
     -- Santuario Malevolente: o dominio corta sozinho, toda rodada, sem acao.
+    -- 20% da vida maxima, direto -- nao passa pela formula de defesa nem por
+    -- escudo, que e o ponto do dominio "sem barreira".
     if active(unit, "shrine") then
-        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .09))
+        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .20))
     end
     -- Licao de Casa: quem age sem ter estudado, paga na hora de responder.
     if active(unit, "homework") then
