@@ -64,6 +64,22 @@ function TrialTowerScene:onCreate()
     end
     refresh()
 
+    local activeBlessings = TrialTower.activeBlessings(shared)
+    ui.label(self, "BENCAOS ATIVAS", panelX + 244, panelY + 242, 12,
+        cc.c3b(122, 76, 20), "left"):setLocalZOrder(4)
+    if #activeBlessings == 0 then
+        ui.label(self, "Nenhuma nesta escalada", panelX + 244, panelY + 218, 10,
+            cc.c3b(90, 84, 72), "left"):setLocalZOrder(4)
+    else
+        for i, blessing in ipairs(activeBlessings) do
+            local y = panelY + 220 - (i - 1) * 28
+            ui.label(self, blessing.name .. " x" .. blessing.stacks,
+                panelX + 244, y, 10, cc.c3b(45, 35, 20), "left"):setLocalZOrder(4)
+            ui.label(self, blessing.desc, panelX + 244, y - 12, 8,
+                cc.c3b(85, 72, 52), "left"):setLocalZOrder(4)
+        end
+    end
+
     local function challenge()
         if shared.trialTower.pendingBlessing then
             ui.toast(self, "Escolha primeiro um poder para continuar")
@@ -87,7 +103,32 @@ function TrialTowerScene:onCreate()
     ui.actionButton(self, "BATALHAR NO ANDAR", panelX + panelW / 2,
         panelY + 54, 260, 50, challenge, { size = 14 })
 
-    if shared.trialTower.pendingBlessing then
+    if shared.trialTower.pendingContinuation then
+        local pending = shared.trialTower.pendingContinuation
+        local cost = TrialTower.continuationCost(pending.floor)
+        local veil = cc.LayerColor:create(cc.c4b(7, 9, 18, 225), W, H)
+        veil:setPosition(display.left, display.bottom)
+        self:addChild(veil, 50)
+        ui.mangaPanel(self, cx - 270, cy - 120, 540, 240,
+            { z = 51, title = "ESCALADA INTERROMPIDA", titleSize = 12 })
+        ui.label(self, "As bencaos foram zeradas.", cx, cy + 58, 15,
+            cc.c3b(55, 42, 30)):setLocalZOrder(53)
+        ui.label(self, "Continue no andar " .. pending.floor
+            .. " e recupere todas por " .. cost .. " diamantes.",
+            cx, cy + 25, 12, cc.c3b(70, 62, 50)):setLocalZOrder(53)
+        ui.actionButton(self, "CONTINUAR  " .. cost .. " DIAMANTES",
+            cx - 125, cy - 50, 230, 52, function()
+                local ok, reason = TrialTower.continueAfterLoss(shared)
+                if not ok then ui.toast(self, reason); return end
+                self:getApp():enterScene("TrialTowerScene")
+            end, { z = 54, size = 12 })
+        ui.actionButton(self, "ACEITAR DERROTA", cx + 135, cy - 50, 210, 52, function()
+            TrialTower.declineContinuation(shared)
+            self:getApp():enterScene("TrialTowerScene")
+        end, { z = 54, size = 11, neutral = true })
+    end
+
+    if shared.trialTower.pendingBlessing and not shared.trialTower.pendingContinuation then
         local veil = cc.LayerColor:create(cc.c4b(7, 9, 18, 225), W, H)
         veil:setPosition(display.left, display.bottom)
         self:addChild(veil, 40)

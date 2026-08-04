@@ -416,7 +416,7 @@ test("tower_roguelike_and_explore_battles", function()
     local Explore = require("app.logic.AdventureExplore")
     local saves = 0
     local shared = {
-        playerCurrency={coin=0,diamond=20,energy=0,food=0}, inventory={},
+        playerCurrency={coin=0,diamond=200,energy=0,food=0}, inventory={},
         trialTower={floor=3,best=3,milestonesClaimed={},blessings={}},
         explore={date=os.date("%Y-%m-%d"),searchesUsed=0},
         save=function() saves=saves+1 end,
@@ -434,6 +434,22 @@ test("tower_roguelike_and_explore_battles", function()
     shared.trialTower.pendingBlessing = true
     assert(Tower.chooseBlessing(shared, "reserve"))
     assert(Tower.startingSpBonus(shared) == 15, "Reserva deve carregar SP no proximo andar")
+
+    local blessingSnapshot = shared.trialTower.blessings.reserve
+    local lossFloor = shared.trialTower.floor
+    local lost = Tower.resolveBattle(shared, false)
+    assert(not lost.won and lost.continueCost == Tower.continuationCost(lossFloor))
+    assert(next(shared.trialTower.blessings) == nil and shared.trialTower.pendingContinuation,
+        "derrota deve zerar bencaos e guardar a opcao de continuar")
+    local diamondsBeforeContinue = shared.playerCurrency.diamond
+    assert(Tower.continueAfterLoss(shared))
+    assert(shared.trialTower.blessings.reserve == blessingSnapshot
+        and shared.trialTower.floor == lossFloor
+        and shared.playerCurrency.diamond == diamondsBeforeContinue - Tower.continuationCost(lossFloor),
+        "continuacao paga deve preservar andar e bencaos")
+    Tower.resolveBattle(shared, false)
+    assert(Tower.declineContinuation(shared) and next(shared.trialTower.blessings) == nil,
+        "recusar continuacao deve manter as bencaos zeradas")
 
     assert(Explore.begin(shared))
     assert(shared.explore.pending and shared.explore.searchesUsed == 0,

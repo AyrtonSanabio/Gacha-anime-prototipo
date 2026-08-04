@@ -312,6 +312,18 @@ def validate_ui_comfort_contract() -> str:
         and "CharacterRegistry.classDefinition(c.charType)" in main
         and "ui.fitNode(classIcon, 14, 14)" in main
     ), "classe deve ter destaque derivado no detalhe e na HUD"
+    tower_logic = (SRC / "app" / "logic" / "TrialTower.lua").read_text(encoding="utf-8-sig")
+    tower_scene = (views / "TrialTowerScene.lua").read_text(encoding="utf-8-sig")
+    tower_config = (SRC / "app" / "logic" / "TrialTowerConfig.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    assert all(token in tower_logic for token in (
+        "continuationCost", "pendingContinuation", "continueAfterLoss",
+        "declineContinuation", "activeBlessings")), "Torre deve controlar continuacao e bencaos"
+    assert "Config.CONTINUATION" in tower_logic and "costPerFloor" in tower_config, (
+        "preco da continuacao da Torre deve vir de config")
+    assert "BENCAOS ATIVAS" in tower_scene and "ESCALADA INTERROMPIDA" in tower_scene, (
+        "Torre deve exibir bencaos e oferta de continuacao")
     assert all(token in market for token in ('key = "coin"', 'key = "energy"',
         'key = "diamond"', 'resourceLabels', 'label:setString')), (
         "Market deve exibir e atualizar moedas, stamina e diamantes"

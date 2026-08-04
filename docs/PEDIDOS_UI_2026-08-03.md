@@ -407,6 +407,10 @@ destaque; na HUD principal não aparece ao lado do nome.
 
 ## B14. TrialTowerScene — bênçãos visíveis e continuação paga
 
+**Status 2026-08-03:** concluído. A tela lista cada bênção ativa e seu nível;
+uma derrota zera os bônus, guarda uma restauração pendente e oferece continuar
+no mesmo andar. O custo crescente está em `TrialTowerConfig.CONTINUATION`.
+
 **Estado atual:** as bênçãos acumuladas não são exibidas e não há opção de
 continuar após perder.
 

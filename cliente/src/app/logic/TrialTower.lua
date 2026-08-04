@@ -12,6 +12,7 @@ existente). Inimigos escalam pela mesma fórmula de poder.
 ]]
 
 local M = {}
+local Config = require("app.logic.TrialTowerConfig")
 
 M.BOSS_EVERY = 10  -- andares múltiplos de 10 são "chefes" (mais difíceis)
 M.DIAMOND_EVERY = 5
@@ -63,7 +64,59 @@ function M.ensure(shared)
     t.milestonesClaimed = t.milestonesClaimed or {}
     t.blessings = t.blessings or {}
     t.pendingBlessing = t.pendingBlessing == true
+    if type(t.pendingContinuation) ~= "table" then t.pendingContinuation = nil end
     return t
+end
+
+local function copyBlessings(blessings)
+    local copy = {}
+    for id, stacks in pairs(blessings or {}) do
+        copy[id] = math.max(0, math.floor(tonumber(stacks) or 0))
+    end
+    return copy
+end
+
+function M.continuationCost(floor)
+    local cfg = Config.CONTINUATION
+    floor = math.max(1, math.floor(tonumber(floor) or 1))
+    return math.max(0, math.floor(cfg.baseCost + (floor - 1) * cfg.costPerFloor))
+end
+
+function M.activeBlessings(shared)
+    local t = M.ensure(shared)
+    local active = {}
+    for _, blessing in ipairs(M.BLESSINGS) do
+        local stacks = math.max(0, math.floor(tonumber(t.blessings[blessing.id]) or 0))
+        if stacks > 0 then
+            active[#active + 1] = {
+                id = blessing.id, name = blessing.name, desc = blessing.desc, stacks = stacks,
+            }
+        end
+    end
+    return active
+end
+
+function M.continueAfterLoss(shared)
+    local t = M.ensure(shared)
+    local pending = t.pendingContinuation
+    if not pending then return false, "Nenhuma continuacao pendente" end
+    local cost = M.continuationCost(pending.floor)
+    local diamonds = tonumber(shared.playerCurrency.diamond) or 0
+    if diamonds < cost then return false, "Diamantes insuficientes" end
+    shared.playerCurrency.diamond = diamonds - cost
+    t.blessings = copyBlessings(pending.blessings)
+    t.floor = pending.floor
+    t.pendingContinuation = nil
+    shared.save()
+    return true, cost
+end
+
+function M.declineContinuation(shared)
+    local t = M.ensure(shared)
+    if not t.pendingContinuation then return false end
+    t.pendingContinuation = nil
+    shared.save()
+    return true
 end
 
 function M.applyBlessings(shared, stats)
@@ -107,9 +160,13 @@ function M.resolveBattle(shared, won)
     local t = M.ensure(shared)
     local floor = t.floor
     if not won then
+        t.pendingContinuation = { floor = floor, blessings = copyBlessings(t.blessings) }
+        t.blessings = {}
+        t.pendingBlessing = false
         shared.save()
-        return { won = false, floor = floor }
+        return { won = false, floor = floor, continueCost = M.continuationCost(floor) }
     end
+    t.pendingContinuation = nil
     t.floor = floor + 1
     t.best = math.max(t.best or 1, floor + 1)
     local coin = M.floorCoinReward(floor)
