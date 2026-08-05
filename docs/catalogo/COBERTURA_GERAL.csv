@@ -1,0 +1,255 @@
+﻿id;personagem;anime;classe;raridade;estrelas;hp_nivel50;atk_nivel50;kit_proprio;forca_isolada;elemento;arte_corpo;arte_retrato;art_bounds;anim_perfil;anim_quadros;idle_hud;rig;audio_perfil;audio_quadro;audio_franquia;voz;nome_colide;nome_curto
+20086;Nami (Maga);One Piece;assassino;Roxo;5;18698;4435;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nami
+20084;Nami (Halloween 2);One Piece;assassino;Roxo;5;17948;4053;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nami
+20110;Sasuke Uchiha (Carnaval);Naruto;assassino;Roxo;5;17130;3704;0;;;1;1;1;0;0;0;0;1;0;0;0;1;Sasuke Uchiha
+20101;Naruto Uzumaki (Valentine);Naruto;assassino;Roxo;5;17110;4546;1;53.05;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+20039;Monkey D. Luffy (Angelical);One Piece;assassino;Azul;4;16372;3508;1;67.22;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+20011;Crocodile (Mafioso);One Piece;assassino;Roxo;5;15742;4549;1;53.39;;1;1;1;1;1;1;1;0;1;1;0;1;Crocodile
+56;Roronoa Zoro (Novo Mundo);One Piece;assassino;Azul;4;15394;3320;1;39.19;;1;1;1;0;0;0;0;0;0;0;0;1;Roronoa Zoro
+17;Bartholomew Kuma;One Piece;assassino;Roxo;5;15391;3736;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Bartholomew Kuma
+20040;Monkey D. Luffy (Angry);One Piece;assassino;Azul;4;15324;3335;1;41.12;;1;1;1;1;1;1;1;1;1;1;0;1;Monkey D. Luffy
+20103;Nico Robin (Doceria);One Piece;assassino;Azul;4;14620;3354;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+20023;Satoru Gojo (Mafia);Jujutsu Kaisen;assassino;Azul;4;14589;3567;1;39.31;;1;1;1;1;1;1;1;1;1;1;0;1;Satoru Gojo
+20035;Itachi Uchiha (Anbu);Naruto;assassino;Azul;4;14519;3374;1;57.48;;1;1;1;1;1;1;0;1;1;1;0;1;Itachi Uchiha
+20027;Goku (Kamehamehaha);Dragon Ball;assassino;Azul;4;14168;3612;1;47.21;;1;1;1;0;0;0;0;1;0;0;0;1;Goku
+20092;Naruto Uzumaki (Original);Naruto;assassino;Azul;4;13930;3178;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+4;Portgas D. Ace;One Piece;assassino;Verde;4;13825;2971;0;;;1;1;1;0;0;0;0;0;1;0;0;1;Portgas D. Ace
+20020;Gohan (SSJ 2);Dragon Ball;assassino;Verde;4;13641;3239;1;65.51;;1;1;1;1;1;1;1;1;1;1;0;1;Gohan
+20118;Tashigi (Cacadora Vampiros);One Piece;assassino;Azul;4;13641;3704;1;45.71;;1;1;1;0;0;0;0;0;0;0;0;1;Tashigi
+40;Zephyr (Braco Mecanico);One Piece;assassino;Verde;4;13631;2896;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Zephyr
+20105;Sabo (Boxe);One Piece;assassino;Verde;4;13612;2727;1;49.5;fogo;1;1;1;1;1;1;1;1;1;1;0;1;Sabo
+20064;Monkey D. Luffy (Muay Thaii);One Piece;assassino;Azul;4;13603;3439;1;84.13;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+96;Zoro (Ano Novo);One Piece;assassino;Azul;4;13402;3149;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Roronoa Zoro
+20013;Donquixote Doflamingo (Mafia);One Piece;assassino;Verde;4;12917;3066;1;58.95;;1;1;1;1;1;1;1;0;1;0;0;1;Donquixote Doflamingo
+20133;Roronoa Zoro (Asura Manga);One Piece;assassino;Verde;4;12770;2883;1;44.13;;1;1;1;1;1;1;0;0;1;1;0;1;Roronoa Zoro
+28;Enel;One Piece;assassino;Verde;4;12732;2891;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Enel
+20115;Sasuke Uchiha (The Last);Naruto;assassino;Verde;4;12408;2966;1;32.08;;1;1;1;1;1;1;1;1;1;1;0;1;Sasuke Uchiha
+20006;Brook (Sans);One Piece;assassino;Verde;4;12265;3170;1;40.65;;1;1;1;1;1;1;1;0;1;0;0;1;Brook
+20128;Roronoa Zoro (Natal);One Piece;assassino;Verde;4;12154;2929;1;34.75;;1;1;1;1;1;1;0;0;1;1;0;1;Roronoa Zoro
+9;Monkey D. Luffy (Casaco Vermelho);One Piece;assassino;Verde;4;11902;2945;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+11010;Konohamaru Sarutobi;Naruto;assassino;Verde;4;11882;2734;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Konohamaru Sarutobi
+16;Brook;One Piece;assassino;Branco;3;11476;2404;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Brook
+34;Bartolomeo;One Piece;assassino;Branco;3;11399;2590;0;;;1;1;1;0;0;0;0;0;0;0;1;0;Bartolomeo
+104;Sanji (Traje Preto);One Piece;assassino;Verde;4;11261;2763;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sanji
+50;Laki;One Piece;assassino;Verde;4;10997;2808;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Laki
+11003;Iruka Umino;Naruto;assassino;Branco;3;10996;2220;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Iruka Umino
+26;Vista;One Piece;assassino;Branco;3;10360;2489;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Vista
+22;Nico Robin (Roupa Preta);One Piece;assassino;Branco;3;10005;2369;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+11060;Ninja ANBU (Mascarado);Naruto;assassino;Roxo;5;9719;1964;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ninja ANBU
+11020;Tenten;Naruto;assassino;Branco;3;9618;2024;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Tenten
+11062;Ninja ANBU (Raposa);Naruto;assassino;Branco;3;9581;2295;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ninja ANBU
+11014;Obito Uchiha (Genin);Naruto;assassino;Branco;3;9196;2379;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Obito Uchiha
+11065;Ninja ANBU (Mascara Branca);Naruto;assassino;Branco;3;8752;2406;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ninja ANBU
+11037;Hayate Gekko;Naruto;assassino;Branco;3;8607;2507;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Hayate Gekko
+11058;Zabuza Momochi;Naruto;assassino;Azul;4;8477;1933;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Zabuza Momochi
+20066;Monkey D. Luffy (Oriental);One Piece;atk;Roxo;5;19397;3749;1;54.7;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+20049;Monkey D. Luffy (Egghead);One Piece;atk;Roxo;5;19075;3811;1;54.6;;1;1;1;1;1;1;0;0;1;1;0;1;Monkey D. Luffy
+11034;Sasuke Shippuden;Naruto;atk;Roxo;5;19062;4441;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sasuke Uchiha
+20017;Franky (Natal);One Piece;atk;Roxo;5;17990;3996;1;52.37;;1;1;1;1;1;1;1;0;1;0;0;1;Franky
+20025;Satoru Gojo (Onsen);Jujutsu Kaisen;atk;Roxo;5;17929;4066;1;62.97;;1;1;1;1;1;1;1;0;1;1;0;1;Satoru Gojo
+20125;Roronoa Zoro (Carnaval);One Piece;atk;Roxo;5;17415;4301;1;59.22;;1;1;1;1;1;1;1;0;1;1;0;1;Roronoa Zoro
+93;Luffy (Praia);One Piece;atk;Roxo;5;16307;4470;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20056;Monkey D. Luffy (Molhado);One Piece;atk;Azul;4;16228;3363;1;45.31;;1;1;1;1;1;1;0;0;1;1;0;1;Monkey D. Luffy
+20052;Monkey D. Luffy (Futebol);One Piece;atk;Azul;4;15908;3481;1;42.79;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+20019;Gohan (Escolar);Dragon Ball;atk;Azul;4;15673;3707;1;43.26;;1;1;1;0;0;0;0;1;0;0;0;1;Gohan
+20112;Sasuke Uchiha (Muay Thai);Naruto;atk;Roxo;5;15578;3876;1;50.42;eletrico;1;1;1;1;1;1;1;1;1;1;0;1;Sasuke Uchiha
+55;Oficial da Marinha (Lutador);One Piece;atk;Azul;4;15492;3203;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Oficial da Marinha
+20134;Roronoa Zoro (Capa Negra);One Piece;atk;Azul;4;15433;3390;1;41.11;;1;1;1;1;1;1;0;0;1;1;0;1;Roronoa Zoro
+62;Edward Newgate;One Piece;atk;Azul;4;15277;3160;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Edward Newgate
+20043;Monkey D. Luffy (Base);One Piece;atk;Azul;4;14744;3657;1;37.4;;1;1;1;0;0;0;0;1;0;0;0;1;Monkey D. Luffy
+11079;Kimimaro;Naruto;atk;Azul;4;14407;3429;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kimimaro
+20054;Monkey D. Luffy (Jiu Jitsu);One Piece;atk;Azul;4;14146;3769;1;29.65;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20032;Hinata Hyuga ( Patins Gelo);Naruto;atk;Verde;4;13902;2691;1;76.2;gelo;1;1;1;1;1;1;1;0;1;1;0;1;Hinata Hyuga
+21;Sanji (Terno Preto);One Piece;atk;Azul;4;13875;3663;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sanji
+98;Sanji (Boxe);One Piece;atk;Azul;4;13810;3443;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sanji
+20022;Satoru Gojo (Original 2);Jujutsu Kaisen;atk;Verde;4;13782;3173;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Satoru Gojo
+94;Luffy (Escolar);One Piece;atk;Azul;4;13693;3314;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20018;Gohan (Original);Dragon Ball;atk;Verde;4;13673;3211;1;36.01;;1;1;1;1;1;1;1;1;1;1;0;1;Gohan
+20047;Monkey D. Luffy (Carnaval);One Piece;atk;Azul;4;13634;3328;1;33.02;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20088;Nami (Praia);One Piece;atk;Verde;4;13564;3230;1;68.04;agua;1;1;1;1;1;1;1;0;1;1;0;1;Nami
+38;Gem (Mr. 5);One Piece;atk;Verde;4;13114;2821;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Gem
+20065;Monkey D. Luffy (Natal);One Piece;atk;Verde;4;12970;2962;1;34.66;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20104;Nico Robin (Natal);One Piece;atk;Verde;4;12950;2785;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+59;Vinsmoke Reiju;One Piece;atk;Verde;4;12623;2733;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Vinsmoke Reiju
+20136;Roronoa Zoro (Ronin Negro);One Piece;atk;Verde;4;12607;2982;1;51.88;;1;1;1;1;1;1;1;0;1;1;0;1;Roronoa Zoro
+20076;Megumi Fushiguro (Cacador Vampiros);Jujutsu Kaisen;atk;Verde;4;12291;3122;1;44.33;;1;1;1;0;0;0;0;0;0;0;0;0;Megumi Fushiguro
+20108;Sabo (Valentine);One Piece;atk;Verde;4;12127;3036;1;44.57;;1;1;1;1;1;1;1;0;1;1;0;1;Sabo
+20075;Monkey D. Luffy (Volei);One Piece;atk;Verde;4;11751;3145;1;42.91;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+11039;Kiba Inuzuka e Akamaru;Naruto;atk;Verde;4;11493;3086;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Kiba Inuzuka
+20135;Roronoa Zoro (Inverno);One Piece;atk;Verde;4;11467;3095;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Roronoa Zoro
+20124;Roronoa Zoro (Ano Novo);One Piece;atk;Verde;4;11330;2981;1;69.18;;1;1;1;1;1;1;1;0;1;1;0;1;Roronoa Zoro
+11029;Kin Tsuchi;Naruto;atk;Verde;4;10767;3108;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kin Tsuchi
+11046;Kabuto Yakushi (Combate);Naruto;atk;Branco;3;10567;2034;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Kabuto Yakushi
+11025;Ninja Mascarado (Investida);Naruto;atk;Branco;3;10513;2167;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ninja Mascarado
+11066;Chunin da Folha (Oculos);Naruto;atk;Branco;3;10074;2268;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Chunin da Folha
+11063;Ninja ANBU (Agilidade);Naruto;atk;Branco;3;10056;2118;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ninja ANBU
+1;Boa Hancock;One Piece;atk;Branco;3;10027;2038;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Boa Hancock
+46;Smoker;One Piece;atk;Branco;3;9977;2331;0;;;1;1;1;0;0;0;0;0;0;0;1;0;Smoker
+6;Gecko Moria;One Piece;atk;Branco;3;9954;2194;0;;;1;1;1;0;0;0;0;0;1;0;0;0;Gecko Moria
+11064;Chunin da Folha (Espada);Naruto;atk;Branco;3;9380;2052;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Chunin da Folha
+11067;Saisu Kamano;Naruto;atk;Branco;3;9160;1838;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Saisu Kamano
+32;Babe (Mr. 4);One Piece;atk;Branco;3;9076;2142;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Babe
+11054;Choji Akimichi;Naruto;atk;Branco;3;9022;2260;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Choji Akimichi
+11044;Shinobi Civil;Naruto;atk;Branco;3;8797;2462;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Shinobi Civil
+5;Jozu;One Piece;atk;Branco;3;8780;2151;0;;;1;1;1;0;0;0;0;0;1;0;0;0;Jozu
+27;Tashigi;One Piece;atk;Branco;3;8693;2651;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Tashigi
+11070;Yugao Uzuki;Naruto;atk;Branco;3;8526;2357;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Yugao Uzuki
+11024;Kabuto Yakushi (Exames Chunin);Naruto;skill;Roxo;5;19080;4106;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Kabuto Yakushi
+20038;Trafalgar Law (Dracula);One Piece;skill;Roxo;5;18012;4012;1;40.57;;1;1;1;0;0;0;0;0;0;0;0;1;Trafalgar Law
+20068;Monkey D. Luffy (Praia);One Piece;skill;Roxo;5;17554;4111;1;40.52;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+24;Galdino (Mr. 3);One Piece;skill;Roxo;5;17186;4165;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Galdino
+20087;Nami (Magaa);One Piece;skill;Roxo;5;17144;4069;1;44.69;;1;1;1;0;0;0;0;0;0;0;0;1;Nami
+97;Sabo (Noir);One Piece;skill;Roxo;5;16864;4367;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sabo
+20031;Boa Hancock (Maga Batalha);One Piece;skill;Roxo;5;16670;4180;1;54.32;;1;1;1;1;1;1;1;0;1;1;0;1;Boa Hancock
+20089;Nami (Professora);One Piece;skill;Azul;4;16325;3223;1;49.52;;1;1;1;1;1;1;1;0;1;0;0;1;Nami
+20050;Monkey D. Luffy (Elbaf);One Piece;skill;Azul;4;16265;3233;1;48.12;;1;1;1;1;1;1;0;0;1;1;0;1;Monkey D. Luffy
+20048;Monkey D. Luffy (Doceria);One Piece;skill;Azul;4;16258;3135;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+11074;Kisame Hoshigaki;Naruto;skill;Azul;4;15980;3408;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kisame Hoshigaki
+20070;Monkey D. Luffy (Praiaa);One Piece;skill;Azul;4;15791;3586;1;37.28;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20041;Monkey D. Luffy (Ano Novo Chines);One Piece;skill;Azul;4;15784;3301;1;44.99;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+102;Robin (Maga);One Piece;skill;Roxo;5;15698;4387;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+3;Sanji;One Piece;skill;Azul;4;15657;3733;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sanji
+101;Robin (Vestido Vermelho);One Piece;skill;Azul;4;15644;3207;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+20002;Portgas D. Ace (Verao);One Piece;skill;Azul;4;15624;3384;1;45.03;fogo;1;1;1;1;1;1;1;0;1;1;0;1;Portgas D. Ace
+20012;Crocodile (Mafioso 2);One Piece;skill;Azul;4;15516;3362;1;36.43;;1;1;1;1;1;1;1;0;1;1;0;1;Crocodile
+20083;Nami (Halloween);One Piece;skill;Azul;4;15257;3599;1;54.05;;1;1;1;1;1;1;1;0;1;0;0;1;Nami
+11007;Shikamaru Nara;Naruto;skill;Azul;4;14567;3099;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Shikamaru Nara
+36;Don Krieg;One Piece;skill;Azul;4;14323;3077;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Don Krieg
+11073;Itachi Uchiha;Naruto;skill;Azul;4;14288;3252;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Itachi Uchiha
+42;Jesus Burgess;One Piece;skill;Azul;4;14227;3804;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Jesus Burgess
+20099;Naruto Uzumaki (Praia);Naruto;skill;Verde;4;13678;2674;1;35.57;;1;1;1;1;1;1;1;1;1;1;0;1;Naruto Uzumaki
+20126;Roronoa Zoro (Cavaleiro Sombrio);One Piece;skill;Verde;4;13644;2702;1;34.7;;1;1;1;1;1;1;1;0;1;1;0;1;Roronoa Zoro
+20131;Satoru Gojo (Batalha);Jujutsu Kaisen;skill;Azul;4;13494;3256;1;57.58;;1;1;1;1;1;1;1;1;1;0;0;1;Satoru Gojo
+99;Robin (Casaco Preto);One Piece;skill;Azul;4;13294;3048;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+12;Rob Lucci;One Piece;skill;Verde;4;13265;2733;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Rob Lucci
+20042;Monkey D. Luffy (Astronauta);One Piece;skill;Verde;4;12608;2952;1;37.99;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20029;Goku (SSJ);Dragon Ball;skill;Verde;4;12601;3063;1;62.16;;1;1;1;1;1;1;1;1;1;1;0;1;Goku
+20078;Nami (Alice);One Piece;skill;Verde;4;12316;3034;1;37.3;;1;1;1;1;1;1;0;0;1;0;0;1;Nami
+20098;Naruto Uzumaki (Natal);Naruto;skill;Verde;4;12238;2830;1;44.37;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+20120;Trunks (Yasuo);Dragon Ball;skill;Verde;4;11615;2984;0;;;1;1;1;0;0;0;0;1;0;0;0;0;Trunks
+80;Koby (Crianca - Variante);One Piece;skill;Verde;4;11386;3014;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Koby
+11005;Hiruzen Sarutobi;Naruto;skill;Branco;3;11359;2096;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Hiruzen Sarutobi
+11072;Chunin Comum 12;Naruto;skill;Branco;3;11337;1821;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Chunin Comum 12
+8;Emporio Ivankov;One Piece;skill;Verde;4;11281;2803;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Emporio Ivankov
+35;Buggy;One Piece;skill;Verde;4;11069;2994;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Buggy
+11018;Haku;Naruto;skill;Azul;4;10839;2345;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Haku
+11056;Tsume Inuzuka;Naruto;skill;Branco;3;10783;2239;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Tsume Inuzuka
+83;Tony Tony Chopper;One Piece;skill;Branco;3;10409;2124;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Tony Tony Chopper
+11035;Ninja Cinza;Naruto;skill;Branco;3;10366;2214;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Ninja Cinza
+11023;Kankuro;Naruto;skill;Verde;4;10363;1864;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kankuro
+11048;Naruto Uzumaki;Naruto;skill;Branco;3;10287;2168;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+11013;Kabuto Yakushi;Naruto;skill;Verde;4;10114;2023;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Kabuto Yakushi
+11059;Naruto Uzumaki (Pergaminho);Naruto;skill;Branco;3;10104;2247;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+11036;Anko Mitarashi;Naruto;skill;Branco;3;9869;2433;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Anko Mitarashi
+11057;Shino Aburame;Naruto;skill;Branco;3;9377;2056;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Shino Aburame
+18;Trafalgar Law;One Piece;skill;Branco;3;8712;2611;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Trafalgar Law
+11049;Sasuke Uchiha;Naruto;skill;Branco;3;8473;2185;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sasuke Uchiha
+51;Helmeppo;One Piece;suporte;Roxo;5;19309;3679;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Helmeppo
+11033;Itachi Uchiha (Akatsuki);Naruto;suporte;Roxo;5;17819;4609;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Itachi Uchiha
+11019;Jiraiya;Naruto;suporte;Roxo;5;17753;4068;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Jiraiya
+11027;Espadachim da Nevoa;Naruto;suporte;Roxo;5;17382;4596;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Espadachim da Nevoa
+23;Eustass Kid;One Piece;suporte;Roxo;5;17317;4552;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Eustass Kid
+11041;Gaara;Naruto;suporte;Roxo;5;16692;4253;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Gaara
+13;Kalifa;One Piece;suporte;Roxo;5;16541;4217;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kalifa
+20016;Donquixote Doflamingo (Cantor);One Piece;suporte;Azul;4;16489;3243;1;45.31;;1;1;1;1;1;1;1;0;1;0;0;1;Donquixote Doflamingo
+20010;Tony Tony Chopper (Natal);One Piece;suporte;Azul;4;16368;3365;1;70.13;;1;1;1;0;0;0;0;0;0;0;0;1;Tony Tony Chopper
+20005;Brook (Natal);One Piece;suporte;Azul;4;16262;3141;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Brook
+20117;Ryomen Sukuna (Original);Jujutsu Kaisen;suporte;Azul;4;16221;3309;1;65.29;;1;1;1;1;1;1;1;1;1;1;0;0;Ryomen Sukuna
+11015;Naruto Casual;Naruto;suporte;Azul;4;16182;3666;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+11001;Sasuke (Chamas);Naruto;suporte;Roxo;5;16061;4197;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sasuke Uchiha
+11028;Ninja do Som;Naruto;suporte;Azul;4;16006;3528;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Ninja do Som
+105;Sanji (Terno Branco);One Piece;suporte;Azul;4;15910;3111;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sanji
+20074;Monkey D. Luffy (Urbano);One Piece;suporte;Azul;4;15623;3756;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+11042;Gaara (Ataque);Naruto;suporte;Azul;4;15620;3655;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Gaara
+10;Monkey D. Luffy (Colete Vermelho);One Piece;suporte;Azul;4;15506;3450;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20094;Naruto Uzumaki (Doceria);Naruto;suporte;Azul;4;15500;3418;1;44.47;;1;1;1;1;1;1;1;0;1;1;0;1;Naruto Uzumaki
+2;Kaku;One Piece;suporte;Azul;4;15336;3557;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kaku
+20;Nefertari Vivi;One Piece;suporte;Azul;4;15134;3255;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Nefertari Vivi
+11022;Temari;Naruto;suporte;Azul;4;14905;3346;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Temari
+20067;Monkey D. Luffy (Parkour);One Piece;suporte;Azul;4;14849;3811;1;46.74;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+20053;Monkey D. Luffy (Futebol 2);One Piece;suporte;Azul;4;14735;3550;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20119;Temari (Elfa);Naruto;suporte;Azul;4;14500;3141;1;43.27;vento;1;1;1;0;0;0;0;0;0;0;0;1;Temari
+20082;Nami (Devil 2);One Piece;suporte;Azul;4;14366;3252;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nami
+20080;Nami (Cantora);One Piece;suporte;Azul;4;14356;3311;1;38.52;;1;1;1;1;1;1;1;0;1;0;0;1;Nami
+47;Miss Goldenweek;One Piece;suporte;Azul;4;14215;3343;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Miss Goldenweek
+11008;Ino Yamanaka;Naruto;suporte;Azul;4;14173;3299;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ino Yamanaka
+20021;Satoru Gojo (Original);Jujutsu Kaisen;suporte;Verde;4;14064;3008;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Satoru Gojo
+11002;Sakura;Naruto;suporte;Azul;4;14051;3753;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sakura Haruno
+14;Roronoa Zoro (Pre-Timeskip);One Piece;suporte;Verde;4;14049;2941;1;37.21;;1;1;1;0;0;0;0;0;0;0;0;1;Roronoa Zoro
+20034;Ino Yamanaka (Pascoa);Naruto;suporte;Verde;4;13998;3029;1;51.54;;1;1;1;1;1;1;1;0;1;1;0;1;Ino Yamanaka
+20026;Goku (Original);Dragon Ball;suporte;Azul;4;13835;3330;0;;;1;1;1;0;0;0;0;1;0;0;0;1;Goku
+11078;Shizune;Naruto;suporte;Azul;4;13480;3374;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Shizune
+20008;Buggy (Trobio);One Piece;suporte;Azul;4;13479;3425;1;43.65;;1;1;1;1;1;1;1;0;1;1;0;1;Buggy
+20116;Sasuke Uchiha (Valentine);Naruto;suporte;Verde;4;13461;3117;1;78.47;;1;1;1;1;1;1;1;1;1;1;0;1;Sasuke Uchiha
+30;Franky;One Piece;suporte;Verde;4;12966;3114;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Franky
+20085;Nami (Hora Do Cha);One Piece;suporte;Verde;4;12964;2949;1;30.17;;1;1;1;1;1;1;1;0;1;1;0;1;Nami
+57;Cavendish;One Piece;suporte;Verde;4;12839;3207;0;;;1;1;1;0;0;0;0;0;0;0;1;0;Cavendish
+20095;Naruto Uzumaki (Forma Padrao);Naruto;suporte;Verde;4;12134;2933;1;52.02;;1;1;1;1;1;1;0;1;1;1;0;1;Naruto Uzumaki
+54;Soldado da Marinha (Rifle);One Piece;suporte;Branco;3;11571;2443;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Soldado da Marinha
+20036;Charlotte Katakuri (Doce);One Piece;suporte;Verde;4;11474;3141;1;65.97;;1;1;1;0;0;0;0;0;0;0;1;0;Charlotte Katakuri
+100;Robin (Professora);One Piece;suporte;Verde;4;11455;2962;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nico Robin
+20030;Goku (Instinto Superior);Dragon Ball;suporte;Verde;4;11421;2729;1;69.94;;1;1;1;1;1;1;1;1;1;1;0;1;Goku
+11031;Samurai do Pais do Ferro (Guarda 2);Naruto;suporte;Branco;3;11128;2187;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Samurai do Pais do Ferro
+19;Killer;One Piece;suporte;Verde;4;11116;2724;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Killer
+52;Morgan (Mao de Machado);One Piece;suporte;Verde;4;11050;2894;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Morgan
+11026;Ninja Mascarado (Ataque);Naruto;suporte;Branco;3;10953;2416;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ninja Mascarado
+11040;Anciao Shinobi;Naruto;suporte;Branco;3;10847;2361;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Anciao Shinobi
+25;Basil Hawkins;One Piece;suporte;Branco;3;10050;2096;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Basil Hawkins
+11061;Neji Hyuga (Chunin);Naruto;suporte;Branco;3;9604;2294;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Neji Hyuga
+11071;Chunin Comum 11;Naruto;suporte;Branco;3;9039;1877;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Chunin Comum 11
+11052;Shikamaru Nara;Naruto;suporte;Branco;3;8796;2067;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Shikamaru Nara
+11032;Samurai do Pais do Ferro (Guarda 3);Naruto;suporte;Branco;3;8671;2285;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Samurai do Pais do Ferro
+11050;Sakura Haruno;Naruto;suporte;Branco;3;8504;2138;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sakura Haruno
+20132;Kaido (Armadura Camadas);One Piece;tank;Roxo;5;22335;3602;1;60.5;;1;1;1;1;1;1;0;1;1;1;0;0;Kaido
+20130;Barba Branca (Guardiao);One Piece;tank;Roxo;5;21326;3746;1;76.77;;1;1;1;1;1;1;1;1;1;1;0;0;Barba Branca
+20113;Sasuke Uchiha (Praia);Naruto;tank;Roxo;5;19402;4165;1;51.83;agua;1;1;1;1;1;1;1;1;1;1;0;1;Sasuke Uchiha
+37;Cabaji;One Piece;tank;Roxo;5;18660;4018;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Cabaji
+43;Gin;One Piece;tank;Roxo;5;17541;3965;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Gin
+48;Arlong;One Piece;tank;Roxo;5;16734;4214;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Arlong
+20093;Naruto Uzumaki (Carnaval);Naruto;tank;Azul;4;16542;3481;1;74.88;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+20100;Naruto Uzumaki (Seis Caminhos);Naruto;tank;Azul;4;16497;3363;1;53.79;;1;1;1;1;1;1;1;1;1;1;0;1;Naruto Uzumaki
+20121;Usopp (Estudante);One Piece;tank;Azul;4;16435;3325;1;37.95;;1;1;1;0;0;0;0;0;0;0;0;1;Usopp
+20129;Roronoa Zoro (Natal 2);One Piece;tank;Azul;4;16362;3147;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Roronoa Zoro
+20055;Monkey D. Luffy (Miau);One Piece;tank;Azul;4;15767;3174;1;40.42;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+20077;Dracule Mihawk (Cavaleiro);One Piece;tank;Roxo;5;15713;4403;1;51.82;;1;1;1;1;1;1;1;0;1;1;0;1;Dracule Mihawk
+20079;Nami (Bruxa);One Piece;tank;Azul;4;15238;3106;1;25.68;;1;1;1;1;1;1;1;0;1;0;0;1;Nami
+20081;Nami (Devil);One Piece;tank;Azul;4;15098;3650;1;44.4;;1;1;1;1;1;1;0;0;1;0;0;1;Nami
+45;Usopp;One Piece;tank;Azul;4;14859;3681;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Usopp
+20123;Vegeta (SSJ Blue);Dragon Ball;tank;Azul;4;14786;3740;1;70.82;;1;1;1;1;1;1;0;1;1;1;0;0;Vegeta
+20051;Monkey D. Luffy (Escola);One Piece;tank;Azul;4;14712;3431;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20107;Sabo (Realeza);One Piece;tank;Azul;4;14608;3160;1;45.71;;1;1;1;1;1;1;0;0;1;1;0;1;Sabo
+20004;Brook (Cavaleiro);One Piece;tank;Azul;4;14418;3272;1;53.06;;1;1;1;1;1;1;0;0;1;0;0;1;Brook
+20091;Nami (Volei);One Piece;tank;Azul;4;14329;3695;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Nami
+20090;Nami (Verao);One Piece;tank;Azul;4;14225;3464;1;63.45;;1;1;1;1;1;1;1;1;1;1;0;1;Nami
+20109;Sakura Haruno (Praia);Naruto;tank;Azul;4;14070;3374;1;84.0;;1;1;1;1;1;1;1;0;1;1;0;1;Sakura Haruno
+20037;Borsalino Kizaru (Ace);One Piece;tank;Azul;4;13992;3368;1;58.41;eletrico;1;1;1;1;1;1;1;1;1;1;1;0;Borsalino Kizaru
+20102;Orochimaru (Magico);Naruto;tank;Azul;4;13777;3098;1;46.63;;1;1;1;1;1;1;1;0;1;1;0;0;Orochimaru
+20096;Naruto Uzumaki (Kid);Naruto;tank;Verde;4;13703;2827;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+31;Bentham (Bon Clay);One Piece;tank;Verde;4;13376;2691;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Bentham
+20111;Sasuke Uchiha (Cavaleiro);Naruto;tank;Verde;4;13332;2821;1;48.96;;1;1;1;0;0;0;0;1;0;0;0;1;Sasuke Uchiha
+20127;Roronoa Zoro (Gutts);One Piece;tank;Verde;4;13261;2851;1;54.45;;1;1;1;1;1;1;0;0;1;0;0;1;Roronoa Zoro
+64;Shanks;One Piece;tank;Verde;4;13225;2884;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Shanks
+11;Sakazuki (Magma);One Piece;tank;Azul;4;13193;3380;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sakazuki
+20069;Monkey D. Luffy (Praia 2);One Piece;tank;Verde;4;12959;3109;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20044;Monkey D. Luffy (Box);One Piece;tank;Verde;4;12758;2763;1;53.02;;1;1;1;1;1;1;1;1;1;1;0;1;Monkey D. Luffy
+20097;Naruto Uzumaki (Muay Thai);Naruto;tank;Verde;4;12102;3154;1;51.91;;1;1;1;0;0;0;0;0;0;0;0;1;Naruto Uzumaki
+20046;Monkey D. Luffy (Capoeira);One Piece;tank;Verde;4;12061;3013;1;30.37;;1;1;1;0;0;0;0;0;0;0;0;1;Monkey D. Luffy
+20003;Android 18 (Chines);Dragon Ball;tank;Verde;4;11966;3205;0;;;1;1;1;0;0;0;0;1;0;0;0;0;Android 18
+20057;Monkey D. Luffy (Monge);One Piece;tank;Verde;4;11937;3073;1;44.93;;1;1;1;1;1;1;1;0;1;1;0;1;Monkey D. Luffy
+41;Wapol;One Piece;tank;Verde;4;11892;3229;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Wapol
+11043;Kiba Inuzuka (Patrulha);Naruto;tank;Verde;4;11380;2502;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Kiba Inuzuka
+7;Dracule Mihawk;One Piece;tank;Branco;3;11110;2322;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Dracule Mihawk
+15;Perona;One Piece;tank;Branco;3;10794;2563;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Perona
+29;Nami;One Piece;tank;Branco;3;10680;2360;1;37.18;eletrico;1;1;1;0;0;0;0;0;0;0;0;1;Nami
+11053;Ino Yamanaka;Naruto;tank;Branco;3;10559;1809;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Ino Yamanaka
+11069;Chunin Comum 09;Naruto;tank;Branco;3;10460;2376;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Chunin Comum 09
+53;Jango;One Piece;tank;Branco;3;10323;2204;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Jango
+33;Crocodile;One Piece;tank;Branco;3;10317;2018;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Crocodile
+11030;Samurai do Pais do Ferro (Guarda 1);Naruto;tank;Branco;3;10064;2427;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Samurai do Pais do Ferro
+49;Kuro;One Piece;tank;Branco;3;9973;2657;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Kuro
+11004;Shino Aburame;Naruto;tank;Verde;4;9797;2113;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Shino Aburame
+61;Sakazuki;One Piece;tank;Branco;3;9634;2386;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Sakazuki
+39;Koby (Crianca);One Piece;tank;Branco;3;9114;2583;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Koby
+11038;Might Guy;Naruto;tank;Branco;3;8977;2464;0;;;1;1;1;0;0;0;0;0;0;0;0;0;Might Guy
+11012;Neji Hyuga;Naruto;tank;Azul;4;8724;2198;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Neji Hyuga
+11055;Hinata Hyuga;Naruto;tank;Branco;3;8425;2235;0;;;1;1;1;0;0;0;0;0;0;0;0;1;Hinata Hyuga

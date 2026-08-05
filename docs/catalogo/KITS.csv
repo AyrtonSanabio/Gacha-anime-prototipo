@@ -1,0 +1,97 @@
+﻿id;personagem;classe;forca_isolada;elemento;ratios;acoes_sem_dano;qtd_mecanicas;mecanicas
+20116;Sasuke Uchiha (Valentine);assassino;78.47;;100/90/220;0;2;hateMark,hateStrike
+20032;Hinata Hyuga ( Patins Gelo);assassino;76.2;gelo;35/160/8;0;5;drainSp,gentleFist,noResource,sixtyFour,spPerHitDrain
+20030;Goku (Instinto Superior);assassino;69.94;;100/150/280;0;4;afterDodge,consumeDodges,counterOnDodge,dodgeNext
+20037;Borsalino Kizaru (Ace);assassino;58.41;eletrico;35/190/320;0;4;bounce,ignoreDef,othersSplash,vsShield
+20035;Itachi Uchiha (Anbu);assassino;57.48;;40/150/260;0;2;amaterasu,stun
+20112;Sasuke Uchiha (Muay Thai);assassino;50.42;eletrico;105/175/265;0;2;bypassShield,ignoreDef
+20067;Monkey D. Luffy (Parkour);assassino;46.74;;100/175/300;0;2;dodgeNext,executeReset
+20076;Megumi Fushiguro (Cacador Vampiros);assassino;44.33;;125/100/260;0;4;consumeShadows,mahoraga,shadows,vsHealed
+20008;Buggy (Trobio);assassino;43.65;;100/90/300;0;2;critBonus,forceCrit
+20075;Monkey D. Luffy (Volei);assassino;42.91;;100/170/220;0;3;bounce,bypassShield,returnHit
+20134;Roronoa Zoro (Capa Negra);assassino;41.11;;120/210/420;0;2;ignoreDef,rerival
+20006;Brook (Sans);assassino;40.65;;80/140/250;0;2;bypassShield,ignoreDef
+20055;Monkey D. Luffy (Miau);assassino;40.42;;105/85/250;0;2;healCap,healDamage
+20121;Usopp (Estudante);assassino;37.95;;100/150/340;0;3;burn,chargeOnKill,ignoreDef
+20126;Roronoa Zoro (Cavaleiro Sombrio);assassino;34.7;;110/190/320;0;3;ignoreDef,preyExecute,preyThreshold
+20115;Sasuke Uchiha (The Last);assassino;32.08;;100/85/60;0;2;bounce,ignoreDef
+20064;Monkey D. Luffy (Muay Thaii);atk;84.13;;55/165/130;0;4;ignoreDef,muayScale,muayScaleOnce,spCost
+20093;Naruto Uzumaki (Carnaval);atk;74.88;;100/165/260;0;2;consumeHype,hype
+20124;Roronoa Zoro (Ano Novo);atk;69.18;;100/0/0;2;5;counterGuard,counterRatio,counterReduction,spCost,teamCounter
+20020;Gohan (SSJ 2);atk;65.51;;95/150/260;0;2;consumeFury,gokuBond
+20025;Satoru Gojo (Onsen);atk;62.97;;95/160/220;0;4;allEnemies,detonateTemp,temperature,temperatureAll
+20029;Goku (SSJ);atk;62.16;;110/185/335;0;3;ssjIgnoreDef,ssjRatio,ssjTrigger
+20125;Roronoa Zoro (Carnaval);atk;59.22;;80/170/120;0;5;allEnemies,lineSplash,perAliveEnemy,perOtherHit,selectedBonus
+20066;Monkey D. Luffy (Oriental);atk;54.7;;95/110/120;0;2;allEnemies,frontAll
+20049;Monkey D. Luffy (Egghead);atk;54.6;;100/175/500;0;2;consumeFreedom,freedom
+20100;Naruto Uzumaki (Seis Caminhos);atk;53.79;;110/195/240;0;4;bypassShield,healBlock,ignoreDef,othersSplash
+20044;Monkey D. Luffy (Box);atk;53.02;;55/0/400;1;5;counterGuard,critMult,forceCrit,healCap,healDamage
+20095;Naruto Uzumaki (Forma Padrao);atk;52.02;;130/230/100;0;0;
+20097;Naruto Uzumaki (Muay Thai);atk;51.91;;32/35/55;0;1;lastHitIgnoreDef
+20136;Roronoa Zoro (Ronin Negro);atk;51.88;;100/170/340;0;1;ignoreDef
+20077;Dracule Mihawk (Cavaleiro);atk;51.82;;110/180/315;0;3;bypassShield,flawless,ignoreDef
+20105;Sabo (Boxe);atk;49.5;fogo;100/175/100;0;2;ember,emberChain
+20050;Monkey D. Luffy (Elbaf);atk;48.12;;100/180/300;0;3;elbafBasic,ignoreDef,trueMaxHp
+20118;Tashigi (Cacadora Vampiros);atk;45.71;;95/165/300;0;2;atkSteal,meitoSteal
+20002;Portgas D. Ace (Verao);atk;45.03;fogo;100/170/300;0;1;burn
+20108;Sabo (Valentine);atk;44.57;;100/190/345;0;2;avenge,healBond
+20094;Naruto Uzumaki (Doceria);atk;44.47;;105/170/300;0;3;cleanseSelf,healCap,healDamage
+20133;Roronoa Zoro (Asura Manga);atk;44.13;;58/55/62;0;2;ignoreDef,lastHitIgnoreDef
+20052;Monkey D. Luffy (Futebol);atk;42.79;;80/165/250;0;3;allyAtk,allyAtkSum,perAliveAlly
+20040;Monkey D. Luffy (Angry);atk;41.12;;100/170/320;0;0;
+56;Roronoa Zoro (Novo Mundo);atk;39.19;;100/190/350;0;3;critBonus,ignoreDef,zoroCycle
+20043;Monkey D. Luffy (Base);atk;37.4;;85/140/220;0;0;
+20070;Monkey D. Luffy (Praiaa);atk;37.28;;100/150/240;0;0;
+14;Roronoa Zoro (Pre-Timeskip);atk;37.21;;35/160/90;0;0;
+20018;Gohan (Original);atk;36.01;;80/140/260;0;0;
+20099;Naruto Uzumaki (Praia);atk;35.57;;115/170/400;0;2;sageEnergy,sageMode
+20128;Roronoa Zoro (Natal);atk;34.75;;100/170/240;0;4;allAtkBuff,allCrit,ignoreDef,stealBuff
+20046;Monkey D. Luffy (Capoeira);atk;30.37;;90/165/180;0;2;alternating,comboChances
+20054;Monkey D. Luffy (Jiu Jitsu);atk;29.65;;80/170/220;0;3;reflectWeaken,targetAtk,weaken
+20117;Ryomen Sukuna (Original);skill;65.29;;110/95/0;1;2;ignoreDef,shrine
+20090;Nami (Verao);skill;63.45;;100/170/175;0;5;allEnemies,healDown,noResource,shieldDown,spGainDown
+20013;Donquixote Doflamingo (Mafia);skill;58.95;;95/150/200;0;3;allEnemies,confuse,healBlock
+20131;Satoru Gojo (Batalha);skill;57.58;;85/145/265;0;6;adjacentSplash,bypassShield,drainCharge,ignoreDef,pierceRow,unstoppable
+20031;Boa Hancock (Maga Batalha);skill;54.32;;95/175/175;0;2;allEnemies,petrifyAll
+20083;Nami (Halloween);skill;54.05;;90/150/0;1;4;allConfuse,confuse,confuseChance,spCost
+20011;Crocodile (Mafioso);skill;53.39;;90/150/190;0;3;allEnemies,healDown,trueMaxHp
+20004;Brook (Cavaleiro);skill;53.06;;85/145/130;0;3;allEnemies,drainSp,spGainDown
+20113;Sasuke Uchiha (Praia);skill;51.83;agua;95/170/320;0;3;chainSoaked,dryRatio,soak
+20034;Ino Yamanaka (Pascoa);skill;51.54;;90/150/0;1;2;possess,weaken
+20089;Nami (Professora);skill;49.52;;90/165/210;0;2;allEnemies,homework
+20027;Goku (Kamehamehaha);skill;47.21;;55/0/300;1;5;columnSplash,concentrate,ignoreDef,selfSp,tankRatio
+20102;Orochimaru (Magico);skill;46.63;;35/175/0;1;3;edoTensei,ignoreDef,poison
+20087;Nami (Magaa);skill;44.69;;90/140/150;0;2;allEnemies,classDebuff
+20081;Nami (Devil);skill;44.4;;95/140/0;1;3;allDevilContract,devilContract,spCost
+20098;Naruto Uzumaki (Natal);skill;44.37;;90/140/220;0;4;allEnemies,pacify,pacifyTop,weaken
+20119;Temari (Elfa);skill;43.27;vento;90/115/90;0;5;allEnemies,frontAll,moon,moonFinisher,stripBuffs
+20019;Gohan (Escolar);skill;43.26;;90/140/280;0;3;allCrit,reveal,weaken
+20038;Trafalgar Law (Dracula);skill;40.57;;100/170/0;1;6;bypassShield,healCap,healDamage,ignoreDef,spCost,swapStats
+20023;Satoru Gojo (Mafia);skill;39.31;;85/150/180;0;3;contract,contractDrain,contractOpen
+20042;Monkey D. Luffy (Astronauta);skill;37.99;;90/145/0;1;4;drainSp,enemySp,stun,ultTax
+20078;Nami (Alice);skill;37.3;;90/145/0;1;3;aliceLock,allEnemyWeaken,spCost
+29;Nami;skill;37.18;eletrico;90/150/230;0;2;allEnemies,weaken
+20079;Nami (Bruxa);skill;25.68;;90/140/0;1;3;amplifyBuff,invertBuff,teamInvert
+20109;Sakura Haruno (Praia);suporte;84.0;;95/0/0;2;5;allHeal,allShield,cleanseAll,cleanseLowest,healLowest
+20010;Tony Tony Chopper (Natal);suporte;70.13;;60/0/0;2;4;cleanseAll,deathWard,healMissingAll,healMissingLowest
+20088;Nami (Praia);suporte;68.04;agua;85/0/170;1;3;parasol,parasolAll,spLowest
+20039;Monkey D. Luffy (Angelical);suporte;67.22;;75/90/180;0;3;allShield,markGrace,shieldLowest
+20101;Naruto Uzumaki (Valentine);suporte;53.05;;100/150/240;0;2;pairBuff,pairLink
+20017;Franky (Natal);suporte;52.37;;80/0/0;2;5;franky,rebuild,selfHealOnce,superGift,workshop
+20107;Sabo (Realeza);suporte;45.71;;85/140/230;0;4;buffStrongest,royalOrder,spCost,spStrongest
+20016;Donquixote Doflamingo (Cantor);suporte;45.31;;85/0/190;1;3;allAtkBuff,allCrit,allEnemies
+20041;Monkey D. Luffy (Ano Novo Chines);suporte;44.99;;85/100/180;0;6;allHeal,allShield,allSp,holdIfNoDebuff,spLowest,transferDebuff
+20068;Monkey D. Luffy (Praia);suporte;40.52;;80/145/180;0;3;allSp,markWet,spLowest
+20080;Nami (Cantora);suporte;38.52;;110/130/0;1;3;repeatAllyUlt,spCost,spLowest
+20065;Monkey D. Luffy (Natal);suporte;34.66;;80/145/230;0;1;gifts
+20047;Monkey D. Luffy (Carnaval);suporte;33.02;;85/140/180;0;1;allAtkBuff
+20085;Nami (Hora Do Cha);suporte;30.17;;100/0/0;2;6;cleanse,healBelow,healLowest,holdIfNoHeal,spCost,stealHealing
+20130;Barba Branca (Guardiao);tank;76.77;;75/0/0;2;3;guardianBasic,guardianFortress,guardianWall
+20123;Vegeta (SSJ Blue);tank;70.82;;95/165/0;1;7;bluePressure,bluePressureLow,blueTaunt,selfHealLow,selfHealOnce,selfShield,selfShieldLow
+20036;Charlotte Katakuri (Doce);tank;65.97;;115/180/300;0;4;afterDodge,consumeVisions,critAfterDodge,selfShield
+20132;Kaido (Armadura Camadas);tank;60.5;;90/160/0;1;3;plateBasic,restorePlates,warMachine
+20127;Roronoa Zoro (Gutts);tank;54.45;;70/0/200;1;5;defRatio,guardAlly,rowAll,selfShield,spCost
+20111;Sasuke Uchiha (Cavaleiro);tank;48.96;;130/165/360;0;2;susanooGrow,susanooRatio
+20056;Monkey D. Luffy (Molhado);tank;45.31;;95/150/180;0;3;allEnemies,selfHealOnce,spendSoaked
+20057;Monkey D. Luffy (Monge);tank;44.93;;100/0/300;1;5;meditate,meditateBonus,remeditate,selfHealOnce,spendStored
+20012;Crocodile (Mafioso 2);tank;36.43;;85/150/0;1;5;cityBoost,cityBoss,debt,debtEnforce,selfShield
