@@ -1,0 +1,5 @@
+﻿id;personagem;skill;texto_diz;codigo_usa;diferenca_pp;descricao
+20119;Temari (Elfa);Kamaitachi: Tres Luas;120%;90%;-30;Causa 120% do ATK em todos e arranca todos os bonus deles. Com 3 Luas abertas, aumenta o dano em 60% e ninguem
+20031;Boa Hancock (Maga Batalha);Olhar Encantador;110%;95%;-15;Causa 110% do ATK magico. Contra alvo com bonus ativo, atordoa por 1 turno.
+20066;Monkey D. Luffy (Oriental);Danca do Dragao;155%;120%;-35;Causa 155% do ATK em todos os inimigos.
+20116;Sasuke Uchiha (Valentine);Vinganca;330%;220%;-110;"Causa 330% do ATK contra o Alvo do Odio; contra qualquer outro, causa 220%."

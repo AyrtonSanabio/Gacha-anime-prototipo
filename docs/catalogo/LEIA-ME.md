@@ -95,3 +95,49 @@ A primeira versão restringia os prefixos a `sk.` e `opts.` e apontou `spCost`
 como morta — falso positivo, porque ela é lida como `skill.spCost` e
 `custom.ultimate.spCost`. Vale lembrar disso ao ler a saída: **o detector aponta
 suspeitas, e cada uma precisa ser conferida à mão** antes de virar conserto.
+
+---
+
+## Auditoria dos kits (`tools/auditar_kits.py`)
+
+Confere o que o jogador **lê** contra o que de fato **acontece**.
+
+### Texto promete mais do que o código entrega
+
+| personagem | skill | texto diz | código usa |
+|---|---|---|---|
+| Temari (Elfa) | Kamaitachi: Três Luas | 120% | **90%** |
+| Boa Hancock (Maga Batalha) | Olhar Encantador | 110% | **95%** |
+| Luffy (Oriental) | Dança do Dragão | 155% | **120%** |
+
+Nos três o jogador vê um número maior do que recebe. **Não corrigido** — este
+trabalho é de organização. Corrigir é escolher um lado: subir o ratio (buff) ou
+baixar o texto (correção de UI).
+
+**Falso positivo conhecido:** Sasuke Valentine / Vingança. O texto começa com
+*"Causa 330% do ATK contra o Alvo do Ódio; contra qualquer outro, causa 220%"* —
+o 330 é o `hateStrike` condicional e o 220 é o ratio. Está correto.
+
+### Regras fixas por id no motor
+
+**75 personagens** têm comportamento escrito direto em `if unit.id == N`, fora do
+`KitCatalog`. Quem edita o kit **não enxerga essas regras** — elas não aparecem
+em lugar nenhum da declaração.
+
+| personagem | regras fixas |
+|---|---|
+| Roronoa Zoro (Gutts) | 11 |
+| Crocodile (Mafioso 2) | 6 |
+| Goku (SSJ) | 6 |
+| Vegeta (SSJ Blue) | 5 |
+| Goku (Instinto Superior) | 5 |
+
+Lista completa com arquivo e linha em `AUDITORIA_IDS_FIXOS.csv`. Consultar antes
+de mexer em qualquer um desses kits.
+
+### Ações de ratio 0
+
+31 ações não causam dano e valem só pelo efeito. **Nenhuma está vazia hoje** —
+todas têm pelo menos uma flag que o motor lê. Era exatamente aqui que o carregado
+do Zoro Gutts falhava antes de `6861e1a`. Detalhe em
+`AUDITORIA_ACOES_SEM_DANO.csv`.

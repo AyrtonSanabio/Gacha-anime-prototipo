@@ -1,0 +1,32 @@
+﻿id;personagem;forca_isolada;skill;flags;flags_vivas;risco
+20042;Monkey D. Luffy (Astronauta);37.99;Gravidade Zero;drainSp,enemySp,stun;3;ok
+20044;Monkey D. Luffy (Box);53.02;Bloqueio e Revide;counterGuard;1;ok
+20057;Monkey D. Luffy (Monge);44.93;Meditacao Absoluta;meditate,selfHealOnce;2;ok
+20123;Vegeta (SSJ Blue);70.82;Evolucao Blue;bluePressure,blueTaunt,selfHealOnce,selfShield;4;ok
+20012;Crocodile (Mafioso 2);36.43;O Dono da Cidade;cityBoss,selfShield;2;ok
+20017;Franky (Natal);52.37;Oficina de Natal;selfHealOnce,workshop;2;ok
+20017;Franky (Natal);52.37;General Franky Noel;franky,rebuild;2;ok
+20130;Barba Branca (Guardiao);76.77;Muralha Inquebravel;guardianWall;1;ok
+20130;Barba Branca (Guardiao);76.77;Fortaleza Absoluta;guardianFortress;1;ok
+20132;Kaido (Armadura Camadas);60.5;Maquina de Guerra;restorePlates,warMachine;2;ok
+20124;Roronoa Zoro (Ano Novo);69.18;Postura de Revide;counterGuard,counterRatio,counterReduction;3;ok
+20124;Roronoa Zoro (Ano Novo);69.18;Muralha de Contra-Ataques;spCost,teamCounter;2;ok
+20127;Roronoa Zoro (Gutts);54.45;Interposicao;guardAlly;1;ok
+20078;Nami (Alice);37.3;Regra do Pais das Maravilhas;aliceLock,allEnemyWeaken,spCost;3;ok
+20079;Nami (Bruxa);25.68;Caldeirao Reverso;amplifyBuff,teamInvert;2;ok
+20080;Nami (Cantora);38.52;Bis;repeatAllyUlt,spCost;2;ok
+20081;Nami (Devil);44.4;Contrato Coletivo;allDevilContract,spCost;2;ok
+20083;Nami (Halloween);54.05;Noite do Caos;allConfuse,spCost;2;ok
+20085;Nami (Hora Do Cha);30.17;Cha Restaurador;cleanse,healBelow,healLowest,holdIfNoHeal;3;ok
+20085;Nami (Hora Do Cha);30.17;Hora do Cha;spCost,stealHealing;2;ok
+20027;Goku (Kamehamehaha);47.21;Ka-me-ha-me...;concentrate,selfSp;2;ok
+20109;Sakura Haruno (Praia);84.0;Ninpo: Palma Mistica;allHeal,cleanseLowest;2;ok
+20109;Sakura Haruno (Praia);84.0;Byakugo: Selo Liberado;allHeal,allShield,cleanseAll;3;ok
+20034;Ino Yamanaka (Pascoa);51.54;Shintenshin no Jutsu;possess;1;ok
+20102;Orochimaru (Magico);46.63;Edo Tensei;edoTensei;1;ok
+20016;Donquixote Doflamingo (Cantor);45.31;Abrir o Show;allAtkBuff,allCrit;2;ok
+20088;Nami (Praia);68.04;Guarda-Sol;parasol;1;ok
+20117;Ryomen Sukuna (Original);65.29;Santuario Malevolente;shrine;1;ok
+20038;Trafalgar Law (Dracula);40.57;Shambles;spCost,swapStats;2;ok
+20010;Tony Tony Chopper (Natal);70.13;Rumble Ball: Guard Point;cleanseAll,healMissingAll;2;ok
+20010;Tony Tony Chopper (Natal);70.13;Cirurgia de Emergencia;deathWard,healMissingLowest;2;ok
