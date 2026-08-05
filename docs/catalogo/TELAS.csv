@@ -1,0 +1,51 @@
+﻿cena;linhas;modulos_que_puxa;navega_para;alcancada_de;destino_dinamico;orfa
+BattleScene;1875;30;FormationScene;ArenaScene, CampaignCutsceneScene, CampaignScene, ExploreScene, FriendsScene, MainScene, TrialTowerScene;1;0
+MainScene;814;16;BattleScene, BellyMarketScene, CharacterDetailScene, ChatScene, ExploreScene, GalleryScene, InventoryScene, MailScene, ModesScene, ProfileScene, QuestsScene, RecruitScene, RosterScene, ShopScene;BellyMarketScene, ChatScene, EquipmentScene, EventsScene, ExploreScene, FriendsScene, GalleryScene, GuildScene, InventoryScene, LoginScene, MailScene, ModesScene, MonthlyLoginScene, Navigation, PlayScene, ProfileScene, QuestsScene, RankingScene, RecruitScene, RosterScene, SettingsScene, ShopScene, WeeklyLoginScene;1;0
+CharacterDetailScene;669;13;CharacterDetailScene;EquipmentScene, GalleryScene, InventoryScene, MainScene;1;0
+InventoryScene;665;8;CharacterDetailScene, EquipmentScene, MainScene;MainScene;1;0
+RecruitBannerScene;604;8;—;RecruitScene, RecruitThemeScene;1;0
+FormationScene;562;12;—;BattleScene, EquipmentScene, RosterScene, WorldBossScene;1;0
+RosterScene;510;8;DisassembleScene, FormationScene, MainScene;BondsScene, DisassembleScene, MainScene;1;0
+ProfileScene;437;11;MainScene, SettingsScene;MainScene;0;0
+DisassembleScene;340;8;RosterScene;RosterScene;0;0
+WorldBossScene;322;9;FormationScene, ModesScene;—;0;1
+ShopScene;308;9;MainScene, MiningScene;MainScene, MiningScene;1;0
+SettingsScene;289;5;MainScene;ProfileScene;0;0
+MailScene;272;5;MainScene;MainScene;0;0
+GalleryScene;265;7;CharacterDetailScene, MainScene;MainScene;0;0
+BellyMarketScene;247;9;MainScene;MainScene;0;0
+RecruitScene;227;6;MainScene, RecruitBannerScene, RecruitThemeScene;MainScene, RecruitThemeScene;1;0
+QuestsScene;208;6;MainScene, QuestsScene;MainScene;0;0
+WeeklyLoginScene;208;9;MainScene, MonthlyLoginScene;MonthlyLoginScene;0;0
+GuildScene;196;7;FactionWarScene, MainScene;FactionWarScene;0;0
+GameView;191;0;—;—;0;1
+ChatScene;173;5;MainScene;MainScene;0;0
+TrialTowerScene;167;7;BattleScene, ModesScene, TrialTowerScene;—;0;1
+EventRpsScene;161;4;EventsScene;—;0;1
+EventHiLoScene;158;5;EventsScene;—;0;1
+EquipmentScene;154;10;CharacterDetailScene, EquipmentScene, FormationScene, MainScene;InventoryScene;1;0
+EventRouletteScene;154;4;EventsScene;—;0;1
+LoginScene;154;3;MainScene;—;0;1
+ExploreScene;144;8;BattleScene, MainScene;CampaignScene, MainScene;0;0
+FriendsScene;141;7;BattleScene, MainScene;—;0;1
+BattleReportOverlay;140;0;—;—;0;1
+EventTreasureScene;138;5;EventsScene;—;0;1
+CampaignCutsceneScene;134;5;BattleScene, CampaignScene;CampaignScene;0;0
+CampaignScene;133;7;BattleScene, CampaignCutsceneScene, CampaignScene, ExploreScene;CampaignCutsceneScene;1;0
+MiningScene;123;5;ShopScene;ShopScene;0;0
+EventFindPrizeScene;121;4;EventsScene;—;0;1
+EventsScene;115;5;MainScene;EventDiceScene, EventEggsScene, EventFindPrizeScene, EventHammerScene, EventHiLoScene, EventLuckyCatScene, EventRouletteScene, EventRpsScene, EventTreasureScene;1;0
+EventDiceScene;114;5;EventsScene;—;0;1
+EventEggsScene;110;4;EventsScene;—;0;1
+ArenaScene;103;8;BattleScene, ModesScene;—;0;1
+EventHammerScene;101;5;EventsScene;—;0;1
+RankingScene;100;5;MainScene;—;0;1
+FactionWarScene;94;5;GuildScene;GuildScene;0;0
+MonthlyLoginScene;91;5;MainScene, WeeklyLoginScene;WeeklyLoginScene;0;0
+ModesScene;90;3;MainScene;ArenaScene, MainScene, TrialTowerScene, WorldBossScene;1;0
+BondsScene;88;6;RosterScene;—;0;1
+EventLuckyCatScene;78;5;EventsScene;—;0;1
+RecruitThemeScene;72;3;RecruitBannerScene, RecruitScene;RecruitScene;1;0
+BugSprite;42;0;—;—;0;1
+PlayScene;32;1;MainScene;—;0;1
+DeadBugSprite;11;0;—;—;0;1

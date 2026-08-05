@@ -141,3 +141,66 @@ de mexer em qualquer um desses kits.
 todas têm pelo menos uma flag que o motor lê. Era exatamente aqui que o carregado
 do Zoro Gutts falhava antes de `6861e1a`. Detalhe em
 `AUDITORIA_ACOES_SEM_DANO.csv`.
+
+---
+
+# Segunda leva de catálogos
+
+Quatro ferramentas novas, todas só de leitura.
+
+## Estrutura — `tools/catalogar_estrutura.py`
+
+`TELAS.csv`, `DEPENDENCIAS.csv`, `ESTRUTURA.md`.
+
+**159 módulos, 50 telas.**
+
+- **21 telas sem entrada estática** — nenhuma linha do código navega para elas com
+  destino literal. Entre elas `WorldBossScene`, `TrialTowerScene`, `LoginScene`,
+  `FriendsScene` e os quatro minigames de evento. Parte é alcançada por variável
+  (a coluna `destino_dinamico` marca quem navega assim), então a lista é **ponto
+  de partida para investigação**, não veredito de tela morta.
+- **6 becos sem saída** — telas que não levam a lugar nenhum.
+- **1 ciclo de dependência** e **9 módulos que ninguém importa**.
+- Módulos mais importados: `ui` (47 vezes, 1.302 linhas), `shared_state` (44),
+  `music` (39). Mexer neles atinge quase o projeto inteiro.
+
+A primeira versão do detector acusou 43 telas órfãs de 50. O erro: o projeto tem
+**dois** caminhos de navegação — `ui.enterPageScene` (com transição) e
+`app:enterScene` (direto) — e eu só lia o primeiro.
+
+## Economia e save — `tools/catalogar_economia.py`
+
+`ECONOMIA.md`, `SAVE.md`.
+
+**33 valores de economia** reunidos de 9 módulos que antes só existiam separados.
+Não é exaustivo: pega atribuição direta de número cujo nome remete a custo,
+recompensa, limite ou chance. Fórmula e tabela composta ficam de fora.
+
+**789 campos do save** mapeados em dois níveis, com o valor inicial de cada um.
+Responde o que falta num save antigo quando um campo novo aparece.
+
+## Textos e docs — `tools/auditar_textos.py`
+
+`TEXTOS.md`, `DOCS.md`.
+
+**1.214 frases distintas.** Terminologia inconsistente em 4 conceitos:
+
+| conceito | como está escrito |
+|---|---|
+| carregado | **carga** (13) vs **carregado** (9) |
+| vida | **vida** (109) vs **HP** (2) |
+| escudo | **escudo** (52) vs **barreira** (1) |
+| fileira | **linha** (5) vs **fileira** (4) |
+
+`fileira` vs `linha` é a que mais confunde, porque as duas aparecem em quantidade
+parecida e o jogo tem os dois conceitos.
+
+**Limitação conhecida:** o extrator pega qualquer string com duas palavras, e
+isso inclui dados de roster (nomes de personagem, `"ARTFB Naruto Selecionado"`)
+que não são interface. A lista de repetidas é dominada por esses. Para virar
+auditoria de UI de verdade, precisaria separar as strings que chegam à tela — o
+que exige rastrear cada uma até uma chamada de `label`.
+
+**67 documentos** indexados em `DOCS.md`, com data no nome, idade e se citam
+porcentagem. Os que citam número envelhecem rápido: o elenco muda a cada lote de
+kits, e vários relatórios em `docs/` já não descrevem o jogo atual.
