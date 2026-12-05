@@ -82,58 +82,62 @@ test("player_target_policy_matches_forced_and_random_targets", function()
     assert(ok, err)
 end)
 
-test("choice_controller_manual_and_auto_without_window", function()
+test("choice_controller_direct_attack_without_popups", function()
     local Combat = require("app.logic.Combat")
     local Selection = require("app.battle.BattleSelection")
     local Controller = require("app.battle.BattleChoiceController")
     local a = Combat.makeRawUnit({ id = -1, name = "A", hp = 10000, team = "player", slot = 1 })
     local b = Combat.makeRawUnit({ id = -2, name = "B", hp = 10000, team = "enemy", slot = 1 })
     local battle = Combat.newBattle({ a }, { b })
-    a.sp = a.maxSp
-    local acted, panel, accept, plan, blocked = {}, nil, nil, nil, false
+    local acted, accept, plan, blocked, commits = {}, nil, nil, false, 0
     local ctx = { battle = battle, selection = Selection.new(battle, acted),
-        nameFor = function(unit) return unit.name end,
         isBlocked = function() return blocked end,
-        showPanel = function(opts) panel = opts end,
+        showPanel = function() error("ataque nao pode abrir popup") end,
         chooseTarget = function(unit, callback) assert(unit == a); accept = callback end,
-        commit = function(value) plan = value end }
+        commit = function(value) plan = value; commits = commits + 1 end,
+        restart = function() error("fluxo valido nao deve reiniciar") end }
     local controller = Controller.new(ctx)
-    ctx.restart = function(unit) ctx.selection:cancel(); if unit then controller:selectActor(unit) end end
+    a.sp = a.maxSp
     controller:selectActor(a)
-    assert(#panel.options == 2 and not acted[1])
-    panel.options[2].run()
-    assert(accept and not acted[1])
-    accept(b)
-    assert(panel.options[1].text == "CONFIRMAR ACAO" and plan == nil)
-    panel.onCancel()
-    assert(not acted[1] and a.sp == a.maxSp and #panel.options == 2)
-    panel.options[2].run()
-    accept(b)
+    assert(accept and plan == nil and not acted[1], "toque no atacante vai direto ao alvo")
+    accept(a)
+    assert(plan == nil and not acted[1], "alvo invalido nao gasta turno")
+    ctx.selection:cancel()
+    assert(a.sp == a.maxSp and not acted[1], "cancelar antes do alvo nao gasta recursos")
+    controller:selectActor(a)
     blocked = true
-    panel.options[1].run()
+    accept(b)
     assert(plan == nil and not acted[1])
     blocked = false
-    panel.options[1].run()
-    assert(plan.actor == a and plan.target == b and plan.action == "basic" and acted[1])
-    assert(a.sp == a.maxSp, "controlador entrega plano, nao resolve o golpe")
+    accept(b)
+    assert(plan.actor == a and plan.target == b and plan.action == "ultimate" and acted[1])
+    assert(commits == 1, "toque no alvo executa sem confirmacao adicional")
+    accept(b)
+    assert(commits == 1, "callback repetido nao duplica a acao")
 
-    acted, plan, panel = {}, nil, nil
+    acted, plan, accept = {}, nil, nil
     ctx.selection = Selection.new(battle, acted)
     ctx.autoPlay = true
     controller = Controller.new(ctx)
     controller:selectActor(a)
-    assert(plan.action == "ultimate" and acted[1] and panel == nil)
+    assert(plan.action == "ultimate" and acted[1])
 
-    acted, plan = {}, nil
+    acted, plan, accept = {}, nil, nil
     a.kit.ultimate = { cat = "heal", name = "Cura", desc = "Cura um aliado." }
     ctx.selection = Selection.new(battle, acted)
     ctx.autoPlay = false
     controller = Controller.new(ctx)
     controller:selectActor(a)
-    panel.options[1].run()
-    assert(plan == nil and not acted[1])
-    panel.options[1].run()
-    assert(plan.action == "ultimate" and plan.target == nil and acted[1])
+    assert(plan.action == "ultimate" and plan.target == nil and acted[1] and accept == nil,
+        "suporte executa no toque do personagem, como antes")
+
+    acted, plan, accept = {}, nil, nil
+    a.sp, a.charge = 0, a.maxCharge
+    ctx.selection = Selection.new(battle, acted)
+    controller = Controller.new(ctx)
+    controller:selectActor(a)
+    accept(b)
+    assert(plan.action == "charged", "carregado continua automatico quando pronto")
 end)
 
 test("battle_preview_is_read_only", function()

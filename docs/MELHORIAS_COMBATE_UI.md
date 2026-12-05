@@ -154,3 +154,16 @@ do jogo na tela do usuario.
 - `a4f5e22` refactor(combate): extrai apresentacao dos estados e usa contrato real
 - `bbb0da6` style(combate): delimita titulos e separa areas dos modais
 - `bb8eed1` feat(combate): explica restricoes e custos antes de confirmar
+
+## Correcao solicitada pelo usuario: ataque direto
+
+Pedido posterior substitui o fluxo de confirmacao descrito no historico acima.
+Removidos os popups de escolha, descricao e confirmacao ao atacar. Tocar no
+personagem escolhe a acao automaticamente (ultimate/carregado/basico); tocar no
+alvo executa imediatamente. Suporte executa no toque do personagem. Consultas
+continuam disponiveis apenas quando pedidas explicitamente. Validacao sem abrir
+o jogo; contrato cobre ataque direto, suporte, autoplay, pausa e cancelamento.
+
+Toques no campo fora da selecao de ataque voltam ao aviso breve original, sem
+abrir modal ou pausar a batalha. O botao Inspecionar continua sendo uma consulta
+explicita. O fluxo de ataque nao chama showPanel nem depende de BattlePreview.

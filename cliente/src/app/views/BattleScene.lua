@@ -223,7 +223,6 @@ function BattleScene:onCreate()
     -- quando o jogador desiste da escolha de alvo e volta a escolher o atacante.
     local activePlayerChoice
     local selection
-    local choicePanel
     local cancelTargetChoice
     local combatAnimation = CombatAnimation.create(self, ui, { playerUnits, enemyUnits })
 
@@ -289,9 +288,22 @@ function BattleScene:onCreate()
         showPanel = function(opts) BattleChoicePanel.show(self, opts) end,
         resume = function() if resumeAfterInspection then resumeAfterInspection() end end,
     })
+    local function effectSummary(unit)
+        local parts = {}
+        for _, effect in ipairs(Effects.activeList(unit)) do
+            parts[#parts + 1] = (effect.label or effect.key) ..
+                (effect.dur and (" " .. effect.dur .. "t") or "")
+        end
+        return #parts > 0 and table.concat(parts, ", ") or "nenhum"
+    end
+
     local function showDetails(unit)
-        if battleOver or resultPending then return end
-        inspector:show("HABILIDADES E ESTADOS", BattlePreview.details(unit))
+        ui.toast(self, string.format(
+            "%s | HP %d/%d | ATK %d | DEF-F %d | DEF-M %d | ULT %s | Passiva %s | Efeitos: %s",
+            unit.name, math.floor(unit.hp), math.floor(unit.maxHp), math.floor(unit.atk),
+            math.floor(unit.defPhysical), math.floor(unit.defMagical),
+            unit.kit.ultimate.name, unit.passive.name, effectSummary(unit)),
+            { w = math.min(W - 50, 980), h = 66, duration = 3.2, size = 12 })
     end
 
     -- O Goku SSJ troca de arte conforme o estado da transformacao. Enquanto
@@ -1093,7 +1105,6 @@ function BattleScene:onCreate()
     -- cancelar nao consome a acao dele.
     cancelTargetChoice = function()
         if not awaitingTargetChoice or battleOver then return end
-        if choicePanel then choicePanel.close(); choicePanel = nil end
         if selection then selection:cancel() end
         awaitingTargetChoice = false
         targetChoiceCallback = nil
@@ -1522,9 +1533,7 @@ function BattleScene:onCreate()
                     selection = BattleSelection.new(battle, playerActed)
                     local controller = BattleChoiceController.new({
                         battle = battle, selection = selection, autoPlay = autoPlay,
-                        nameFor = ui.compactCharacterName,
                         isBlocked = function() return paused or battleOver or resultPending end,
-                        showPanel = function(opts) choicePanel = BattleChoicePanel.show(self, opts) end,
                         restart = function(chosen)
                             cancelTargetChoice()
                             awaitingPlayerChoice = true
