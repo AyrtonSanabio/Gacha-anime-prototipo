@@ -80,3 +80,6 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
 - `e51496c` refactor(personagens): registra comportamentos por personagem
 - `b69dd2d` refactor(combate): publica comandos e eventos para tela e relatorio
 - `7bb5dd2` test(arquitetura): verifica fluxo direto e equivalencia dos relatorios
+
+- `96e1848` docs: contratos e provas consolidados.
+- Conferencia final do diff completo removeu uma linha vazia excedente no schema, sem alterar suas chaves.

@@ -6,4 +6,3 @@ return {
     "missions", "quests", "charProgress", "characterLocks", "shopStock", "mining", "factionWar",
     "arena", "worldBoss", "trialTower", "explore", "campaign", "offline", "statistics",
 }
-
