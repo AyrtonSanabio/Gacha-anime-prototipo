@@ -1,3 +1,4 @@
+local Behaviors=require("app.characters.CharacterBehaviorRegistry")
 -- Runtime dos kits. As definicoes estaticas vivem em app.characters.KitCatalog.
 local M = {}
 local K = require("app.characters.KitCatalog").all()
@@ -251,77 +252,25 @@ function M.prepareBattle(battle)
                 local cost = custom.ultimate.spCost or 100
                 unit.maxSp = cost
                 unit.sp = math.min(unit.sp or 0, cost)
-                if unit.id == 20064 then unit.special.muayMult = 1.0 end
-                if unit.id == 20046 then unit.special.capoeiraStep = 1 end
-                if unit.id == 20049 then unit.special.freedom = 0 end
-                if unit.id == 20065 then unit.special.gifts = 0 end
-                if unit.id == 20126 then unit.special.preyThreshold = 20 end
-                if unit.id == 20132 then
-                    unit.special.plates = { value = 6 }
-                    unit.special.modularArmed = true
-                end
-                if unit.id == 20032 then unit.special.gentleStep = 1 end
-                if unit.id == 20111 then unit.special.susanooAbsorbed = 0 end
-                if unit.id == 20018 then
-                    unit.special.gohanBase = unit.atk or 0
-                    unit.atk = math.floor((unit.atk or 0) * .80)
-                end
-                if unit.id == 20134 then
-                    local foes = unit.team == "player" and battle.enemy or battle.player
-                    local pick
-                    for _, foe in ipairs(foes) do
-                        if foe.hp > 0 and (not pick or (foe.atk or 0) > (pick.atk or 0)) then pick = foe end
-                    end
-                    unit.special.rivalSlot = pick and pick.slot or nil
-                end
-                if unit.id == 20108 then
-                    local allies = unit.team == "player" and battle.player or battle.enemy
-                    local best
-                    for _, ally in ipairs(allies) do
-                        if ally ~= unit and ally.hp > 0 and (not best or (ally.atk or 0) > (best.atk or 0)) then best = ally end
-                    end
-                    if best then
-                        unit.special.bondSlot = best.slot
-                        unit.special.bondAtk = best.atk or 0
-                        unit.atk = (unit.atk or 0) + math.floor((best.atk or 0) * .25)
-                    end
-                end
-                if unit.id == 20055 then unit.special.lives = { value = 3 } end
-                if unit.id == 20017 then
-                    unit._shield = math.floor(unit.maxHp * .25)
-                    unit._shieldTurns = 99
-                    unit.special.frankyArmed = true
-                end
-                if unit.id == 20101 then
-                    -- Par definido UMA vez, pelo slot vizinho; nunca refeito depois
-                    local allies = unit.team == "player" and battle.player or battle.enemy
-                    local best
-                    for _, ally in ipairs(allies) do
-                        if ally ~= unit and ally.hp > 0 then
-                            local distance = math.abs((ally.slot or 0) - (unit.slot or 0))
-                            if not best or distance < best.distance
-                                    or (distance == best.distance and (ally.slot or 0) < best.slot) then
-                                best = { slot = ally.slot, distance = distance }
-                            end
-                        end
-                    end
-                    unit.special.pairSlot = best and best.slot or nil
-                end
-                if unit.id == 20019 then unit.special.disguised = { value = 1 } end
-                if unit.id == 20029 then
-                    -- Lenda dos Saiyajins: comeca 15% mais fraco, fora de forma
-                    unit.special.ssjBaseAtk = unit.atk or 0
-                    unit.atk = math.floor((unit.atk or 0) * 1)
-                end
-                if unit.id == 20118 then unit.special.catalogSlot = nil end
-                if unit.id == 20123 then
-                    -- bases guardadas para o ganho permanente do Principe Inabalavel
-                    unit.special.blueBaseAtk = unit.atk or 0
-                    unit.special.blueBaseDefP = unit.defPhysical or unit.def or 0
-                    unit.special.blueBaseDefM = unit.defMagical or unit.def or 0
-                    unit.special.blueLastHp = unit.hp
-                    unit.special.blueLoss = 0
-                end
+                Behaviors.dispatch("onPrepare",unit,{unit=unit,battle=battle})
+                Behaviors.dispatch("initialize_1", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_2", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_3", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_4", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_5", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_6", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_7", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_8", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_9", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_10", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_11", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_12", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_13", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_14", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_15", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_16", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_17", unit, {battle=battle, unit=unit, custom=custom})
+                Behaviors.dispatch("initialize_18", unit, {battle=battle, unit=unit, custom=custom})
             end
         end
     end
@@ -331,27 +280,13 @@ function M.prepareBattle(battle)
     -- 0,85 do elenco). Agora a escada e propria: dano sofrido vira ATK.
     for _, team in ipairs({ battle.player, battle.enemy }) do
         for _, unit in ipairs(team) do
-            if unit.id == 20107 then
-                unit.special.royalBaseAtk = unit.atk or 0
-                unit.special.royalHp = unit.hp
-            end
-            if unit.id == 20127 then
-                unit.special.gutsBaseAtk = unit.atk or 0
-                unit.special.gutsLastHp = unit.hp
-                unit.special.gutsLoss = 0
-                unit.special.gutsAbsorbed = 0
-                unit.special.gutsShield = 0
-            end
+            Behaviors.dispatch("prepare_stats_1", unit, {battle=battle, unit=unit})
+            Behaviors.dispatch("prepare_stats_2", unit, {battle=battle, unit=unit})
         end
     end
     for _, team in ipairs({ battle.player, battle.enemy }) do
         for _, unit in ipairs(team) do
-            if unit.id == 20126 then
-                local foes = unit.team == "player" and battle.enemy or battle.player
-                local candidates = {}
-                for _, foe in ipairs(foes) do if foe.hp > 0 then candidates[#candidates + 1] = foe end end
-                if #candidates > 0 then unit.special.preySlot = candidates[BattleRandom.draw(battle, #candidates)].slot end
-            end
+            Behaviors.dispatch("prepare_stats_3", unit, {battle=battle, unit=unit})
         end
     end
 end
@@ -639,6 +574,8 @@ function M.afterAction(battle, event)
 end
 
 function M.beforeIncoming(battle, attacker, target, action)
+    local custom=Behaviors.dispatch("beforeIncoming",target,{battle=battle,attacker=attacker,target=target,action=action})
+    if custom then return custom end
     -- Roxo do Gojo Batalha nao pode ser esquivado nem anulado
     -- Mihawk nunca erra: esquiva, bloqueio e anulacao nao funcionam contra ele.
     local skAtual = attacker.kit and attacker.kit[action]
@@ -660,66 +597,18 @@ function M.beforeIncoming(battle, attacker, target, action)
         return { prevented = true, reason = "parasol" }
     end
     -- Naruto gasta um Clone para anular o golpe.
-    if not unstoppable and target.id == 20095 and stackValue(target, "clones") > 0 then
-        addStack(target, "clones", -1)
-        return { prevented = true, reason = "clone" }
-    end
+    do local result=Behaviors.dispatch("incoming_1", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     -- Sasuke The Last some do lugar ate a propria proxima acao.
-    if not unstoppable and target.id == 20115 and active(target, "phased") then
-        target.special.phased = nil
-        return { prevented = true, reason = "passo dimensional" }
-    end
+    do local result=Behaviors.dispatch("incoming_2", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     -- Brook Sans esquiva o PRIMEIRO ataque de cada inimigo, uma vez por inimigo.
-    if not unstoppable and target.id == 20006 and attacker then
-        target.special = target.special or {}
-        target.special.sansSeen = target.special.sansSeen or {}
-        local key = tostring(attacker.team) .. "_" .. tostring(attacker.slot)
-        -- as duas esquivas recarregam a cada 3 rodadas: antes acabavam nos
-        -- primeiros golpes da batalha e a passiva nunca mais existia.
-        local rodada = (target._battle and target._battle.round) or 1
-        local ciclo = math.floor((rodada - 1) / 3)
-        if target.special.sansCycle ~= ciclo then
-            target.special.sansCycle = ciclo
-            target.special.sansSeen = {}
-            target.special.sansCount = 0
-        end
-        local used = target.special.sansCount or 0
-        if not target.special.sansSeen[key] and used < 2 then
-            target.special.sansSeen[key] = true
-            target.special.sansCount = used + 1
-            addSp(target, 12)
-            return { prevented = true, reason = "sans" }
-        end
-    end
+    do local result=Behaviors.dispatch("incoming_3", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     -- Infinito: o primeiro ataque de cada rodada simplesmente nao chega
-    if not unstoppable and target.id == 20131 and ((target.special or {}).infinityUsed or 0) < 2 then
-        target.special = target.special or {}
-        target.special.infinityUsed = (target.special.infinityUsed or 0) + 1
-        if BattleRandom.draw(battle) < .70 then
-            addSp(target, 10)
-            return { prevented = true, reason = "infinity" }
-        end
-    end
+    do local result=Behaviors.dispatch("incoming_4", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     -- Presciencia do Katakuri: ele enxerga o golpe antes. O primeiro ataque de
     -- cada rodada simplesmente nao acerta -- sem rolagem.
-    if not unstoppable and target.id == 20036 and not (target.special or {}).visionUsed then
-        target.special = target.special or {}
-        target.special.visionUsed = true
-        target.special.dodgedRecently = true
-        addStack(target, "visions", 1)
-        target.hp = math.min(target.maxHp, target.hp + math.floor(target.maxHp * .05))
-        return { prevented = true, reason = "presciencia" }
-    end
+    do local result=Behaviors.dispatch("incoming_5", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     -- Instinto Superior: esquiva que cresce a cada esquiva
-    if not unstoppable and target.id == 20030 and attacker.id ~= 20099 then
-        local chance = .50 + stackValue(target, "dodges") * .01
-        if BattleRandom.draw(battle) < chance then
-            addStack(target, "dodges", 1)
-            target.special.dodgedRecently = true
-            addSp(target, 15)
-            return { prevented = true, reason = "instinto" }
-        end
-    end
+    do local result=Behaviors.dispatch("incoming_6", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     if active(target, "dodgeNext") and BattleRandom.draw(battle) < active(target, "dodgeNext").value then
         target.special.dodgeNext = nil
         if target.id == 20030 then addStack(target, "dodges", 1); target.special.dodgedRecently = true end
@@ -900,47 +789,9 @@ local function atualizaQueimadura(Effects, target, attacker)
 end
 
 local function applyAfterHit(combat, Effects, battle, attacker, target, action, sk, event)
+                Behaviors.dispatch("afterHit",attacker,{battle=battle,attacker=attacker,target=target,action=action,sk=sk,event=event,Effects=Effects,combat={strike=combat.strike}})
     -- Furia do Berserker: 1 carga por inimigo abatido nesta acao, ate 5.
-    if attacker.id == 20127 and attacker.special then
-        local antes = attacker.special.gutsDeadBefore or {}
-        local foes = attacker.team == "player" and battle.enemy or battle.player
-        local novos = 0
-        for _, foe in ipairs(foes) do
-            if foe.hp <= 0 and not antes[foe.slot] then
-                novos = novos + 1
-                antes[foe.slot] = true
-            end
-        end
-        if novos > 0 then
-            local atual = stackValue(attacker, "berserk")
-            addStack(attacker, "berserk", math.min(novos, 5 - atual))
-            local raiva = stackValue(attacker, "berserk")
-            event.berserkRage = raiva
-            -- Furia 5 (O Cao de Guerra): so acontece se ele abater os cinco e
-            -- continuar de pe. Por isso pode ser absurdo -- e tem prazo.
-            if raiva >= 5 and not attacker.special.gutsWarDog then
-                attacker.special.gutsWarDog = true
-                effect(attacker, "undying", true, 3)
-                event.warDog = true
-            end
-        end
-        -- Execucao da Furia 5: alvo abaixo de 20% cai, e ele golpeia de novo na hora.
-        if stackValue(attacker, "berserk") >= 5 and target and target.hp > 0
-                and target.hp / math.max(1, target.maxHp) < .20 then
-            target.hp = 0
-            event.executed = target.name
-            local foes = attacker.team == "player" and battle.enemy or battle.player
-            for _, foe in ipairs(foes) do
-                if foe.hp > 0 and foe ~= target then
-                    local extra = combat.strike(attacker, foe, 100, nil,
-                        { battle = battle, action = "basic", actionToken = event })
-                    event.hits[#event.hits + 1] = extra
-                    event.damage = (event.damage or 0) + (extra.damage or 0)
-                    break
-                end
-            end
-        end
-    end
+    Behaviors.dispatch("after_hit_1", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if sk.trueMaxHp and target.hp > 0 then
         local extra = math.floor(target.maxHp * sk.trueMaxHp)
         target.hp = math.max(0, target.hp - extra)
@@ -960,7 +811,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.freedom then attacker.special.freedom = math.min(5, (attacker.special.freedom or 0) + sk.freedom) end
     -- Passo Dimensional: o basico dele "teleporta ate o alvo" e isso nunca
     -- significou nada. Agora ele some ate a propria proxima acao.
-    if attacker.id == 20115 and action == "basic" then effect(attacker, "phased", true, 9) end
+    Behaviors.dispatch("after_hit_2", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if sk.gifts then
         attacker.special.gifts = (attacker.special.gifts or 0) + sk.gifts
         while attacker.special.gifts >= 3 do
@@ -1036,19 +887,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     -- Furia Super Saiyajin: "se ainda nao transformou, transforma na hora e
     -- ataca de novo". A transformacao acontecia por outro caminho (o tick), mas
     -- o golpe extra prometido no texto nunca existiu.
-    if sk.ssjTrigger and attacker.id == 20029 and target and target.hp > 0 then
-        if not active(attacker, "ssjForm") and not active(attacker, "exhausted") then
-            effect(attacker, "ssjForm", true, 99)
-            attacker.special.ssjRounds = 0
-            attacker.special.ssjBaseCrit = attacker.special.ssjBaseCrit or attacker.critRate
-            attacker.critRate = 1.0
-            local extra = combat.strike(attacker, target, sk.ratio or 335, sk.magic,
-                { battle = battle, action = action, actionToken = event })
-            event.hits[#event.hits + 1] = extra
-            event.damage = (event.damage or 0) + (extra.damage or 0)
-            event.ssjBurst = true
-        end
-    end
+    Behaviors.dispatch("after_hit_3", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if sk.temperatureAll then
         for _, foe in ipairs(alive(combat, combat.enemyTeamOf(battle, attacker.team))) do
             addStack(foe, "temperature", sk.temperatureAll, nil, attacker)
@@ -1128,15 +967,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     -- Acordo Irrecusavel: infla a propria vida maxima por um turno. O ganho fica
     -- guardado para ser desfeito quando o efeito cair -- sem isso a vida
     -- inflaria de novo a cada carregado e nunca voltaria.
-    if sk.cityBoost and attacker.id == 20012 then
-        if not active(attacker, "cityBoost") then
-            local ganho = math.floor((attacker.maxHp or 0) * .10)
-            attacker.special.cityHpBonus = ganho
-            attacker.maxHp = (attacker.maxHp or 0) + ganho
-            attacker.hp = (attacker.hp or 0) + ganho
-        end
-        effect(attacker, "cityBoost", true, 2)
-    end
+    Behaviors.dispatch("after_hit_4", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if sk.debt then addStack(target, "debt", sk.debt, 4) end
     if sk.debtEnforce and stackValue(target, "debt") >= 2 then effect(target, "debtForced", true, 2) end
     if sk.superGift then
@@ -1222,14 +1053,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         target.atk = math.max(1, target.atk - stolen)
         attacker.atk = (attacker.atk or 0) + stolen
     end
-    if attacker.id == 20118 then
-        -- Catalogo: acumula no mesmo alvo, zera ao trocar
-        if attacker.special.catalogSlot ~= target.slot then
-            attacker.special.catalogSlot = target.slot
-            clearStack(attacker, "catalog")
-        end
-        addStack(attacker, "catalog", 1)
-    end
+    Behaviors.dispatch("after_hit_5", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if sk.knockdown and target.hp > 0 then
         local previous = stackValue(target, "knockdown")
         local chance = sk.knockdown + previous * .20
@@ -1527,13 +1351,11 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             end
         end
     end
-    if attacker.id == 20097 then addSp(attacker, 3) end  -- Multidao de Um So
+    Behaviors.dispatch("after_hit_6", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})  -- Multidao de Um So
     if sk.selfHeal then heal(attacker, sk.selfHeal) end
     local dealt = lastHitDamage(event)
     -- Goku SSJ se sustenta com o proprio dano enquanto esta transformado.
-    if attacker.id == 20029 and active(attacker, "ssjForm") and dealt > 0 then
-        attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .05))
-    end
+    Behaviors.dispatch("after_hit_7", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, dealt=dealt, Effects=Effects, combat={strike=combat.strike}})
     if sk.healDamage and dealt > 0 then
         local amount = math.min(math.floor(dealt * sk.healDamage), math.floor(attacker.maxHp * (sk.healCap or 1)))
         attacker.hp = math.min(attacker.maxHp, attacker.hp + amount)
@@ -1541,21 +1363,9 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     -- Ritmo do Nak Muay. `muayScale` dobra a cada GOLPE (carregado e ultimate);
     -- `muayScaleOnce` dobra uma vez por acao (basico). A escada nao tem teto,
     -- mas cada duplicacao cobra 2% da vida maxima -- ele se consome subindo.
-    if attacker.id == 20064 and dealt > 0 then
-        local dobra = sk.muayScale or (sk.muayScaleOnce and not event._muayOnce)
-        if sk.muayScaleOnce then event._muayOnce = true end
-        if dobra then
-            attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
-            attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
-        end
-    end
+    Behaviors.dispatch("after_hit_8", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, dealt=dealt, Effects=Effects, combat={strike=combat.strike}})
     -- Quebra de ritmo: golpe esquivado, bloqueado ou anulado zera a escada.
-    if attacker.id == 20064 and (sk.muayScale or sk.muayScaleOnce) then
-        local ultimo = event.hits and event.hits[#event.hits]
-        if ultimo and ultimo.prevented then
-            attacker.special.muayMult = math.max(1.0, (attacker.special.muayMult or 1.0) / 2)
-        end
-    end
+    Behaviors.dispatch("after_hit_9", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if active(target, "graceMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .10)) end
     if active(target, "wetMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .08)); addSp(attacker, 6) end
     if sk.guardianBasic or sk.guardianWall then
@@ -1575,27 +1385,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.guardianFortress then
         attacker.special.guardianFortress = { turns = 2, damageReceived = 0 }
     end
-    if attacker.id == 20132 then
-        local plates = attacker.special.plates or { value = 0 }
-        attacker.special.plates = plates
-        local restore = sk.restorePlates or 0
-        if sk.plateBasic then
-            if attacker.special.lostPlate then
-                restore = attacker.special.modularBasic and 2 or 1
-                attacker.special.lostPlate = nil
-                attacker.special.modularBasic = nil
-            else
-                applyShield(Effects, attacker, .05)
-            end
-        end
-        if restore > 0 then
-            local excess = math.max(0, plates.value + restore - 6)
-            plates.value = math.min(6, plates.value + restore)
-            if plates.value > 0 then attacker.special.modularArmed = true end
-            if excess > 0 then applyShield(Effects, attacker, excess * .08) end
-        end
-        if sk.warMachine then attacker.special.warMachine = { turns = 2 } end
-    end
+    Behaviors.dispatch("after_hit_10", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
 end
 
 local function teamEffects(combat, Effects, battle, attacker, sk)

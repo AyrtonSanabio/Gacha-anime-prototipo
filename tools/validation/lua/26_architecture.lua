@@ -31,6 +31,25 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(coins.coin==8)
 end)
 
+test("character_behavior_registry_extends_without_executor_changes", function()
+    local R=require("app.characters.CharacterBehaviorRegistry")
+    local C=require("app.logic.Combat")
+    assert(#R.ids()==43 and R.get(-999)==nil)
+    local definition=R.get(20029)
+    local previous=definition.onPrepare
+    local calls=0
+    definition.onPrepare=function(ctx) calls=calls+1;ctx.unit.special.customHook=true end
+    local ok,err=pcall(function()
+        local a=C.makeRawUnit({id=20029,hp=1000,team="player",slot=1})
+        local b=C.makeRawUnit({id=-1,hp=1000,team="enemy",slot=1})
+        C.newBattle({a},{b})
+        assert(calls==1 and a.special.customHook==true)
+        assert(R.dispatch("unknown",a,{})==nil)
+    end)
+    definition.onPrepare=previous
+    assert(ok,err)
+end)
+
 test("battle_rng_is_isolated_and_injected_into_kits", function()
     local C=require("app.logic.Combat")
     local original=math.random

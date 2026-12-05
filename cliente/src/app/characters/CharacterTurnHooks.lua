@@ -1,3 +1,4 @@
+local Behaviors=require("app.characters.CharacterBehaviorRegistry")
 -- Ganchos por unidade: custos, regeneracao, transformacoes e expiracao.
 -- Dano indireto usa o callback do executor para preservar autoria/relatorio.
 local M = {}
@@ -12,9 +13,9 @@ local function tickNewKits(unit, automaticDamage)
     unit.special.knockedLast = nil
     unit.special.wardUsed = nil
     unit.special.debtPaidThisAction = nil
-    if unit.id == 20131 then unit.special.infinityUsed = 0 end
-    if unit.id == 20037 then unit.special.lightUsed = nil end
-    if unit.id == 20036 then unit.special.visionUsed = nil end
+    Behaviors.dispatch("turn_1", unit, {unit=unit, automaticDamage=automaticDamage})
+    Behaviors.dispatch("turn_2", unit, {unit=unit, automaticDamage=automaticDamage})
+    Behaviors.dispatch("turn_3", unit, {unit=unit, automaticDamage=automaticDamage})
 
     -- Santuario Malevolente: o dominio corta sozinho, toda rodada, sem acao.
     -- 20% da vida maxima, direto -- nao passa pela formula de defesa nem por
@@ -54,44 +55,16 @@ local function tickNewKits(unit, automaticDamage)
             amaterasu and amaterasu.source, "amaterasu")
         unit.special.amaterasuMult = math.min(16, mult * 2)
     end
-    if unit.id == 20035 then
-        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .06))  -- doenca terminal
-    end
-    if unit.id == 20100 and unit.hp / unit.maxHp <= .50 then
-        unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .10))
-    end
+    Behaviors.dispatch("turn_4", unit, {unit=unit, automaticDamage=automaticDamage})
+    Behaviors.dispatch("turn_5", unit, {unit=unit, automaticDamage=automaticDamage})
     -- Comeco da Jornada: tres acoes acendem o Gear Second por 2 rodadas. Dentro
     -- dele cada acao sai dobrada e cobra 5% da vida (o custo esta no calculo dos
     -- golpes, junto com os cortes extras do Zoro Pre-Timeskip).
-    if unit.id == 20043 and unit.hp > 0 then
-        unit.special.gearCount = (unit.special.gearCount or 0) + 1
-        if unit.special.gearCount >= 3 and not active(unit, "gear2") then
-            unit.special.gearCount = 0
-            effect(unit, "gear2", true, 4)
-        end
-    end
+    Behaviors.dispatch("turn_6", unit, {unit=unit, automaticDamage=automaticDamage})
     -- Bastao Climatico: o clima gira por rodada e da identidade a um kit que
     -- se descrevia como "propositalmente simples" e morria em 53% das batalhas
     -- antes da rodada 3.
-    if unit.id == 29 and unit.hp > 0 and unit._battle then
-        local rodada = unit._battle.round or 1
-        if unit.special.climaRodada ~= rodada then
-            unit.special.climaRodada = rodada
-            local aliados = unit.team == "player" and unit._battle.player or unit._battle.enemy
-            local clima = ((rodada - 1) % 3) + 1
-            for _, a in ipairs(aliados) do
-                if a.hp > 0 then
-                    if clima == 1 then
-                        a.hp = math.min(a.maxHp, a.hp + math.floor(a.maxHp * .04))
-                    elseif clima == 2 then
-                        effect(a, "dodgeNext", .35, 1)
-                    else
-                        effect(a, "crit", .15, 1)
-                    end
-                end
-            end
-        end
-    end
+    Behaviors.dispatch("turn_7", unit, {unit=unit, automaticDamage=automaticDamage})
     -- Bateria da Tripulacao: cada aliado que AGE enquanto o desfile esta ativo
     -- soma 5% ao proprio buff. E a primeira mecanica do jogo em que a escolha de
     -- companheiros muda o resultado -- ate aqui o combate era estritamente
@@ -112,49 +85,13 @@ local function tickNewKits(unit, automaticDamage)
     -- Kage Bunshin: cada acao soma 1 Clone, ate 3. O clone e um numero, nao uma
     -- unidade em campo -- ao receber um golpe, um clone e gasto e o golpe some.
     -- a vida inflada do Acordo volta quando o efeito cai
-    if unit.id == 20012 and unit.special and unit.special.cityHpBonus
-            and not active(unit, "cityBoost") then
-        local ganho = unit.special.cityHpBonus
-        unit.special.cityHpBonus = nil
-        unit.maxHp = math.max(1, (unit.maxHp or 1) - ganho)
-        unit.hp = math.max(1, math.min(unit.hp or 1, unit.maxHp))
-    end
-    if unit.id == 20095 and unit.hp > 0 then
-        local atual = stackValue(unit, "clones")
-        if atual < 3 then addStack(unit, "clones", 1) end
-    end
-    if unit.id == 20029 then
-        if active(unit, "ssjForm") then
-            -- Custo escalonado: 8%, 16%, 32%, 64%. Os primeiros turnos sao
-            -- baratos e a janela existe de verdade; o fim e insustentavel.
-            local rodadas = (unit.special.ssjRounds or 0) + 1
-            unit.special.ssjRounds = rodadas
-            local custo = .08 * (2 ^ (rodadas - 1))
-            unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * custo))
-            if rodadas >= 4 then
-                -- Exaustao: volta a forma base, perde a acao seguinte e recupera
-                -- apenas parte da vida.
-                unit.special.ssjForm = nil
-                unit.special.ssjRounds = 0
-                unit.critRate = unit.special.ssjBaseCrit or .05
-                -- duracao 2: o proprio tickUnit decrementa logo abaixo, entao 1 se
-                -- cancelaria no mesmo instante. beforeAction limpa o restante.
-                effect(unit, "exhausted", true, 2)
-                unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .25))
-            end
-        elseif not active(unit, "exhausted")
-                and ((unit.sp or 0) >= math.floor((unit.maxSp or 100) * .60)
-                     or unit.hp / unit.maxHp < .70) then
-            effect(unit, "ssjForm", true, 99)
-            unit.special.ssjRounds = 0
-            unit.special.ssjBaseCrit = unit.special.ssjBaseCrit or unit.critRate
-            unit.atk = math.floor((unit.special.ssjBaseAtk or unit.atk) * 1)
-            unit.critRate = 1.0  -- transformado, todo golpe crita
-        end
-    end
+    Behaviors.dispatch("turn_8", unit, {unit=unit, automaticDamage=automaticDamage})
+    Behaviors.dispatch("turn_9", unit, {unit=unit, automaticDamage=automaticDamage})
+    Behaviors.dispatch("turn_10", unit, {unit=unit, automaticDamage=automaticDamage})
 end
 
 function M.tick(unit, automaticDamage)
+    Behaviors.dispatch("onTurn",unit,{unit=unit,automaticDamage=automaticDamage})
     tickNewKits(unit, automaticDamage)
     local fortress = active(unit, "guardianFortress")
     if fortress and fortress.turns == 1 then

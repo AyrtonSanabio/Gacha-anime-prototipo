@@ -1,0 +1,36 @@
+local U=require("app.characters.CharacterKitUtils")
+local BattleRandom=require("app.logic.BattleRandom")
+local active,effect,addSp,addStack,clearStack=U.active,U.effect,U.addSp,U.addStack,U.clearStack
+local stackValue,applyShield=U.stackValue,U.applyShield
+local M={}
+M["after_hit_4"]=function(ctx)
+    local battle=ctx.battle
+    local attacker=ctx.attacker
+    local target=ctx.target
+    local action=ctx.action
+    local sk=ctx.sk
+    local event=ctx.event
+    local Effects=ctx.Effects
+    local combat=ctx.combat
+    if sk.cityBoost and attacker.id == 20012 then
+        if not active(attacker, "cityBoost") then
+            local ganho = math.floor((attacker.maxHp or 0) * .10)
+            attacker.special.cityHpBonus = ganho
+            attacker.maxHp = (attacker.maxHp or 0) + ganho
+            attacker.hp = (attacker.hp or 0) + ganho
+        end
+        effect(attacker, "cityBoost", true, 2)
+    end
+end
+M["turn_8"]=function(ctx)
+    local unit=ctx.unit
+    local automaticDamage=ctx.automaticDamage
+    if unit.id == 20012 and unit.special and unit.special.cityHpBonus
+            and not active(unit, "cityBoost") then
+        local ganho = unit.special.cityHpBonus
+        unit.special.cityHpBonus = nil
+        unit.maxHp = math.max(1, (unit.maxHp or 1) - ganho)
+        unit.hp = math.max(1, math.min(unit.hp or 1, unit.maxHp))
+    end
+end
+return M
