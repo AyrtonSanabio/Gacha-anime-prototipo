@@ -4,6 +4,7 @@
 -- passar por este modulo. Isso mantem validacao e politica de save fora da UI.
 local M = {}
 local PlayerStatistics = require("app.logic.PlayerStatistics")
+local UnitOfWork = require("app.services.UnitOfWork")
 
 local CURRENCIES = {
     coin = true,
@@ -21,7 +22,8 @@ end
 function M.commit(state)
     assert(type(state) == "table", "estado ausente")
     assert(type(state.save) == "function", "estado sem persistencia")
-    state.save()
+    local ok, reason = state.save()
+    if ok == false then return false, reason end
     return true
 end
 
@@ -52,12 +54,7 @@ function M.spendCurrency(state, currency, amount)
 end
 
 function M.transaction(state, mutate)
-    assert(type(mutate) == "function", "mutacao ausente")
-    local ok, result, extra = pcall(mutate, state)
-    if not ok then error(result, 2) end
-    if result == false then return false, extra end
-    M.commit(state)
-    return true, result, extra
+    return UnitOfWork.run(state, mutate, M.commit)
 end
 
 function M.selfTest()

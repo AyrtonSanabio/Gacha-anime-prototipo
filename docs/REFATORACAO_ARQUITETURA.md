@@ -1,0 +1,14 @@
+# Refatoracao de arquitetura
+
+Escopo autorizado: transacoes atomicas; factory/controlador da batalha; maquina
+de estados; registro de comportamentos; estrategias de resultado por modo;
+injecao de dependencias e repository; eventos estruturados do combate.
+
+Ataque direto preservado. Sem abrir o jogo, alterar assets ou backend. Cada
+tarefa recebe validacao publica, revisao do diff, commit e push em master.
+
+## Entregas
+
+- Transacoes: UnitOfWork restaura tabelas, aliases e referencias em recusa,
+  excecao ou falha de persistencia; saves intermediarios ficam retidos. Nao
+  executar I/O externo dentro dos callbacks. Testes incluem aninhamento.
