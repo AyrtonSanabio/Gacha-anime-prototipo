@@ -1,0 +1,32 @@
+# Melhorias de combate, interface e manutencao
+
+Escopo autorizado em 2026-12-05: prioridades 1, 2, 7 e 8 da revisao.
+Cada minitarefa recebe validacao, commit e push proprios em master.
+
+## Entregas
+
+1. Regra testavel para guardar a ultimate, preservando IA e efeitos dos kits.
+2. Selecao explicita da acao, cancelamento e confirmacao antes de executar.
+3. Previa honesta da habilidade, alvos validos e consulta dos estados/duracoes.
+4. Tema compartilhado para botoes, tipografia, espacamento e estados visuais.
+5. Aplicacao do tema aos controles comuns e ao fluxo do combate.
+6. Extracao do resultado da batalha e da selecao para modulos dedicados.
+7. Separacao incremental dos ganchos de kits, preservando APIs e comportamento.
+8. Revisao final dos fluxos, documentacao e verificacao de regressao.
+
+## Criterios
+
+- Guardar a ultimate nao consome SP nem a acao antes da confirmacao.
+- Cancelar ou trocar atacante/alvo nao gasta turno nem recurso.
+- Previa nao executa simulacao, RNG ou mutacoes de estado. Efeitos condicionais
+  nao devem ser apresentados como dano garantido.
+- IA, autoplay de teste, custos especiais e reacoes continuam funcionando.
+- Manter o estilo manga aprovado, o palco e os assets existentes.
+- Validacao publica: `python tools/validate_game.py`, sem `--runtime`.
+- Conferencia manual, quando necessaria: uma instancia e uma cena por vez,
+  com save isolado e processo encerrado ao terminar; sem bateria do simulador.
+- Backend e contrato do caminho de save permanecem intactos.
+
+## Registro
+
+- Planejamento: regras, arquitetura, Git e modulos atuais conferidos.
