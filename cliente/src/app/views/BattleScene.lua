@@ -34,6 +34,7 @@ local BattleHudFactory = require("app.battle.BattleHudFactory")
 local BattleReport = require("app.logic.BattleReport")
 local BattlePreview = require("app.logic.BattlePreview")
 local BattleSelection = require("app.battle.BattleSelection")
+local BattleChoiceController = require("app.battle.BattleChoiceController")
 local BattleChoicePanel = require("app.battle.BattleChoicePanel")
 local BattleResultService = require("app.services.BattleResultService")
 local BattleReportOverlay = require("app.views.BattleReportOverlay")
@@ -1651,41 +1652,18 @@ function BattleScene:onCreate()
                     testTrace("CHOICE_READY", "actors", #choices)
                     actionLabel:setString("SUA VEZ: toque em quem vai atacar")
                     selection = BattleSelection.new(battle, playerActed)
-                    activePlayerChoice = function(chosen)
-                        if not awaitingPlayerChoice or paused or battleOver
-                            or not selection:selectActor(chosen) then return end
-                        local function executeChoice()
-                            if paused or battleOver or resultPending then return end
-                            local plan = selection:confirm()
-                            if not plan then cancelTargetChoice(); return end
-                            awaitingPlayerChoice, awaitingTargetChoice = false, false
-                            playerChoiceCallback, targetChoiceCallback = nil, nil
-                            selectedAttacker, validTargetSet = nil, {}
-                            refreshAll()
-                            resolveTurn(plan.actor, plan.target, plan.action)
-                        end
-                        local function confirmChoice(target)
-                            if target and not selection:selectTarget(target) then return end
-                            local skill = chosen.kit[selection.action]
-                            choicePanel = BattleChoicePanel.show(self, {
-                                title = ui.compactCharacterName(chosen) .. " - " .. skill.name,
-                                message = BattlePreview.actionText(battle, chosen, selection.action, target),
-                                options = { { text = "CONFIRMAR ACAO", run = executeChoice } },
-                                cancelText = "TROCAR ACAO", onCancel = function()
-                                    if awaitingTargetChoice then cancelTargetChoice() end
-                                    awaitingPlayerChoice = true
-                                    activePlayerChoice(chosen)
-                                end,
-                            })
-                        end
-                        local function chooseAction(action)
-                            if paused or battleOver or not selection:selectAction(action) then return end
-                            if not selection:needsTarget() then
-                                confirmChoice()
-                                return
-                            end
-                            awaitingPlayerChoice = false
-                            awaitingTargetChoice = true
+                    local controller = BattleChoiceController.new({
+                        battle = battle, selection = selection, autoPlay = autoPlay,
+                        nameFor = ui.compactCharacterName,
+                        isBlocked = function() return paused or battleOver or resultPending end,
+                        showPanel = function(opts) choicePanel = BattleChoicePanel.show(self, opts) end,
+                        restart = function(chosen)
+                            cancelTargetChoice()
+                            awaitingPlayerChoice = true
+                            if chosen then activePlayerChoice(chosen) end
+                        end,
+                        chooseTarget = function(chosen, accept)
+                            awaitingPlayerChoice, awaitingTargetChoice = false, true
                             selectedAttacker = chosen
                             validTargetSet = {}
                             for _, candidate in ipairs(Combat.validTargets(battle, chosen)) do
@@ -1694,43 +1672,21 @@ function BattleScene:onCreate()
                             playerChoiceCallback = nil
                             actionLabel:setString("ESCOLHA O ALVO DE " .. ui.compactCharacterName(chosen))
                             targetChoiceCallback = function(target)
-                                if paused or battleOver or not awaitingTargetChoice then return end
-                                confirmChoice(target)
+                                if awaitingTargetChoice then accept(target) end
                             end
                             refreshAll()
                             refreshQueue()
-                            if autoPlay then
-                                local candidates = Combat.validTargets(battle, chosen)
-                                if selection:selectTarget(candidates[1]) then executeChoice() end
-                            end
-                        end
-                        if autoPlay then
-                            local action = Combat.playerActions(battle, chosen)[1]
-                            if selection:selectAction(action) and not selection:needsTarget() then
-                                executeChoice()
-                            else
-                                chooseAction(action)
-                            end
-                            return
-                        end
-                        local options = {}
-                        for _, action in ipairs(Combat.playerActions(battle, chosen)) do
-                            local selectedAction = action
-                            options[#options + 1] = {
-                                text = action == "ultimate" and "USAR ULTIMATE"
-                                    or ((chosen.sp >= chosen.maxSp and "GUARDAR ULTIMATE - " or "")
-                                        .. (action == "charged" and "CARREGADO" or "BASICO")),
-                                secondary = action ~= "ultimate",
-                                run = function() chooseAction(selectedAction) end,
-                            }
-                        end
-                        choicePanel = BattleChoicePanel.show(self, {
-                            title = ui.compactCharacterName(chosen),
-                            message = BattlePreview.actionText(battle, chosen, Combat.playerActions(battle, chosen)[1])
-                                .. "\nVoce pode voltar antes de confirmar sem gastar o turno.",
-                            options = options,
-                            onCancel = function() selection:cancel() end,
-                        })
+                        end,
+                        commit = function(plan)
+                            awaitingPlayerChoice, awaitingTargetChoice = false, false
+                            playerChoiceCallback, targetChoiceCallback = nil, nil
+                            selectedAttacker, validTargetSet = nil, {}
+                            refreshAll()
+                            resolveTurn(plan.actor, plan.target, plan.action)
+                        end,
+                    })
+                    activePlayerChoice = function(chosen)
+                        if awaitingPlayerChoice then controller:selectActor(chosen) end
                     end
                     playerChoiceCallback = activePlayerChoice
                     refreshAll()

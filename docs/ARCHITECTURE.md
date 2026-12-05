@@ -100,6 +100,10 @@ servico, e somente depois atualizar a interface.
 BattleTeamBuilder -> Combat -> timeline/reaction/audio -> BattleHudFactory
 ```
 
+`BattleSelection` valida o plano, `BattleChoiceController` coordena as etapas sem
+engine e `BattleChoicePanel` apresenta os modais. Cancelar nao marca a unidade
+como usada. `BattlePreview` consulta dados sem executar o golpe ou consumir RNG.
+
 `BattleScene` continua como composition root legado. Ao crescer, um bloco deve
 ser extraido para `app/battle` ou `app/logic`, nao acrescentado como outro
 subsistema interno da cena.

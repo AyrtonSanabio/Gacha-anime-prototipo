@@ -33,6 +33,60 @@ test("player_can_hold_ultimate", function()
     assert(#Combat.playerActions(battle, a) == 0)
 end)
 
+test("choice_controller_manual_and_auto_without_window", function()
+    local Combat = require("app.logic.Combat")
+    local Selection = require("app.battle.BattleSelection")
+    local Controller = require("app.battle.BattleChoiceController")
+    local a = Combat.makeRawUnit({ id = -1, name = "A", hp = 10000, team = "player", slot = 1 })
+    local b = Combat.makeRawUnit({ id = -2, name = "B", hp = 10000, team = "enemy", slot = 1 })
+    local battle = Combat.newBattle({ a }, { b })
+    a.sp = a.maxSp
+    local acted, panel, accept, plan, blocked = {}, nil, nil, nil, false
+    local ctx = { battle = battle, selection = Selection.new(battle, acted),
+        nameFor = function(unit) return unit.name end,
+        isBlocked = function() return blocked end,
+        showPanel = function(opts) panel = opts end,
+        chooseTarget = function(unit, callback) assert(unit == a); accept = callback end,
+        commit = function(value) plan = value end }
+    local controller = Controller.new(ctx)
+    ctx.restart = function(unit) ctx.selection:cancel(); if unit then controller:selectActor(unit) end end
+    controller:selectActor(a)
+    assert(#panel.options == 2 and not acted[1])
+    panel.options[2].run()
+    assert(accept and not acted[1])
+    accept(b)
+    assert(panel.options[1].text == "CONFIRMAR ACAO" and plan == nil)
+    panel.onCancel()
+    assert(not acted[1] and a.sp == a.maxSp and #panel.options == 2)
+    panel.options[2].run()
+    accept(b)
+    blocked = true
+    panel.options[1].run()
+    assert(plan == nil and not acted[1])
+    blocked = false
+    panel.options[1].run()
+    assert(plan.actor == a and plan.target == b and plan.action == "basic" and acted[1])
+    assert(a.sp == a.maxSp, "controlador entrega plano, nao resolve o golpe")
+
+    acted, plan, panel = {}, nil, nil
+    ctx.selection = Selection.new(battle, acted)
+    ctx.autoPlay = true
+    controller = Controller.new(ctx)
+    controller:selectActor(a)
+    assert(plan.action == "ultimate" and acted[1] and panel == nil)
+
+    acted, plan = {}, nil
+    a.kit.ultimate = { cat = "heal", name = "Cura", desc = "Cura um aliado." }
+    ctx.selection = Selection.new(battle, acted)
+    ctx.autoPlay = false
+    controller = Controller.new(ctx)
+    controller:selectActor(a)
+    panel.options[1].run()
+    assert(plan == nil and not acted[1])
+    panel.options[1].run()
+    assert(plan.action == "ultimate" and plan.target == nil and acted[1])
+end)
+
 test("battle_preview_is_read_only", function()
     local Combat = require("app.logic.Combat")
     local Effects = require("app.logic.Effects")

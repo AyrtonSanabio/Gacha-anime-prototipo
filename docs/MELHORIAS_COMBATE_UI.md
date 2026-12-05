@@ -65,3 +65,6 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 
 - Kits, etapa 2: reacoes de equipe e ordem de queda extraidas integralmente
   para CharacterTeamReactions, mantendo a ordem de chamadas do executor.
+
+- Fluxo de escolha extraido para BattleChoiceController, sem dependencia da
+  engine. A cena apenas conecta realces, callbacks e execucao do plano validado.
