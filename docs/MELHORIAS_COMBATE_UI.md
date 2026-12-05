@@ -129,3 +129,4 @@ do jogo na tela do usuario.
 - Estados, extracao: BattleStatusRenderer concentra marcas, chips, polaridade
   e avisos. Icones e contagem ficam no modelo puro; BattleScene apenas delega.
   Contratos de arquitetura acompanham a nova fronteira.
+- Modais de acao: geometria compartilhada e testada para titulo, texto rolavel e botoes sem sobreposicao; titulos longos quebram linha dentro do painel. Tamanhos logicos de 320x240 a 1136x640 cobertos sem janela.
