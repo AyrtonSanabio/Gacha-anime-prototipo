@@ -33,6 +33,26 @@ test("player_can_hold_ultimate", function()
     assert(#Combat.playerActions(battle, a) == 0)
 end)
 
+test("inspection_preserves_pause_and_resumes_once", function()
+    local Inspection = require("app.battle.BattleInspection")
+    local paused, panel, resumed = false, nil, 0
+    local inspector = Inspection.new({
+        isPaused = function() return paused end,
+        setPaused = function(value) paused = value end,
+        showPanel = function(value) panel = value end,
+        resume = function() resumed = resumed + 1 end,
+    })
+    assert(inspector:show("Dados", "Estados") and paused)
+    assert(not inspector:show("Duplicado", ""))
+    panel.onCancel()
+    panel.onCancel()
+    assert(not paused and resumed == 1)
+    paused = true
+    assert(inspector:show("Pausado", "Estados"))
+    panel.onCancel()
+    assert(paused and resumed == 1, "fechar consulta nao desfaz pausa manual")
+end)
+
 test("player_target_policy_matches_forced_and_random_targets", function()
     local Combat = require("app.logic.Combat")
     local Preview = require("app.logic.BattlePreview")

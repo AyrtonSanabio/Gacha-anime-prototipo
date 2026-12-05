@@ -36,6 +36,7 @@ local BattlePreview = require("app.logic.BattlePreview")
 local BattleSelection = require("app.battle.BattleSelection")
 local BattleChoiceController = require("app.battle.BattleChoiceController")
 local BattleChoicePanel = require("app.battle.BattleChoicePanel")
+local BattleInspection = require("app.battle.BattleInspection")
 local BattleResultService = require("app.services.BattleResultService")
 local BattleReportOverlay = require("app.views.BattleReportOverlay")
 local HudIdle = require("app.hud_idle_data")
@@ -281,11 +282,16 @@ function BattleScene:onCreate()
         cx, display.bottom + bottomBandH + 10, 13, cc.c3b(255, 232, 170))
     actionLabel:setLocalZOrder(62)
 
+    local resumeAfterInspection
+    local inspector = BattleInspection.new({
+        isPaused = function() return paused end,
+        setPaused = function(value) paused = value end,
+        showPanel = function(opts) BattleChoicePanel.show(self, opts) end,
+        resume = function() if resumeAfterInspection then resumeAfterInspection() end end,
+    })
     local function showDetails(unit)
-        BattleChoicePanel.show(self, {
-            title = "HABILIDADES E ESTADOS",
-            message = BattlePreview.details(unit), options = {}, cancelText = "FECHAR",
-        })
+        if battleOver or resultPending then return end
+        inspector:show("HABILIDADES E ESTADOS", BattlePreview.details(unit))
     end
 
     -- O Goku SSJ troca de arte conforme o estado da transformacao. Enquanto
@@ -1627,6 +1633,8 @@ function BattleScene:onCreate()
             tonumber(presentationResult.duration or 0) + .10))
     end
 
+    resumeAfterInspection = function() scheduleNext(0.1) end
+
     processNext = function()
         if battleOver or resultPending or paused or awaitingPlayerChoice
             or awaitingTargetChoice then return end
@@ -1752,8 +1760,6 @@ function BattleScene:onCreate()
     makeTextButton(self, "INSPECIONAR", display.left + 80,
         display.bottom + 28, 132, 48, function()
             if battleOver or resultPending then return end
-            local wasPaused = paused
-            paused = true
             local lines = {}
             for _, team in ipairs({ playerUnits, enemyUnits }) do
                 lines[#lines + 1] = team == playerUnits and "SUA EQUIPE" or "INIMIGOS"
@@ -1761,12 +1767,7 @@ function BattleScene:onCreate()
                     if Combat.isAlive(member) then lines[#lines + 1] = BattlePreview.details(member) end
                 end
             end
-            BattleChoicePanel.show(self, { title = "EQUIPE - ARRASTE PARA LER",
-                message = table.concat(lines, "\n\n"), options = {}, cancelText = "FECHAR",
-                onCancel = function()
-                    paused = wasPaused
-                    if not paused then scheduleNext(0.1) end
-                end })
+            inspector:show("EQUIPE - ARRASTE PARA LER", table.concat(lines, "\n\n"))
         end)
 
     local returnScene = pending and pending.returnScene or "MainScene"

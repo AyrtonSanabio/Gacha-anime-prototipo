@@ -73,3 +73,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
   impostos e confusao sem consumir RNG. Nao pede escolher um alvo que sera
   ignorado por provocacao/redirecionamento. Estados comuns exibem intensidade,
   atributo e escudo alem da duracao.
+
+- Revisao: consulta individual e consulta das equipes agora compartilham
+  BattleInspection. Ambas pausam o fluxo, impedem modais duplicados e retomam
+  uma unica vez; pausa manual e preservada. Testes sem janela incluidos.
