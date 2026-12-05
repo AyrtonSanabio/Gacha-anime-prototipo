@@ -447,7 +447,7 @@ function M.beforeAction(battle, unit, action, combat)
     return true
 end
 
-function M.targetOverride(battle, attacker, action)
+function M.targetOverride(battle, attacker, action, preview)
     -- Jiu Jitsu: o dano dele e "proprio + parte do ATK do alvo". O kit inteiro
     -- foi desenhado para o alvo forte e ate agora batia em quem calhasse.
     if attacker.id == 20054 then
@@ -506,7 +506,10 @@ function M.targetOverride(battle, attacker, action)
         for _, ally in ipairs(allies) do
             if ally.hp > 0 and ally ~= attacker then candidates[#candidates + 1] = ally end
         end
-        if #candidates > 0 then return candidates[math.random(#candidates)] end
+        if #candidates > 0 then
+            if preview then return nil, candidates end
+            return candidates[math.random(#candidates)]
+        end
     end
     return nil
 end

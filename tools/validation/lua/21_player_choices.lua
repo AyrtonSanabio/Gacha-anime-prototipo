@@ -33,6 +33,35 @@ test("player_can_hold_ultimate", function()
     assert(#Combat.playerActions(battle, a) == 0)
 end)
 
+test("player_target_policy_matches_forced_and_random_targets", function()
+    local Combat = require("app.logic.Combat")
+    local Preview = require("app.logic.BattlePreview")
+    local Selection = require("app.battle.BattleSelection")
+    local a = Combat.makeRawUnit({ id = -1, name = "A", hp = 1000, team = "player", slot = 1 })
+    local ally = Combat.makeRawUnit({ id = -3, name = "Aliado", hp = 1000, team = "player", slot = 2 })
+    local b = Combat.makeRawUnit({ id = 20132, name = "Provocador", hp = 1000, team = "enemy", slot = 1 })
+    local battle = Combat.newBattle({ a, ally }, { b })
+    b.special.warMachine = { value = true, turns = 2 }
+    local policy = Combat.playerTargetPolicy(battle, a, "basic")
+    assert(not policy.needsChoice and policy.targets[1] == b)
+    local s = Selection.new(battle, {})
+    assert(s:selectActor(a) and s:selectAction("basic") and not s:needsTarget())
+    local plan = s:confirm()
+    assert(plan.action == "basic" and plan.target == nil)
+    assert(Preview.actionText(battle, a, "basic"):find("Alvo imposto", 1, true))
+    b.special.warMachine = nil
+    a.special.confused = { value = true, turns = 2 }
+    local originalRandom = math.random
+    math.random = function() error("consulta sorteou um alvo") end
+    local ok, err = pcall(function()
+        policy = Combat.playerTargetPolicy(battle, a, "basic")
+        assert(not policy.needsChoice and policy.targets[1] == ally)
+        assert(Preview.actionText(battle, a, "basic"):find("sera sorteado", 1, true))
+    end)
+    math.random = originalRandom
+    assert(ok, err)
+end)
+
 test("choice_controller_manual_and_auto_without_window", function()
     local Combat = require("app.logic.Combat")
     local Selection = require("app.battle.BattleSelection")

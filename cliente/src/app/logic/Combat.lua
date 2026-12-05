@@ -338,6 +338,33 @@ function M.playerActions(battle, unit)
     return out
 end
 
+-- Politica da escolha manual: consulta o mesmo redirecionamento dos kits,
+-- mas o modo preview nunca sorteia o aliado atingido pela confusao.
+function M.playerTargetPolicy(battle, unit, action)
+    local skill = unit.kit[action] or {}
+    local keyword = Skills.keywordOf(skill)
+    if action == "ultimate" and M.isSupportKeyword(keyword) then
+        local recipient = M.pickSupportTarget(battle, unit, keyword)
+        return { targets = {}, needsChoice = false,
+            summary = "Suporte: alvo definido pela habilidade (" .. recipient.name .. ")." }
+    end
+    local forced, randomAllies = CharacterKits.targetOverride(battle, unit, action, true)
+    if forced then
+        return { targets = { forced }, needsChoice = false,
+            summary = "Alvo imposto pelo kit/estado: " .. forced.name .. "." }
+    end
+    if randomAllies then
+        return { targets = randomAllies, needsChoice = false,
+            summary = "Confusao: um aliado sera sorteado ao executar o ataque." }
+    end
+    local targets = M.validTargets(battle, unit)
+    local names = {}
+    for _, target in ipairs(targets) do names[#names + 1] = target.name end
+    return { targets = targets, needsChoice = true,
+        summary = "Alvos selecionaveis: " .. table.concat(names, ", ")
+            .. ". O alcance respeita a protecao da frente e as excecoes do kit." }
+end
+
 function M.applySkillEffect(skill, attacker, target, recipient)
     local keyword = Skills.keywordOf(skill)
     if not keyword then return nil end

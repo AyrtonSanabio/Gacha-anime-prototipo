@@ -68,3 +68,8 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 
 - Fluxo de escolha extraido para BattleChoiceController, sem dependencia da
   engine. A cena apenas conecta realces, callbacks e execucao do plano validado.
+
+- Alvos e restricoes: previa consulta a politica real dos kits, informa alvos
+  impostos e confusao sem consumir RNG. Nao pede escolher um alvo que sera
+  ignorado por provocacao/redirecionamento. Estados comuns exibem intensidade,
+  atributo e escudo alem da duracao.

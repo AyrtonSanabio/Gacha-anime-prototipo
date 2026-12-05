@@ -1,6 +1,5 @@
 -- Estado da escolha do jogador. Nenhuma consulta executa combate ou gasta SP.
 local Combat = require("app.logic.Combat")
-local Skills = require("app.logic.Skills")
 local M = {}
 M.__index = M
 
@@ -36,13 +35,12 @@ end
 
 function M:needsTarget()
     if not self.actor or not self.action then return false end
-    local skill = self.actor.kit[self.action]
-    return self.action ~= "ultimate" or not Combat.isSupportKeyword(Skills.keywordOf(skill))
+    return Combat.playerTargetPolicy(self.battle, self.actor, self.action).needsChoice
 end
 
 function M:selectTarget(target)
     if not self:needsTarget() then return false end
-    for _, candidate in ipairs(Combat.validTargets(self.battle, self.actor)) do
+    for _, candidate in ipairs(Combat.playerTargetPolicy(self.battle, self.actor, self.action).targets) do
         if candidate == target then self.target = target; return true end
     end
     return false

@@ -1666,7 +1666,7 @@ function BattleScene:onCreate()
                             awaitingPlayerChoice, awaitingTargetChoice = false, true
                             selectedAttacker = chosen
                             validTargetSet = {}
-                            for _, candidate in ipairs(Combat.validTargets(battle, chosen)) do
+                            for _, candidate in ipairs(Combat.playerTargetPolicy(battle, chosen, selection.action).targets) do
                                 validTargetSet[candidate] = true
                             end
                             playerChoiceCallback = nil

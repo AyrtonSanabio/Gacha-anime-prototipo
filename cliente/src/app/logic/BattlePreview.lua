@@ -16,6 +16,11 @@ local CONSEQUENCES = {
     exhausted = "A proxima acao e gasta recuperando-se.",
     possessing = "Nao age enquanto esta fora do proprio corpo.",
     healBlock = "Nao recebe cura enquanto este estado estiver ativo.",
+    buff = "Aumenta o atributo indicado enquanto durar.",
+    debuff = "Reduz o atributo indicado enquanto durar.",
+    crit = "Aumenta a chance de acerto critico.",
+    rage = "Concede energia de ultimate (SP).",
+    combo = "Alimenta a sequencia de golpes do personagem.",
 }
 
 function M.statusLines(unit)
@@ -24,6 +29,11 @@ function M.statusLines(unit)
         local duration = effect.dur and (" | " .. effect.dur .. " acao(oes) do portador")
             or " | sem prazo fixo; depende do kit"
         local value = effect.value ~= nil and (" | valor: " .. tostring(effect.value)) or ""
+        if effect.mag ~= nil then
+            value = value .. (effect.key == "shield" and (" | absorcao: " .. math.floor(effect.mag))
+                or (" | intensidade: " .. math.floor(effect.mag * 100 + .5) .. "%"))
+        end
+        if effect.stat then value = value .. " | atributo: " .. string.upper(effect.stat) end
         out[#out + 1] = (effect.label or effect.key) .. duration .. value
             .. (CONSEQUENCES[effect.key] and (" - " .. CONSEQUENCES[effect.key]) or "")
     end
@@ -50,6 +60,7 @@ function M.actionText(battle, unit, action, target)
         or skill.rowAll and "fileira do alvo"
         or skill.pierceRow and "alvo e inimigo da outra fileira"
         or "conforme a habilidade e as restricoes de fileira") .. "."
+    lines[#lines + 1] = Combat.playerTargetPolicy(battle, unit, action).summary
     if Effects.isStunned(unit) then
         lines[#lines + 1] = "ATENCAO: controlado, perde esta acao; a habilidade nao sai."
     end
