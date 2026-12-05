@@ -76,7 +76,7 @@ function M:create(shared, pending)
         enemyUnits[slot] = Combat.makeRawUnit(scaled)
     end
 
-    local battle = Combat.newBattle(playerUnits, enemyUnits)
+    local battle = Combat.newBattle(playerUnits, enemyUnits, { random = self.deps.random })
     if mode.prepareBattle then mode.prepareBattle(shared, battle, self.deps) end
     return { battle = battle, playerUnits = playerUnits, enemyUnits = enemyUnits,
         playerChars = playerChars, playerLevels = playerLevels, playerPower = playerPower, pending = pending }

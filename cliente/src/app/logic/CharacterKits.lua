@@ -2,6 +2,7 @@
 local M = {}
 local K = require("app.characters.KitCatalog").all()
 local BattleConfig = require("app.logic.BattleConfig")
+local BattleRandom = require("app.logic.BattleRandom")
 
 function M.get(id) return K[tonumber(id)] end
 
@@ -349,7 +350,7 @@ function M.prepareBattle(battle)
                 local foes = unit.team == "player" and battle.enemy or battle.player
                 local candidates = {}
                 for _, foe in ipairs(foes) do if foe.hp > 0 then candidates[#candidates + 1] = foe end end
-                if #candidates > 0 then unit.special.preySlot = candidates[math.random(#candidates)].slot end
+                if #candidates > 0 then unit.special.preySlot = candidates[BattleRandom.draw(battle, #candidates)].slot end
             end
         end
     end
@@ -509,7 +510,7 @@ function M.targetOverride(battle, attacker, action, preview)
         end
         if #candidates > 0 then
             if preview then return nil, candidates end
-            return candidates[math.random(#candidates)]
+            return candidates[BattleRandom.draw(battle, #candidates)]
         end
     end
     return nil
@@ -694,7 +695,7 @@ function M.beforeIncoming(battle, attacker, target, action)
     if not unstoppable and target.id == 20131 and ((target.special or {}).infinityUsed or 0) < 2 then
         target.special = target.special or {}
         target.special.infinityUsed = (target.special.infinityUsed or 0) + 1
-        if math.random() < .70 then
+        if BattleRandom.draw(battle) < .70 then
             addSp(target, 10)
             return { prevented = true, reason = "infinity" }
         end
@@ -712,14 +713,14 @@ function M.beforeIncoming(battle, attacker, target, action)
     -- Instinto Superior: esquiva que cresce a cada esquiva
     if not unstoppable and target.id == 20030 and attacker.id ~= 20099 then
         local chance = .50 + stackValue(target, "dodges") * .01
-        if math.random() < chance then
+        if BattleRandom.draw(battle) < chance then
             addStack(target, "dodges", 1)
             target.special.dodgedRecently = true
             addSp(target, 15)
             return { prevented = true, reason = "instinto" }
         end
     end
-    if active(target, "dodgeNext") and math.random() < active(target, "dodgeNext").value then
+    if active(target, "dodgeNext") and BattleRandom.draw(battle) < active(target, "dodgeNext").value then
         target.special.dodgeNext = nil
         if target.id == 20030 then addStack(target, "dodges", 1); target.special.dodgedRecently = true end
         -- o contra-ataque vinha de um id hardcoded; agora sai da propria flag do
@@ -1232,7 +1233,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.knockdown and target.hp > 0 then
         local previous = stackValue(target, "knockdown")
         local chance = sk.knockdown + previous * .20
-        if not target.special.knockedLast and math.random() <= chance then
+        if not target.special.knockedLast and BattleRandom.draw(battle) <= chance then
             Effects.apply(target, "stun", { dur = 1 })
             addStack(target, "knockdown", 1)
             target.special.knockedLast = true
@@ -1281,7 +1282,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.markGrace then effect(target, "graceMark", true, 2) end
     if sk.markWet then effect(target, "wetMark", true, 2) end
     if sk.devilContract then effect(target, "devilContract", true, 2) end
-    if sk.confuse or (sk.confuseChance and math.random() <= sk.confuseChance) then
+    if sk.confuse or (sk.confuseChance and BattleRandom.draw(battle) <= sk.confuseChance) then
         effect(target, "confused", true, 2)
     end
     if sk.spGainDown then effect(target, "spGainDown", sk.spGainDown, 2) end
@@ -1361,7 +1362,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             if foe ~= target then vivos[#vivos + 1] = foe end
         end
         if #vivos > 0 then
-            attacker.special.preySlot = vivos[math.random(#vivos)].slot
+            attacker.special.preySlot = vivos[BattleRandom.draw(battle, #vivos)].slot
         end
     end
     if sk.executeReset and target.hp <= 0 then
@@ -1734,7 +1735,7 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
         -- extra rola critico proprio) a algo, o que antes nao acontecia.
         local extra = attacker.id == 20046 and (attacker.critRate or 0) or 0
         for _, chance in ipairs(sk.comboChances) do
-            if math.random() <= chance + extra then ratios[#ratios + 1] = 90 else break end
+            if BattleRandom.draw(battle) <= chance + extra then ratios[#ratios + 1] = 90 else break end
         end
     end
     if sk.bounce then
@@ -1774,7 +1775,7 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
     -- garantir que a rodada termine -- nao e regra de design.
     if sk.emberChain then
         ratios = { sk.ratio }
-        while #ratios < 20 and math.random() <= sk.emberChain do
+        while #ratios < 20 and BattleRandom.draw(battle) <= sk.emberChain do
             ratios[#ratios + 1] = sk.ratio
         end
         targets = {}

@@ -142,14 +142,14 @@ M.CRIT_TABLE = {
     { chance = 1.00, multiplier = 2.0 }, -- crítico máximo
 }
 
-function M.rollCritical(critRateStat, fixedRoll)
+function M.rollCritical(critRateStat, fixedRoll, rng)
     critRateStat = critRateStat or 0
     -- Normaliza o stat (aceita 0-1 ou 0-100). O prototipo interpreta as
     -- faixas como qualidade cumulativa do golpe. A transformacao abaixo e
     -- monotona: mais critico nunca piora o multiplicador do mesmo roll.
     local bonus = critRateStat > 1 and (critRateStat / 100) or critRateStat
     bonus = math.max(0, math.min(1, bonus))
-    local roll = fixedRoll ~= nil and fixedRoll or math.random()
+    local roll = fixedRoll ~= nil and fixedRoll or (rng or math.random)()
     roll = math.max(0, math.min(1, roll))
     roll = roll + bonus * (1 - roll)
 

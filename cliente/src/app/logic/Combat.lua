@@ -16,6 +16,7 @@ local M = {}
 local Config = require("app.logic.BattleConfig")
 local DamageFormula = require("app.logic.DamageFormula")
 local Economy = require("app.logic.Economy")
+local BattleRandom = require("app.logic.BattleRandom")
 local Skills = require("app.logic.Skills")
 local Effects = require("app.logic.Effects")
 local CharacterKits = require("app.logic.CharacterKits")
@@ -201,7 +202,8 @@ function M.availableActors(battle, team, actedSlots)
     return out
 end
 
-function M.newBattle(playerUnits, enemyUnits)
+function M.newBattle(playerUnits, enemyUnits, opts)
+    opts = opts or {}
     assert(#playerUnits <= Config.teamSize and #enemyUnits <= Config.teamSize,
         "combate aceita no maximo 6 unidades por equipe")
     for i, unit in ipairs(playerUnits) do
@@ -221,6 +223,7 @@ function M.newBattle(playerUnits, enemyUnits)
         over = false,
         winner = nil,
         log = {},
+        random = opts.random or math.random,
     }
     for _, unit in ipairs(playerUnits) do unit._battle = battle end
     for _, unit in ipairs(enemyUnits) do unit._battle = battle end
@@ -406,12 +409,12 @@ function M.strike(attacker, target, ratioPct, magic, opts)
     local defense = (target[defenseKey] or target.def or 0) * Effects.statMult(target, "def")
     defense = defense * (1 - math.max(0, math.min(.95, opts.ignoreDef or 0)))
     local base = DamageFormula.computeCommonDamage({ atk = attack }, { def = defense },
-        ratioPct, nil, false, false)
+        ratioPct, { random = BattleRandom.get(attacker) }, false, false)
 
     local classCrit = CLASS_CRIT[attacker.type or ""] or 0
     local critRate = (attacker.critRate or 0) + Effects.critBonus(attacker)
         + (opts.critBonus or 0) + classCrit
-    local _, critMult = Economy.rollCritical(critRate)
+    local _, critMult = Economy.rollCritical(critRate, nil, BattleRandom.get(attacker))
     if opts.forceCrit then critMult = opts.critMult or math.max(1.5, critMult) end
     -- passiva de dano critico definida NO KIT (ex.: Luffy Box, "Punhos de
     -- Campeao" = critDamageMult 1.5) -- nada de id hardcoded aqui
@@ -632,7 +635,7 @@ end
 function M.simulate(playerUnits, enemyUnits, opts)
     opts = opts or {}
     local maxRounds = opts.maxRounds or Config.maxRounds
-    local battle = M.newBattle(playerUnits, enemyUnits)
+    local battle = M.newBattle(playerUnits, enemyUnits, opts)
     local events = {}
     for round = 1, maxRounds do
         battle.round = round

@@ -44,9 +44,9 @@ local function clampFloor(value, floorMin)
     return math.max(floorMin, value)
 end
 
-local function randomFactor(cfg)
+local function randomFactor(cfg, rng)
     -- FatorAleatorio = random(frF1,frF2)/100, tipicamente 0.95-1.05
-    return math.random(cfg.randomMin, cfg.randomMax) / 100
+    return (rng or math.random)(cfg.randomMin, cfg.randomMax) / 100
 end
 
 -- Poder de ataque efetivo (P1) e poder de defesa efetivo (P2), conforme
@@ -101,7 +101,7 @@ local function applyGlobalMultipliers(baseDamage, mods, cfg)
     local m2 = clampFloor(
         1 + (mods.typeAdvantageBonusPct or 0) - (mods.typeAdvantageReductionPct or 0) + (mods.damageIncreasePct or 0),
         cfg.floorMin)
-    return baseDamage * m1 * m2 * randomFactor(cfg)
+    return baseDamage * m1 * m2 * randomFactor(cfg, mods.random)
 end
 
 local function applyCritical(damage, isCritical, mods, cfg)

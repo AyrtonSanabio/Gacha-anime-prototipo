@@ -31,6 +31,25 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(coins.coin==8)
 end)
 
+test("battle_rng_is_isolated_and_injected_into_kits", function()
+    local C=require("app.logic.Combat")
+    local original=math.random
+    local calls=0
+    local rng=function(a,b) calls=calls+1;if b then return a elseif a then return 1 else return .25 end end
+    math.random=function()error("RNG global acessado")end
+    local ok,err=pcall(function()
+        local a=C.makeRawUnit({id=20126,hp=10000,atk=10,team="player",slot=1})
+        local b=C.makeRawUnit({id=20030,hp=10000,atk=10,team="enemy",slot=1})
+        local battle=C.newBattle({a},{b},{random=rng})
+        assert(battle.random==rng and a.special.preySlot==1)
+        C.unitTurn(battle,a,"basic",b)
+        C.unitTurn(battle,b,"basic",a)
+        assert(calls>1)
+    end)
+    math.random=original
+    assert(ok,err)
+end)
+
 test("repository_separates_session_and_preserves_save_schema", function()
     local Repo=require("app.services.PlayerStateRepository")
     local Session=require("app.services.SessionState")

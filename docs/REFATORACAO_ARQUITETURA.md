@@ -26,3 +26,7 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
 - Repository: schema persistente extraido; storage/relogio injetaveis, formato e
   caminho de save mantidos. Selecao/navegacao em state.session com ponte para
   consumidores antigos. state.save propaga falhas para a transacao.
+
+- RNG: cada batalha recebe sua funcao random; criticos, defesas e kits consultam
+  a porta da partida, sem trocar math.random global. Factory e simulate propagam
+  a dependencia. Relogios dos modos/repository continuam injetaveis.
