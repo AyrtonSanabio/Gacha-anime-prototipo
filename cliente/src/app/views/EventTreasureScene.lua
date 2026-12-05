@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventTreasureScene = class("EventTreasureScene", cc.load("mvc").ViewBase)
 
@@ -59,7 +60,12 @@ function EventTreasureScene:onCreate()
     local function endRun(banked)
         running = false
         local reward = banked and pot > 0 and { kind = "coin", amount = pot } or nil
-        Events.commitAttempt(shared, reward)
+        local accepted, reason = Events.commitAttempt(shared, reward)
+        if not accepted then
+            Events.cancelAttempt(shared)
+            pot = 0; chestIndex = 0; openBtn:setVisible(false); bankBtn:setVisible(false); startBtn:setVisible(true); refresh()
+            ui.toast(self, ActionErrors.message(reason)); return
+        end
         if banked and pot > 0 then
             statusLabel:setString("Sacou " .. pot .. " moedas!")
             statusLabel:setColor(cc.c3b(150, 255, 150))

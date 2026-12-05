@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 local StateService = require("app.services.StateService")
 
 local DisassembleScene = class("DisassembleScene", cc.load("mvc").ViewBase)
@@ -150,7 +151,7 @@ function DisassembleScene:onCreate()
     local function executeSelection()
         local ok, res = Dis.execute(shared, selected)
         if not ok then
-            ui.toast(self, res)
+            ui.toast(self, (res == "save" or res == "operation") and ActionErrors.message(res) or res)
             return
         end
         audio.playSound("sounds/sfx_gear_tier_up.mp3")

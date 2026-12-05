@@ -22,16 +22,18 @@ local function snapshot(root)
     end
 end
 
-function M.run(state, mutate, commit)
+function M.run(state, mutate, commit, options)
     assert(type(state) == "table" and type(mutate) == "function", "transacao invalida")
     local rollback = snapshot(state)
     local save = state.save
+    local requested = false
     -- Saves intermediarios e transacoes aninhadas so chegam ao disco no final.
-    state.save = function() return true end
+    state.save = function() requested = true; return true end
     local ok, result, extra = pcall(mutate, state)
     state.save = save
     if not ok then rollback(); error(result, 2) end
     if result == false then rollback(); return false, extra end
+    if options and options.onlyRequested and not requested then return true, result, extra end
     local committed, accepted, reason = pcall(commit, state)
     if not committed then rollback(); error(accepted, 2) end
     if accepted == false then rollback(); return false, reason end

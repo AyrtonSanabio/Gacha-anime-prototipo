@@ -189,4 +189,7 @@ function M.adjacentActiveId(shared, currentId, delta)
     return active[targetIndex]
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "syncSelected")
 return M

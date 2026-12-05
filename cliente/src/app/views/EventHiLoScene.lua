@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventHiLoScene = class("EventHiLoScene", cc.load("mvc").ViewBase)
 
@@ -68,7 +69,12 @@ function EventHiLoScene:onCreate()
     local function endRun(banked)
         running = false
         local reward = banked and pot > 0 and { kind = "coin", amount = pot } or nil
-        Events.commitAttempt(shared, reward)
+        local accepted, reason = Events.commitAttempt(shared, reward)
+        if not accepted then
+            Events.cancelAttempt(shared)
+            pot = 0; streak = 0; setPlayButtons(false); refresh()
+            ui.toast(self, ActionErrors.message(reason)); return
+        end
         if banked and pot > 0 then
             statusLabel:setString("Sacou " .. pot .. " moedas!"); statusLabel:setColor(cc.c3b(150, 255, 150))
             audio.playSound("sounds/sfx_coin.mp3")

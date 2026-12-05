@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventHammerScene = class("EventHammerScene", cc.load("mvc").ViewBase)
 
@@ -50,7 +51,12 @@ function EventHammerScene:onCreate()
         local node = nodes[i]
         node.done = true
         local prize = Events.weightedPick(Events.HAMMER_PRIZES)
-        Events.commitAttempt(shared, prize)
+        local accepted, reason = Events.commitAttempt(shared, prize)
+        if not accepted then
+            Events.cancelAttempt(shared)
+            busy = false; node.done = false
+            ui.toast(self, ActionErrors.message(reason)); return
+        end
         audio.playSound("sounds/sfx_attack.mp3")
 
         -- efeito de destruição (aditivo) por cima do baú

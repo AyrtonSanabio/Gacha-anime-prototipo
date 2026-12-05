@@ -36,7 +36,13 @@ function EquipmentScene:onCreate()
     local shared = require("app.shared_state")
     local W, H, cx = display.width, display.height, display.cx
 
-    if EquipmentInstances.migrate(shared) then StateService.commit(shared) end
+    local migrated, migrationError = StateService.tryTransaction(shared, function(state)
+        if not EquipmentInstances.migrate(state) then return false, "unchanged" end
+        return true
+    end)
+    if not migrated and migrationError ~= "unchanged" then
+        ui.toast(self, ActionErrors.message(migrationError)); return
+    end
     local activeIds = Formation.activeIds(shared)
     local characterId = tonumber(shared.selectedEquipmentCharacterId) or activeIds[1]
     local selectedIndex = 1

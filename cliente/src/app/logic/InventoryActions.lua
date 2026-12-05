@@ -68,4 +68,8 @@ function M.useDirect(shared, item, randomInteger)
     return false, "unsupported"
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "sell")
+PersistedActions.wrap(M, "useDirect")
 return M

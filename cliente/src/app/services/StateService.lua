@@ -59,7 +59,7 @@ end
 
 -- Fronteira para a UI: distingue recusa de regra, falha de save e excecao.
 -- Nunca retorna sucesso antes da gravacao nem deixa alteracoes em uma falha.
-function M.tryTransaction(state, mutate)
+function M.tryTransaction(state, mutate, options)
     local rejected,saving=false,false
     local ok, accepted, value, extra=pcall(UnitOfWork.run,state,function(current)
         local result, detail=mutate(current)
@@ -70,7 +70,7 @@ function M.tryTransaction(state, mutate)
         local result,reason=M.commit(current)
         saving=false
         return result,reason
-    end)
+    end,options)
     if not ok then return false,saving and "save" or "operation",accepted end
     if not accepted then
         if rejected then return false,value end

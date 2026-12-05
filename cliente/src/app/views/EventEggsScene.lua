@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventEggsScene = class("EventEggsScene", cc.load("mvc").ViewBase)
 
@@ -65,7 +66,12 @@ function EventEggsScene:onCreate()
                 cc.Spawn:create(cc.FadeOut:create(0.5), cc.ScaleTo:create(0.5, 1.3)),
                 cc.CallFunc:create(function() burst:removeFromParent() end)
             ))
-            Events.commitAttempt(shared, prize)
+            local accepted, reason = Events.commitAttempt(shared, prize)
+            if not accepted then
+                Events.cancelAttempt(shared)
+                busy = false
+                ui.toast(self, ActionErrors.message(reason)); return
+            end
             ui.label(self, prize.label, x, cy - 60, 13, cc.c3b(150, 255, 170))
             busy = false
         end)

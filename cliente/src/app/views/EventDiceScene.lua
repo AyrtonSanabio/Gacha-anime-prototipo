@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventDiceScene = class("EventDiceScene", cc.load("mvc").ViewBase)
 
@@ -83,7 +84,12 @@ function EventDiceScene:onCreate()
                     setDie(pd1, a1); setDie(pd2, a2)
                     setDie(hd1, h1); setDie(hd2, h2)
                     local res, reward = Events.diceResolve(a1, a2, h1, h2)
-                    Events.commitAttempt(shared, reward)
+                    local accepted, reason = Events.commitAttempt(shared, reward)
+                    if not accepted then
+                        Events.cancelAttempt(shared)
+                        rolling = false; refreshInfo()
+                        ui.toast(self, ActionErrors.message(reason)); return
+                    end
                     if res == "win" then
                         resultLabel:setString("VOCÊ VENCEU! +" .. reward.amount .. " moedas")
                         resultLabel:setColor(cc.c3b(150, 255, 150)); audio.playSound("sounds/sfx_coin.mp3")

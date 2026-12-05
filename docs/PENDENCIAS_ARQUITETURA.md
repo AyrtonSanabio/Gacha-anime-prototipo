@@ -17,3 +17,6 @@ Cada tarefa recebe testes, revisao, commit e push proprios.
 - PlayerEconomyService aplica custo/premio/save atomicamente em compra, caixa
   misteriosa, refresh, recrutamento multiplo, equipamento, nivel, pedra e estrela.
   As quatro telas so atualizam visual/som/revelacao depois de sucesso persistido.
+
+### Persistencia das operacoes restantes
+Inventario, desmontagem, eventos, chefe, torre, exploracao, recompensas e resets diarios usam uma fronteira compativel com os retornos legados. Saves internos viram um unico commit; chamadas com deferSave continuam sob controle da transacao externa. Consultas sem mudanca nao gravam. Recusa de regra e falha de disco desfazem o grafo. As nove telas de minijogos conferem o resultado antes de anunciar recompensa e liberam os controles em falhas.

@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventRouletteScene = class("EventRouletteScene", cc.load("mvc").ViewBase)
 
@@ -126,7 +127,12 @@ function EventRouletteScene:onCreate()
         wheel:runAction(cc.Sequence:create(
             cc.EaseSineOut:create(cc.RotateBy:create(2.6, delta)),
             cc.CallFunc:create(function()
-                Events.commitAttempt(shared, prize)
+                local accepted, reason = Events.commitAttempt(shared, prize)
+                if not accepted then
+                    Events.cancelAttempt(shared)
+                    spinning = false
+                    ui.toast(self, ActionErrors.message(reason)); return
+                end
                 audio.playSound("sounds/sfx_coin.mp3")
                 showResult(prize)
                 spinning = false

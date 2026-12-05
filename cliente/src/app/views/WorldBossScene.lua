@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local WorldBossScene = class("WorldBossScene", cc.load("mvc").ViewBase)
 
@@ -86,7 +87,7 @@ function WorldBossScene:onCreate()
         if not res then
             local message = err == "dead" and "Boss já derrotado hoje -- volte amanhã"
                 or (err == "invalid_power" and "Monte uma equipe antes de atacar" or "Sem ataques grátis hoje")
-            ui.toast(self, message)
+            ui.toast(self, (err == "save" or err == "operation") and ActionErrors.message(err) or message)
             return
         end
         boss:runAction(cc.Sequence:create(cc.MoveBy:create(0.05, cc.p(10, 0)), cc.MoveBy:create(0.05, cc.p(-10, 0))))
@@ -297,6 +298,7 @@ function WorldBossScene:onCreate()
         for _, s in ipairs(WorldBoss.milestoneState(shared)) do
             if s.reached and not s.claimed then
                 local ok, rw = WorldBoss.claimMilestone(shared, s.index)
+                if not ok and (rw == "save" or rw == "operation") then ui.toast(self, ActionErrors.message(rw)); return end
                 if ok then claimedAny = true; audio.playSound("sounds/sfx_coin.mp3"); ui.toast(self, "Marco resgatado: +" .. rw.label) end
             end
         end

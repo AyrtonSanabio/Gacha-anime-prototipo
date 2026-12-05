@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventLuckyCatScene = class("EventLuckyCatScene", cc.load("mvc").ViewBase)
 
@@ -44,7 +45,11 @@ function EventLuckyCatScene:onCreate()
         if not ui.requestEventAttempt(self, shared, Events, "luckycat", confirmedPaid,
             function() tap(true) end, "Sem bênçãos grátis e diamantes insuficientes") then return end
         local prize = Events.weightedPick(Events.LUCKYCAT_PRIZES)
-        Events.commitAttempt(shared, prize)
+        local accepted, reason = Events.commitAttempt(shared, prize)
+        if not accepted then
+            Events.cancelAttempt(shared)
+            ui.toast(self, ActionErrors.message(reason)); return
+        end
         audio.playSound("sounds/sfx_star_up.mp3")
         cat:stopAllActions()
         cat:runAction(cc.Sequence:create(

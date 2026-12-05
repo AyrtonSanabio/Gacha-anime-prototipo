@@ -168,4 +168,9 @@ if not cc and (arg or _G.arg == nil) then
     M.selfTest()
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "ensureDay")
+PersistedActions.wrap(M, "attack", {nilFailure=true})
+PersistedActions.wrap(M, "claimMilestone")
 return M

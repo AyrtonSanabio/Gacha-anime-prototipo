@@ -113,4 +113,7 @@ function M.formatElapsed(sec)
     return "<1m"
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "claim", {deferArgument=3,acceptFalse=true})
 return M

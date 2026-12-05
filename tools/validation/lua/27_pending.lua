@@ -38,3 +38,36 @@ test("financial_actions_rollback_multi_step_operations", function()
     ok,reason=a:equipment(state,"upgrade","x")
     assert(not ok and reason=="max" and state.playerCurrency.coin==100)
 end)
+
+
+test("persisted_actions_preserve_contracts_and_reject_failed_writes", function()
+    local Wrap = require("app.services.PersistedActions")
+    local writes = 0
+    local state = {value = 0, save = function() writes = writes + 1; return false, "disk" end}
+    local api = { change = function(s, accept)
+        s.value = 10
+        if not accept then return false, nil, "rule" end
+        s.save(); s.save(); return true, 42, "detail"
+    end, query = function(s) return s.value end }
+    Wrap.wrap(api, "change"); Wrap.wrap(api, "query")
+    local ok, reason = api.change(state, true)
+    assert(not ok and reason == "save" and state.value == 0 and writes == 1)
+    local a,b,c = api.change(state, false)
+    assert(a == false and b == nil and c == "rule" and writes == 1 and state.value == 0)
+    assert(api.query(state) == 0 and writes == 1)
+    state.save = function() writes = writes + 1; return true end
+    a,b,c = api.change(state, true)
+    assert(a and b == 42 and c == "detail" and writes == 2 and state.value == 10)
+
+    local Events = require("app.logic.Events")
+    local s = { eventState={date=os.date("%Y-%m-%d"),rps={used=0}},
+        playerCurrency={coin=0,diamond=100},inventory={},save=function()return false,"disk"end }
+    assert(Events.spendAttempt(s,"rps"))
+    ok,reason=Events.commitAttempt(s,{kind="coin",amount=50})
+    assert(not ok and reason=="save" and s.eventState.rps.used==0 and s.playerCurrency.coin==0)
+    assert(s._pendingEventAttempt and s.events==nil)
+    local WorldBoss=require("app.logic.WorldBoss")
+    s.worldBoss={bossHp=10000,totalDamage=0,attacksToday=0}
+    local result; result,reason=WorldBoss.attack(s,100)
+    assert(not result and reason=="save" and s.worldBoss.bossHp==10000 and s.worldBoss.attacksToday==0)
+end)

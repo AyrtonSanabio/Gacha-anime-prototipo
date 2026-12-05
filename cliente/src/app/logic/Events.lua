@@ -328,4 +328,10 @@ function M.presentationFor(key)
     return { rule = definition.rule, prizes = prizes }
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "applyReward", {deferArgument=2})
+PersistedActions.wrap(M, "applyRewards", {deferArgument=2})
+PersistedActions.wrap(M, "ensureDay")
+PersistedActions.wrap(M, "commitAttempt")
 return M

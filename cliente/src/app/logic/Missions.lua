@@ -47,4 +47,7 @@ function M.isClaimed(shared, i)
     return shared.events.taskClaimed[i] == true
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "ensureDay")
 return M

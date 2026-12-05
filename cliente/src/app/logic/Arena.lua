@@ -71,4 +71,7 @@ function M.resolveBattle(shared, rival, won, rng, deferSave, now)
     return true, result
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "resolveBattle", {deferArgument=4})
 return M

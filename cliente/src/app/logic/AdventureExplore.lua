@@ -81,4 +81,9 @@ function M.resolveBattle(shared, won, opts)
     return result
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "ensureDay")
+PersistedActions.wrap(M, "begin")
+PersistedActions.wrap(M, "resolveBattle", {nilFailure=true})
 return M

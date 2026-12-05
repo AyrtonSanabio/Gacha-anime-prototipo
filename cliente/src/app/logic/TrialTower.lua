@@ -257,4 +257,11 @@ if not cc and (arg or _G.arg == nil) then
     M.selfTest()
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "continueAfterLoss")
+PersistedActions.wrap(M, "declineContinuation")
+PersistedActions.wrap(M, "chooseBlessing")
+PersistedActions.wrap(M, "resolveBattle", {nilFailure=true})
+PersistedActions.wrap(M, "challenge", {nilFailure=true})
 return M

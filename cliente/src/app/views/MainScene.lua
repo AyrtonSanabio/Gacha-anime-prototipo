@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 local StateService = require("app.services.StateService")
 
 local MainScene = class("MainScene", cc.load("mvc").ViewBase)
@@ -759,6 +760,7 @@ function MainScene:onCreate()
     do
         local Offline = require("app.logic.OfflineRewards")
         local pago, resumo = Offline.claim(shared, computeAccountPower())
+        if not pago and type(resumo) == "string" then ui.toast(self, ActionErrors.message(resumo)) end
         if pago then
             local root = cc.Node:create()
             root:setCascadeOpacityEnabled(true)

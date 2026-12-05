@@ -155,4 +155,7 @@ function M.quickSelect(shared)
     return out
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "execute")
 return M

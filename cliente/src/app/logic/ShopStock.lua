@@ -64,4 +64,9 @@ function M.doRefresh(shared, ITEMS)
     return true, cost
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "reroll")
+PersistedActions.wrap(M, "ensureDay")
+PersistedActions.wrap(M, "doRefresh")
 return M

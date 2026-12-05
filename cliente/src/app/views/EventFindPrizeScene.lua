@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventFindPrizeScene = class("EventFindPrizeScene", cc.load("mvc").ViewBase)
 
@@ -61,7 +62,12 @@ function EventFindPrizeScene:onCreate()
             "Sem tentativa gratis e diamantes insuficientes") then return end
         picked = true
         canPick = false
-        Events.commitAttempt(shared, box.reward)
+        local accepted, reason = Events.commitAttempt(shared, box.reward)
+        if not accepted then
+            Events.cancelAttempt(shared)
+            picked = false; canPick = true
+            ui.toast(self, ActionErrors.message(reason)); return
+        end
         audio.playSound("sounds/sfx_coin.mp3")
         refreshInfo()
         node:runAction(cc.Sequence:create(

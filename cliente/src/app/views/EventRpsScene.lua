@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local EventRpsScene = class("EventRpsScene", cc.load("mvc").ViewBase)
 
@@ -93,13 +94,18 @@ function EventRpsScene:onCreate()
 
         local function revealResult()
             local msg
-            local reward
+            local reward = choice ~= enemy and BEATS[choice] == enemy and {kind="coin",amount=10000,label="10.000 moedas"} or nil
+            local accepted, reason = Events.commitAttempt(shared, reward)
+            if not accepted then
+                Events.cancelAttempt(shared)
+                animating = false; for _, button in ipairs(choiceButtons) do button:setEnabled(true) end
+                ui.toast(self, ActionErrors.message(reason)); return
+            end
             if choice == enemy then
                 msg = "EMPATE!"
                 resultLabel:setColor(cc.c3b(255, 230, 150))
                 audio.playSound("sounds/sfx_select.mp3")
             elseif BEATS[choice] == enemy then
-                reward = { kind = "coin", amount = 10000, label = "10.000 moedas" }
                 msg = "VOCE VENCEU! +10.000 moedas"
                 resultLabel:setColor(cc.c3b(150, 255, 150))
                 audio.playSound("sounds/sfx_coin.mp3")
@@ -108,7 +114,6 @@ function EventRpsScene:onCreate()
                 resultLabel:setColor(cc.c3b(255, 150, 150))
                 audio.playSound("sounds/sfx_hit_1.mp3")
             end
-            Events.commitAttempt(shared, reward)
             resultLabel:setString(msg)
             detailLabel:setString(labelFor(choice) .. "  x  " .. labelFor(enemy))
             refreshInfo()

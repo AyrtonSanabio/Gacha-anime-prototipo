@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local ViewBase = cc.load("mvc").ViewBase
 local InventoryScene = class("InventoryScene", ViewBase)
@@ -321,7 +322,7 @@ function InventoryScene:onCreate()
                     -- VENDER (metade do preco), com validacao e persistencia atomica.
                     local sold, result = InventoryActions.sell(shared, it)
                     if not sold then
-                        ui.toast(self, "Nao foi possivel vender este item")
+                        ui.toast(self, ActionErrors.message(result))
                         return
                     end
                     audio.playSound("sounds/sfx_coin.mp3")
@@ -347,7 +348,7 @@ function InventoryScene:onCreate()
                 -- USAR / ABRIR: só desconta quando existe um efeito implementado.
                 if it.category == "Baús" then
                     local used, result = InventoryActions.useDirect(shared, it)
-                    if not used then ui.toast(self, "Nao foi possivel abrir este bau"); return end
+                    if not used then ui.toast(self, ActionErrors.message(result)); return end
                     audio.playSound("sounds/sfx_coin.mp3")
                     local burst = display.newSprite("hud/chest_open_burst.png", pcx, panelTop - 132):addTo(detailContainer)
                     burst:setScale(0.1)
@@ -369,7 +370,7 @@ function InventoryScene:onCreate()
                     ))
                 elseif it.staminaRestore then
                     local used, result = InventoryActions.useDirect(shared, it)
-                    if not used then ui.toast(self, "Nao foi possivel usar este item"); return end
+                    if not used then ui.toast(self, ActionErrors.message(result)); return end
                     audio.playSound("sounds/sfx_coin.mp3")
                     ui.toast(self, "Usou " .. it.name .. ": +" .. result.amount .. " stamina")
                     refreshDetail(it)

@@ -219,4 +219,7 @@ if not cc and (arg or _G.arg == nil) then
     M.selfTest()
 end
 
+
+local PersistedActions = require("app.services.PersistedActions")
+PersistedActions.wrap(M, "completeStage", {deferArgument=2})
 return M
