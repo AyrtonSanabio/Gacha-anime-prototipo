@@ -48,6 +48,7 @@ local M = {
     maxDirectDamagePct = 0.55,
     quickFightPower = 90000,
     quickRewards = { coinBase = 500, coinPerRound = 50, xpBase = 300, xpPerRound = 40 },
+    statusCosts = { devilContract = { charged = .08, ultimate = .15 }, giftTrap = .12 },
 
     formationRowOrder = { "front", "back" },
     formationRows = {

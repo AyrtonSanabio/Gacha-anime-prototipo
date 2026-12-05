@@ -1,6 +1,7 @@
 -- Runtime dos kits. As definicoes estaticas vivem em app.characters.KitCatalog.
 local M = {}
 local K = require("app.characters.KitCatalog").all()
+local BattleConfig = require("app.logic.BattleConfig")
 
 function M.get(id) return K[tonumber(id)] end
 
@@ -399,7 +400,7 @@ M.isReanimated = DamageRules.isReanimated
 function M.beforeAction(battle, unit, action, combat)
     local contract = active(unit, "devilContract")
     if contract and (action == "charged" or action == "ultimate") then
-        local pct = action == "ultimate" and .15 or .08
+        local pct = BattleConfig.statusCosts.devilContract[action]
         unit.hp = math.max(0, unit.hp - math.floor(unit.maxHp * pct))
         if unit.hp <= 0 then return false, "contract" end
     end
@@ -408,7 +409,7 @@ function M.beforeAction(battle, unit, action, combat)
     -- O embrulho do Luffy Natal estoura na cara de quem ia agir.
     if active(unit, "giftTrap") then
         unit.special.giftTrap = nil
-        unit.hp = math.max(0, unit.hp - math.floor(unit.maxHp * .12))
+        unit.hp = math.max(0, unit.hp - math.floor(unit.maxHp * BattleConfig.statusCosts.giftTrap))
         if unit.hp <= 0 then return false, "presente" end
     end
     -- Zoro Gutts: guarda quem ja estava caido ANTES da acao dele, para o

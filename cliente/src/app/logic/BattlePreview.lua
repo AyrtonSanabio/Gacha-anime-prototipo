@@ -1,6 +1,8 @@
 -- Leitura apenas: nao usa RNG nem resolve golpes para estimar o resultado.
 local Combat = require("app.logic.Combat")
 local Effects = require("app.logic.Effects")
+local KitUtils = require("app.characters.CharacterKitUtils")
+local Config = require("app.logic.BattleConfig")
 local M = {}
 local LABELS = { basic = "BASICO", charged = "CARREGADO", ultimate = "ULTIMATE" }
 local CONSEQUENCES = {
@@ -26,9 +28,16 @@ local CONSEQUENCES = {
 function M.statusLines(unit)
     local out = {}
     for _, effect in ipairs(Effects.activeList(unit)) do
-        local duration = effect.dur and (" | " .. effect.dur .. " acao(oes) do portador")
+        local duration = type(effect.dur) == "number" and (effect.dur >= 90
+            and " | persistente; sujeito as regras do kit"
+            or (" | " .. effect.dur .. " acao(oes) do portador"))
             or " | sem prazo fixo; depende do kit"
-        local value = effect.value ~= nil and (" | valor: " .. tostring(effect.value)) or ""
+        local value = ""
+        if type(effect.value) == "number" then value = " | valor: " .. effect.value
+        elseif type(effect.value) == "string" then
+            local keyword = Effects.KEYWORDS[effect.value]
+            value = " | tipo: " .. (keyword and keyword.label or effect.value)
+        end
         if effect.mag ~= nil then
             value = value .. (effect.key == "shield" and (" | absorcao: " .. math.floor(effect.mag))
                 or (" | intensidade: " .. math.floor(effect.mag * 100 + .5) .. "%"))
@@ -40,11 +49,53 @@ function M.statusLines(unit)
     return out
 end
 
+function M.actionWarnings(unit, action)
+    local out = {}
+    if Effects.isStunned(unit) then
+        out[#out + 1] = "ATENCAO: controlado, perde esta acao; a habilidade nao sai."
+        return out -- unitTurn nao chega aos custos quando esta atordoado.
+    end
+    if Effects.isSilenced(unit) then
+        out[#out + 1] = "Silenciado: ultimate indisponivel; ataques continuam disponiveis."
+    end
+    if KitUtils.active(unit, "basicOnly") then
+        out[#out + 1] = "Restricao ativa: so pode usar o ataque basico."
+    end
+    local cost = 0
+    local contractCost = Config.statusCosts.devilContract[action]
+    if contractCost and KitUtils.active(unit, "devilContract") then
+        local amount = math.floor(unit.maxHp * contractCost)
+        cost = cost + amount
+        out[#out + 1] = "Contrato: cobra " .. amount .. " de vida antes do golpe."
+    end
+    if cost > 0 and cost >= unit.hp then
+        out[#out + 1] = "PERIGO: essa cobranca pode derrubar o personagem antes de atacar."
+        return out
+    end
+    if KitUtils.active(unit, "possessing") then
+        out[#out + 1] = "Mente fora do corpo: perde esta acao."
+        return out -- beforeAction encerra antes do Embrulho e da exaustao.
+    end
+    if KitUtils.active(unit, "giftTrap") then
+        local amount = math.floor(unit.maxHp * Config.statusCosts.giftTrap)
+        cost = cost + amount
+        out[#out + 1] = "Embrulho: explode por " .. amount .. " de vida antes do golpe."
+    end
+    if cost > 0 and cost >= unit.hp then
+        out[#out + 1] = "PERIGO: essa cobranca pode derrubar o personagem antes de atacar."
+    end
+    if KitUtils.active(unit, "exhausted") then
+        out[#out + 1] = "Exausto: gasta esta acao recuperando-se."
+    end
+    return out
+end
+
 function M.actionText(battle, unit, action, target)
     local skill = unit.kit[action] or {}
-    local lines = { (LABELS[action] or action) .. ": " .. (skill.name or "Habilidade"),
-        skill.desc or "Consulte o kit do personagem.",
-        "SP atual: " .. unit.sp .. "/" .. unit.maxSp }
+    local lines = { (LABELS[action] or action) .. ": " .. (skill.name or "Habilidade") }
+    for _, warning in ipairs(M.actionWarnings(unit, action)) do lines[#lines + 1] = warning end
+    lines[#lines + 1] = skill.desc or "Consulte o kit do personagem."
+    lines[#lines + 1] = "SP atual: " .. unit.sp .. "/" .. unit.maxSp
     if action == "ultimate" then
         lines[#lines + 1] = "Ao executar a ultimate, consome a barra de SP."
     else
@@ -61,9 +112,6 @@ function M.actionText(battle, unit, action, target)
         or skill.pierceRow and "alvo e inimigo da outra fileira"
         or "conforme a habilidade e as restricoes de fileira") .. "."
     lines[#lines + 1] = Combat.playerTargetPolicy(battle, unit, action).summary
-    if Effects.isStunned(unit) then
-        lines[#lines + 1] = "ATENCAO: controlado, perde esta acao; a habilidade nao sai."
-    end
     for _, line in ipairs(M.statusLines(unit)) do lines[#lines + 1] = line end
     lines[#lines + 1] = "Previa do efeito, sem dano garantido: defesa, critico, esquiva,"
         .. " provocacao, redirecionamentos e passivas podem alterar o resultado."

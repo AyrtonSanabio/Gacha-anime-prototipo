@@ -130,3 +130,4 @@ do jogo na tela do usuario.
   e avisos. Icones e contagem ficam no modelo puro; BattleScene apenas delega.
   Contratos de arquitetura acompanham a nova fronteira.
 - Modais de acao: geometria compartilhada e testada para titulo, texto rolavel e botoes sem sobreposicao; titulos longos quebram linha dentro do painel. Tamanhos logicos de 320x240 a 1136x640 cobertos sem janela.
+- Previa: controles, exaustao e custos de vida aparecem antes da descricao. Contrato/Embrulho compartilham coeficientes com a execucao via BattleConfig; consultas nao gastam vida. Estados booleanos nao imprimem true/false e prazos longos aparecem como persistentes sujeitos ao kit.
