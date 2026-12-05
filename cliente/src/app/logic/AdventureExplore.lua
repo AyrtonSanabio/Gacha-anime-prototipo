@@ -3,9 +3,9 @@ local M = {}
 M.FREE_PER_DAY = 10
 M.EXTRA_COST = 5
 
-function M.ensureDay(shared)
+function M.ensureDay(shared, now)
     shared.explore = shared.explore or {}
-    local today = os.date("%Y-%m-%d")
+    local today = os.date("%Y-%m-%d", now)
     if shared.explore.date ~= today then
         shared.explore.date = today
         shared.explore.searchesUsed = 0
@@ -41,10 +41,12 @@ function M.cancel(shared)
     if shared.explore then shared.explore.pending = nil end
 end
 
-function M.resolveBattle(shared, won)
-    M.ensureDay(shared)
+function M.resolveBattle(shared, won, opts)
+    opts=opts or {}
+    local rng=opts.random or math.random
+    M.ensureDay(shared, opts.now)
     local pending = shared.explore.pending
-    if not pending then return { won = won == true, message = "Expedicao encerrada" } end
+    if not pending then return { won = won == true, kind="explore", code="empty" } end
     if pending.paid then
         shared.playerCurrency.diamond = math.max(0,
             shared.playerCurrency.diamond - (pending.cost or M.EXTRA_COST))
@@ -53,31 +55,30 @@ function M.resolveBattle(shared, won)
     shared.explore.pending = nil
     if not won then
         shared.save()
-        return { won = false, message = "A expedicao recuou sem recompensa" }
+        return { won = false, kind="explore", code="retreat" }
     end
 
-    local roll = math.random()
-    local message
+    local roll = rng()
+    local result={kind="explore",won=true}
     if roll < 0.48 then
-        local coin = math.random(6000, 16000)
+        local coin = rng(6000, 16000)
         shared.playerCurrency.coin = shared.playerCurrency.coin + coin
-        message = "+" .. coin .. " moedas da expedicao"
+        result.code, result.coin = "coin", coin
     elseif roll < 0.76 then
         local colors = { "green", "blue", "purple", "yellow", "red" }
-        local key = "stone_" .. colors[math.random(#colors)] .. tostring(math.random(1, 3))
+        local key = "stone_" .. colors[rng(#colors)] .. tostring(rng(1, 3))
         shared.inventory[key] = (shared.inventory[key] or 0) + 1
-        message = "Pedra de evolucao encontrada"
+        result.code, result.item = "stone", key
     else
         local got = require("app.logic.Economy").grantResource(
             shared.playerCurrency, "food", 20)
-        message = got > 0 and ("+" .. got .. " comida da expedicao")
-            or "Despensa cheia; recompensa convertida em experiencia"
+        result.code, result.food = got > 0 and "food" or "conversion", got
         if got <= 0 then
             shared.playerCurrency.coin = shared.playerCurrency.coin + 8000
         end
     end
     shared.save()
-    return { won = true, message = message }
+    return result
 end
 
 return M

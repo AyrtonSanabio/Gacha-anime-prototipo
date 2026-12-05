@@ -12,7 +12,7 @@ test("battle_result_once_per_battle", function()
     assert(saves == 1 and shared.playerCurrency.coin == 650 and shared.statistics.battles.total == 1)
 
     result = Service.new():finish(shared, { mode = "friend", friendName = "Teste" }, {}, true, 2, report)
-    assert(result.resultText:find("Teste", 1, true) and shared.playerCurrency.coin == 650)
+    assert(require("app.battle.BattleResultPresenter").text(result.outcome):find("Teste", 1, true) and shared.playerCurrency.coin == 650)
     result = Service.new():finish(shared, { mode = "quick" }, {}, false, 2, report)
     assert(not result.playerWon and shared.playerCurrency.coin == 650)
     assert(shared.statistics.battles.losses == 1 and saves == 3)

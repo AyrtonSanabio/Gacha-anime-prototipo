@@ -18,3 +18,7 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
 
 - Controlador/FSM: BattleTurnController controla ordem, rodadas, unidades usadas
   e transicoes explicitas. A cena consulta fases e apresenta; pausa e independente.
+
+- Modos: seis estrategias explicitas no BattleModeRegistry, inclusive hooks de
+  preparacao da Torre. Resultado atomico/estruturado; textos ficam no presenter.
+  Servico recebe estrategias, relogio, RNG e servicos por construcao.

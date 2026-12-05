@@ -1,6 +1,7 @@
 -- Preparacao da partida sem cena, audio, sprites ou acesso ao save global.
 local M = {}
 M.__index = M
+local Modes = require("app.battle.BattleModeRegistry")
 local Defaults = {
     characters = require("app.logic.CharacterData"), formation = require("app.logic.Formation"),
     progression = require("app.logic.Progression"), combat = require("app.logic.Combat"),
@@ -19,6 +20,7 @@ function M:create(shared, pending)
     local ok, reason = Formation.validateForBattle(shared, CharacterData)
     if not ok then return nil, reason end
     pending = pending or { mode = "quick", returnScene = "MainScene", enemy = { targetPower = Config.quickFightPower } }
+    local mode = (self.deps.modes or Modes).get(pending.mode)
     local playerChars = BattleTeamBuilder.player(shared, Formation, CharacterData)
     local playerUnits, playerLevels = {}, {}
     -- playerPower e enemyBasePower precisam da MESMA base (stats de ficha):
@@ -28,9 +30,7 @@ function M:create(shared, pending)
     for slot = 1, Config.teamSize do
         local character = playerChars[slot]
         local stats, level = Progression.effectiveStats(shared, character)
-        if pending.mode == "tower" then
-            self.deps.tower.applyBlessings(shared, stats)
-        end
+        if mode.prepareStats then mode.prepareStats(shared, stats, self.deps) end
         playerLevels[slot] = level
         playerPower = playerPower + CharacterData.combatPowerFromStats(stats)
         playerUnits[slot] = Combat.makeUnit(character, stats, "player", slot)
@@ -75,12 +75,7 @@ function M:create(shared, pending)
     end
 
     local battle = Combat.newBattle(playerUnits, enemyUnits)
-    if pending.mode == "tower" then
-        local bonus = self.deps.tower.startingSpBonus(shared)
-        for _, unit in ipairs(playerUnits) do
-            unit.sp = math.min(unit.maxSp, unit.sp + bonus)
-        end
-    end
+    if mode.prepareBattle then mode.prepareBattle(shared, battle, self.deps) end
     return { battle = battle, playerUnits = playerUnits, enemyUnits = enemyUnits,
         playerChars = playerChars, playerLevels = playerLevels, playerPower = playerPower, pending = pending }
 end

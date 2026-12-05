@@ -51,8 +51,8 @@ function M.canChallenge(shared)
     return M.remaining(shared) > 0
 end
 
-function M.resolveBattle(shared, rival, won, rng, deferSave)
-    local arena = M.ensureDay(shared)
+function M.resolveBattle(shared, rival, won, rng, deferSave, now)
+    local arena = M.ensureDay(shared, now)
     if arena.attemptsToday >= M.FREE_PER_DAY then return false, "limit" end
     rng = rng or math.random
     arena.attemptsToday = arena.attemptsToday + 1

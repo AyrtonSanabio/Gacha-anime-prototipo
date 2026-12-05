@@ -39,6 +39,7 @@ local BattleChoiceController = require("app.battle.BattleChoiceController")
 local BattleChoicePanel = require("app.battle.BattleChoicePanel")
 local BattleInspection = require("app.battle.BattleInspection")
 local BattleResultService = require("app.services.BattleResultService")
+local BattleResultPresenter = require("app.battle.BattleResultPresenter")
 local BattleReportOverlay = require("app.views.BattleReportOverlay")
 local HudIdle = require("app.hud_idle_data")
 local StatusRenderer = require("app.battle.BattleStatusRenderer")
@@ -1343,7 +1344,7 @@ function BattleScene:onCreate()
         local nextScene = pending and pending.returnScene or "MainScene"
         local reportSnapshot = battleReport:snapshot()
         local result = resultService:finish(shared, pending, playerChars, playerWon, flow.round, reportSnapshot)
-        local resultText = result.resultText
+        local resultText = BattleResultPresenter.text(result.outcome)
         BattleReportOverlay.show(self, ui, {
             playerWon = playerWon,
             resultText = resultText,

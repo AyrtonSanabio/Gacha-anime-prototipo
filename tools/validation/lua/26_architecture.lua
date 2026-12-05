@@ -31,6 +31,28 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(coins.coin==8)
 end)
 
+test("mode_strategies_are_injectable_and_result_is_atomic", function()
+    local Service=require("app.services.BattleResultService")
+    local calls,writes=0,0
+    local modes={get=function(key)
+        assert(key=="custom")
+        return {resolve=function(state,ctx,deps)
+            calls=calls+1;assert(deps.now()==42 and deps.random()==.5)
+            state.playerCurrency.coin=state.playerCurrency.coin+7
+            state.save()
+            return {kind="custom",won=ctx.won}
+        end}
+    end}
+    local service=Service.new({modes=modes,now=function()return 42 end,random=function()return .5 end})
+    local state={playerCurrency={coin=0},save=function()return false,"disk" end}
+    assert(not pcall(function()service:finish(state,{mode="custom"},{},true,1,{})end))
+    assert(state.playerCurrency.coin==0 and state.statistics==nil)
+    state.save=function() writes=writes+1 end
+    local r=service:finish(state,{mode="custom"},{},true,1,{})
+    assert(r.outcome.kind=="custom" and r.resultText==nil and writes==1 and state.playerCurrency.coin==7)
+    assert(service:finish(state,{mode="custom"},{},true,1,{})==r and calls==2)
+end)
+
 test("battle_turn_fsm_enforces_lifecycle", function()
     local C=require("app.logic.Combat")
     local Flow=require("app.battle.BattleTurnController")
