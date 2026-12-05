@@ -32,6 +32,7 @@ local BattleFacing = require("app.logic.BattleFacing")
 local BattleTeamBuilder = require("app.battle.BattleTeamBuilder")
 local BattleHudFactory = require("app.battle.BattleHudFactory")
 local BattleReport = require("app.logic.BattleReport")
+local BattlePreview = require("app.logic.BattlePreview")
 local BattleSelection = require("app.battle.BattleSelection")
 local BattleChoicePanel = require("app.battle.BattleChoicePanel")
 local PlayerStatistics = require("app.logic.PlayerStatistics")
@@ -278,22 +279,11 @@ function BattleScene:onCreate()
         cx, display.bottom + bottomBandH + 10, 13, cc.c3b(255, 232, 170))
     actionLabel:setLocalZOrder(62)
 
-    local function effectSummary(unit)
-        local parts = {}
-        for _, effect in ipairs(Effects.activeList(unit)) do
-            parts[#parts + 1] = (effect.label or effect.key) ..
-                (effect.dur and (" " .. effect.dur .. "t") or "")
-        end
-        return #parts > 0 and table.concat(parts, ", ") or "nenhum"
-    end
-
     local function showDetails(unit)
-        ui.toast(self, string.format(
-            "%s | HP %d/%d | ATK %d | DEF-F %d | DEF-M %d | ULT %s | Passiva %s | Efeitos: %s",
-            unit.name, math.floor(unit.hp), math.floor(unit.maxHp), math.floor(unit.atk),
-            math.floor(unit.defPhysical), math.floor(unit.defMagical),
-            unit.kit.ultimate.name, unit.passive.name, effectSummary(unit)),
-            { w = math.min(W - 50, 980), h = 66, duration = 3.2, size = 12 })
+        BattleChoicePanel.show(self, {
+            title = "HABILIDADES E ESTADOS",
+            message = BattlePreview.details(unit), options = {}, cancelText = "FECHAR",
+        })
     end
 
     -- O Goku SSJ troca de arte conforme o estado da transformacao. Enquanto
@@ -1726,10 +1716,7 @@ function BattleScene:onCreate()
                             local skill = chosen.kit[selection.action]
                             choicePanel = BattleChoicePanel.show(self, {
                                 title = ui.compactCharacterName(chosen) .. " - " .. skill.name,
-                                message = (skill.desc or "") .. "\n"
-                                    .. (target and ("Alvo: " .. target.name) or "Alvo definido pela habilidade")
-                                    .. (selection.action ~= "ultimate" and chosen.sp >= chosen.maxSp
-                                        and "\nUltimate guardada: SP preservado." or ""),
+                                message = BattlePreview.actionText(battle, chosen, selection.action, target),
                                 options = { { text = "CONFIRMAR ACAO", run = executeChoice } },
                                 cancelText = "TROCAR ACAO", onCancel = function()
                                     if awaitingTargetChoice then cancelTargetChoice() end
@@ -1786,7 +1773,7 @@ function BattleScene:onCreate()
                         end
                         choicePanel = BattleChoicePanel.show(self, {
                             title = ui.compactCharacterName(chosen),
-                            message = "Escolha a acao. SP: " .. chosen.sp .. "/" .. chosen.maxSp
+                            message = BattlePreview.actionText(battle, chosen, Combat.playerActions(battle, chosen)[1])
                                 .. "\nVoce pode voltar antes de confirmar sem gastar o turno.",
                             options = options,
                             onCancel = function() selection:cancel() end,
@@ -1851,6 +1838,26 @@ function BattleScene:onCreate()
         function(label)
             fast = not fast
             label:setString(fast and "VEL. 2x" or "VEL. 1x")
+        end)
+
+    makeTextButton(self, "INSPECIONAR", display.left + 80,
+        display.bottom + 28, 132, 48, function()
+            if battleOver or resultPending then return end
+            local wasPaused = paused
+            paused = true
+            local lines = {}
+            for _, team in ipairs({ playerUnits, enemyUnits }) do
+                lines[#lines + 1] = team == playerUnits and "SUA EQUIPE" or "INIMIGOS"
+                for _, member in ipairs(team) do
+                    if Combat.isAlive(member) then lines[#lines + 1] = BattlePreview.details(member) end
+                end
+            end
+            BattleChoicePanel.show(self, { title = "EQUIPE - ARRASTE PARA LER",
+                message = table.concat(lines, "\n\n"), options = {}, cancelText = "FECHAR",
+                onCancel = function()
+                    paused = wasPaused
+                    if not paused then scheduleNext(0.1) end
+                end })
         end)
 
     local returnScene = pending and pending.returnScene or "MainScene"

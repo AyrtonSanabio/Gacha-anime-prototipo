@@ -35,3 +35,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - Escolha e confirmacao: `BattleSelection` concentra validacao e cancelamento;
   `BattleChoicePanel` mostra opcoes e exige confirmacao inclusive para suporte.
   Nenhum gasto acontece na selecao. Autoplay e ensaio de coreografia preservados.
+- Previa: nome/descricao da habilidade, recursos e alvo antes da confirmacao.
+  Consulta rolavel de ambas as equipes, habilidades, passivas e estados com prazo
+  e consequencias dos controles. Consulta pausa o fluxo; fechar restaura a pausa.
+  Nao calcula dano prometido nem chama RNG; teste de pureza incluido.
