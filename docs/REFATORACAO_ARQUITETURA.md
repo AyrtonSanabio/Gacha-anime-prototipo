@@ -22,3 +22,7 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
 - Modos: seis estrategias explicitas no BattleModeRegistry, inclusive hooks de
   preparacao da Torre. Resultado atomico/estruturado; textos ficam no presenter.
   Servico recebe estrategias, relogio, RNG e servicos por construcao.
+
+- Repository: schema persistente extraido; storage/relogio injetaveis, formato e
+  caminho de save mantidos. Selecao/navegacao em state.session com ponte para
+  consumidores antigos. state.save propaga falhas para a transacao.

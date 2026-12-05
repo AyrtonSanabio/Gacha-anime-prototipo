@@ -493,6 +493,16 @@ def validate_persistence() -> str:
                 assert(recovered.playerCurrency.coin == 123)
                 assert(#recovered.ownedCharacters == 2)
                 P.wipe()
+                local shared = require("app.shared_state")
+                shared.selectedCharacter = { id = 1 }
+                shared.pendingBattle = { mode = "quick" }
+                shared.playerCurrency.coin = 321
+                assert(shared.save())
+                local stored = assert(P.load())
+                assert(stored.playerCurrency.coin == 321 and stored.profile.accountId)
+                assert(stored.selectedCharacter == nil and stored.pendingBattle == nil and stored.session == nil)
+                assert(shared.session.selectedCharacter.id == 1)
+                P.wipe()
                 '''
             )
     finally:

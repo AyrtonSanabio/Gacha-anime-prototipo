@@ -9,9 +9,11 @@ local Defaults = {
     config = require("app.logic.BattleConfig"), tower = require("app.logic.TrialTower"),
 }
 function M.new(deps)
-    deps = deps or {}
-    return setmetatable({ deps = setmetatable(deps, { __index = Defaults }),
-        dayKey = deps.dayKey or function() return os.date("%Y%m%d") end }, M)
+    local resolved = {}
+    for k,v in pairs(Defaults) do resolved[k]=v end
+    for k,v in pairs(deps or {}) do resolved[k]=v end
+    return setmetatable({ deps = resolved,
+        dayKey = resolved.dayKey or function() return os.date("%Y%m%d") end }, M)
 end
 function M:create(shared, pending)
     local CharacterData, Formation, Progression = self.deps.characters, self.deps.formation, self.deps.progression

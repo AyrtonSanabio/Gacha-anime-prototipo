@@ -7,7 +7,6 @@
 -- volume/música/fundo, pity e progresso sobrevivem ao fechar o app. Chame
 -- `require("app.shared_state").save()` depois de mexer em qualquer um deles.
 local Persistence = require("app.persistence")
-local StateMerge = require("app.logic.StateMerge")
 local CharacterData = require("app.logic.CharacterData")
 local PlayerStatistics = require("app.logic.PlayerStatistics")
 local Mailbox = require("app.logic.Mailbox")
@@ -385,30 +384,21 @@ local state = {
 -- adicionados DEPOIS de o save ter sido gravado continuam vindo dos defaults,
 -- então atualizar o jogo nunca zera nem perde progresso já salvo.
 -- só este subconjunto vai pro disco (nada de funções nem estado efêmero de UI)
-local PERSISTED_KEYS = {
-    "playerCurrency", "settings", "gachaPity", "recruit", "accountCreatedAt", "bellyMarket", "profile", "charEquip",
-    "inventory", "events", "mail", "friends", "guild", "formation", "equipmentInstances",
-    "dailyLogin", "eventState", "ownedCharacters", "characterShards",
-    "missions", "quests", "charProgress", "characterLocks", "shopStock", "mining", "factionWar",
-    "arena", "worldBoss", "trialTower", "explore", "campaign", "offline", "statistics",
-}
-
-local function gatherPersistent()
-    local out = {}
-    for _, key in ipairs(PERSISTED_KEYS) do
-        out[key] = state[key]
-    end
-    return out
-end
-
-local saved = Persistence.load()
+local SessionState = require("app.services.SessionState")
+local Repository = require("app.services.PlayerStateRepository")
+local repository = Repository.new({
+    storage = Persistence, keys = require("app.services.PersistentStateKeys"), now = os.time,
+    beforeSave = function(current, now)
+        Mailbox.purgeExpired(current, now)
+        MailTriggers.sync(current, now)
+    end,
+})
+SessionState.attach(state)
+local saved = repository:loadInto(state)
 local statisticsNeedsLegacySeed = saved ~= nil and type(saved.statistics) ~= "table"
 local mailNeedsLegacySeed = saved == nil
     or type(saved.mail) ~= "table"
     or type(saved.mail.messages) ~= "table"
-if saved then
-    StateMerge.deepMerge(state, saved)
-end
 
 local bootNeedsSave = false
 
@@ -496,9 +486,7 @@ end
 -- Salva o estado atual no disco. Chamada onde moeda/stamina/diamante/comida/
 -- volume/música/fundo/progresso mudam.
 function state.save()
-    Mailbox.purgeExpired(state, os.time())
-    MailTriggers.sync(state, os.time())
-    Persistence.save(gatherPersistent())
+    return repository:save(state)
 end
 
 if bootNeedsSave then state.save() end

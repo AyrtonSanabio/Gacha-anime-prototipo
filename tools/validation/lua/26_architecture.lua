@@ -31,6 +31,31 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(coins.coin==8)
 end)
 
+test("repository_separates_session_and_preserves_save_schema", function()
+    local Repo=require("app.services.PlayerStateRepository")
+    local Session=require("app.services.SessionState")
+    local S=require("app.services.StateService")
+    local recorded,clock
+    local storage={load=function()return {playerCurrency={coin=15},equipment={old=1},selectedCharacter={id=99}}end,
+        save=function(data)recorded=data;return true end}
+    local repo=Repo.new({storage=storage,keys={"playerCurrency"},now=function()return 42 end,
+        beforeSave=function(_,now)clock=now end})
+    local state={playerCurrency={coin=10,diamond=3}}
+    Session.attach(state);repo:loadInto(state)
+    assert(state.playerCurrency.coin==15 and state.playerCurrency.diamond==3 and state.equipment.old==1)
+    assert(state.selectedCharacter==nil)
+    state.selectedCharacter={id=1}
+    assert(rawget(state,"selectedCharacter")==nil and state.session.selectedCharacter.id==1)
+    state.save=function()return repo:save(state)end
+    assert(S.commit(state) and clock==42 and recorded.playerCurrency.coin==15)
+    assert(recorded.selectedCharacter==nil and recorded.session==nil)
+    assert(not S.transaction(state,function(s)s.selectedCharacter={id=2};return false end))
+    assert(state.selectedCharacter.id==1)
+    storage.save=function()return false,"disk"end
+    local ok,reason=S.transaction(state,function(s)S.spendCurrency(s,"coin",5)end)
+    assert(not ok and reason=="disk" and state.playerCurrency.coin==15)
+end)
+
 test("mode_strategies_are_injectable_and_result_is_atomic", function()
     local Service=require("app.services.BattleResultService")
     local calls,writes=0,0
