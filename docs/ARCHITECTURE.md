@@ -6,7 +6,7 @@ decisoes historicas, mas nao substituem estes contratos.
 ## Fluxo de dependencias
 
 ```text
-views --------------------> services -----------------> shared_state/persistence
+views --------------------> services -----------------> repository -> persistence
   |                            |
   +--> ui / battle             +----------------------> logic
   |       |
@@ -52,8 +52,19 @@ nao persiste diretamente.
 `StateService.lua` e a unica porta nova para commit, saldo, gasto e transacao de
 moeda. Views nao chamam `shared.save()` nem atribuem saldo diretamente.
 
-`BattleResultService` aplica recompensas, estatisticas e commit do resultado uma
-unica vez por batalha. Coeficientes de recompensa ficam em `BattleConfig`.
+`StateService.transaction` usa `UnitOfWork`: recusa, excecao e falha de save
+restauram tabelas/referencias. Saves intermediarios sao retidos; callbacks nao
+fazem I/O externo proprio.
+
+`PlayerStateRepository` recebe storage, schema e relogio. `PersistentStateKeys`
+preserva o formato do save. `SessionState` separa navegacao/selecao e oferece
+ponte para consumidores legados de shared_state. O caminho fixo do save segue
+no adaptador persistence, sem alteracao.
+
+`BattleResultService` coordena uma transacao, sem conhecer textos. As seis
+estrategias em `battle/modes` definem premios e preparacao especifica; o registro
+permite substituicao por construcao. `BattleResultPresenter` formata o resultado.
+Coeficientes continuam em `BattleConfig`.
 
 ### Apresentacao
 
@@ -90,7 +101,7 @@ roster_data + CharacterData + KitCatalog + audio/rig/art bounds
 ### Alteracao de estado
 
 ```text
-view -> StateService -> shared_state -> persistence
+view -> StateService / UnitOfWork -> PlayerStateRepository -> persistence
 ```
 
 Uma operacao de compra deve validar e debitar dentro de uma transacao do
@@ -99,7 +110,11 @@ servico, e somente depois atualizar a interface.
 ### Combate
 
 ```text
-BattleTeamBuilder -> Combat -> timeline/reaction/audio -> BattleHudFactory
+BattleSessionFactory -> BattleModeRegistry + equipes/atributos
+BattleTurnController (FSM) -> BattleChoiceController -> Combat.execute(command)
+Combat -> CharacterKits -> CharacterBehaviorRegistry / behaviors
+Combat -> domainEvents -> apresentacao + BattleReport
+BattleResultService -> estrategia do modo -> StateService / UnitOfWork
 ```
 
 `BattleSelection` valida o plano e `BattleChoiceController` coordena o ataque
@@ -108,13 +123,29 @@ no alvo executa sem popup. Suporte executa no toque do personagem. Cancelar a
 selecao do alvo nao marca a unidade como usada. `BattleChoicePanel` e
 `BattlePreview` ficam restritos a consulta explicita pelo jogador.
 
-`BattleScene` continua como composition root legado. Ao crescer, um bloco deve
-ser extraido para `app/battle` ou `app/logic`, nao acrescentado como outro
-subsistema interno da cena.
+`BattleScene` conecta entrada, apresentacao, navegacao e agendamento do Cocos.
+A factory monta a partida sem engine; o controlador possui rodadas/ordem e fases
+ready, choosing_actor, choosing_target, resolving, result_pending e finished.
+Pausa e ortogonal. A conclusao da apresentacao libera o proximo turno.
+
+`Combat.execute` aceita referencias por equipe/slot, sem cards. `domainEvents`
+contem deltas atomicos de vida, cura, escudo, SP, estados, morte/revive e autoria
+indireta. Tela/relatorio consomem o resultado do motor; eventos nao carregam nos
+ou unidades vivas. Nao equivalem a uma timeline por frame.
+
+`CharacterBehaviorRegistry` registra modulos por personagem e hooks canonicos
+onPrepare, beforeIncoming, afterHit, onTurn e afterAction. Fases ordenadas de
+compatibilidade preservam a intercalacao das regras migradas com efeitos comuns.
+Sinergias e flags compartilhadas continuam no executor; nao ha nova hierarquia
+de classes nem um event bus global.
+
+RNG por partida em `BattleRandom`; factory, estrategias e repository recebem
+suas dependencias explicitamente. Testes nao trocam servicos globais para
+executar a partida. Expansoes devem usar essas portas e contratos.
 
 ## Compatibilidade e migracao
 
-1. Nao reescrever todos os 264 personagens de uma vez.
+1. Nao reescrever todo o elenco de uma vez.
 2. Manter pontes legadas enquanto consumidores migram para a API canonica.
 3. Toda extracao precisa preservar comportamento e ganhar teste de contrato.
 4. Nenhum modulo novo pode ler cinco fontes para formar o mesmo personagem.
@@ -131,3 +162,10 @@ git status --short
 
 O primeiro comando deve terminar em `VALIDACAO COMPLETA: OK`. O simulador nao e
 aberto automaticamente.
+
+## Evidencias da refatoracao
+
+Registro e commits: `REFATORACAO_ARQUITETURA.md`. A ferramenta
+`python tools/check_behavior_equivalence.py` compara 40 partidas contra a
+revisao anterior ao registro de behaviors. A validacao publica inclui fluxo
+direto/FSM/comandos, transacoes, repository e boot com save temporario isolado.
