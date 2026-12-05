@@ -14,6 +14,7 @@ local M = {}
 local Fonts = require("app.fonts")
 local AssetLoader = require("app.ui.AssetLoader")
 local Navigation = require("app.ui.Navigation")
+local ActionButton = require("app.ui.ActionButton")
 
 local okArtBounds, ART_BOUNDS = pcall(require, "app.logic.art_bounds")
 if not okArtBounds then ART_BOUNDS = {} end
@@ -291,29 +292,7 @@ end
 -- Botao redimensionavel com hitbox e rotulo consistentes. O asset continua
 -- sendo o mesmo do prototipo; a funcao resolve escala, cor, texto e bloqueio.
 function M.actionButton(parent, text, x, y, w, h, onClick, opts)
-    opts = opts or {}
-    local asset = opts.asset or (opts.secondary and "ui_button_small.png"
-        or "ui_button_premium_wide.png")
-    local button = cc.MenuItemImage:create("hud/" .. asset, "hud/" .. asset)
-    if opts.tint then button:setColor(opts.tint) end
-    M.fitNode(button, w or 180, h or 44)
-    if opts.enabled == false then
-        button:setEnabled(false)
-        button:setColor(M.MANGA_DISABLED)
-        button:setOpacity(190)
-    else
-        button:onClicked(function()
-            M.playClick()
-            if onClick then onClick() end
-        end)
-    end
-    cc.Menu:create(button):move(x, y):addTo(parent, opts.z or 5)
-    local color = opts.textColor or (opts.secondary and M.HIFI_WHITE or M.HIFI_BLACK)
-    local label = Fonts.createBodyLabel(string.upper(text or ""), opts.size or 12, true)
-    label:setPosition(x, y)
-    label:setColor(color)
-    parent:addChild(label, (opts.z or 5) + 1)
-    return button, label
+    return ActionButton.create(M, parent, text, x, y, w, h, onClick, opts)
 end
 
 function M.circleBackdrop(parent, x, y, radius, fillColor, borderColor, z)

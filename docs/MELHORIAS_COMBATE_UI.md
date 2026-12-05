@@ -39,3 +39,9 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
   Consulta rolavel de ambas as equipes, habilidades, passivas e estados com prazo
   e consequencias dos controles. Consulta pausa o fluxo; fechar restaura a pausa.
   Nao calcula dano prometido nem chama RNG; teste de pureza incluido.
+
+- Tema: tokens de espacamento/tipografia/contraste e componente ActionButton
+  compartilhado, preservando a fachada ui.actionButton e assets explicitamente pedidos.
+  Estados primario, secundario, pressionado, perigo e desabilitado.
+- Pedido adicional: nao abrir mais o jogo na tela do usuario. Instancia isolada
+  encerrada; daqui em diante somente validacoes sem interface nesta sessao.
