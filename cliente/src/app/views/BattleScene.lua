@@ -29,7 +29,7 @@ local ScreenFxDirector = require("app.logic.CombatScreenFxDirector")
 local PresentationController = require("app.logic.CombatPresentationController")
 local Stage = require("app.logic.BattleStage")
 local BattleFacing = require("app.logic.BattleFacing")
-local BattleTeamBuilder = require("app.battle.BattleTeamBuilder")
+local BattleSessionFactory = require("app.battle.BattleSessionFactory")
 local BattleHudFactory = require("app.battle.BattleHudFactory")
 local BattleReport = require("app.logic.BattleReport")
 local BattlePreview = require("app.logic.BattlePreview")
@@ -55,7 +55,6 @@ local TEAM_TINT = {
     enemy  = { hp = cc.c4b(228, 82, 82, 255),  text = cc.c3b(255, 220, 215) },
 }
 
-local stringSeed = BattleTeamBuilder.seed
 local makeTextButton = BattleHudFactory.textButton
 local formatCombatNumber = BattleHudFactory.formatNumber
 local footGlow = BattleHudFactory.footGlow
@@ -67,9 +66,6 @@ function BattleScene:showWithScene(transition, time, more)
 end
 
 function BattleScene:onCreate()
-    local CharacterData = require("app.logic.CharacterData")
-    local Formation = require("app.logic.Formation")
-    local Progression = require("app.logic.Progression")
     local shared = require("app.shared_state")
 
     local pending = shared.pendingBattle or {
@@ -106,8 +102,8 @@ function BattleScene:onCreate()
         screen = screenFxDirector,
     })
 
-    local formationOk, formationReason = Formation.validateForBattle(shared, CharacterData)
-    if not formationOk then
+    local session, formationReason = BattleSessionFactory.new():create(shared, pending)
+    if not session then
         shared.pendingBattle = nil
         ui.toast(self, formationReason, { duration = 1.8, w = 520 })
         self:runAction(cc.Sequence:create(
@@ -117,70 +113,10 @@ function BattleScene:onCreate()
     end
     shared.pendingBattle = nil
 
-    local playerChars = BattleTeamBuilder.player(shared, Formation, CharacterData)
-    local playerUnits, playerLevels = {}, {}
-    -- playerPower e enemyBasePower precisam da MESMA base (stats de ficha):
-    -- medir o jogador pela unidade de combate inflava o poder com o
-    -- combatHpMultiplier e puxava a escala do inimigo (ate ATK) pra cima.
-    local playerPower = 0
-    for slot = 1, Config.teamSize do
-        local character = playerChars[slot]
-        local stats, level = Progression.effectiveStats(shared, character)
-        if pending.mode == "tower" then
-            require("app.logic.TrialTower").applyBlessings(shared, stats)
-        end
-        playerLevels[slot] = level
-        playerPower = playerPower + CharacterData.combatPowerFromStats(stats)
-        playerUnits[slot] = Combat.makeUnit(character, stats, "player", slot)
-    end
-
-    local seed = stringSeed(pending and pending.stageId or os.date("%Y%m%d"))
-    local enemyChars = BattleTeamBuilder.enemy(CharacterData, pending, seed, Config.teamSize)
-    local isBossBattle = pending and pending.enemy and pending.enemy.boss == true
-    local enemyBaseStats, enemyBasePower = {}, 0
-    for slot, character in ipairs(enemyChars) do
-        local enemyLevel = pending.enemyLevels and pending.enemyLevels[slot] or playerLevels[slot]
-        enemyBaseStats[slot] = CharacterData.getStatAtLevel(character, enemyLevel)
-        enemyBasePower = enemyBasePower + CharacterData.combatPowerFromStats(enemyBaseStats[slot])
-    end
-    -- Poder-alvo do MODO vale pra toda batalha que o fornecer (campanha comum,
-    -- arena, quick fight) -- antes so o chefe usava e as demais escalavam pro
-    -- poder do jogador, anulando a progressao (contrato COMBATE_6X6.md).
-    local targetPower = (pending.enemy and pending.enemy.targetPower) or playerPower
-    local enemyStatScale = targetPower / math.max(1, enemyBasePower)
-    local enemyUnits = {}
-    for slot, character in ipairs(enemyChars) do
-        local boss = isBossBattle and slot == 1
-        local slotScale = boss and enemyStatScale
-            or enemyStatScale * (isBossBattle and Config.enemy.bossMinionDifficultyFactor or 1)
-        local scaled = Combat.scaleOpponentBase(enemyBaseStats[slot], slotScale, {
-            boss = boss,
-            critRate = boss and (pending.enemy.critRate or 0.12) or 0.05,
-        })
-        scaled.id = character.id
-        scaled.name = character.name
-        scaled.type = character.charType or "atk"
-        scaled.damageType = character.damageType or 1
-        scaled.portrait = character.portrait
-        scaled.fullbody = character.fullbody
-        scaled.rarityName = character.rarityName
-        scaled.slot = slot
-        scaled.team = "enemy"
-        scaled.boss = boss
-        scaled.level = pending.enemyLevels and pending.enemyLevels[slot] or playerLevels[slot]
-        scaled.kit = Skills.kitFor(character)
-        enemyUnits[slot] = Combat.makeRawUnit(scaled)
-    end
-
-    local battle = Combat.newBattle(playerUnits, enemyUnits)
+    local playerChars = session.playerChars
+    local playerUnits, enemyUnits, battle = session.playerUnits, session.enemyUnits, session.battle
     local battleReport = BattleReport.new(playerUnits, enemyUnits)
     local resultService = BattleResultService.new()
-    if pending.mode == "tower" then
-        local bonus = require("app.logic.TrialTower").startingSpBonus(shared)
-        for _, unit in ipairs(playerUnits) do
-            unit.sp = math.min(unit.maxSp, unit.sp + bonus)
-        end
-    end
     -- Hook de captura, mesma familia de GACHA_TEST_SCENE/GACHA_TEST_SAVE_DIR que
     -- tools/capture_scenes.py ja usa. Sem ele a batalha congela no primeiro turno
     -- do jogador esperando um toque, e nenhuma captura mostra o combate rolando.

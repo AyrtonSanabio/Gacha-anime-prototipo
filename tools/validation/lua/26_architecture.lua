@@ -30,3 +30,20 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(not pcall(function() S.transaction(state,function(s) S.spendCurrency(s,"coin",2) end) end))
     assert(coins.coin==8)
 end)
+
+test("battle_session_factory_is_engine_independent", function()
+    local Factory = require("app.battle.BattleSessionFactory")
+    local Data = require("app.logic.CharacterData")
+    local ids = {}
+    for i=1,6 do ids[i]=Data.sampleRoster[i].id end
+    local function state() return { formation={slots=ids}, ownedCharacters=ids, charEquip={}, inventory={}, save=function() error("factory nao persiste") end } end
+    local factory=Factory.new({dayKey=function() return "fixed" end})
+    local a=assert(factory:create(state(), {mode="quick",enemy={targetPower=40000}}))
+    local b=assert(factory:create(state(), {mode="quick",enemy={targetPower=40000}}))
+    assert(#a.playerUnits==6 and #a.enemyUnits==6 and a.battle.player==a.playerUnits)
+    for i=1,6 do
+        assert(a.enemyUnits[i].id==b.enemyUnits[i].id and a.enemyUnits[i].hp==b.enemyUnits[i].hp)
+    end
+    local empty, reason=factory:create({formation={slots={}}})
+    assert(empty==nil and reason)
+end)

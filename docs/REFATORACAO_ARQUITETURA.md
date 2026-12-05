@@ -12,3 +12,6 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
 - Transacoes: UnitOfWork restaura tabelas, aliases e referencias em recusa,
   excecao ou falha de persistencia; saves intermediarios ficam retidos. Nao
   executar I/O externo dentro dos callbacks. Testes incluem aninhamento.
+
+- Factory: BattleSessionFactory monta atributos/equipes, aplica escala por modo
+  e SP inicial sem conhecer cenas. Recebe modulos e relogio por construcao.
