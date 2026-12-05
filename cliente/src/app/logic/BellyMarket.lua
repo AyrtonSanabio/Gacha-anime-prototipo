@@ -47,20 +47,21 @@ end
 
 -- pega a oferta i. Devolve (ok, motivo|moedas).
 function M.claim(shared, i, now)
-    ensure(shared)
-    local offer = M.OFFERS[i]
-    if not offer then return false, "oferta inválida" end
-    if M.isClaimed(shared, i, now) then return false, "já pegou nesta janela" end
-    if offer.price > 0 then
-        if shared.playerCurrency.diamond < offer.price then
-            return false, "precisa de " .. offer.price .. " diamantes"
+    return StateService.tryTransaction(shared, function(shared)
+        ensure(shared)
+        local offer = M.OFFERS[i]
+        if not offer then return false, "oferta inválida" end
+        if M.isClaimed(shared, i, now) then return false, "já pegou nesta janela" end
+        if offer.price > 0 then
+            if shared.playerCurrency.diamond < offer.price then
+                return false, "precisa de " .. offer.price .. " diamantes"
+            end
+            StateService.spendCurrency(shared, "diamond", offer.price)
         end
-        StateService.spendCurrency(shared, "diamond", offer.price)
-    end
-    shared.playerCurrency.coin = shared.playerCurrency.coin + offer.coins
-    shared.bellyMarket.claimed[i] = M.currentWindow(now)
-    if shared.save then shared.save() end
-    return true, offer.coins
+        shared.playerCurrency.coin = shared.playerCurrency.coin + offer.coins
+        shared.bellyMarket.claimed[i] = M.currentWindow(now)
+        return offer.coins
+    end)
 end
 
 return M

@@ -1,0 +1,15 @@
+# Conclusao das pendencias de arquitetura
+
+Escopo autorizado: transacoes nos fluxos financeiros, tratamento de falha de
+save, behaviors restantes, encerramento unico de batalha, eventos por efeito,
+separacao da apresentacao e dos hooks de teste da cena.
+
+Preservar ataque direto, assets, numeros e caminho do save. Nenhuma abertura do
+jogo na tela do usuario. Validacao visual permanece pendente por essa restricao.
+Cada tarefa recebe testes, revisao, commit e push proprios.
+
+## Registro
+
+- Falhas: StateService.tryTransaction distingue recusa, falha de save e excecao;
+  rollback e feito antes de devolver o erro a interface. Belly Market utiliza
+  essa fronteira e nao confirma oferta quando a gravacao falha.

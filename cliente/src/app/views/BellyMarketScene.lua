@@ -4,6 +4,7 @@ local BellyMarketScene = class("BellyMarketScene", cc.load("mvc").ViewBase)
 -- Belly Market: modal alegre com personagem/tesouros escapando da moldura.
 
 local ui = require("app.ui")
+local ActionErrors = require("app.ui.ActionErrors")
 local ShopOfferArt = require("app.shop_offer_art")
 local MarketShowcaseData = require("app.market_showcase_data")
 
@@ -223,7 +224,7 @@ function BellyMarketScene:onCreate()
             ui.playClick()
             local ok, res = BM.claim(shared, i)
             if not ok then
-                ui.toast(self, res)
+                ui.toast(self, ActionErrors.message(res))
                 return
             end
             StateService.commit(shared)

@@ -57,6 +57,28 @@ function M.transaction(state, mutate)
     return UnitOfWork.run(state, mutate, M.commit)
 end
 
+-- Fronteira para a UI: distingue recusa de regra, falha de save e excecao.
+-- Nunca retorna sucesso antes da gravacao nem deixa alteracoes em uma falha.
+function M.tryTransaction(state, mutate)
+    local rejected,saving=false,false
+    local ok, accepted, value, extra=pcall(UnitOfWork.run,state,function(current)
+        local result, detail=mutate(current)
+        rejected=result==false
+        return result,detail
+    end,function(current)
+        saving=true
+        local result,reason=M.commit(current)
+        saving=false
+        return result,reason
+    end)
+    if not ok then return false,saving and "save" or "operation",accepted end
+    if not accepted then
+        if rejected then return false,value end
+        return false,"save",value
+    end
+    return true,value,extra
+end
+
 function M.selfTest()
     local saves = 0
     local state = {
