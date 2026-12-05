@@ -318,12 +318,24 @@ function M.pickSupportTarget(battle, attacker, keyword)
     return attacker
 end
 
-function M.decideAction(battle, unit)
+function M.decideAction(battle, unit, opts)
     local action
-    if unit.sp >= unit.maxSp and not Effects.isSilenced(unit) then action = "ultimate"
+    if not (opts and opts.holdUltimate) and unit.sp >= unit.maxSp
+        and not Effects.isSilenced(unit) then action = "ultimate"
     elseif unit.charge >= unit.maxCharge then action = "charged"
     else action = "basic" end
     return CharacterKits.overrideAction(unit, action)
+end
+
+-- Consulta pura: nao avanca efeitos, consome recursos nem altera a IA.
+function M.playerActions(battle, unit)
+    if not M.isAlive(unit) then return {} end
+    local automatic = M.decideAction(battle, unit)
+    local out = { automatic }
+    if automatic == "ultimate" then
+        out[#out + 1] = M.decideAction(battle, unit, { holdUltimate = true })
+    end
+    return out
 end
 
 function M.applySkillEffect(skill, attacker, target, recipient)

@@ -30,3 +30,5 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 ## Registro
 
 - Planejamento: regras, arquitetura, Git e modulos atuais conferidos.
+- Regra de guardar ultimate: consulta pura `Combat.playerActions`; IA preservada.
+  Contrato cobre SP, carga, uso posterior, silencio, ataque forcado e unidade morta.
