@@ -34,6 +34,7 @@ local BattleHudFactory = require("app.battle.BattleHudFactory")
 local BattleReport = require("app.logic.BattleReport")
 local BattlePreview = require("app.logic.BattlePreview")
 local BattleSelection = require("app.battle.BattleSelection")
+local BattleTurnController = require("app.battle.BattleTurnController")
 local BattleChoiceController = require("app.battle.BattleChoiceController")
 local BattleChoicePanel = require("app.battle.BattleChoicePanel")
 local BattleInspection = require("app.battle.BattleInspection")
@@ -143,14 +144,10 @@ function BattleScene:onCreate()
         testStartedAt = testStartedAt or now
         require("app.log").write("COMBAT_TEST", string.format("%.3f", now - testStartedAt), ...)
     end
-    local battleOver, resultPending, paused, fast = false, false, false, false
-    local order, orderIndex = {}, 1
-    local round = 1
+    local flow = BattleTurnController.new(battle, { maxRounds = Config.maxRounds })
+    local fast = false
     local cards = { player = {}, enemy = {} }
     local history = {}
-    local playerActed = {}
-    local awaitingPlayerChoice = false
-    local awaitingTargetChoice = false
     local selectedAttacker
     local validTargetSet = {}
     local playerChoiceCallback
@@ -219,8 +216,8 @@ function BattleScene:onCreate()
 
     local resumeAfterInspection
     local inspector = BattleInspection.new({
-        isPaused = function() return paused end,
-        setPaused = function(value) paused = value end,
+        isPaused = function() return flow.paused end,
+        setPaused = function(value) flow.paused = value end,
         showPanel = function(opts) BattleChoicePanel.show(self, opts) end,
         resume = function() if resumeAfterInspection then resumeAfterInspection() end end,
     })
@@ -409,8 +406,8 @@ function BattleScene:onCreate()
         ultimateTag:setVisible(false)
 
         local function onTap()
-            if paused then return end
-            if awaitingTargetChoice and targetChoiceCallback then
+            if flow.paused then return end
+            if flow:is("choosing_target") and targetChoiceCallback then
                 if enemy then
                     if validTargetSet[unit] then targetChoiceCallback(unit) end
                 else
@@ -421,7 +418,7 @@ function BattleScene:onCreate()
                 end
                 return
             end
-            if not enemy and awaitingPlayerChoice and playerChoiceCallback then
+            if not enemy and flow:is("choosing_actor") and playerChoiceCallback then
                 playerChoiceCallback(unit)
                 return
             end
@@ -607,17 +604,17 @@ function BattleScene:onCreate()
     -- resolve exclusivamente cards que a regra atual permite selecionar.
     local battleInputCard
     local function selectableCards()
-        if paused or battleOver then return nil end
-        if awaitingTargetChoice then return cards.enemy end
-        if awaitingPlayerChoice then return cards.player end
+        if flow.paused or flow:is("finished") then return nil end
+        if flow:is("choosing_target") then return cards.enemy end
+        if flow:is("choosing_actor") then return cards.player end
         return nil
     end
 
     local function cardIsSelectable(card)
         if not card or card.dead or not Combat.isAlive(card.unit) then return false end
-        if awaitingTargetChoice then return card.enemy and validTargetSet[card.unit] == true end
-        if awaitingPlayerChoice then
-            return not card.enemy and not playerActed[card.unit.slot]
+        if flow:is("choosing_target") then return card.enemy and validTargetSet[card.unit] == true end
+        if flow:is("choosing_actor") then
+            return not card.enemy and not flow.acted[card.unit.slot]
         end
         return false
     end
@@ -797,13 +794,13 @@ function BattleScene:onCreate()
 
         local ultimateReady = not card.enemy and unit.sp >= unit.maxSp
             and not Effects.isSilenced(unit)
-        local playerSelectable = not card.enemy and awaitingPlayerChoice and not paused
-            and not playerActed[unit.slot]
+        local playerSelectable = not card.enemy and flow:is("choosing_actor") and not flow.paused
+            and not flow.acted[unit.slot]
         -- quem ja foi escolhido continua marcado enquanto o alvo nao sai: sem
         -- isso o jogador perdia de vista quem ia atacar no meio da escolha.
         local isAttacker = selectedAttacker == unit
         local targetSelectable = false
-        if card.enemy and awaitingTargetChoice and selectedAttacker and not paused then
+        if card.enemy and flow:is("choosing_target") and selectedAttacker and not flow.paused then
             targetSelectable = validTargetSet[unit] == true
         end
 
@@ -822,7 +819,7 @@ function BattleScene:onCreate()
         card.hudUltimateGlow:setVisible(ultimateReady and not highlighted)
         card.plateBg:setColor(highlighted and cc.c3b(38, 34, 16) or cc.c3b(8, 11, 18))
         card.plateBg:setOpacity(highlighted and 250 or 246)
-        local choiceActive = awaitingPlayerChoice or awaitingTargetChoice
+        local choiceActive = flow:is("choosing_actor") or flow:is("choosing_target")
         local interactive = not choiceActive or playerSelectable or targetSelectable or isAttacker
         card.bodyHit:setEnabled(interactive)
         card.hudHit:setEnabled(interactive)
@@ -1017,20 +1014,20 @@ function BattleScene:onCreate()
     end
 
     local function refreshQueue()
-        if awaitingTargetChoice then
+        if flow:is("choosing_target") then
             queueLabel:setString("Toque no inimigo com o brilho laranja "
                 .. "(ou num aliado para trocar o atacante)")
             return
         end
-        if awaitingPlayerChoice then
+        if flow:is("choosing_actor") then
             queueLabel:setString("Sua vez: brilho dourado = disponivel, vermelho = ultimate pronta")
             return
         end
         local names = {}
-        for index = orderIndex, math.min(#order, orderIndex + 5) do
-            if Combat.isAlive(order[index]) then
-                names[#names + 1] = order[index].team == "player"
-                    and "SUA ESCOLHA" or ui.compactCharacterName(order[index])
+        for index = flow.index, math.min(#flow.order, flow.index + 5) do
+            if Combat.isAlive(flow.order[index]) then
+                names[#names + 1] = flow.order[index].team == "player"
+                    and "SUA ESCOLHA" or ui.compactCharacterName(flow.order[index])
             end
         end
         queueLabel:setString("Proximos: " .. (#names > 0 and table.concat(names, " > ") or "novo round"))
@@ -1040,13 +1037,12 @@ function BattleScene:onCreate()
     -- atacante NAO entra em playerActed enquanto o alvo nao e confirmado, entao
     -- cancelar nao consome a acao dele.
     cancelTargetChoice = function()
-        if not awaitingTargetChoice or battleOver then return end
+        if not flow:is("choosing_target") or flow:is("finished") then return end
         if selection then selection:cancel() end
-        awaitingTargetChoice = false
         targetChoiceCallback = nil
         selectedAttacker = nil
         validTargetSet = {}
-        awaitingPlayerChoice = true
+        flow:transition("choosing_actor")
         playerChoiceCallback = activePlayerChoice
         actionLabel:setString("SUA VEZ: toque em quem vai atacar")
         refreshAll()
@@ -1340,15 +1336,13 @@ function BattleScene:onCreate()
     end
 
     local function showResult(playerWon)
-        if battleOver then return end
-        resultPending = false
-        battleOver = true
-        awaitingPlayerChoice, awaitingTargetChoice = false, false
+        if flow:is("finished") then return end
+        flow:finish()
         playerChoiceCallback, targetChoiceCallback = nil, nil
         audio.playSound(playerWon and "sounds/sfx_victory.mp3" or "sounds/sfx_defeat.mp3")
         local nextScene = pending and pending.returnScene or "MainScene"
         local reportSnapshot = battleReport:snapshot()
-        local result = resultService:finish(shared, pending, playerChars, playerWon, round, reportSnapshot)
+        local result = resultService:finish(shared, pending, playerChars, playerWon, flow.round, reportSnapshot)
         local resultText = result.resultText
         BattleReportOverlay.show(self, ui, {
             playerWon = playerWon,
@@ -1362,18 +1356,21 @@ function BattleScene:onCreate()
     local processNext
     local runTestAction
     local function scheduleNext(delay)
-        if battleOver or resultPending or paused or scheduled
-            or awaitingPlayerChoice or awaitingTargetChoice then return end
+        if flow:is("finished") or flow:is("result_pending") or flow.paused or scheduled
+            or flow:is("choosing_actor") or flow:is("choosing_target") then return end
         scheduled = true
         self:runAction(cc.Sequence:create(
             cc.DelayTime:create(delay or (fast and Config.fastActionInterval or Config.actionInterval)),
             cc.CallFunc:create(function()
                 scheduled = false
+                if flow:is("resolving") then flow:completeAction(false) end
                 processNext()
             end)))
     end
 
     local function resolveTurn(unit, forcedTarget, forcedAction)
+        if testSequenceActive and flow:is("resolving") then flow:completeAction(false) end
+        flow:beginAction()
         local hpSnapshot = captureVisualHp()
         local event = Combat.unitTurn(battle, unit, forcedAction, forcedTarget)
         local presentationResult = { cinematicPlayed = false, duration = 0 }
@@ -1403,8 +1400,7 @@ function BattleScene:onCreate()
         end
         refreshAll()
         if Combat.checkOver(battle) then
-            resultPending = true
-            awaitingPlayerChoice, awaitingTargetChoice = false, false
+            flow:completeAction(true)
             playerChoiceCallback, targetChoiceCallback = nil, nil
             self:runAction(cc.Sequence:create(
                 cc.DelayTime:create(math.max(.30,
@@ -1424,7 +1420,6 @@ function BattleScene:onCreate()
                 end)))
             return
         end
-        if orderIndex > #order then round = round + 1 end
         refreshQueue()
         -- so a acao que REALMENTE foi para a cinematica ganha o intervalo longo;
         -- o que resolve no palco mantem o ritmo normal do combate.
@@ -1443,83 +1438,65 @@ function BattleScene:onCreate()
     resumeAfterInspection = function() scheduleNext(0.1) end
 
     processNext = function()
-        if battleOver or resultPending or paused or awaitingPlayerChoice
-            or awaitingTargetChoice then return end
-        if #order == 0 or orderIndex > #order then
-            if round > Config.maxRounds then
-                showResult(Combat.teamHpPct(playerUnits) >= Combat.teamHpPct(enemyUnits))
-                return
-            end
-            battle.round = round
-            order = Combat.buildTurnOrder(battle)
-            orderIndex = 1
-            playerActed = {}
-            roundLabel:setString("ROUND " .. round .. " / " .. Config.maxRounds)
-        end
-
-        local unit = order[orderIndex]
-        orderIndex = orderIndex + 1
-        if unit and Combat.isAlive(unit) then
-            if unit.team == "player" then
-                local choices = Combat.availableActors(battle, "player", playerActed)
-                if #choices > 0 then
-                    awaitingPlayerChoice = true
-                    testTrace("CHOICE_READY", "actors", #choices)
-                    actionLabel:setString("SUA VEZ: toque em quem vai atacar")
-                    selection = BattleSelection.new(battle, playerActed)
-                    local controller = BattleChoiceController.new({
-                        battle = battle, selection = selection, autoPlay = autoPlay,
-                        isBlocked = function() return paused or battleOver or resultPending end,
-                        restart = function(chosen)
-                            cancelTargetChoice()
-                            awaitingPlayerChoice = true
-                            if chosen then activePlayerChoice(chosen) end
-                        end,
-                        chooseTarget = function(chosen, accept)
-                            awaitingPlayerChoice, awaitingTargetChoice = false, true
-                            selectedAttacker = chosen
-                            validTargetSet = {}
-                            for _, candidate in ipairs(Combat.playerTargetPolicy(battle, chosen, selection.action).targets) do
-                                validTargetSet[candidate] = true
-                            end
-                            playerChoiceCallback = nil
-                            actionLabel:setString("ESCOLHA O ALVO DE " .. ui.compactCharacterName(chosen))
-                            targetChoiceCallback = function(target)
-                                if awaitingTargetChoice then accept(target) end
-                            end
-                            refreshAll()
-                            refreshQueue()
-                        end,
-                        commit = function(plan)
-                            awaitingPlayerChoice, awaitingTargetChoice = false, false
-                            playerChoiceCallback, targetChoiceCallback = nil, nil
-                            selectedAttacker, validTargetSet = nil, {}
-                            refreshAll()
-                            resolveTurn(plan.actor, plan.target, plan.action)
-                        end,
-                    })
-                    activePlayerChoice = function(chosen)
-                        if awaitingPlayerChoice then controller:selectActor(chosen) end
+        local step = flow:next()
+        if not step then return end
+        if step.kind == "timeout" then showResult(step.won); return end
+        roundLabel:setString("ROUND " .. flow.round .. " / " .. Config.maxRounds)
+        if step.kind == "player" then
+            local choices = step.choices
+            testTrace("CHOICE_READY", "actors", #choices)
+            actionLabel:setString("SUA VEZ: toque em quem vai atacar")
+            selection = BattleSelection.new(battle, flow.acted)
+            local controller = BattleChoiceController.new({
+                battle = battle, selection = selection, autoPlay = autoPlay,
+                isBlocked = function() return flow.paused or flow:is("finished") or flow:is("result_pending") end,
+                restart = function(chosen)
+                    cancelTargetChoice()
+                    flow:transition("choosing_actor")
+                    if chosen then activePlayerChoice(chosen) end
+                end,
+                chooseTarget = function(chosen, accept)
+                    flow:transition("choosing_target")
+                    selectedAttacker = chosen
+                    validTargetSet = {}
+                    for _, candidate in ipairs(Combat.playerTargetPolicy(battle, chosen, selection.action).targets) do
+                        validTargetSet[candidate] = true
                     end
-                    playerChoiceCallback = activePlayerChoice
+                    playerChoiceCallback = nil
+                    actionLabel:setString("ESCOLHA O ALVO DE " .. ui.compactCharacterName(chosen))
+                    targetChoiceCallback = function(target)
+                        if flow:is("choosing_target") then accept(target) end
+                    end
                     refreshAll()
                     refreshQueue()
-                    if autoPlay then
-                        self:runAction(cc.Sequence:create(
-                            cc.DelayTime:create(0.45),
-                            cc.CallFunc:create(function()
-                                if playerChoiceCallback then playerChoiceCallback(choices[1]) end
-                            end)))
-                    end
-                    return
-                end
-            else
-                resolveTurn(unit)
-                return
+                end,
+                commit = function(plan)
+                    flow:beginAction()
+                    playerChoiceCallback, targetChoiceCallback = nil, nil
+                    selectedAttacker, validTargetSet = nil, {}
+                    refreshAll()
+                    resolveTurn(plan.actor, plan.target, plan.action)
+                end,
+            })
+            activePlayerChoice = function(chosen)
+                if flow:is("choosing_actor") then controller:selectActor(chosen) end
             end
+            playerChoiceCallback = activePlayerChoice
+            refreshAll()
+            refreshQueue()
+            if autoPlay then
+                self:runAction(cc.Sequence:create(
+                    cc.DelayTime:create(0.45),
+                    cc.CallFunc:create(function()
+                        if playerChoiceCallback then playerChoiceCallback(choices[1]) end
+                    end)))
+            end
+            return
+        elseif step.kind == "enemy" then
+            resolveTurn(step.unit)
+            return
         end
         refreshAll()
-        if orderIndex > #order then round = round + 1 end
         refreshQueue()
         scheduleNext()
     end
@@ -1533,14 +1510,14 @@ function BattleScene:onCreate()
     makeTextButton(self, "DESISTIR", display.right - 298,
         display.bottom + 28, 110, 48,
         function(label)
-            if battleOver or resultPending then return end
+            if flow:is("finished") or flow:is("result_pending") then return end
             if not desistirArmado then
                 desistirArmado = true
                 label:setString("CONFIRMA?")
                 return
             end
             label:setString("DESISTIR")
-            paused = false
+            flow.paused = false
             showResult(false)
         end, { danger = true })
 
@@ -1548,10 +1525,10 @@ function BattleScene:onCreate()
     pauseLabel = makeTextButton(self, "PAUSAR", display.right - 180,
         display.bottom + 28, 110, 48,
         function(label)
-            paused = not paused
-            label:setString(paused and "CONTINUAR" or "PAUSAR")
+            flow.paused = not flow.paused
+            label:setString(flow.paused and "CONTINUAR" or "PAUSAR")
             refreshAll()
-            if not paused and not awaitingPlayerChoice and not awaitingTargetChoice then
+            if not flow.paused and not flow:is("choosing_actor") and not flow:is("choosing_target") then
                 scheduleNext(0.1)
             end
         end)
@@ -1564,7 +1541,7 @@ function BattleScene:onCreate()
 
     makeTextButton(self, "INSPECIONAR", display.left + 80,
         display.bottom + 28, 132, 48, function()
-            if battleOver or resultPending then return end
+            if flow:is("finished") or flow:is("result_pending") then return end
             local lines = {}
             for _, team in ipairs({ playerUnits, enemyUnits }) do
                 lines[#lines + 1] = team == playerUnits and "SUA EQUIPE" or "INIMIGOS"
@@ -1579,7 +1556,7 @@ function BattleScene:onCreate()
     ui.backButton(self, function()
         -- Retirada na Arena conta como DERROTA: sem isso dava pra sair antes
         -- do fim e repetir sem consumir tentativa nem perder rank.
-        if pending.mode == "arena" and not battleOver then
+        if pending.mode == "arena" and not flow:is("finished") then
             ui.confirm(self, "Desistir conta como DERROTA na Arena. Sair?", function()
                 local Arena = require("app.logic.Arena")
                 Arena.resolveBattle(shared, pending.arena, false, nil, true)

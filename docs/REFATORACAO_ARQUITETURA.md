@@ -15,3 +15,6 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
 
 - Factory: BattleSessionFactory monta atributos/equipes, aplica escala por modo
   e SP inicial sem conhecer cenas. Recebe modulos e relogio por construcao.
+
+- Controlador/FSM: BattleTurnController controla ordem, rodadas, unidades usadas
+  e transicoes explicitas. A cena consulta fases e apresenta; pausa e independente.
