@@ -47,3 +47,4 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
   revives e autoria do dano indireto. Eventos contem dados, nunca unidades/nos
   vivos. Tela e BattleReport consomem o mesmo resultado; removida reconstrucao
   de dano na cena. Eventos representam deltas da acao, nao timestamps por frame.
+- Revisao: conclusao de acao invalida e rejeitada antes de alterar a rodada. Limite padrao vem do BattleConfig. Teste integrado sem renderer percorre selecao direta, FSM, comandos e compara relatorio por eventos ao contrato anterior.

@@ -31,6 +31,61 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(coins.coin==8)
 end)
 
+test("headless_direct_flow_and_event_reports_match_legacy_contract", function()
+    local C=require("app.logic.Combat")
+    local Flow=require("app.battle.BattleTurnController")
+    local Selection=require("app.battle.BattleSelection")
+    local Choice=require("app.battle.BattleChoiceController")
+    local Report=require("app.logic.BattleReport")
+    local a=C.makeRawUnit({id=20029,name="A",hp=1000,atk=100,team="player",slot=1})
+    local b=C.makeRawUnit({id=20030,name="B",hp=1000,atk=100,team="enemy",slot=1})
+    local battle=C.newBattle({a},{b},{random=function(lo,hi)if lo then return lo end;return .5 end})
+    local flow=Flow.new(battle,{maxRounds=4})
+    local oldReport,newReport=Report.new({a},{b}),Report.new({a},{b})
+    local actions=0
+    local function execute(actor,action,target)
+        flow:beginAction()
+        local beforeA,beforeB=a.hp,b.hp
+        local event=assert(C.execute(battle,{actor={team=actor.team,slot=actor.slot},action=action,
+            target=target and {team=target.team,slot=target.slot}}))
+        local changes={{unit=a,before=beforeA,after=a.hp},{unit=b,before=beforeB,after=b.hp}}
+        local indirect={}
+        for _,dot in ipairs(event.tick and event.tick.events or {})do
+            indirect[#indirect+1]={target=actor,source=dot.source,amount=dot.amount,kind=dot.key}
+        end
+        for _,u in ipairs({a,b})do for _,d in ipairs(u._indirectDamageEvents or {})do
+            indirect[#indirect+1]={target=u,source=d.source,amount=d.amount,kind=d.kind}
+        end end
+        oldReport:record(actor,changes,indirect)
+        newReport:recordEvents(actor,event.domainEvents)
+        for _,team in ipairs({"player","enemy"})do
+            local x,y=oldReport:snapshot()[team][1],newReport:snapshot()[team][1]
+            assert(x.damageDealt==y.damageDealt and x.damageReceived==y.damageReceived and x.remainingHp==y.remainingHp)
+        end
+        actions=actions+1
+        if C.checkOver(battle)then flow:completeAction(true);flow:finish()
+        else flow:completeAction(false)end
+    end
+    for _=1,30 do
+        if flow:is("finished")then break end
+        local step=assert(flow:next())
+        if step.kind=="timeout"then flow:finish()
+        elseif step.kind=="enemy"then execute(step.unit)
+        elseif step.kind=="player"then
+            local chosen=step.choices[1]
+            local controller=Choice.new({battle=battle,selection=Selection.new(battle,flow.acted),
+                isBlocked=function()return flow.paused end,
+                chooseTarget=function(unit,accept)flow:transition("choosing_target");accept(C.validTargets(battle,unit)[1])end,
+                commit=function(plan)execute(plan.actor,plan.action,plan.target)end,
+                showPanel=function()error("popup proibido")end})
+            controller:selectActor(chosen)
+        end
+    end
+    assert(flow:is("finished") and actions>1)
+    local round=flow.round
+    assert(not pcall(function()flow:completeAction(false)end) and flow.round==round)
+end)
+
 test("combat_commands_emit_serializable_events_for_report", function()
     local C=require("app.logic.Combat")
     local Report=require("app.logic.BattleReport")

@@ -11,7 +11,7 @@ local EDGES = {
 }
 function M.new(battle, opts)
     opts=opts or {}
-    return setmetatable({battle=battle,combat=opts.combat or DefaultCombat,maxRounds=opts.maxRounds or 32,
+    return setmetatable({battle=battle,combat=opts.combat or DefaultCombat,maxRounds=opts.maxRounds or DefaultCombat.CONFIG.maxRounds,
         phase="ready",paused=false,round=1,order={},index=1,acted={}},M)
 end
 function M:is(phase) return self.phase==phase end
@@ -23,6 +23,7 @@ end
 function M:canAdvance() return not self.paused and self:is("ready") end
 function M:beginAction() self:transition("resolving") end
 function M:completeAction(pending)
+    assert(self:is("resolving"), "nenhuma acao em resolucao")
     if pending then self:transition("result_pending");return end
     if self.index>#self.order then self.round=self.round+1 end
     self:transition("ready")
