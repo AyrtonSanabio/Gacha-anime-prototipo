@@ -448,23 +448,12 @@ function M.confirm(parent, message, onConfirm, opts)
         root:removeFromParent()
     end
 
-    local cancel = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
-        :onClicked(function() M.playClick(); close() end)
-    M.fitNode(cancel, 170, 46)
-    cc.Menu:create(cancel):move(display.cx - 105, y + 42):addTo(root, 3)
-    M.label(root, "CANCELAR", display.cx - 105, y + 42, 14, cc.c3b(255, 255, 255))
-        :setLocalZOrder(4)
-
-    local accept = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function()
-            M.playClick()
-            close()
-            if onConfirm then onConfirm() end
-        end)
-    M.fitNode(accept, 170, 46)
-    cc.Menu:create(accept):move(display.cx + 105, y + 42):addTo(root, 3)
-    M.label(root, "CONFIRMAR", display.cx + 105, y + 42, 14, cc.c3b(255, 255, 255))
-        :setLocalZOrder(4)
+    M.actionButton(root, "CANCELAR", display.cx - 105, y + 42, 170, 44,
+        close, { secondary = true, z = 3 })
+    M.actionButton(root, "CONFIRMAR", display.cx + 105, y + 42, 170, 44, function()
+        close()
+        if onConfirm then onConfirm() end
+    end, { z = 3, danger = opts.danger })
     return true
 end
 

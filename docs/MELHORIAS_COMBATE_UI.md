@@ -45,3 +45,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
   Estados primario, secundario, pressionado, perigo e desabilitado.
 - Pedido adicional: nao abrir mais o jogo na tela do usuario. Instancia isolada
   encerrada; daqui em diante somente validacoes sem interface nesta sessao.
+
+- Controles comuns migrados: confirmacoes globais, rodape e relatorio de batalha
+  usam o mesmo botao, area clicavel inteira e altura de 44px. Desistir tem estado
+  de perigo; textos longos dos modais indicam a rolagem.

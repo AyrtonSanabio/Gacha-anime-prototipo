@@ -1,15 +1,13 @@
 local ui = require("app.ui")
 local M = {}
 
-function M.textButton(parent, text, x, y, width, z, onClick)
-    ui.creamPanel(parent, x - width / 2, y - 16, width, 32, z)
-    local label = cc.Label:createWithSystemFont(text, "Arial", 13)
-    label:setColor(cc.c3b(25, 25, 25))
-    local item = cc.MenuItemLabel:create(label):onClicked(function()
-        ui.playClick()
-        onClick(label)
-    end)
-    cc.Menu:create(item):move(x, y):addTo(parent, z + 1)
+function M.textButton(parent, text, x, y, width, z, onClick, opts)
+    opts = opts or {}
+    opts.z = z
+    local label
+    local button
+    button, label = ui.actionButton(parent, text, x, y, width, 44,
+        function() onClick(label) end, opts)
     return label
 end
 

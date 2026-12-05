@@ -1808,8 +1808,8 @@ function BattleScene:onCreate()
     -- do estado acontecem igual -- nada de caminho paralelo.
     -- Confirmacao em dois toques porque a acao e irreversivel e custa a batalha.
     local desistirArmado = false
-    makeTextButton(self, "DESISTIR", display.right - 256,
-        display.bottom + 28, 94, 48,
+    makeTextButton(self, "DESISTIR", display.right - 298,
+        display.bottom + 28, 110, 48,
         function(label)
             if battleOver or resultPending then return end
             if not desistirArmado then
@@ -1820,11 +1820,11 @@ function BattleScene:onCreate()
             label:setString("DESISTIR")
             paused = false
             showResult(false)
-        end)
+        end, { danger = true })
 
     local pauseLabel
-    pauseLabel = makeTextButton(self, "PAUSAR", display.right - 154,
-        display.bottom + 28, 94, 48,
+    pauseLabel = makeTextButton(self, "PAUSAR", display.right - 180,
+        display.bottom + 28, 110, 48,
         function(label)
             paused = not paused
             label:setString(paused and "CONTINUAR" or "PAUSAR")
@@ -1833,8 +1833,8 @@ function BattleScene:onCreate()
                 scheduleNext(0.1)
             end
         end)
-    makeTextButton(self, "VEL. 1x", display.right - 52,
-        display.bottom + 28, 94, 48,
+    makeTextButton(self, "VEL. 1x", display.right - 62,
+        display.bottom + 28, 110, 48,
         function(label)
             fast = not fast
             label:setString(fast and "VEL. 2x" or "VEL. 1x")

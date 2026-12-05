@@ -1,4 +1,5 @@
 local ui = require("app.ui")
+local Theme = require("app.ui.Theme")
 local M = {}
 
 -- Um unico modal por escolha; o bloqueador impede toques vazarem para o palco.
@@ -28,6 +29,10 @@ function M.show(parent, opts)
     scroll:setInnerContainerSize(cc.size(w - 48, innerHeight))
     text:setPosition(0, innerHeight - 4)
     scroll:jumpToTop()
+    if innerHeight > textHeight then
+        ui.label(root, "ARRASTE O TEXTO PARA LER MAIS", display.cx,
+            y + h - 52, Theme.font.caption, ui.INK_TEXT):setLocalZOrder(3)
+    end
     local closed = false
     local function close()
         if closed then return false end
@@ -37,11 +42,11 @@ function M.show(parent, opts)
     end
     for index, option in ipairs(opts.options or {}) do
         ui.actionButton(root, option.text, display.cx, y + 52 + (#opts.options - index + 1) * 52,
-            w - 48, 44, function()
+            w - Theme.spacing.large * 2, Theme.control.height, function()
                 if close() and option.run then option.run() end
             end, { z = 4, secondary = option.secondary, size = 15 })
     end
-    ui.actionButton(root, opts.cancelText or "VOLTAR", display.cx, y + 30, 180, 40,
+    ui.actionButton(root, opts.cancelText or "VOLTAR", display.cx, y + 30, 180, Theme.control.height,
         function() if close() and opts.onCancel then opts.onCancel() end end,
         { z = 4, secondary = true, size = 14 })
     return { close = close }

@@ -123,16 +123,9 @@ function BattleReportOverlay.show(scene, ui, options)
     addTeamColumn(root, ui, "EQUIPE INIMIGA", report.enemy, rightX, listTop,
         colWidth, rowHeight, report.maxValue or 1, cc.c3b(255, 132, 118))
 
-    local buttonW, buttonH = 164, 34
-    addRect(root, cx - buttonW / 2, panelY + 12, buttonW, buttonH,
-        cc.c4b(245, 194, 20, 255), 4)
-    local buttonLabel = cc.Label:createWithSystemFont("CONTINUAR", "Arial", 14)
-    buttonLabel:setColor(cc.c3b(22, 22, 24))
-    local button = cc.MenuItemLabel:create(buttonLabel):onClicked(function()
-        ui.playClick()
+    ui.actionButton(root, "CONTINUAR", cx, panelY + 33, 180, 44, function()
         if options.onContinue then options.onContinue() end
-    end)
-    cc.Menu:create(button):move(cx, panelY + 29):addTo(root, 5)
+    end, { z = 5 })
     return root
 end
 
