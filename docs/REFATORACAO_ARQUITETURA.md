@@ -41,3 +41,9 @@ tarefa recebe validacao publica, revisao do diff, commit e push em master.
   Prova adicional: `python tools/check_behavior_equivalence.py` compara 40
   partidas contra 349f9d2, cobrindo os IDs registrados. Eventos, atributos e
   estados finais identicos. Validacao publica: 72 grupos aprovados.
+
+- Command/eventos: Combat.execute recebe referencias por equipe/slot. O motor
+  produz domainEvents com deltas atomicos de vida, escudo, SP, estados, mortes,
+  revives e autoria do dano indireto. Eventos contem dados, nunca unidades/nos
+  vivos. Tela e BattleReport consomem o mesmo resultado; removida reconstrucao
+  de dano na cena. Eventos representam deltas da acao, nao timestamps por frame.

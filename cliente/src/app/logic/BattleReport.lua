@@ -132,6 +132,19 @@ function BattleReport:record(actor, hpChanges, indirectDamage)
     end
 end
 
+-- Consumidor dos eventos autoritativos, sem ler cards ou recalcular a batalha.
+function BattleReport:recordEvents(actor, events)
+    local changes,indirect={},{}
+    for _,event in ipairs(events or {})do
+        if event.kind=="health_changed" then
+            changes[#changes+1]={unit=event.target,before=event.before,after=event.after}
+        elseif event.kind=="damage_source" then
+            indirect[#indirect+1]={target=event.target,source=event.source,amount=event.amount,kind=event.cause}
+        end
+    end
+    self:record(actor,changes,indirect)
+end
+
 function BattleReport:snapshot()
     local out = {
         player = {},

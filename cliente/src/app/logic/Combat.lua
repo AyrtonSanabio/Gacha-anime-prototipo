@@ -20,6 +20,7 @@ local BattleRandom = require("app.logic.BattleRandom")
 local Skills = require("app.logic.Skills")
 local Effects = require("app.logic.Effects")
 local CharacterKits = require("app.logic.CharacterKits")
+local BattleEvents = require("app.logic.BattleEvents")
 local BEATS = require("app.logic.CharacterData").CLASS_BEATS
 local CLASS_CRIT = require("app.logic.CharacterData").CLASS_CRIT_BONUS
 
@@ -561,7 +562,7 @@ function M.resolveAction(battle, attacker, action, forcedTarget)
     return event
 end
 
-function M.unitTurn(battle, unit, forcedAction, forcedTarget)
+local function resolveUnitTurn(battle, unit, forcedAction, forcedTarget)
     if not M.isAlive(unit) then return nil end
     local wasStunned = Effects.isStunned(unit)
     local wasSilenced = Effects.isSilenced(unit)
@@ -591,6 +592,30 @@ function M.unitTurn(battle, unit, forcedAction, forcedTarget)
     CharacterKits.afterAction(battle, event)
     event.tick, event.bossPhase = tick, phase
     return event, tick
+end
+
+function M.unitTurn(battle,unit,forcedAction,forcedTarget)
+    if not M.isAlive(unit) then return nil end
+    local before=BattleEvents.capture(battle)
+    local event,tick=resolveUnitTurn(battle,unit,forcedAction,forcedTarget)
+    if event then event.domainEvents=BattleEvents.finish(before,unit,event) end
+    return event,tick
+end
+
+-- Command: referencias por equipe/slot; nunca recebe um card ou sprite.
+function M.execute(battle,command)
+    local function find(ref)
+        if not ref or (ref.team~="player" and ref.team~="enemy")then return nil end
+        for _,u in ipairs(M.teamOf(battle,ref.team))do if u.slot==ref.slot then return u end end
+    end
+    if type(command)~="table" then return nil,"command" end
+    local actor=find(command.actor)
+    if not actor or not M.isAlive(actor)then return nil,"actor" end
+    if command.action and command.action~="basic" and command.action~="charged"
+        and command.action~="ultimate" then return nil,"action" end
+    local target=find(command.target)
+    if command.target and not target then return nil,"target" end
+    return M.unitTurn(battle,actor,command.action,target)
 end
 
 function M.buildTurnOrder(battle)

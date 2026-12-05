@@ -267,7 +267,9 @@ def validate_ui_comfort_contract() -> str:
         and "onCancel = function() setCinematicStageVisible(true) end" in battle_scene
     ), "cinematica deve ocultar copias do palco e restaurar no cancelamento"
     assert (
-        "battleReport:record(unit, hpChanges, collectIndirectDamage(event, unit))" in battle_scene
+        "battleReport:recordEvents(unit, event.domainEvents)" in battle_scene
+        and "captureVisualHp" not in battle_scene
+        and "collectIndirectDamage" not in battle_scene
         and "BattleReportOverlay.show" in battle_scene
         and "DelayTime:create(3.0)" not in battle_scene
         and "damageDealt" in battle_report

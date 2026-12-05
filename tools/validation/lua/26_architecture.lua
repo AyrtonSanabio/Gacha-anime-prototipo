@@ -31,6 +31,40 @@ test("transactions_restore_graph_and_defer_persistence", function()
     assert(coins.coin==8)
 end)
 
+test("combat_commands_emit_serializable_events_for_report", function()
+    local C=require("app.logic.Combat")
+    local Report=require("app.logic.BattleReport")
+    local Effects=require("app.logic.Effects")
+    local a=C.makeRawUnit({id=-1,name="A",hp=1000,atk=100,team="player",slot=1})
+    local b=C.makeRawUnit({id=-2,name="B",hp=1000,atk=10,team="enemy",slot=1})
+    local battle=C.newBattle({a},{b},{random=function(lo,hi)if lo then return lo end;return .5 end})
+    local report=Report.new({a},{b})
+    local before=b.hp
+    local command={actor={team="player",slot=1},action="basic",target={team="enemy",slot=1}}
+    local event=assert(C.execute(battle,command))
+    assert(#event.domainEvents>0 and event.domainEvents[1].sequence==1)
+    report:recordEvents(a,event.domainEvents)
+    assert(report:snapshot().enemy[1].damageReceived==before-b.hp)
+    local frozen
+    for _,e in ipairs(event.domainEvents)do
+        assert(not e.target._battle and e.target.hp==nil)
+        if e.kind=="health_changed" then frozen=e.after end
+    end
+    b.hp=b.hp+1
+    assert(frozen~=b.hp,"evento nao aponta para estado mutavel")
+    local value=b.hp
+    assert(C.execute(battle,{actor={team="player",slot=99}})==nil and b.hp==value)
+    Effects.apply(b,"poison",{mag=.1,dur=2,source={team="player",slot=1,id=a.id}})
+    event=C.execute(battle,{actor={team="enemy",slot=1}})
+    local attribution=false
+    for _,e in ipairs(event.domainEvents)do
+        if e.kind=="damage_source" then attribution=e.source.team=="player" and e.source.slot==1 end
+    end
+    assert(attribution)
+    report:recordEvents(b,event.domainEvents)
+    assert(report:snapshot().player[1].damageDealt>before-value)
+end)
+
 test("character_behavior_registry_extends_without_executor_changes", function()
     local R=require("app.characters.CharacterBehaviorRegistry")
     local C=require("app.logic.Combat")

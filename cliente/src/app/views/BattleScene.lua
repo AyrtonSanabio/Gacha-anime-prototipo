@@ -18,6 +18,7 @@ local BattleScene = class("BattleScene", ViewBase)
 
 local ui = require("app.ui")
 local Combat = require("app.logic.Combat")
+local BattleEvents = require("app.logic.BattleEvents")
 local Config = require("app.logic.BattleConfig")
 local Effects = require("app.logic.Effects")
 local Skills = require("app.logic.Skills")
@@ -865,54 +866,20 @@ function BattleScene:onCreate()
         refreshAliveLabel()
     end
 
-    local function captureVisualHp()
-        local snapshot = {}
-        for _, team in pairs(cards) do
-            for _, card in ipairs(team) do
-                snapshot[#snapshot + 1] = { card = card, hp = card.unit.hp }
-            end
-        end
-        return snapshot
-    end
-
-    local function holdResolvedHp(snapshot)
+    local function holdResolvedHp(events)
         local changes = {}
-        for _, entry in ipairs(snapshot or {}) do
-            local card, before = entry.card, entry.hp
-            local after = card.unit.hp
-            if before ~= after then
-                card.visualHp = before
-                if after <= 0 and not card.dead then card.deathPending = true end
-                changes[#changes + 1] = { card = card, before = before, after = after }
+        for _, entry in ipairs(events or {}) do
+            if entry.kind == "health_changed" then
+                local ref = entry.target
+                local card = cards[ref.team] and cards[ref.team][ref.slot]
+                if card then
+                    card.visualHp = entry.before
+                    if entry.after <= 0 and not card.dead then card.deathPending = true end
+                    changes[#changes + 1] = { card = card, before = entry.before, after = entry.after }
+                end
             end
         end
         return changes
-    end
-
-    local function collectIndirectDamage(event, actingUnit)
-        local collected = {}
-        for _, dot in ipairs((event and event.tick and event.tick.events) or {}) do
-            collected[#collected + 1] = {
-                source = dot.source,
-                target = actingUnit,
-                amount = dot.amount,
-                kind = dot.key,
-            }
-        end
-        for _, team in ipairs({ battle.player, battle.enemy }) do
-            for _, target in ipairs(team) do
-                for _, damage in ipairs(target._indirectDamageEvents or {}) do
-                    collected[#collected + 1] = {
-                        source = damage.source,
-                        target = target,
-                        amount = damage.amount,
-                        kind = damage.kind,
-                    }
-                end
-                target._indirectDamageEvents = nil
-            end
-        end
-        return collected
     end
 
     local function addHistory(text, color)
@@ -1372,13 +1339,13 @@ function BattleScene:onCreate()
     local function resolveTurn(unit, forcedTarget, forcedAction)
         if testSequenceActive and flow:is("resolving") then flow:completeAction(false) end
         flow:beginAction()
-        local hpSnapshot = captureVisualHp()
-        local event = Combat.unitTurn(battle, unit, forcedAction, forcedTarget)
+        local event = Combat.execute(battle, { actor = BattleEvents.reference(unit),
+            action = forcedAction, target = BattleEvents.reference(forcedTarget) })
         local presentationResult = { cinematicPlayed = false, duration = 0 }
         if event then
             testTrace(event.action or forcedAction or "none", "ACTION_START", unit.name)
-            local hpChanges = holdResolvedHp(hpSnapshot)
-            battleReport:record(unit, hpChanges, collectIndirectDamage(event, unit))
+            local hpChanges = holdResolvedHp(event.domainEvents)
+            battleReport:recordEvents(unit, event.domainEvents)
             local text = eventText(event)
             actionLabel:setString(text)
             addHistory(text, unit.team == "player" and cc.c3b(150, 205, 255) or cc.c3b(255, 155, 150))
