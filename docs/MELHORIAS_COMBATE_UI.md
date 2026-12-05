@@ -54,3 +54,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - Menus de personagens: Formacao, acoes do Crew e evolucao de nivel/estrela
   usam os mesmos botoes e tipografia. Geometria das telas preservada para nao
   sobrepor controles compactos; novos botoes amplos mantem 44px por padrao.
+
+- Resultado extraido para BattleResultService: recompensas por modo, estatisticas
+  e commit fora da tela. Protecao contra aplicacao duplicada. Recompensas da
+  batalha rapida movidas para BattleConfig sem alterar os valores.

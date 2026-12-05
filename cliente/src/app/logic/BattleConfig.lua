@@ -47,6 +47,7 @@ local M = {
     spWhenHit = 10,
     maxDirectDamagePct = 0.55,
     quickFightPower = 90000,
+    quickRewards = { coinBase = 500, coinPerRound = 50, xpBase = 300, xpPerRound = 40 },
 
     formationRowOrder = { "front", "back" },
     formationRows = {

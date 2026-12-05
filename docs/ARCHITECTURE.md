@@ -50,6 +50,9 @@ nao persiste diretamente.
 `StateService.lua` e a unica porta nova para commit, saldo, gasto e transacao de
 moeda. Views nao chamam `shared.save()` nem atribuem saldo diretamente.
 
+`BattleResultService` aplica recompensas, estatisticas e commit do resultado uma
+unica vez por batalha. Coeficientes de recompensa ficam em `BattleConfig`.
+
 ### Apresentacao
 
 - `app/views`: composicao de cenas e entrada do usuario.
