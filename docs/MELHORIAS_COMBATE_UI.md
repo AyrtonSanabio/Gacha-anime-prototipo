@@ -116,3 +116,12 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - `da8e534` refactor(combate): extrai controlador de escolha com testes sem janela
 - `1d1dfb3` fix(combate): informa alvos impostos e consulta confusao sem sorteio
 - `029bad5` fix(combate): preserva pausa em todas as consultas de personagens
+
+## Continuacao autorizada
+
+Manter prioridades 1, 2, 7 e 8, commits/pushes por minitarefa e nenhuma abertura
+do jogo na tela do usuario.
+
+- Estados no retrato: todos os efeitos contam para os avisos e a polaridade;
+  controles e negativos tem prioridade nos quatro chips. Excedentes mostram +N.
+  Contrato cobre atordoamento/silencio depois de cinco reforcos, limites e pureza.

@@ -41,6 +41,7 @@ local BattleResultService = require("app.services.BattleResultService")
 local BattleReportOverlay = require("app.views.BattleReportOverlay")
 local HudIdle = require("app.hud_idle_data")
 local StatusCatalog = require("app.characters.CharacterStatusCatalog")
+local StatusPresentation = require("app.logic.BattleStatusPresentation")
 
 -- Cores dos realces de chao. Regra do projeto: destaque de personagem e SEMPRE
 -- brilho, nunca moldura retangular (docs/PALCO_DE_BATALHA_2026-07-23.md, sec. 4).
@@ -430,16 +431,14 @@ function BattleScene:onCreate()
 
     local function addStatusBadges(card, unit)
         card.statusRoot:removeAllChildren()
-        local effects = Effects.activeList(unit)
-        local count = math.min(4, #effects)
-        local negativeCount, positiveCount = 0, 0
-        local stunned, silenced
+        local summary = StatusPresentation.summarize(Effects.activeList(unit), 4)
+        local effects = summary.visible
+        local count = #effects
+        local negativeCount, positiveCount = summary.negativeCount, summary.positiveCount
+        local stunned, silenced = summary.stunned, summary.silenced
         for index = 1, count do
             local effect = effects[index]
             local negative = effect.polarity == "negative"
-            if negative then negativeCount = negativeCount + 1 else positiveCount = positiveCount + 1 end
-            stunned = stunned or effect.key == "stun" or effect.key == "control"
-            silenced = silenced or effect.key == "silence"
             local x = (index - (count + 1) / 2) * 30
             -- Lua 5.1 nao tem goto: o caminho do sprite e o do chip ficam num
             -- if/else, e o sprite so vence se o asset existir de fato.
@@ -464,6 +463,11 @@ function BattleScene:onCreate()
                     .. (numero and tostring(numero) or "")
                 ui.titleLabel(card.statusRoot, text, x, 0, 8, cc.c3b(18, 18, 18))
             end
+        end
+
+        if summary.hiddenCount > 0 then
+            ui.label(card.statusRoot, "+" .. summary.hiddenCount, 70, 0, 11,
+                cc.c3b(255, 232, 170))
         end
 
         if negativeCount > 0 then
