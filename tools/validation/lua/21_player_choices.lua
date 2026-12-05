@@ -32,3 +32,29 @@ test("player_can_hold_ultimate", function()
     a.hp = 0
     assert(#Combat.playerActions(battle, a) == 0)
 end)
+
+test("battle_selection_cancel_and_confirm", function()
+    local Combat = require("app.logic.Combat")
+    local Selection = require("app.battle.BattleSelection")
+    local a = Combat.makeRawUnit({ id = -1, name = "A", hp = 10000, team = "player", slot = 1 })
+    local b = Combat.makeRawUnit({ id = -2, name = "B", hp = 10000, team = "enemy", slot = 1 })
+    local battle = Combat.newBattle({ a }, { b })
+    a.sp = a.maxSp
+    local acted = {}
+    local s = Selection.new(battle, acted)
+    assert(not s:selectActor(b) and not s:selectAction("ultimate"))
+    assert(s:selectActor(a) and not s:selectAction("invalida"))
+    assert(s:selectAction("basic") and s:needsTarget())
+    assert(not s:selectTarget(a) and s:confirm() == nil)
+    assert(s:selectTarget(b))
+    s:cancel()
+    assert(not acted[1] and a.sp == a.maxSp and s:confirm() == nil)
+    assert(s:selectActor(a) and s:selectAction("basic") and s:selectTarget(b))
+    b.hp = 0
+    assert(s:confirm() == nil and not acted[1])
+    b.hp = b.maxHp
+    local plan = s:confirm()
+    assert(plan.actor == a and plan.target == b and plan.action == "basic")
+    assert(acted[1] and s:confirm() == nil and not s:selectActor(a))
+    assert(a.sp == a.maxSp and b.hp == b.maxHp, "confirmar entrega um plano; nao resolve combate")
+end)

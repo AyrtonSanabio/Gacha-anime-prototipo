@@ -32,3 +32,6 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - Planejamento: regras, arquitetura, Git e modulos atuais conferidos.
 - Regra de guardar ultimate: consulta pura `Combat.playerActions`; IA preservada.
   Contrato cobre SP, carga, uso posterior, silencio, ataque forcado e unidade morta.
+- Escolha e confirmacao: `BattleSelection` concentra validacao e cancelamento;
+  `BattleChoicePanel` mostra opcoes e exige confirmacao inclusive para suporte.
+  Nenhum gasto acontece na selecao. Autoplay e ensaio de coreografia preservados.
