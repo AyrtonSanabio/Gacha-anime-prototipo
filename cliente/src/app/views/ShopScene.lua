@@ -1,4 +1,6 @@
-local StateService = require("app.services.StateService")
+local ShopConfig=require("app.logic.ShopConfig")
+local EconomyActions=require("app.services.PlayerEconomyService").new()
+local ActionErrors=require("app.ui.ActionErrors")
 
 local ShopScene = class("ShopScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
@@ -173,15 +175,8 @@ function ShopScene:onCreate()
             local card = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
                 :onClicked(function()
                     playClick()
-                    local balance = shared.playerCurrency[it.currency]
-                    if balance < it.price then
-                        toast(self, it.currency == "diamond" and "Diamantes insuficientes" or "Moeda insuficiente")
-                        return
-                    end
-                    StateService.spendCurrency(shared, it.currency, it.price)
-                    if not EquipmentInstances.grant(shared, it.key, 1) then
-                        shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
-                    end
+                    local ok,reason=EconomyActions:buy(shared,it)
+                    if not ok then toast(self,ActionErrors.message(reason));return end
                     if it.currency == "coin" then
                         coinLabel:setString(ui.formatAmount(shared.playerCurrency.coin))
                     else
@@ -191,7 +186,6 @@ function ShopScene:onCreate()
                     -- moeda que já existia
                     audio.playSound("sounds/sfx_coin.mp3")
                     audio.playSound("sounds/sfx_purchase.mp3")
-                    StateService.commit(shared)
                     local owned = it.gearSlot and EquipmentInstances.countByKey(shared, it.key)
                         or shared.inventory[it.key]
                     toast(self, "Comprou " .. it.name .. "! (" .. owned .. " no inventário)")
@@ -256,10 +250,9 @@ function ShopScene:onCreate()
     local refreshBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function()
             playClick()
-            local ok, cost, reason = ShopStock.doRefresh(shared, ITEMS)
+            local ok, reason = EconomyActions:refresh(shared, ITEMS)
             if not ok then
-                toast(self, reason == "limit" and "Limite diário de atualizações atingido"
-                    or ("Precisa de " .. cost .. " diamantes"))
+                toast(self, ActionErrors.message(reason))
                 return
             end
             diamondLabel:setString(ui.formatAmount(shared.playerCurrency.diamond))
@@ -274,22 +267,16 @@ function ShopScene:onCreate()
     local mysteryBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function()
             playClick()
-            local COST = 100
-            if shared.playerCurrency.diamond < COST then toast(self, "Precisa de 100 diamantes"); return end
-            StateService.spendCurrency(shared, "diamond", COST)
-            local it = ITEMS[math.random(#ITEMS)]
-            if not EquipmentInstances.grant(shared, it.key, 1) then
-                shared.inventory[it.key] = (shared.inventory[it.key] or 0) + 1
-            end
+            local ok,it=EconomyActions:mystery(shared,ITEMS)
+            if not ok then toast(self,ActionErrors.message(it));return end
             diamondLabel:setString(ui.formatAmount(shared.playerCurrency.diamond))
-            StateService.commit(shared)
             audio.playSound("sounds/sfx_purchase.mp3")
             toast(self, "Misteriosa: " .. it.name .. "!")
         end)
     mysteryBtn:setScaleX(0.20)
     mysteryBtn:setScaleY(0.22)
     cc.Menu:create(mysteryBtn):move(cx, dockY):addTo(self, 9)
-    label(self, "CAIXA MISTERIOSA  100d", cx, dockY, 11, ui.HIFI_BLACK):setLocalZOrder(10)
+    label(self, "CAIXA MISTERIOSA  " .. ShopConfig.mysteryCost .. "d", cx, dockY, 11, ui.HIFI_BLACK):setLocalZOrder(10)
 
     local miningBtn = cc.MenuItemImage:create("hud/ui_button_small.png", "hud/ui_button_small.png")
         :onClicked(function() playClick(); self:getApp():enterScene("MiningScene") end)

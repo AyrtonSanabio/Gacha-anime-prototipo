@@ -13,3 +13,7 @@ Cada tarefa recebe testes, revisao, commit e push proprios.
 - Falhas: StateService.tryTransaction distingue recusa, falha de save e excecao;
   rollback e feito antes de devolver o erro a interface. Belly Market utiliza
   essa fronteira e nao confirma oferta quando a gravacao falha.
+
+- PlayerEconomyService aplica custo/premio/save atomicamente em compra, caixa
+  misteriosa, refresh, recrutamento multiplo, equipamento, nivel, pedra e estrela.
+  As quatro telas so atualizam visual/som/revelacao depois de sucesso persistido.

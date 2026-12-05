@@ -1,3 +1,5 @@
+local EconomyActions=require("app.services.PlayerEconomyService").new()
+local ActionErrors=require("app.ui.ActionErrors")
 local StateService = require("app.services.StateService")
 
 local EquipmentScene = class("EquipmentScene", cc.load("mvc").ViewBase)
@@ -118,13 +120,11 @@ function EquipmentScene:onCreate()
             ui.actionButton(self, instance.level >= EquipmentInstances.config.maxLevel
                 and "MÁXIMO" or ("UP " .. ui.formatAmount(cost)),
                 x + cardW / 2, y + 12, 140, 30, function()
-                    local ok, reason, paid = EquipmentInstances.upgrade(shared, instance.id)
+                    local ok, reason = EconomyActions:equipment(shared,"upgrade",instance.id)
                     if not ok then
-                        ui.toast(self, reason == "max" and "Peça no nível máximo"
-                            or ("Moeda insuficiente: " .. ui.formatAmount(paid or cost)))
+                        ui.toast(self,ActionErrors.message(reason))
                         return
                     end
-                    StateService.commit(shared)
                     audio.playSound("sounds/sfx_gear_tier_up.mp3")
                     self:getApp():enterScene("EquipmentScene")
                 end, { size = 9 })

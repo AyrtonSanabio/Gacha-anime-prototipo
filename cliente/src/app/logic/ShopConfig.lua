@@ -1,0 +1,1 @@
+return { mysteryCost=100 }

@@ -1,4 +1,5 @@
-local StateService = require("app.services.StateService")
+local EconomyActions=require("app.services.PlayerEconomyService").new()
+local ActionErrors=require("app.ui.ActionErrors")
 
 local CharacterDetailScene = class("CharacterDetailScene", cc.load("mvc").ViewBase)
 
@@ -196,8 +197,8 @@ function CharacterDetailScene:onCreate()
             hit:setScaleY(86 / 110)
             hit:onClicked(function()
                 ui.playClick()
-                EquipmentInstances.equip(shared, instance.id, character.id, idx)
-                StateService.commit(shared)
+                local ok,reason=EconomyActions:equipment(shared,"equip",instance.id,character.id,idx)
+                if not ok then ui.toast(self,ActionErrors.message(reason));return end
                 audio.playSound("sounds/sfx_equip.mp3")
                 root:removeFromParent()
                 refresh(true)
@@ -226,8 +227,8 @@ function CharacterDetailScene:onCreate()
             ui.playClick()
             local instanceId = equippedInstanceId(sd.idx)
             if instanceId then
-                EquipmentInstances.unequip(shared, instanceId)
-                StateService.commit(shared)
+                local ok,reason=EconomyActions:equipment(shared,"unequip",instanceId)
+                if not ok then ui.toast(self,ActionErrors.message(reason));return end
                 refresh(true)
                 ui.toast(self, gear.label .. " removido (nível preservado)")
             else
@@ -562,37 +563,18 @@ function CharacterDetailScene:onCreate()
     -- ações (iguais às de antes: potes de XP, fragmentos, pedras)
     ----------------------------------------------------------------
     local function doLevelUp()
-        if Progression.get(shared, character.id).level >= Progression.MAX_LEVEL then
-            ui.toast(self, "Este personagem já está no nível máximo")
-            return
-        end
-        for _, key in ipairs(XP_ORDER) do
-            if (shared.inventory[key] or 0) > 0 then
-                shared.inventory[key] = shared.inventory[key] - 1
-                local gained = Progression.addXp(shared, character.id, XP_VALUE[key])
-                StateService.commit(shared)
-                audio.playSound("sounds/sfx_level_ding.mp3")
-                ui.toast(self, gained > 0 and ("Subiu " .. gained .. " nível(is)!") or "XP adicionado")
-                refresh(true)
-                return
-            end
-        end
-        ui.toast(self, "Sem potes de XP no inventário")
+        local ok,gained=EconomyActions:levelUp(shared,character.id,XP_ORDER,XP_VALUE)
+        if not ok then ui.toast(self,ActionErrors.message(gained));return end
+        audio.playSound("sounds/sfx_level_ding.mp3")
+        ui.toast(self,gained>0 and ("Subiu "..gained.." nivel(is)!") or "XP adicionado")
+        refresh(true)
     end
     local function useStone(color)
-        for lvl = 3, 1, -1 do
-            local key = "stone_" .. color .. lvl
-            if (shared.inventory[key] or 0) > 0 then
-                shared.inventory[key] = shared.inventory[key] - 1
-                Progression.useStone(shared, character.id, color, lvl)
-                StateService.commit(shared)
-                audio.playSound("sounds/sfx_upgrade.mp3")
-                ui.toast(self, "Pedra " .. color .. " usada")
-                refresh(true)
-                return
-            end
-        end
-        ui.toast(self, "Sem pedra dessa cor")
+        local ok,reason=EconomyActions:useStone(shared,character.id,color)
+        if not ok then ui.toast(self,ActionErrors.message(reason));return end
+        audio.playSound("sounds/sfx_upgrade.mp3")
+        ui.toast(self,"Pedra "..color.." usada")
+        refresh(true)
     end
 
     local btnY = display.bottom + H * 0.095
@@ -607,16 +589,13 @@ function CharacterDetailScene:onCreate()
     self:addChild(lvLock, 7)
 
     ui.actionButton(self, "SUBIR ESTRELA", starBtnX, btnY, upgradeBtnW, upgradeBtnH, function()
-            local ok, cost, reason = Progression.starUp(shared, character)
+            local ok, reason = EconomyActions:starUp(shared, character)
             if ok then
-                StateService.commit(shared)
                 audio.playSound("sounds/sfx_star_up.mp3")
                 ui.toast(self, "Estrela +1!")
                 refresh(true)
-            elseif reason == "max" then
-                ui.toast(self, "Este personagem ja possui " .. Progression.MAX_STARS .. " estrelas")
             else
-                ui.toast(self, "Precisa de " .. cost .. " fragmentos")
+                ui.toast(self,ActionErrors.message(reason))
             end
         end, { z = 5, size = 14 })
     starLock = ui.safeSprite("ui_lock.png")

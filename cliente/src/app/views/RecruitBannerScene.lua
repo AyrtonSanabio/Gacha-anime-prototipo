@@ -1,4 +1,5 @@
-local StateService = require("app.services.StateService")
+local EconomyActions=require("app.services.PlayerEconomyService").new()
+local ActionErrors=require("app.ui.ActionErrors")
 
 local ViewBase = cc.load("mvc").ViewBase
 local RecruitBannerScene = class("RecruitBannerScene", ViewBase)
@@ -381,30 +382,9 @@ function RecruitBannerScene:onCreate()
     end
 
     local function doRolls(poolKey, n, isFree)
-        local pool = Recruit.POOLS[poolKey]
-        if not Recruit.hasCandidates(animeName, classFilter) then
-            ui.toast(self, "Este anime nao tem personagens dessa classe")
-            return false
-        end
-        if not isFree then
-            local price = Recruit.priceFor(poolKey, n)
-            if shared.playerCurrency[pool.currency] < price then
-                ui.toast(self, (pool.currency == "coin" and "Moedas" or "Diamantes") .. " insuficientes (" .. price .. ")")
-                return false
-            end
-            StateService.spendCurrency(shared, pool.currency, price)
-            audio.playSound("sounds/sfx_coin.mp3")
-        end
-        local results = {}
-        for i = 1, n do
-            local r = Recruit.rollOne(shared, animeName, poolKey, classFilter)
-            if not r then ui.toast(self, "Anime sem elenco"); return false end
-            results[#results + 1] = r
-        end
-        if isFree then Recruit.markFreeUsed(shared, animeSlug, poolKey) end
-        -- conta cada PUXADA, não cada clique: um x10 valia 1 na missão diária
-        shared.events.taskProgress.recruitsDone = shared.events.taskProgress.recruitsDone + n
-        StateService.commit(shared)
+        local ok,results=EconomyActions:recruit(shared,animeName,animeSlug,poolKey,n,isFree,classFilter)
+        if not ok then ui.toast(self,ActionErrors.message(results));return false end
+        if not isFree then audio.playSound("sounds/sfx_coin.mp3")end
         refreshPity()
         -- os dois contadores usam ui.formatAmount (igual à criação, lá em cima):
         -- com tostring o diamante pulava de "100M" pra "99999850" na 1ª puxada
