@@ -78,7 +78,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
   BattleInspection. Ambas pausam o fluxo, impedem modais duplicados e retomam
   uma unica vez; pausa manual e preservada. Testes sem janela incluidos.
 
-## Verificacao final e limites
+## Verificacao do primeiro lote e limites
 
 - Prioridades 1, 2, 7 e 8 implementadas em etapas pequenas.
 - `python tools/validate_game.py`: 61 grupos aprovados, 237 Lua compilados,
@@ -131,3 +131,26 @@ do jogo na tela do usuario.
   Contratos de arquitetura acompanham a nova fronteira.
 - Modais de acao: geometria compartilhada e testada para titulo, texto rolavel e botoes sem sobreposicao; titulos longos quebram linha dentro do painel. Tamanhos logicos de 320x240 a 1136x640 cobertos sem janela.
 - Previa: controles, exaustao e custos de vida aparecem antes da descricao. Contrato/Embrulho compartilham coeficientes com a execucao via BattleConfig; consultas nao gastam vida. Estados booleanos nao imprimem true/false e prazos longos aparecem como persistentes sujeitos ao kit.
+
+### Verificacao da continuacao
+
+- `python tools/validate_game.py`: 65 grupos aprovados, 240 Lua compilados,
+  254 personagens, 177 itens e 2116 visuais verificados.
+- Nenhuma instancia do jogo foi iniciada nesta continuacao. Testes de layout
+  verificam geometria logica; a aparencia no renderer continua sem nova inspecao.
+- Modelo de estados cobre prioridade de controles, todos os negativos,
+  excedentes, icones e contagem; a bateria de batalhas usa a funcao real.
+- Geometria de titulo/corpo/botoes coberta em cinco tamanhos, com zero a duas
+  acoes; textos longos sao rolaveis e o titulo fica delimitado.
+- Previa cobre booleanos, persistencia, custos de vida e avisos de bloqueio,
+  inclusive a ordem em que atordoamento/possessao impedem a cobranca de efeitos.
+- Leitura dos modulos modificados e integracoes revisada; diff sem erros.
+- BattleScene passou de 1824 para 1684 linhas nesta continuacao, com a
+  apresentacao dos estados concentrada no renderer e no modelo puro.
+
+### Commits da continuacao
+
+- `76deaec` fix(combate): prioriza controles e sinaliza estados excedentes
+- `a4f5e22` refactor(combate): extrai apresentacao dos estados e usa contrato real
+- `bbb0da6` style(combate): delimita titulos e separa areas dos modais
+- `bb8eed1` feat(combate): explica restricoes e custos antes de confirmar
