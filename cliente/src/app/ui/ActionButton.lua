@@ -15,7 +15,7 @@ end
 
 function M.create(ui, parent, text, x, y, w, h, onClick, opts)
     opts = opts or {}
-    local style = Theme.button(opts)
+    local style = Theme.button({ secondary = opts.secondary, danger = opts.danger, size = opts.size })
     w, h = w or 180, h or style.height
     local button
     if opts.asset then
@@ -36,6 +36,10 @@ function M.create(ui, parent, text, x, y, w, h, onClick, opts)
     label:setScale(math.min(1, (w - style.padding * 2) / math.max(1, size.width),
         (h - 8) / math.max(1, size.height)))
     local enabled = opts.enabled ~= false
+    if not enabled then
+        local disabled = Theme.button({ enabled = false })
+        label:setColor(cc.c3b(disabled.text[1], disabled.text[2], disabled.text[3]))
+    end
     button:setEnabled(enabled)
     button:onClicked(function()
         if not enabled then return end
