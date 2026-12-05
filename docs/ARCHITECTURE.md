@@ -64,6 +64,8 @@ unica vez por batalha. Coeficientes de recompensa ficam em `BattleConfig`.
 - `app/battle`: componentes visuais e montagem da apresentacao de batalha.
 
 Uma view pode orquestrar modulos, mas regras de negocio novas devem sair dela.
+`BattleStatusRenderer` desenha marcas/chips; `BattleStatusPresentation` decide
+prioridade, contagem e icones sem engine. A cena nao duplica essas regras.
 
 ### Infraestrutura
 

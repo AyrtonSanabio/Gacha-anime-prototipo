@@ -350,10 +350,15 @@ def validate_ui_comfort_contract() -> str:
     )
     assert "if enemyUnits[slot] then" in battle_scene, (
         "BattleScene deve aceitar equipes inimigas menores que seis unidades")
-    assert "STATUS_SHORT" not in battle_scene and "StatusCatalog.activeMarkers" in battle_scene, (
-        "BattleScene deve consumir apresentacao e marcas dos catalogos")
-    assert "controlRoot" in battle_scene and "hudBaseColor" in battle_scene, (
-        "BattleScene deve diferenciar controle e polaridade no retrato")
+    status_renderer = (SRC / "app" / "battle" / "BattleStatusRenderer.lua").read_text(
+        encoding="utf-8-sig"
+    )
+    assert "STATUS_SHORT" not in battle_scene and (
+        "StatusRenderer.updateMarker" in battle_scene
+        and "StatusCatalog.activeMarkers" in status_renderer
+    ), "BattleScene deve consumir marcas pelo renderer e catalogo canonicos"
+    assert "controlRoot" in status_renderer and "hudBaseColor" in battle_scene, (
+        "renderer deve diferenciar controle e polaridade no retrato")
     assert 'floatNumber(targetCard, "ERROU"' in battle_scene, (
         "erro precisa de leitura propria sobre o alvo")
     assert 'CombatAudio.feedback("critical")' in battle_scene, (

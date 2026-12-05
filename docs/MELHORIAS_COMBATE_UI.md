@@ -125,3 +125,7 @@ do jogo na tela do usuario.
 - Estados no retrato: todos os efeitos contam para os avisos e a polaridade;
   controles e negativos tem prioridade nos quatro chips. Excedentes mostram +N.
   Contrato cobre atordoamento/silencio depois de cinco reforcos, limites e pureza.
+
+- Estados, extracao: BattleStatusRenderer concentra marcas, chips, polaridade
+  e avisos. Icones e contagem ficam no modelo puro; BattleScene apenas delega.
+  Contratos de arquitetura acompanham a nova fronteira.

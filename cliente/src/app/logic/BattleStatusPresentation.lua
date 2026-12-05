@@ -29,4 +29,35 @@ function M.summarize(effects, limit)
     return out
 end
 
+-- Estados defensivos ganham arte propria em vez do quadradinho colorido.
+-- A chave e o key do efeito; buff so cai em def_up quando o atributo e DEF.
+local ICONE_STATUS = {
+    shield = "status_shield.png",
+    frankyRebuild = "status_shield.png",
+    susanoo = "status_shield.png",
+    shieldDown = "status_shield_broken.png",
+    undying = "status_immune.png",
+    deathWard = "status_immune.png",
+}
+function M.iconFor(effect)
+    if effect.key == "buff" and (effect.stat == "def" or effect.stat == "defPhysical"
+            or effect.stat == "defMagical") then
+        return "status_def_up.png"
+    end
+    return ICONE_STATUS[effect.key]
+end
+
+-- Numero que vai no chip. Acumulo guarda { value = N } e estado booleano
+-- guarda value = true -- pegar `value` cru imprimia "SSJtrue" no chip e, no
+-- caminho do icone, comparava booleano com numero e derrubava o refreshCard
+-- inteiro: sem brilho de alvo e sem toque, a batalha travava.
+-- Duracoes de 90+ sao "ate o fim da batalha" e nao viram numero.
+function M.chipValue(effect)
+    if type(effect.value) == "number" and effect.value > 1 then return effect.value end
+    if type(effect.dur) == "number" and effect.dur > 0 and effect.dur < 90 then
+        return effect.dur
+    end
+    return nil
+end
+
 return M

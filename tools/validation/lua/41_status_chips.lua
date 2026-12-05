@@ -18,14 +18,8 @@ test("status_chip_value_types", function()
     local Effects = require("app.logic.Effects")
     local Combat = require("app.logic.Combat")
 
-    -- copia fiel do contagemDe() de views/BattleScene.lua
-    local function contagemDe(effect)
-        if type(effect.value) == "number" and effect.value > 1 then return effect.value end
-        if type(effect.dur) == "number" and effect.dur > 0 and effect.dur < 90 then
-            return effect.dur
-        end
-        return nil
-    end
+    -- Exercita a implementacao usada pelo renderer, sem uma copia paralela.
+    local contagemDe = require("app.logic.BattleStatusPresentation").chipValue
 
     local pool = {}
     for _, c in ipairs(CharacterData.sampleRoster) do
