@@ -77,3 +77,42 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - Revisao: consulta individual e consulta das equipes agora compartilham
   BattleInspection. Ambas pausam o fluxo, impedem modais duplicados e retomam
   uma unica vez; pausa manual e preservada. Testes sem janela incluidos.
+
+## Verificacao final e limites
+
+- Prioridades 1, 2, 7 e 8 implementadas em etapas pequenas.
+- `python tools/validate_game.py`: 61 grupos aprovados, 237 Lua compilados,
+  254 personagens e 2116 visuais verificados. Sem `--runtime`.
+- Contratos novos: guardar SP/carga, cancelar/confirmar, alvos impostos e
+  confusao sem RNG, previa somente leitura, manual/autoplay/suporte,
+  estados de botoes e contraste, resultado unico, ganchos dos kits e pausa.
+- Corpos extraidos de CharacterTurnHooks e CharacterTeamReactions comparados
+  com a revisao inicial: regras identicas, exceto nomes/parametros de integracao.
+- `git diff --check` aprovado. Revisao dos modulos novos e das integracoes feita.
+- Uma unica instancia com save isolado foi usada antes do pedido de parar.
+  Escolha de atacante/acao, realces de alvos e previa de confirmacao observados.
+  A instancia foi encerrada assim que solicitado; nao houve novas aberturas.
+- A aparencia final do tema e das telas migradas nao foi validada visualmente.
+  As verificacoes posteriores usam logica, sintaxe, contratos e adaptador da UI
+  sem janela. Isso nao equivale a um teste completo do renderer ou das animacoes.
+- Capturas locais e logs estao em `_test_output/improvements_20261205` e `tmp`;
+  nao fazem parte do pacote versionado.
+- O estilo de manga, assets e contratos de save existentes foram preservados.
+  Nenhum backend novo foi introduzido.
+
+## Commits das minitarefas
+
+- `4bd9fb8` docs: divide melhorias de combate e interface em minitarefas
+- `4c663ab` feat(combate): permite guardar ultimate sem consumir SP
+- `fb7d0f9` feat(combate): adiciona escolha de acao com confirmacao e cancelamento
+- `8acc5b4` feat(combate): exibe previa e consulta de habilidades e estados
+- `78c728f` refactor(ui): centraliza tema e botoes com estados e contraste
+- `aeef25b` style(ui): padroniza confirmacoes e controles de combate
+- `11aaedd` fix(ui): restaura estado visual ao reativar botoes
+- `a2ea261` style(personagens): unifica controles de formacao e evolucao
+- `0cb0d99` refactor(combate): extrai resultado e protege recompensas duplicadas
+- `e58d834` refactor(kits): separa ciclo de turno e expiracao dos personagens
+- `fbcf757` refactor(kits): isola reacoes de equipe e ordem de queda
+- `da8e534` refactor(combate): extrai controlador de escolha com testes sem janela
+- `1d1dfb3` fix(combate): informa alvos impostos e consulta confusao sem sorteio
+- `029bad5` fix(combate): preserva pausa em todas as consultas de personagens
