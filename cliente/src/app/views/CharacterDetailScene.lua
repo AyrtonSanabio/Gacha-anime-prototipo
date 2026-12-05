@@ -599,23 +599,14 @@ function CharacterDetailScene:onCreate()
     local upgradeBtnW, upgradeBtnH = panelW * 0.42, 40
     local levelBtnX = panelX + panelW * 0.25
     local starBtnX = panelX + panelW * 0.75
-    local lvBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function() ui.playClick(); doLevelUp() end)
-    lvBtn:setColor(ui.HIFI_YELLOW)
-    local lvSize = lvBtn:getContentSize()
-    lvBtn:setScaleX(upgradeBtnW / lvSize.width)
-    lvBtn:setScaleY(upgradeBtnH / lvSize.height)
-    cc.Menu:create(lvBtn):move(levelBtnX, btnY):addTo(self, 5)
-    ui.label(self, "AUMENTAR NIVEL", levelBtnX, btnY, 11,
-        ui.HIFI_BLACK):setLocalZOrder(6)
+    ui.actionButton(self, "AUMENTAR NIVEL", levelBtnX, btnY, upgradeBtnW, upgradeBtnH,
+        doLevelUp, { z = 5, size = 14 })
     lvLock = ui.safeSprite("ui_lock.png")
     lvLock:setPosition(levelBtnX + upgradeBtnW / 2 - 20, btnY)
     ui.fitNode(lvLock, 17, 24)
     self:addChild(lvLock, 7)
 
-    local starBtn = cc.MenuItemImage:create("hud/ui_button_premium_wide.png", "hud/ui_button_premium_wide.png")
-        :onClicked(function()
-            ui.playClick()
+    ui.actionButton(self, "SUBIR ESTRELA", starBtnX, btnY, upgradeBtnW, upgradeBtnH, function()
             local ok, cost, reason = Progression.starUp(shared, character)
             if ok then
                 StateService.commit(shared)
@@ -627,13 +618,7 @@ function CharacterDetailScene:onCreate()
             else
                 ui.toast(self, "Precisa de " .. cost .. " fragmentos")
             end
-        end)
-    local starSize = starBtn:getContentSize()
-    starBtn:setScaleX(upgradeBtnW / starSize.width)
-    starBtn:setScaleY(upgradeBtnH / starSize.height)
-    cc.Menu:create(starBtn):move(starBtnX, btnY):addTo(self, 5)
-    ui.label(self, "SUBIR ESTRELA", starBtnX, btnY, 11,
-        ui.HIFI_BLACK):setLocalZOrder(6)
+        end, { z = 5, size = 14 })
     starLock = ui.safeSprite("ui_lock.png")
     starLock:setPosition(starBtnX + upgradeBtnW / 2 - 20, btnY)
     ui.fitNode(starLock, 17, 24)

@@ -50,3 +50,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
   usam o mesmo botao, area clicavel inteira e altura de 44px. Desistir tem estado
   de perigo; textos longos dos modais indicam a rolagem.
 - Regressao de controles: ativar/desativar restaura cores corretas e bloqueia o clique; contrato da UI testado com adaptador da engine sem janela.
+
+- Menus de personagens: Formacao, acoes do Crew e evolucao de nivel/estrela
+  usam os mesmos botoes e tipografia. Geometria das telas preservada para nao
+  sobrepor controles compactos; novos botoes amplos mantem 44px por padrao.

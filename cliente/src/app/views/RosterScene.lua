@@ -479,27 +479,14 @@ function RosterScene:onCreate()
     refreshDetail(findChar(viewedId))
 
     local function actionButton(label, y, onClick, primary)
-        local button = cc.MenuItemImage:create(
-            "hud/ui_crew_action_manga.png",
-            "hud/ui_crew_action_manga.png"
-        ):onClicked(onClick)
-        local size = button:getContentSize()
-        button:setScaleX(122 / size.width)
-        button:setScaleY(35 / size.height)
-        button:setColor(primary and ui.HIFI_YELLOW or cc.c3b(238, 235, 225))
-        local x = display.left + 79
-        cc.Menu:create(button):move(x, y):addTo(self, 10)
-        local labelColor = primary and ui.HIFI_BLACK or cc.c3b(108, 43, 38)
-        ui.label(self, string.upper(label), x, y, 11, labelColor, nil,
-            "semibold"):setLocalZOrder(11)
+        return ui.actionButton(self, label, display.left + 79, y, 122, 36, onClick,
+            { z = 10, secondary = not primary, size = 14 })
     end
 
     actionButton("Formacao", display.bottom + 34, function()
-        ui.playClick()
         self:getApp():enterScene("FormationScene")
     end, true)
     actionButton("Desmontar", display.bottom + 76, function()
-        ui.playClick()
         self:getApp():enterScene("DisassembleScene")
     end, false)
 

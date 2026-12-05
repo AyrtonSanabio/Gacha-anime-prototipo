@@ -31,16 +31,8 @@ local function plaque(parent, text, x, y, w, h, active, z)
 end
 
 local function mangaButton(parent, label, x, y, w, h, onClick, z)
-    local button = cc.MenuItemImage:create(
-        "hud/ui_crew_action_manga.png",
-        "hud/ui_crew_action_manga.png"
-    ):onClicked(onClick)
-    local size = button:getContentSize()
-    button:setScaleX(w / size.width)
-    button:setScaleY(h / size.height)
-    cc.Menu:create(button):move(x, y):addTo(parent, z or 10)
-    local text = ui.label(parent, label, x, y, 12, ui.HIFI_BLACK)
-    text:setLocalZOrder((z or 10) + 1)
+    local button = ui.actionButton(parent, label, x, y, w, h, onClick,
+        { z = z or 10, size = 14 })
     return button
 end
 
