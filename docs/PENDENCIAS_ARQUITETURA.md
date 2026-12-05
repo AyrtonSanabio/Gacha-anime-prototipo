@@ -20,3 +20,6 @@ Cada tarefa recebe testes, revisao, commit e push proprios.
 
 ### Persistencia das operacoes restantes
 Inventario, desmontagem, eventos, chefe, torre, exploracao, recompensas e resets diarios usam uma fronteira compativel com os retornos legados. Saves internos viram um unico commit; chamadas com deferSave continuam sob controle da transacao externa. Consultas sem mudanca nao gravam. Recusa de regra e falha de disco desfazem o grafo. As nove telas de minijogos conferem o resultado antes de anunciar recompensa e liberam os controles em falhas.
+
+### Conclusao unica da Arena
+O botao Voltar confirma a retirada e chama o mesmo resultado de derrota usado no combate. Tentativa, rank, recompensa, estatisticas e relatorio passam por BattleResultService. Falha de save deixa a conclusao repetivel; a FSM so termina apos gravar. O resultado bem-sucedido fica em cache para impedir cobranca duplicada.

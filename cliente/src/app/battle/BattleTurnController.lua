@@ -28,6 +28,11 @@ function M:completeAction(pending)
     if self.index>#self.order then self.round=self.round+1 end
     self:transition("ready")
 end
+function M:requestResult()
+    if self:is("finished") or self:is("result_pending") then return end
+    if not self:is("resolving") then self:beginAction() end
+    self:transition("result_pending")
+end
 function M:finish() self:transition("finished") end
 function M:next()
     if not self:canAdvance() then return nil end

@@ -1,4 +1,4 @@
-local StateService = require("app.services.StateService")
+local ActionErrors = require("app.ui.ActionErrors")
 --[[
 BattleScene.lua
 
@@ -1303,14 +1303,23 @@ function BattleScene:onCreate()
         }
     end
 
+    local pendingWinner
     local function showResult(playerWon)
         if flow:is("finished") then return end
-        flow:finish()
+        if pendingWinner == nil then pendingWinner = playerWon end
+        playerWon = pendingWinner
+        flow:requestResult()
         playerChoiceCallback, targetChoiceCallback = nil, nil
-        audio.playSound(playerWon and "sounds/sfx_victory.mp3" or "sounds/sfx_defeat.mp3")
         local nextScene = pending and pending.returnScene or "MainScene"
         local reportSnapshot = battleReport:snapshot()
-        local result = resultService:finish(shared, pending, playerChars, playerWon, flow.round, reportSnapshot)
+        local accepted, result = resultService:tryFinish(shared, pending, playerChars, playerWon, flow.round, reportSnapshot)
+        if not accepted then
+            ui.confirm(self, ActionErrors.message(result), function() showResult(playerWon) end,
+                {title="TENTAR SALVAR NOVAMENTE"})
+            return
+        end
+        flow:finish()
+        audio.playSound(playerWon and "sounds/sfx_victory.mp3" or "sounds/sfx_defeat.mp3")
         local resultText = BattleResultPresenter.text(result.outcome)
         BattleReportOverlay.show(self, ui, {
             playerWon = playerWon,
@@ -1526,10 +1535,7 @@ function BattleScene:onCreate()
         -- do fim e repetir sem consumir tentativa nem perder rank.
         if pending.mode == "arena" and not flow:is("finished") then
             ui.confirm(self, "Desistir conta como DERROTA na Arena. Sair?", function()
-                local Arena = require("app.logic.Arena")
-                Arena.resolveBattle(shared, pending.arena, false, nil, true)
-                StateService.commit(shared)
-                ui.enterPageScene(self, returnScene)
+                showResult(false)
             end)
             return
         end

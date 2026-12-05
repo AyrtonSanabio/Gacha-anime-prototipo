@@ -71,3 +71,25 @@ test("persisted_actions_preserve_contracts_and_reject_failed_writes", function()
     local result; result,reason=WorldBoss.attack(s,100)
     assert(not result and reason=="save" and s.worldBoss.bossHp==10000 and s.worldBoss.attacksToday==0)
 end)
+
+
+test("arena_withdrawal_uses_one_atomic_result_and_can_retry",function()
+    local Service=require("app.services.BattleResultService")
+    local writes,defeats=0,0
+    local service=Service.new({arena={resolveBattle=function(s,rival,won,rng,deferred)
+        assert(won==false and deferred==true)
+        defeats=defeats+1;s.arena.attempts=s.arena.attempts+1
+        s.playerCurrency.coin=s.playerCurrency.coin+5
+        return true,{won=false,coin=5,rankChange=-1}
+    end}})
+    local s={arena={attempts=0},playerCurrency={coin=0},save=function()return false,"disk"end}
+    local pending={mode="arena",arena={},returnScene="ArenaScene"}
+    local ok,reason=service:tryFinish(s,pending,{},false,2,{})
+    assert(not ok and reason=="save" and s.arena.attempts==0 and s.statistics==nil and service.result==nil)
+    s.save=function()writes=writes+1;return true end
+    local result;ok,result=service:tryFinish(s,pending,{},false,2,{})
+    assert(ok and not result.playerWon and result.nextScene=="ArenaScene" and writes==1 and s.arena.attempts==1)
+    assert(service:finish(s,pending,{},false,2,{})==result and writes==1 and defeats==2)
+    local file=assert(io.open("cliente/src/app/views/BattleScene.lua","rb"));local scene=file:read("*a");file:close()
+    assert(not scene:find("Arena.resolveBattle",1,true))
+end)
