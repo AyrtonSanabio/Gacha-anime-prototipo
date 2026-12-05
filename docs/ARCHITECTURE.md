@@ -33,6 +33,7 @@ Dependencias apontam para baixo. Modulos em `logic`, `characters`, `services` e
 - `app/logic/CharacterData.lua`: formulas e compatibilidade do roster legado.
 - `app/logic/CharacterKits.lua`: executor de ganchos especiais em combate.
 - `app/characters/CharacterTurnHooks.lua`: custos, regeneracao e expiracao por unidade.
+- `app/characters/CharacterTeamReactions.lua`: reacoes coletivas depois de cada acao.
 
 Uma tela nova consulta `CharacterRegistry`; ela nao remonta identidade, kit,
 audio, rig e limites de arte com cinco imports independentes. Listas usam

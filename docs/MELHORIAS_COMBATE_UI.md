@@ -62,3 +62,6 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - Kits, etapa 1: custos, regeneracao, transformacoes e expiracao extraidos
   integralmente para CharacterTurnHooks. API CharacterKits.tickUnit preservada,
   inclusive o callback de dano indireto que credita o causador no relatorio.
+
+- Kits, etapa 2: reacoes de equipe e ordem de queda extraidas integralmente
+  para CharacterTeamReactions, mantendo a ordem de chamadas do executor.
