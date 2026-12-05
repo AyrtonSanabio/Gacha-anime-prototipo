@@ -58,3 +58,7 @@ Cada minitarefa recebe validacao, commit e push proprios em master.
 - Resultado extraido para BattleResultService: recompensas por modo, estatisticas
   e commit fora da tela. Protecao contra aplicacao duplicada. Recompensas da
   batalha rapida movidas para BattleConfig sem alterar os valores.
+
+- Kits, etapa 1: custos, regeneracao, transformacoes e expiracao extraidos
+  integralmente para CharacterTurnHooks. API CharacterKits.tickUnit preservada,
+  inclusive o callback de dano indireto que credita o causador no relatorio.
