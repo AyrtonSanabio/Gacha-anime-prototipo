@@ -33,3 +33,7 @@ assets, audios e grupos de teste nesses arquivos podem estar desatualizadas.
 
 Os CSVs e JSONs em `docs` sao resultados de auditoria. A fonte executavel
 continua sendo o codigo e os catalogos em `cliente/src/app`.
+
+## Proposta visual para geracao externa
+
+- `arte_ia/BIBLIA_VISUAL_V1.md`: proposta de estilo e contratos tecnicos; aguarda pilotos.
