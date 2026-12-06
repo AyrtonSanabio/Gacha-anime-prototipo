@@ -89,3 +89,15 @@ validacao completa passou com 346 arquivos Lua e 86 grupos de testes. Os quatro
 simbolos de familia de habilidade aparecem como pequenos identificadores nos
 cabecalhos da ficha do personagem. As ilustracoes especificas de cada habilidade
 e a acao de inspecionar permanecem presentes.
+
+Estados seguintes sao incorporados ao mesmo adaptador apos revisao individual.
+`STATUS_GUARDIANFORTRESS` foi retido por mascara ruidosa acima das torres. O
+marcador de alvo e o trilho da barra de sorte tambem usam seus componentes
+dedicados. O preenchimento e a regra de garantia continuam dinamicos.
+
+Para os lotes seguintes, o importador aceita RGB/sem alfa somente quando o
+prompt nao pede transparencia, preservando o canvas inteiro dos fundos e
+banners. Icones continuam exigindo alfa. Arquivos recentes ou sem IEND completo
+nao entram no catalogo. A copia usa o conteudo cujo hash foi revisado, gravacao
+atomica e recuperacao de copia local danificada. Quatro testes Python verificam
+formato opaco, alfa obrigatorio, dimensoes e PNG incompleto.

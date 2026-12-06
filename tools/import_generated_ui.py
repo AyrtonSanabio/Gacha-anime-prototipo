@@ -2,14 +2,34 @@
 from __future__ import annotations
 import argparse
 import hashlib
+from io import BytesIO
 import json
 import os
-import shutil
 import time
 from pathlib import Path
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
+PNG_SIGNATURE=b'\x89PNG\r\n\x1a\n'
+PNG_END=b'\x00\x00\x00\x00IEND\xaeB\x60\x82'
+
+def png_complete(payload):
+    return payload.startswith(PNG_SIGNATURE) and payload.endswith(PNG_END)
+
+def image_crop(payload,job):
+    if not png_complete(payload):raise ValueError('PNG sem assinatura ou final IEND completo')
+    with Image.open(BytesIO(payload)) as im:
+        im.load()
+        if im.size!=(job['width'],job['height']):raise ValueError('Dimensoes diferentes do prompt: '+job['id'])
+        if not job.get('alpha_requested',True):
+            return {'x':0,'y':0,'width':im.width,'height':im.height}
+        if 'A' not in im.getbands():raise ValueError('Transparencia obrigatoria: '+job['id'])
+        alpha=im.getchannel('A')
+        if alpha.getextrema()!=(0,255):raise ValueError('Alfa sem areas transparentes e opacas: '+job['id'])
+        box=alpha.point(lambda v:255 if v>8 else 0).getbbox()
+        if not box:raise ValueError('Imagem vazia: '+job['id'])
+        box=(max(0,box[0]-2),max(0,box[1]-2),min(im.width,box[2]+2),min(im.height,box[3]+2))
+        return {'x':box[0],'y':box[1],'width':box[2]-box[0],'height':box[3]-box[1]}
 
 def lua(value):
     if isinstance(value,bool):return 'true' if value else 'false'
@@ -27,7 +47,10 @@ def scan(source):
         if time.time()-before.st_mtime<4:
             row['status']='EM_GRAVACAO';out.append(row);continue
         try:
-            with Image.open(p) as im:im.load();row['size']=list(im.size)
+            payload=p.read_bytes()
+            if not png_complete(payload):raise ValueError('PNG sem final IEND completo')
+            with Image.open(BytesIO(payload)) as im:im.load();row['size']=list(im.size)
+            row['sha256']=hashlib.sha256(payload).hexdigest()
             after=p.stat()
             row['status']='PRONTO_PARA_REVISAO' if (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns) else 'EM_GRAVACAO'
         except (OSError,ValueError) as e:row.update(status='INCOMPLETO',reason=str(e))
@@ -65,17 +88,13 @@ def main():
         if digest!=review['sha256']:
             row['import_status']='CONTEUDO_MUDOU_REVISAR_NOVAMENTE';report.append(row);continue
         job=jobs[review['id']]
-        with Image.open(p) as im:
-            im.load();assert im.size==(job['width'],job['height']),p
-            assert 'A' in im.getbands(),p
-            alpha=im.getchannel('A');assert alpha.getextrema()==(0,255),p
-            box=alpha.point(lambda v:255 if v>8 else 0).getbbox();assert box,p
-            box=(max(0,box[0]-2),max(0,box[1]-2),min(im.width,box[2]+2),min(im.height,box[3]+2))
-            crop={'x':box[0],'y':box[1],'width':box[2]-box[0],'height':box[3]-box[1]}
+        crop=image_crop(payload,job)
         filename=review['id'].lower()+'_'+digest[:12]+'.png'
         target=destination/filename
-        if not target.exists():shutil.copy2(p,target)
-        assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+        if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
+            temp=target.with_suffix('.tmp')
+            temp.write_bytes(payload)
+            os.replace(temp,target)
         kind=job['kind'];scale=.22 if kind=='button' else .13 if kind=='card' else .14
         if review['id']=='UI_CARD_PORTRAIT':scale=.18
         entry={'file':'generated_ui/'+filename,'crop':crop,'scale':scale,'kind':kind,'sha256':digest}
