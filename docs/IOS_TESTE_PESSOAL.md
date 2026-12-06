@@ -47,8 +47,16 @@ computador. IPA real disponivel em
 Validacao do arquivo real: ZIP/CRC integro, Mach-O arm64 para iPhoneOS (nao
 simulador), destino minimo iOS 15.0, todos os 343 Lua versionados presentes e compartilhamento
 de arquivos habilitado. Ainda falta assinatura pessoal, instalacao e teste no
-aparelho. Nenhum iPhone foi detectado conectado ao Windows durante a preparacao.
+aparelho. Em 06/12/2026, apos conectar o cabo, o Windows reconheceu Apple iPhone,
+Apple Mobile Device USB Device e USB Composite Device, todos OK e codigo zero.
+Essa deteccao confirma o USB; ainda nao comprova pareamento ou instalacao.
 O modelo e a versao do iOS ainda precisam ser confirmados.
+
+O servico Apple Mobile Device Service ainda nao esta instalado. Uma tentativa
+de registrar somente o executavel extraido nao iniciou o servico (timeout 1053).
+O servico temporario e os valores de registro criados nessa tentativa foram
+removidos; os binarios continuam no A:. Falta concluir a configuracao oficial
+dos componentes Apple antes de instalar pelo AltServer.
 
 ## Arquivos locais
 
