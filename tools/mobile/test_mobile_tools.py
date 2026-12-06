@@ -4,6 +4,8 @@ import unittest
 import zipfile
 import prepare_engine
 import resource_pack
+import prepare_app
+import plistlib
 
 class EnginePreparationTests(unittest.TestCase):
     def setUp(self):
@@ -52,5 +54,17 @@ class EnginePreparationTests(unittest.TestCase):
             self.assertEqual(archive.read('res/hud/item.bin'),original)
             self.assertNotIn('res/gacha_save.lua',archive.namelist())
         with self.assertRaises(ValueError):resource_pack.create_pack(source,source/'wrong.zip')
+
+    def test_ios_project_does_not_include_private_art_or_windows_runtime(self):
+        document=prepare_app.project_document(self.root/'engine', [self.root/'public-engine.a'],
+            {'bundle_id':'com.example.test','deployment_target':'15.0'}, self.root)
+        document=plistlib.loads(plistlib.dumps(document))
+        objects=document['objects']
+        resources=next(o for o in objects.values() if o['isa']=='PBXResourcesBuildPhase')
+        paths=[objects[objects[file]['fileRef']]['path'] for file in resources['files']]
+        self.assertEqual({Path(p).name for p in paths},{'src','LaunchScreen.storyboard'})
+        self.assertFalse(any('cliente/res' in p or 'runtime/win32' in p for p in paths))
+        target=next(o for o in objects.values() if o['isa']=='PBXNativeTarget')
+        self.assertEqual(target['dependencies'],[])
 
 if __name__=='__main__':unittest.main()
