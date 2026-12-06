@@ -169,3 +169,10 @@ Registro e commits: `REFATORACAO_ARQUITETURA.md`. A ferramenta
 `python tools/check_behavior_equivalence.py` compara 40 partidas contra a
 revisao anterior ao registro de behaviors. A validacao publica inclui fluxo
 direto/FSM/comandos, transacoes, repository e boot com save temporario isolado.
+
+## Fechamento das pendencias de arquitetura (2026-12-05)
+PlayerEconomyService delimita custo, premio e gravacao; PersistedActions adapta operacoes legadas sem perder as tuplas de retorno ou deferSave. StateService.tryTransaction devolve erros seguros para a UI. BattleResultService.tryFinish atende vitoria, derrota e retirada da Arena.
+
+Personagens registram estrategias ordenadas e traits em CharacterBehaviorRegistry. BattleHealth e o ponto de escrita de HP durante combate, com diario por efeito; BattleReport consome os eventos sem deduzir dano pelo saldo de HP.
+
+BattleActionRenderer executa apresentacao por portas, BattleFeedbackModel prepara os textos e BattleTestHarness isola os ensaios opt-in. Nenhum deles abre o simulador. Registro e limites de validacao em PENDENCIAS_ARQUITETURA.md.

@@ -29,3 +29,9 @@ Mais 47 regras de dano, armadura, barreiras, cura, preparacao e reacao foram tra
 
 ### Eventos por efeito
 As 66 escritas de HP do motor e dos comportamentos passam por BattleHealth. Cada perda e recuperacao efetiva registra origem, alvo, ordem e valores antes/depois. Dano seguido de cura, morte seguida de reanimacao e redirecionamento preservam os efeitos intermediarios. Passivas usam o dono como autor; DoTs e golpes declaram a origem. O relatorio soma esses efeitos e usa o delta final somente para o HP restante. O diario e fechado mesmo em excecoes e nao armazena referencias vivas nos eventos.
+
+### Apresentacao e hooks de teste
+BattleActionRenderer recebe os cards e portas de apresentacao para executar coreografia, contatos e impacto. BattleFeedbackModel gera textos sem Cocos. BattleTestHarness concentra ambiente, sequencia e trace opt-in, com relogio/logger injetaveis. BattleScene caiu de 1574 para 1188 linhas. O renderer tem regressao headless para multiplos contatos que devem aplicar o impacto uma unica vez. A selecao continua por toque direto no personagem e no alvo.
+
+## Verificacao visual
+Pendente: jogar e conferir a apresentacao real no simulador. Nenhum teste desta rodada abre o jogo. Os resultados automatizados cobrem logica, integracao por portas, contratos de codigo e integridade dos assets; nao constituem aprovacao visual.

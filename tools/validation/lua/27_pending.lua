@@ -141,3 +141,50 @@ test("effect_journal_keeps_damage_healing_death_and_revival_in_one_action",funct
     local changes=0;for _,event in ipairs(events)do if event.kind=="health_changed" then changes=changes+1 end end
     assert(changes==0 and #events==2 and events[1].kind=="damage" and events[2].kind=="healing")
 end)
+
+
+test("battle_test_harness_is_opt_in_and_feedback_is_engine_independent",function()
+    local H=require("app.battle.BattleTestHarness")
+    local logs,actions={},{}
+    local off=H.new({getenv=function()end,logger=function()error("unexpected log")end})
+    local actor={id=1,hp=100,maxHp=100,atk=10,name="A"}
+    local target={id=2,hp=100,maxHp=100}
+    assert(not off:prepareSequence({actor},{target}) and target.maxHp==100)
+    off:trace("no log")
+    local env={GACHA_TEST_COMBAT_CHARACTER="1",GACHA_TEST_COMBAT_SEQUENCE="basic,invalid charged,ultimate"}
+    local h=H.new({getenv=function(key)return env[key]end,clock=function()return 42 end,
+        logger=function(...)logs[#logs+1]={...}end})
+    assert(h.sequenceActive and not h.autoPlay and h:prepareSequence({actor},{target}))
+    for _=1,4 do h:advance(function(a,t,action)assert(a==actor and t==target);actions[#actions+1]=action end)end
+    assert(#actions==3 and actions[2]=="charged" and target.maxHp==1000 and #logs==5)
+    local F=require("app.battle.BattleFeedbackModel")
+    assert(F.eventText({actor="A",blocked="possessing"}):find("corpo sob possessao",1,true))
+    local event={hits={{prevented=true,reason="instinto"}}}
+    assert(F.dodgedReason(event)=="instinto" and F.details(event,tostring):find("ERROU",1,true))
+    event.hits[2]={damage=1};assert(F.dodgedReason(event)==nil)
+end)
+
+test("extracted_action_renderer_commits_repeated_contacts_once",function()
+    local previous=cc
+    local count,refresh,floats=0,0,0
+    local ok,err=pcall(function()
+        cc={c3b=function(...)return {...}end}
+        for _,name in ipairs({"Sequence","TintTo"})do cc[name]={create=function(...)return {...}end}end
+        local function node()return {setVisible=function()end,runAction=function()end}end
+        local a={figure=node(),idleNode=node(),unit={}}
+        local b={figure=node(),idleNode=node(),unit={},root=node()}
+        local renderer=require("app.battle.BattleActionRenderer").new({
+            cards={player={a},enemy={b}},ui={},trace=function()end,formatNumber=tostring,
+            floatNumber=function()floats=floats+1 end,presentHpChange=function()count=count+1 end,
+            refreshAliveLabel=function()refresh=refresh+1 end,
+            combatAnimation={play=function(_,actor,target,event,callbacks)
+                callbacks.onPrimaryContact({primary=true})
+                callbacks.onPrimaryContact({primary=true})
+                callbacks.onComplete();callbacks.onCancel();return true,1
+            end}})
+        local result=renderer.animate({team="player",slot=1},{action="ultimate",targetSlot=1,damage=80},
+            {{card=b,before=100,after=20}})
+        assert(result.cinematicPlayed and result.duration==1 and count==1 and refresh==1 and floats==1)
+    end)
+    cc=previous;assert(ok,err)
+end)

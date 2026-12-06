@@ -263,8 +263,9 @@ def validate_ui_comfort_contract() -> str:
         "card de Naruto deve priorizar um representante curado"
     )
     assert (
-        "setCinematicStageVisible(false)" in battle_scene
-        and "onCancel = function() setCinematicStageVisible(true) end" in battle_scene
+        "BattleActionRenderer.new" in battle_scene
+        and "setCinematicStageVisible(false)" in (SRC / "app" / "battle" / "BattleActionRenderer.lua").read_text(encoding="utf-8-sig")
+        and "onCancel = function() setCinematicStageVisible(true) end" in (SRC / "app" / "battle" / "BattleActionRenderer.lua").read_text(encoding="utf-8-sig")
     ), "cinematica deve ocultar copias do palco e restaurar no cancelamento"
     assert (
         "battleReport:recordEvents(unit, event.domainEvents)" in battle_scene
@@ -361,9 +362,9 @@ def validate_ui_comfort_contract() -> str:
     ), "BattleScene deve consumir marcas pelo renderer e catalogo canonicos"
     assert "controlRoot" in status_renderer and "hudBaseColor" in battle_scene, (
         "renderer deve diferenciar controle e polaridade no retrato")
-    assert 'floatNumber(targetCard, "ERROU"' in battle_scene, (
+    assert 'floatNumber(targetCard, "ERROU"' in (SRC / 'app' / 'battle' / 'BattleActionRenderer.lua').read_text(encoding='utf-8-sig'), (
         "erro precisa de leitura propria sobre o alvo")
-    assert 'CombatAudio.feedback("critical")' in battle_scene, (
+    assert 'CombatAudio.feedback("critical")' in (SRC / 'app' / 'battle' / 'BattleActionRenderer.lua').read_text(encoding='utf-8-sig'), (
         "critico precisa de assinatura sonora no contato")
     assert "EventListenerTouchOneByOne:create()" in battle_scene and (
         "addEventListenerWithSceneGraphPriority(battleInput, inputNode)" in battle_scene
@@ -447,7 +448,8 @@ def validate_ui_comfort_contract() -> str:
     assert '[20112] = true' in battle_facing, (
         "Sasuke Muay Thai deve olhar para a direita no time do jogador"
     )
-    assert all(token in battle_scene for token in (
+    assert "FeedbackModel.details" in battle_scene and "FeedbackModel.eventText" in battle_scene
+    assert all(token in (SRC / "app" / "battle" / "BattleFeedbackModel.lua").read_text(encoding="utf-8-sig") for token in (
         "blockedLabels", "event.blocked", "event.reanimated", "event.possessed",
         "event.knockdown", "event.royalOrder", "event.shrine",
     )), "feedback da batalha deve explicar interrupcoes e eventos especiais"

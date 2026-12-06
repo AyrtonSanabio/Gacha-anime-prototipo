@@ -1,3 +1,6 @@
+local BattleActionRenderer=require("app.battle.BattleActionRenderer")
+local FeedbackModel=require("app.battle.BattleFeedbackModel")
+local BattleTestHarness=require("app.battle.BattleTestHarness")
 local ActionErrors = require("app.ui.ActionErrors")
 --[[
 BattleScene.lua
@@ -120,32 +123,9 @@ function BattleScene:onCreate()
     local playerUnits, enemyUnits, battle = session.playerUnits, session.enemyUnits, session.battle
     local battleReport = BattleReport.new(playerUnits, enemyUnits)
     local resultService = BattleResultService.new()
-    -- Hook de captura, mesma familia de GACHA_TEST_SCENE/GACHA_TEST_SAVE_DIR que
-    -- tools/capture_scenes.py ja usa. Sem ele a batalha congela no primeiro turno
-    -- do jogador esperando um toque, e nenhuma captura mostra o combate rolando.
-    -- Desligado no jogo normal (a variavel simplesmente nao existe).
-    local autoPlay = os.getenv and os.getenv("GACHA_TEST_AUTOPLAY") == "1"
-    local testSequenceRaw = os.getenv and os.getenv("GACHA_TEST_COMBAT_SEQUENCE") or nil
-    local testCharacterId = tonumber(os.getenv and os.getenv("GACHA_TEST_COMBAT_CHARACTER") or "")
-    local testActions = {}
-    for action in tostring(testSequenceRaw or ""):gmatch("[^,%s]+") do
-        if action == "basic" or action == "charged" or action == "ultimate" then
-            testActions[#testActions + 1] = action
-        end
-    end
-    local testSequenceActive = testCharacterId ~= nil and #testActions > 0
-    local testStartedAt
-    local testNow = os.clock
-    pcall(function()
-        local socket = require("socket")
-        if socket and socket.gettime then testNow = socket.gettime end
-    end)
-    local function testTrace(...)
-        if not testSequenceActive and not autoPlay then return end
-        local now = testNow()
-        testStartedAt = testStartedAt or now
-        require("app.log").write("COMBAT_TEST", string.format("%.3f", now - testStartedAt), ...)
-    end
+    local testHarness = BattleTestHarness.new()
+    local autoPlay,testSequenceActive = testHarness.autoPlay,testHarness.sequenceActive
+    local function testTrace(...) testHarness:trace(...) end
     local flow = BattleTurnController.new(battle, { maxRounds = Config.maxRounds })
     local fast = false
     local cards = { player = {}, enemy = {} }
@@ -892,90 +872,14 @@ function BattleScene:onCreate()
         end
     end
 
-    local blockedLabels = {
-        interrompido = "ultimate interrompida",
-        contract = "contrato consumiu a vida",
-        possessing = "corpo sob possessao",
-    }
-
-    local function eventText(event)
-        if event.diedToDot then return event.actor .. " caiu por dano continuo" end
-        if event.stunned then return event.actor .. " perdeu o turno (controle)" end
-        if event.blocked then
-            return string.format("%s teve a acao bloqueada: %s", event.actor,
-                blockedLabels[event.blocked] or tostring(event.blocked))
-        end
-        if event.support then
-            local meta = Effects.KEYWORDS[event.support.keyword] or {}
-            return string.format("ULT %s > %s: %s%s", event.actor, event.target,
-                meta.label or event.support.keyword,
-                event.support.amount and (" +" .. event.support.amount) or "")
-        end
-        local action = event.action == "ultimate" and "ULT"
-            or (event.action == "charged" and "CARGA" or "ATQ")
-        local hit = event.hits and event.hits[1]
-        local defense = hit and hit.defenseType == "defMagical" and "MAG" or "FIS"
-        local suffix = event.statusApplied and
-            (" +" .. ((Effects.KEYWORDS[event.statusApplied.keyword] or {}).label or
-                event.statusApplied.keyword)) or ""
-        return string.format("%s %s > %s: -%d %s%s", action, event.actor,
-            event.target or "?", event.damage or 0, defense, suffix)
-    end
-
-    -- Golpe integralmente anulado (Instinto Superior, Infinito, Sans, Guarda-Sol,
-    -- contra-ataque). Combat propaga `reason` em cada hit; se TODOS vieram
-    -- anulados, nada encostou no alvo e a apresentacao precisa dizer isso em vez
-    -- de tocar impacto num acerto que nao existiu.
-    local DODGE_LABEL = {
-        instinto = "ESQUIVOU", infinity = "INFINITO", sans = "NAO VALE A PENA",
-        parasol = "GUARDA-SOL", dodge = "ESQUIVOU", counter = "CONTRA-ATAQUE",
-    }
-
-    local function dodgedReason(event)
-        local hits = event and event.hits
-        if not hits or #hits == 0 then return nil end
-        for _, hit in ipairs(hits) do
-            if not hit.prevented then return nil end
-        end
-        return hits[1].reason or "dodge"
-    end
+    local eventText = FeedbackModel.eventText
 
     local function showCombatFeedback(event, duration)
         feedbackRoot:stopAllActions()
         feedbackRoot:setVisible(true)
         feedbackSkill:setString(event.skillName or "ACAO")
 
-        local hitCount, absorbed = 0, 0
-        for _, hit in ipairs(event.hits or {}) do
-            hitCount = hitCount + 1
-            absorbed = absorbed + (hit.absorbed or 0)
-        end
-        local details = {}
-        if event.target then details[#details + 1] = "Alvo: " .. event.target end
-        local esquiva = dodgedReason(event)
-        if esquiva then
-            details[#details + 1] = "ERROU (" .. (DODGE_LABEL[esquiva] or "ESQUIVOU") .. ")"
-        elseif hitCount > 1 then details[#details + 1] = tostring(hitCount) .. " acertos" end
-        local hasCritical = false
-        for _, hit in ipairs(event.hits or {}) do hasCritical = hasCritical or hit.crit == true end
-        if hasCritical then details[#details + 1] = "CRITICO" end
-        if absorbed > 0 then details[#details + 1] = "Escudo absorveu " .. formatCombatNumber(absorbed) end
-        if event.executed then details[#details + 1] = "EXECUCAO" end
-        if event.revived then details[#details + 1] = event.revived .. " reviveu" end
-        if event.blocked then
-            details[#details + 1] = string.upper(blockedLabels[event.blocked]
-                or tostring(event.blocked))
-        end
-        if event.reanimated then details[#details + 1] = event.reanimated .. " reanimado" end
-        if event.possessed then details[#details + 1] = event.possessed .. " possuido" end
-        if event.knockdown then details[#details + 1] = "DERRUBADO" end
-        if event.royalOrder then details[#details + 1] = "Ordem para " .. event.royalOrder end
-        if event.shrine then details[#details + 1] = "SANTUARIO ATIVO" end
-        if event.statusApplied then
-            local meta = Effects.KEYWORDS[event.statusApplied.keyword] or {}
-            details[#details + 1] = meta.label or event.statusApplied.keyword
-        end
-        feedbackDetail:setString(#details > 0 and table.concat(details, "  |  ") or "Acao concluida")
+        feedbackDetail:setString(FeedbackModel.details(event,formatCombatNumber))
         feedbackRoot:runAction(cc.Sequence:create(
             cc.DelayTime:create(duration or Config.feedbackDuration),
             cc.Hide:create()))
@@ -1026,282 +930,10 @@ function BattleScene:onCreate()
     -- do ataque dedicado e devolve a ocioso no fim. Sem isso, ataque basico e
     -- carregado -- que deixaram de ir pra cinematica -- ficariam sem animacao
     -- nenhuma, so com a investida.
-    local function playStageAttack(card, unit, event, targetCard, dir, travel,
-        impactCallbacks)
-        presentation:cancel("new_action")
-        impactCallbacks = impactCallbacks or {}
-        local callbacks = presentation:callbacks({
-            actorCard = card,
-            targetCard = targetCard,
-            direction = dir,
-            effectFor = function()
-                return CombatAnimation.effectFor(unit, event)
-            end,
-            onPrimaryContact = impactCallbacks.onPrimaryContact,
-            onContact = impactCallbacks.onContact,
-            onHitstop = impactCallbacks.onHitstop,
-            onStateChange = function(state)
-                if not card.dead then card.combatState = state end
-                testTrace(event.action, "STATE", state)
-            end,
-            onCancel = function()
-                card.timelineHandle = nil
-                if not card.dead then
-                    card.combatState = "idle"
-                    card.idleNode:setVisible(true)
-                end
-            end,
-            onComplete = function()
-                if not card.dead then card.combatState = "idle" end
-                card.timelineHandle = nil
-                if not card.dead then card.idleNode:setVisible(true) end
-                if impactCallbacks.onComplete then impactCallbacks.onComplete() end
-            end,
-        })
-
-        local sprite, duration, timelineDriven, handle = CombatAnimation.playStageAttack(
-            card.hover, ui, unit, event, card.figH, card.spec.mirrored, {
-                motionNode = card.body,
-                eventNode = card.root,
-                side = dir,
-                travel = travel,
-                onContact = callbacks.onContact,
-                onHitstop = callbacks.onHitstop,
-                onFx = callbacks.onFx,
-                onFxWindow = callbacks.onFxWindow,
-                onCamera = callbacks.onCamera,
-                onScreenFx = callbacks.onScreenFx,
-                onStateChange = callbacks.onStateChange,
-                onCancel = callbacks.onCancel,
-                onComplete = callbacks.onComplete,
-            })
-        if not sprite then return false end
-        presentation:track(handle)
-        card.timelineHandle = handle
-        card.idleNode:setVisible(false)
-        return { framed = true, timelineDriven = timelineDriven, duration = duration }
-    end
-
-    local function animateEvent(unit, event, hpChanges)
-        local actorCard = cards[unit.team][unit.slot]
-        local targetCard
-        if event.targetSlot then
-            local targetTeam = event.support and unit.team
-                or (unit.team == "player" and "enemy" or "player")
-            targetCard = cards[targetTeam][event.targetSlot]
-        end
-
-        local critical = false
-        for _, hit in ipairs(event.hits or {}) do critical = critical or hit.crit == true end
-        local missReason = dodgedReason(event)
-        local impactCommitted = false
-        local function showFeedback()
-            if not targetCard then return end
-            if missReason then
-                floatNumber(targetCard, "ERROU", cc.c3b(120, 205, 255), true)
-            elseif event.support then
-                local meta = Effects.KEYWORDS[event.support.keyword] or {}
-                floatNumber(targetCard,
-                    "+" .. string.upper(meta.label or event.support.keyword or "EFEITO"),
-                    cc.c3b(120, 245, 160), false)
-            elseif (event.damage or 0) > 0 then
-                floatNumber(targetCard, (critical and "CRITICO  -" or "-")
-                    .. formatCombatNumber(event.damage),
-                    critical and cc.c3b(255, 208, 60) or cc.c3b(255, 116, 96), critical)
-            elseif event.stunned then
-                floatNumber(targetCard, "ATORDOADO", cc.c3b(198, 180, 255), false)
-            end
-        end
-        local function commitImpact(marker)
-            if impactCommitted then return end
-            impactCommitted = true
-            if missReason then
-                CombatAudio.feedback("miss")
-            elseif critical then
-                CombatAudio.feedback("critical")
-            end
-            for _, change in ipairs(hpChanges or {}) do
-                presentHpChange(change.card, change.before, change.after)
-                if change.after <= 0 and not change.card.dead then
-                    local deathDelay = math.max(.04, tonumber(marker and marker.hitstop or 0) + .035)
-                    change.card.root:runAction(cc.Sequence:create(
-                        cc.DelayTime:create(deathDelay),
-                        cc.CallFunc:create(function()
-                            if not change.card.dead then killFighter(change.card) end
-                        end)))
-                end
-            end
-            refreshAliveLabel()
-            showFeedback()
-        end
-        local function commitPrimary(marker, impact)
-            testTrace(event.action, "PRIMARY", "frame", marker and marker.frame or "?",
-                "logical", marker and marker.time or "?")
-            commitImpact(marker, impact)
-        end
-
-        local cinematicPlayed = false
-        local stageAttack
-        local presentationDuration = 0
-        if targetCard and Config.cinematicActions[event.action] then
-            -- A cinematica usa copias dedicadas do atacante e do alvo. Esconde
-            -- as figuras do palco durante a tomada para elas nao parecerem
-            -- clones, restaurando-as inclusive se a timeline for cancelada.
-            local cinematicCards = { actorCard }
-            if targetCard ~= actorCard then cinematicCards[#cinematicCards + 1] = targetCard end
-            local function setCinematicStageVisible(visible)
-                for _, card in ipairs(cinematicCards) do
-                    if card and card.idleNode and (not visible or not card.dead) then
-                        card.idleNode:setVisible(visible)
-                    end
-                end
-            end
-            setCinematicStageVisible(false)
-            local played, duration = combatAnimation:play(unit, targetCard.unit, event, {
-                onPrimaryContact = commitPrimary,
-                onCancel = function() setCinematicStageVisible(true) end,
-                onComplete = function()
-                    commitImpact({ primary = true })
-                    setCinematicStageVisible(true)
-                end,
-            })
-            cinematicPlayed = played == true
-            presentationDuration = tonumber(duration or 0)
-            if not cinematicPlayed then setCinematicStageVisible(true) end
-        end
-
-        local dir = unit.team == "player" and 1 or -1
-        if cinematicPlayed then
-            actorCard.figure:runAction(cc.Sequence:create(
-                cc.TintTo:create(.08, 255, 220, 120), cc.TintTo:create(.18, 255, 255, 255)))
-        elseif not actorCard.dead then
-            -- Som do dano continuo: um por tipo, mesmo que varios efeitos
-            -- tenham queimado no mesmo tick, para nao empilhar audio.
-            local jaSoou = {}
-            for _, dot in ipairs((event.tick and event.tick.events) or {}) do
-                if not jaSoou[dot.key] then
-                    jaSoou[dot.key] = true
-                    CombatAudio.feedback(dot.key)
-                end
-            end
-            local acting = not event.stunned and not event.diedToDot
-            actorCard.body:stopAllActions()
-            actorCard.body:setPosition(0, 0)
-            actorCard.body:setScale(1)
-            actorCard.body:setOpacity(255)
-            local travel = event.action == "ultimate" and 110 or 84
-            -- A timeline dedicada ja move o corpo e sincroniza os contatos. O
-            -- adaptador legado continua usando a coreografia por classe.
-            stageAttack = acting and playStageAttack(actorCard, unit, event,
-                targetCard, dir, travel, {
-                    onPrimaryContact = commitPrimary,
-                    onContact = function(marker)
-                        testTrace(event.action, "CONTACT", "frame", marker and marker.frame or "?",
-                            "logical", marker and marker.time or "?",
-                            marker and marker.primary and "primary" or "secondary")
-                    end,
-                    onComplete = function() commitImpact({ primary = true }) end,
-                })
-            presentationDuration = stageAttack and stageAttack.duration or 0
-            local framed = stageAttack and stageAttack.framed
-            if acting and not (stageAttack and stageAttack.timelineDriven)
-                and not CombatAnimation.playStageChoreography(
-                actorCard.body, unit, event, travel) then
-                actorCard.body:runAction(cc.Sequence:create(
-                    cc.EaseSineOut:create(cc.MoveBy:create(0.11, cc.p(-dir * 14, 0))),
-                    cc.EaseCubicActionOut:create(cc.MoveBy:create(0.10, cc.p(dir * 72, 0))),
-                    cc.EaseSineOut:create(cc.MoveTo:create(0.24, cc.p(0, 0)))))
-            end
-            if not framed then
-                actorCard.figure:runAction(cc.Sequence:create(
-                    cc.TintTo:create(.08, 255, 232, 170), cc.TintTo:create(.22, 255, 255, 255)))
-            end
-        end
-
-        local timelineDriven = stageAttack and stageAttack.timelineDriven
-        if targetCard and not targetCard.dead and not timelineDriven and not cinematicPlayed then
-            if event.support then
-                targetCard.figure:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(0.14),
-                    cc.TintTo:create(.08, 120, 255, 170), cc.TintTo:create(.26, 255, 255, 255)))
-            elseif dodgedReason(event) then
-                -- Esquiva: em vez de apanhar (recuo + clarao vermelho), o alvo
-                -- desliza para tras e volta, e clareia em azul. A leitura tem
-                -- que ser oposta a de quem levou o golpe.
-                targetCard.body:stopAllActions()
-                targetCard.body:setPosition(0, 0)
-                targetCard.body:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(0.30),
-                    cc.EaseSineOut:create(cc.MoveBy:create(0.10, cc.p(-dir * 34, 0))),
-                    cc.EaseSineIn:create(cc.MoveTo:create(0.20, cc.p(0, 0)))))
-                targetCard.figure:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(0.30),
-                    cc.TintTo:create(.06, 165, 225, 255), cc.TintTo:create(.22, 255, 255, 255)))
-            else
-                targetCard.body:stopAllActions()
-                targetCard.body:setPosition(0, 0)
-                targetCard.body:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(cinematicPlayed and 0 or 0.37),
-                    cc.MoveBy:create(0.05, cc.p(dir * 13, 0)),
-                    cc.MoveBy:create(0.06, cc.p(-dir * 20, 0)),
-                    cc.EaseSineOut:create(cc.MoveTo:create(0.14, cc.p(0, 0)))))
-                targetCard.figure:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(cinematicPlayed and 0 or 0.37),
-                    cc.TintTo:create(.04, 255, 95, 80), cc.TintTo:create(.16, 255, 255, 255)))
-            end
-            -- impacto NO PALCO: mesma folha de efeito da cinematica, tocada na
-            -- posicao do alvo e dimensionada pela altura dele (a profundidade
-            -- reduz o personagem, o efeito tem que acompanhar).
-            if not cinematicPlayed then
-                local esquivaFx = dodgedReason(event)
-                local effect = esquivaFx and "speed_trail"
-                    or (event.support and "healing")
-                    or CombatAnimation.effectFor(unit, event)
-                local fxSize = targetCard.figH * (event.action == "charged" and 1.35 or 1.15)
-                targetCard.root:runAction(cc.Sequence:create(
-                    cc.DelayTime:create(esquivaFx and 0.30 or (event.support and 0.22 or 0.37)),
-                    cc.CallFunc:create(function()
-                        if not esquivaFx then CombatAudio.impact(effect, event, unit) end
-                        if effect then
-                            CombatAnimation.playFx(targetCard.root, effect, 0,
-                                targetCard.figH * 0.52, fxSize, 30, dir > 0)
-                        end
-                    end)))
-            end
-        end
-
-        -- Personagens ainda no adaptador legado nao possuem marcador de
-        -- contato. Eles recebem um contato sintetico no exato instante em que
-        -- a reacao e o FX antigos ja acontecem. Timelines v4 e cinematicas
-        -- chamam commitImpact diretamente pelo marcador primario.
-        if targetCard and not timelineDriven and not cinematicPlayed then
-            local legacyDelay = event.support and .22 or .37
-            presentationDuration = math.max(presentationDuration, legacyDelay + .36)
-            targetCard.root:runAction(cc.Sequence:create(
-                cc.DelayTime:create(legacyDelay),
-                cc.CallFunc:create(function()
-                    local marker = {
-                        primary = true,
-                        strength = event.action == "ultimate" and "ultimate" or "heavy",
-                        reaction = event.support and "guard" or "medium",
-                        hitstop = event.action == "ultimate" and .13 or .06,
-                    }
-                    screenFxDirector:play({ mode = "white_flash", opacity = 96,
-                        inDuration = .012, duration = .025, outDuration = .085 })
-                    cameraDirector:play({ preset = "heavyHit", mode = "impact",
-                        strength = .62, zoom = 1.035, duration = .18 }, {
-                        direction = dir, actorCard = actorCard, targetCard = targetCard,
-                    })
-                    commitImpact(marker)
-                end)))
-        elseif not targetCard and not impactCommitted then
-            commitImpact({ primary = true })
-        end
-        return {
-            cinematicPlayed = cinematicPlayed,
-            duration = math.max(.12, presentationDuration),
-        }
-    end
+    local animateEvent = BattleActionRenderer.new({cards=cards,presentation=presentation,ui=ui,
+        combatAnimation=combatAnimation,screenFxDirector=screenFxDirector,cameraDirector=cameraDirector,
+        trace=testTrace,floatNumber=floatNumber,formatNumber=formatCombatNumber,
+        presentHpChange=presentHpChange,killFighter=killFighter,refreshAliveLabel=refreshAliveLabel}).animate
 
     local pendingWinner
     local function showResult(playerWon)
@@ -1544,33 +1176,9 @@ function BattleScene:onCreate()
     refreshAll()
     addHistory("Toque no seu personagem e depois no alvo destacado.")
     if testSequenceActive then
-        local testUnit
-        for _, unit in ipairs(playerUnits) do
-            if unit.id == testCharacterId then testUnit = unit; break end
-        end
-        local testTarget = Combat.aliveMembers(enemyUnits)[1]
-        if not testUnit or not testTarget then
-            testTrace("SETUP_FAIL", testUnit and "missing_target" or "missing_character")
-        else
-            -- O alvo reforcado impede o ensaio de encerrar antes da terceira acao.
-            -- Isto existe apenas no processo aberto pela ferramenta de teste.
-            testTarget.maxHp = math.max(testTarget.maxHp, testUnit.atk * 100)
-            testTarget.hp = testTarget.maxHp
-            local testIndex = 0
-            runTestAction = function()
-                testIndex = testIndex + 1
-                local action = testActions[testIndex]
-                if not action then
-                    testTrace("SEQUENCE_COMPLETE", testUnit.name)
-                    return
-                end
-                testTrace(action, "RUN_REQUEST", testIndex)
-                resolveTurn(testUnit, testTarget, action)
-            end
-            testTrace("SEQUENCE_START", testUnit.name, table.concat(testActions, ","))
-            self:runAction(cc.Sequence:create(
-                cc.DelayTime:create(.8),
-                cc.CallFunc:create(runTestAction)))
+        runTestAction = function() testHarness:advance(resolveTurn) end
+        if testHarness:prepareSequence(playerUnits,enemyUnits) then
+            self:runAction(cc.Sequence:create(cc.DelayTime:create(.8),cc.CallFunc:create(runTestAction)))
         end
     else
         scheduleNext(0.8)
