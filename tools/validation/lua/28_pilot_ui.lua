@@ -1,0 +1,42 @@
+test("pilot_theme_preserves_visible_icon_scale_caps_and_legacy_fallback",function()
+    local previous=cc
+    local Config=require("app.ui.PilotThemeConfig")
+    local enabled=Config.enabled
+    local ok,err=pcall(function()
+        local files=true
+        local function node()
+            local n={}
+            function n:setColor(value)self.color=value end
+            function n:setAnchorPoint(x,y)self.anchor={x,y}end
+            function n:setPosition(x,y)self.position={x,y}end
+            function n:setContentSize(size)self.size=size end
+            function n:setScale(value)self.scale=value end
+            return n
+        end
+        cc={FileUtils={getInstance=function()return {isFileExist=function()return files end}end},
+            rect=function(x,y,w,h)return {x=x,y=y,width=w,height=h}end,
+            size=function(w,h)return {width=w,height=h}end,c3b=function(...)return {...}end,
+            Sprite={create=function(_,file,crop)local n=node();n.file=file;n.crop=crop;return n end},
+            MenuItemSprite={create=function(_,normal,selected)return {normal=normal,selected=selected}end},
+            Scale9Sprite={create=function(_,file,crop,caps)local n=node();n.file=file;n.crop=crop;n.caps=caps;return n end}}
+        local Theme=require("app.ui.PilotTheme")
+        assert(Theme.active() and Theme.background("old.png")==Config.background)
+        local sprite,spec=Theme.sprite("op_coin.png")
+        assert(sprite.crop.width==366 and spec.nativeSize==112)
+        assert(math.abs(Theme.legacyScale(spec)*math.max(spec.crop.width,spec.crop.height)-112)<.001)
+        local button=Theme.menuItem("op_backpack.png")
+        assert(button.normal.crop.width==349 and button.selected.color[1]==255)
+        local parent={addChild=function(self,n,z)self.child=n;self.z=z end}
+        local panel=Theme.panel(parent,5,8,220,410,4)
+        assert(panel.size.width*panel.scale==220 and panel.size.height*panel.scale==410)
+        assert(panel.caps.x+panel.caps.width<=panel.crop.width and parent.z==4)
+        assert(Theme.panel(parent,0,0,30,20,0)==nil)
+        files=false
+        assert(not Theme.active() and Theme.background("old.png")=="old.png")
+        assert(Theme.sprite("op_coin.png")==nil and Theme.menuItem("op_backpack.png")==nil)
+        files=true;Config.enabled=false
+        assert(not Theme.active() and Theme.panel(parent,0,0,220,410,1)==nil)
+    end)
+    Config.enabled=enabled;cc=previous
+    assert(ok,err)
+end)

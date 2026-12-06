@@ -1,0 +1,94 @@
+{
+  "status": "APLICACAO_PARA_AVALIACAO_NO_JOGO",
+  "assets": [
+    {
+      "id": "PILOTO_ESTILO",
+      "source": "A:\\Projetos\\gacha-materiais\\PACOTE_UI_IA_2026-12-05_V1\\outputs\\00_pilotos\\PILOTO_ESTILO_v1.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_range": null,
+      "sha256": "b553831630e3cb3edddc767742599c4904cc6c5e84897e8bcad8700325f4e44b",
+      "runtime_asset": null,
+      "role": "style_reference"
+    },
+    {
+      "id": "PILOTO_CENARIO",
+      "source": "A:\\Projetos\\gacha-materiais\\PACOTE_UI_IA_2026-12-05_V1\\outputs\\00_pilotos\\PILOTO_CENARIO_v1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "alpha_range": null,
+      "sha256": "2f167716cddbdeda2485fddbe70a8db19ec01188b5acd3346f21dc4be01a4a33",
+      "runtime_asset": "cenario.png",
+      "role": "runtime"
+    },
+    {
+      "id": "PILOTO_COLECAO",
+      "source": "A:\\Projetos\\gacha-materiais\\PACOTE_UI_IA_2026-12-05_V1\\outputs\\00_pilotos\\PILOTO_COLECAO_v1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "alpha_range": null,
+      "sha256": "29809fd6b87f4b00727aa5fdb29619cfb1687cceb5687688a7883508646b6cce",
+      "runtime_asset": null,
+      "role": "layout_reference"
+    },
+    {
+      "id": "PILOTO_PAINEL",
+      "source": "A:\\Projetos\\gacha-materiais\\PACOTE_UI_IA_2026-12-05_V1\\outputs\\00_pilotos\\PILOTO_PAINEL_v1.png",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "2279af31f174e360bde8becd3e236b1a713366b8393036abc9eb2a05953bc7e0",
+      "runtime_asset": "painel.png",
+      "role": "runtime"
+    },
+    {
+      "id": "PILOTO_ICONE",
+      "source": "A:\\Projetos\\gacha-materiais\\PACOTE_UI_IA_2026-12-05_V1\\outputs\\00_pilotos\\PILOTO_ICONE_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "e5bc1a8ded53efe3d1754e2724cb680c333eb22a8c3fd341a4d0b426de6e28e7",
+      "runtime_asset": "moeda.png",
+      "role": "runtime"
+    },
+    {
+      "id": "PILOTO_NAVEGACAO",
+      "source": "A:\\Projetos\\gacha-materiais\\PACOTE_UI_IA_2026-12-05_V1\\outputs\\00_pilotos\\PILOTO_NAVEGACAO_v1.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "sha256": "40934ee1edcc1a22b880a48c7bf87a25f1d1a7b16d81222788f755cbe0523029",
+      "runtime_asset": "mochila.png",
+      "role": "runtime"
+    }
+  ],
+  "pixel_edits": false,
+  "artistic_acceptance": "Aguardando avaliacao do usuario no jogo"
+}
