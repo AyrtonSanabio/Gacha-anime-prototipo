@@ -169,7 +169,11 @@ Esses testes nao substituem a abertura real no iPhone.
 O build 2, versao 0.1.1, carrega main.lua do proprio instalador para que a entrada
 temporaria em Documents/src nao esconda atualizacoes. Essa entrada temporaria
 continua no aparelho ate poder ser removida com seguranca pelo diagnostico USB.
-Nao apagar Documents/res nem os saves. Compilacao solicitada no run 47661397852.
+Nao apagar Documents/res nem os saves. O run 47661397852 concluiu a compilacao
+com sucesso. O IPA foi recuperado e validado no acervo: 0.1.1, build 2, 343 scripts
+Lua, 4.353.519 bytes. main.lua corresponde ao codigo corrigido. Uma transferencia
+de verificacao feita pelo proprio PC confirmou que o servidor local entrega
+esse novo IPA por SHA256; isso nao representa instalacao no telefone.
 
 O depurador pymobiledevice3 11.70.0 esta em A:\Tools\ios-debug, com ambiente,
 cache e temporarios no A:. O wrapper pmd3.py direciona o estado para essa pasta.
