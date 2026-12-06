@@ -1527,6 +1527,15 @@
     "runtime_file": "generated_ui/status_rage_fa02b39e725c.png"
   },
   {
+    "id": "STATUS_SAGE",
+    "source": "02_icones\\STATUS_SAGE_v1.png",
+    "sha256": "9eae981b51d1ad3334387d94718e82df24d7428dcff0d273b21740e9807df56e",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_sage_9eae981b51d1.png"
+  },
+  {
     "id": "STATUS_SHADOWS",
     "source": "02_icones\\STATUS_SHADOWS_v1.png",
     "sha256": "f71f240b61fec3fb8242a4bb5fda58a3db9260249686a135d08c0ade3fed6a33",
@@ -1552,5 +1561,59 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo.",
     "import_status": "IMPORTADO",
     "runtime_file": "generated_ui/status_shielddown_aad672c5aa39.png"
+  },
+  {
+    "id": "STATUS_SHRINE",
+    "source": "02_icones\\STATUS_SHRINE_v1.png",
+    "sha256": "e3842f47cebc4320384c17bd91596dc6bb1303fade8abe1336748003a37a1834",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_shrine_e3842f47cebc.png"
+  },
+  {
+    "id": "STATUS_SILENCE",
+    "source": "02_icones\\STATUS_SILENCE_v1.png",
+    "sha256": "f54e7fd09bba2840453749964ff5fcd6db6b95c1aaf5cb5213de25b58577db94",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_silence_f54e7fd09bba.png"
+  },
+  {
+    "id": "STATUS_SPGAINDOWN",
+    "source": "02_icones\\STATUS_SPGAINDOWN_v1.png",
+    "sha256": "3afd91b51d892ca45216061517c4bbfe93d0d4bb2bc4b3f08634a51daacbcbc6",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_spgaindown_3afd91b51d89.png"
+  },
+  {
+    "id": "STATUS_SSJFORM",
+    "source": "02_icones\\STATUS_SSJFORM_v1.png",
+    "sha256": "e2536a1e109066d14f531816c872351b2eed37ced5bbc185c8242a28ab5e7c67",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_ssjform_e2536a1e1090.png"
+  },
+  {
+    "id": "STATUS_STUN",
+    "source": "02_icones\\STATUS_STUN_v1.png",
+    "sha256": "dc83808d9f795f2ffd6e971fee23be6d186be5b6b152c2895834c8efe9749847",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_stun_dc83808d9f79.png"
+  },
+  {
+    "id": "STATUS_ULTTAX",
+    "source": "02_icones\\STATUS_ULTTAX_v1.png",
+    "sha256": "5b90470b278a90ee1788c7887ebce5437fd4c7d56d61c512e9889293f572e567",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/status_ulttax_5b90470b278a.png"
   }
 ]
