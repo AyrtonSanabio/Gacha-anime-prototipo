@@ -7,6 +7,7 @@ local ui = require("app.ui")
 local ActionErrors = require("app.ui.ActionErrors")
 local ShopOfferArt = require("app.shop_offer_art")
 local MarketShowcaseData = require("app.market_showcase_data")
+local ItemCardFrame = require("app.ui.ItemCardFrame")
 
 local function rect(parent, x, y, w, h, color, z)
     local n = cc.LayerColor:create(color, w, h)
@@ -172,24 +173,33 @@ function BellyMarketScene:onCreate()
     for i, offer in ipairs(BM.OFFERS) do
         local x = offerAreaX + (i - 1) * (cardW + 34)
         local accent = offerColors[i]
-        local cardFrame = ui.safeSprite("ui_hero_card_panel.png")
-        local csz = cardFrame:getContentSize()
-        cardFrame:setScaleX(cardW / csz.width)
-        cardFrame:setScaleY(cardH / csz.height)
-        cardFrame:setPosition(x + cardW / 2, offerY)
-        cardFrame:setColor(cc.c3b(
-            math.floor(214 + accent.r * 0.12),
-            math.floor(214 + accent.g * 0.12),
-            math.floor(214 + accent.b * 0.12)))
-        self:addChild(cardFrame, 6)
+        local frame=ItemCardFrame.create(self,x,offerY-cardH/2,cardW,cardH,6)
+        if frame then
+            rect(self,x,offerY-cardH/2,cardW,cardH,cc.c4b(250,250,248,255),5)
+        else
+            local cardFrame=ui.safeSprite("ui_hero_card_panel.png")
+            local csz=cardFrame:getContentSize()
+            cardFrame:setScaleX(cardW/csz.width);cardFrame:setScaleY(cardH/csz.height)
+            cardFrame:setPosition(x+cardW/2,offerY)
+            cardFrame:setColor(cc.c3b(math.floor(214+accent.r*.12),
+                math.floor(214+accent.g*.12),math.floor(214+accent.b*.12)))
+            self:addChild(cardFrame,6)
+        end
         rect(self, x + 8, offerY + cardH / 2 - 48, cardW - 16, 42,
             cc.c4b(accent.r, accent.g, accent.b, 255), 8)
         ui.label(self, "OFERTA " .. string.format("%02d", i), x + cardW / 2,
-            offerY + cardH / 2 - 17, 9, cc.c3b(38, 28, 48), nil,
+            offerY + cardH / 2 - (frame and 27 or 17), 9, cc.c3b(38, 28, 48), nil,
             "semibold"):setLocalZOrder(9)
-        ui.label(self, ui.formatAmount(offer.coins) .. " MOEDAS", x + cardW / 2,
-            offerY + cardH / 2 - 36, 13, cc.c3b(38, 28, 48), nil,
-            "semibold"):setLocalZOrder(9)
+        if frame then
+            ui.label(self,"MOEDAS",frame.footer.x,frame.footer.y,9,ui.HIFI_WHITE,
+                "left","semibold"):setLocalZOrder(9)
+            local amount=ui.label(self,ui.formatAmount(offer.coins),frame.badge.x,
+                frame.badge.y,10,ui.HIFI_BLACK,nil,"semibold")
+            amount:setLocalZOrder(9);ItemCardFrame.fitLabel(amount,frame.badge.width)
+        else
+            ui.label(self,ui.formatAmount(offer.coins).." MOEDAS",x+cardW/2,
+                offerY+cardH/2-36,13,cc.c3b(38,28,48),nil,"semibold"):setLocalZOrder(9)
+        end
 
         local ic = ui.safeSprite(offer.icon)
         local tint = ShopOfferArt.iconTint(offer.icon)
