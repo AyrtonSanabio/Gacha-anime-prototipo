@@ -145,5 +145,145 @@
     "sha256": "6443bee57d64850c4dbaea6ef70a8f6f64806155f36ad912e9eb2d0131194fb5",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual coerente; contador e sigla desenhados pelo jogo."
+  },
+  {
+    "id": "STATUS_DAMAGEBUFF",
+    "source": "02_icones\\STATUS_DAMAGEBUFF_v1.png",
+    "sha256": "c13140dab094170068d34808da59621498b1ddc145117792ef4787b8fc5466cd",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DAMAGEDOWN",
+    "source": "02_icones\\STATUS_DAMAGEDOWN_v1.png",
+    "sha256": "62a4d964111783fc66a250f91bcd8835f1a35e57c71faa734cb49554e5987a8c",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DEATHWARD",
+    "source": "02_icones\\STATUS_DEATHWARD_v1.png",
+    "sha256": "a88b810aff5b7c315a013af518a276e45ecbdaf5c9256b86e56a4f91117317f1",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DEBT",
+    "source": "02_icones\\STATUS_DEBT_v1.png",
+    "sha256": "75cdb672c66482c45d505371f4b3d5e4dc1e8b63990aff7d04bf908eac7fa686",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DEBTFORCED",
+    "source": "02_icones\\STATUS_DEBTFORCED_v1.png",
+    "sha256": "a859f0d603701b8543fb45ff7f86856d284f799b3a6d208573d5a7147ec741fd",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DEBUFF",
+    "source": "02_icones\\STATUS_DEBUFF_v1.png",
+    "sha256": "a69ec4154ccf24d07363093373f38439c9cc6f6f21ce1ff25b95a96eb9c04da5",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DEVILCONTRACT",
+    "source": "02_icones\\STATUS_DEVILCONTRACT_v1.png",
+    "sha256": "1be3125b778434efc14352a30ac5a8710035e9d097336cdffa181e4309b0176d",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DISGUISED",
+    "source": "02_icones\\STATUS_DISGUISED_v1.png",
+    "sha256": "2a210c9fddf81e204a20f7de5e78fe2e4bc7d8f59c67539e673fb69ea19c64dc",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DODGENEXT",
+    "source": "02_icones\\STATUS_DODGENEXT_v1.png",
+    "sha256": "3716ab46e39acfa3da3882f30be6b9318c4f01199dc17cd0aab7c901aedd9190",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_DODGES",
+    "source": "02_icones\\STATUS_DODGES_v1.png",
+    "sha256": "946ad5c136151c18e36f2a6635eff7b6658e63f2b8bc84bfb7fa2235444d5554",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_EMBER",
+    "source": "02_icones\\STATUS_EMBER_v1.png",
+    "sha256": "5f5f9b9962edde08b84a57fe52dc6035d6dcb08d28718c86038f6a4d5bbd5dd8",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_ESTATICA",
+    "source": "02_icones\\STATUS_ESTATICA_v1.png",
+    "sha256": "590d12a968827a51ecd103b2ac1edf97f92ff6a1c5be9a8ca6742a2a75146c17",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_EXHAUSTED",
+    "source": "02_icones\\STATUS_EXHAUSTED_v1.png",
+    "sha256": "498bb36ee9534c3ad8f3fb91fada284ea02ecc26850e201521fb8b5f6b9b4f61",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_FURY",
+    "source": "02_icones\\STATUS_FURY_v1.png",
+    "sha256": "7d3dec0ea990e886cfcbc42f27afa16853813c82d38c43f4531f2a897f4af60c",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_GEAR2",
+    "source": "02_icones\\STATUS_GEAR2_v1.png",
+    "sha256": "8ffd77cde9bee8b33c4d5d84e22f17db0279cb6ca0c8ca3ce1175e469562f018",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_GRACEMARK",
+    "source": "02_icones\\STATUS_GRACEMARK_v1.png",
+    "sha256": "e8969c41ba6f9adffb4ddad6a1fcdf2e423df30d9d22799ed3182c5b390162c8",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_GUARDIANBASIC",
+    "source": "02_icones\\STATUS_GUARDIANBASIC_v1.png",
+    "sha256": "93b06d69373561eb3a11ef86183d45b4513f11116881eeb922e2f9c9868195d1",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_HEAL",
+    "source": "02_icones\\STATUS_HEAL_v1.png",
+    "sha256": "364ec6febbd17d3ae38a36c3a0ff278f658d3ba83cd87a6d8f28af159d2aa91f",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_HEALBLOCK",
+    "source": "02_icones\\STATUS_HEALBLOCK_v1.png",
+    "sha256": "9b10dfb7c9ad9f335e394ed06b2a0d5ee04ad1ca6add099d4f699314b3d95b6f",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_HEALDOWN",
+    "source": "02_icones\\STATUS_HEALDOWN_v1.png",
+    "sha256": "9ba2513eff5f74fab25958a5eeb83238d858f0f0b2b76d9b3be4b2a7f03400f4",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
   }
 ]
