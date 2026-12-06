@@ -52,6 +52,33 @@ test("pilot_theme_preserves_visible_icon_scale_caps_and_legacy_fallback",functio
     assert(ok,err)
 end)
 
+test("generated_status_art_fits_badges_and_preserves_defense_and_fallback",function()
+    local Presentation=require("app.logic.BattleStatusPresentation")
+    assert(Presentation.artIdFor({key="burn"})=="STATUS_BURN")
+    assert(Presentation.artIdFor({key="bluePressure"})=="STATUS_BLUEPRESSURE")
+    assert(Presentation.artIdFor({key="buff",stat="defMagical"})=="STATUS_DEF_UP")
+    assert(Presentation.iconFor({key="buff",stat="defMagical"})=="status_def_up.png")
+    assert(Presentation.artIdFor({})==nil)
+    local previous=cc
+    local Config=require("app.ui.PilotThemeConfig");local enabled=Config.enabled
+    local ok,err=pcall(function()
+        local exists=true
+        cc={FileUtils={getInstance=function()return{isFileExist=function()return exists end}end},
+            rect=function(x,y,w,h)return{x=x,y=y,width=w,height=h}end,
+            Sprite={create=function(_,file,crop)return{file=file,crop=crop,
+                setScale=function(self,value)self.scale=value end}end}}
+        local Art=require("app.ui.GeneratedArt")
+        for _,id in ipairs({"STATUS_BURN","STATUS_BLUETAUNT","STATUS_CONTRACT"})do
+            local sprite=assert(Art.fittedSprite(id,22,22))
+            assert(sprite.crop.width*sprite.scale<=22.001 and sprite.crop.height*sprite.scale<=22.001)
+        end
+        assert(Art.fittedSprite("STATUS_NAO_CATALOGADO",22,22)==nil)
+        exists=false;assert(Art.fittedSprite("STATUS_BURN",22,22)==nil)
+        exists=true;Config.enabled=false;assert(Art.fittedSprite("STATUS_BURN",22,22)==nil)
+    end)
+    Config.enabled=enabled;cc=previous;assert(ok,err)
+end)
+
 test("generated_buttons_keep_hitboxes_and_state_registration",function()
     local previous=cc
     local Config=require("app.ui.PilotThemeConfig");local enabled=Config.enabled

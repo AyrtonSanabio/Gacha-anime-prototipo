@@ -5,6 +5,7 @@ local Combat = require("app.logic.Combat")
 local Effects = require("app.logic.Effects")
 local StatusCatalog = require("app.characters.CharacterStatusCatalog")
 local StatusPresentation = require("app.logic.BattleStatusPresentation")
+local GeneratedArt = require("app.ui.GeneratedArt")
 
 -- Marcas declaradas no catalogo flutuam sobre o alvo. A cena nao conhece a
 -- lista de personagens nem reinventa cor, simbolo ou arte de cada marca.
@@ -30,7 +31,10 @@ function M.updateMarker(card, unit)
         local iconRoot = cc.Node:create()
         iconRoot:setPosition(x, 0)
         root:addChild(iconRoot)
-        if marker.asset then
+        local generated=GeneratedArt.fittedSprite(StatusPresentation.artIdFor(status),34,34)
+        if generated then
+            iconRoot:addChild(generated)
+        elseif marker.asset then
             local sprite = ui.safeSprite(marker.asset)
             sprite:setScale(34 / math.max(1, sprite:getContentSize().height))
             iconRoot:addChild(sprite)
@@ -47,7 +51,12 @@ function M.updateMarker(card, unit)
             if marker.shape == "diamond" then plate:setRotation(45) end
             iconRoot:addChild(plate)
         end
-        ui.titleLabel(iconRoot, marker.glyph, 0, 0, 9, cc.c3b(20, 18, 22))
+        if generated then
+            local plate=cc.LayerColor:create(cc.c4b(18,22,30,225),30,12)
+            plate:setPosition(-15,-28);iconRoot:addChild(plate)
+        end
+        ui.titleLabel(iconRoot, marker.glyph, 0, generated and -22 or 0, 9,
+            generated and cc.c3b(255,255,255) or cc.c3b(20,18,22))
         iconRoot:runAction(cc.RepeatForever:create(cc.Sequence:create(
             cc.EaseSineInOut:create(cc.MoveBy:create(0.65, cc.p(0, 5))),
             cc.EaseSineInOut:create(cc.MoveBy:create(0.65, cc.p(0, -5))))))
@@ -69,13 +78,20 @@ function M.updateBadges(card, unit)
         -- Lua 5.1 nao tem goto: o caminho do sprite e o do chip ficam num
         -- if/else, e o sprite so vence se o asset existir de fato.
         local arquivo = StatusPresentation.iconFor(effect)
-        local sprite = arquivo and ui.assetUsable(arquivo) and ui.safeSprite(arquivo) or nil
+        local sprite = GeneratedArt.fittedSprite(StatusPresentation.artIdFor(effect),22,22)
+        local generated=sprite~=nil
+        sprite = sprite or (arquivo and ui.assetUsable(arquivo) and ui.safeSprite(arquivo) or nil)
         if sprite then
-            sprite:setScale(22 / math.max(1, sprite:getContentSize().height))
+            if not generated then sprite:setScale(22 / math.max(1, sprite:getContentSize().height)) end
             sprite:setPosition(x, 0)
             card.statusRoot:addChild(sprite)
             local numero = StatusPresentation.chipValue(effect)
             if numero then
+                if generated then
+                    local width=math.max(12,#tostring(numero)*5+4)
+                    local plate=cc.LayerColor:create(cc.c4b(18,22,30,235),width,12)
+                    plate:setPosition(x+10-width/2,-14);card.statusRoot:addChild(plate)
+                end
                 ui.titleLabel(card.statusRoot, tostring(numero), x + 10, -8, 8,
                     cc.c3b(250, 250, 250))
             end

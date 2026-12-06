@@ -16,6 +16,11 @@ function M.sprite(id)
     local r=e.crop
     return cc.Sprite:create("hud/"..e.file,cc.rect(r.x,r.y,r.width,r.height)),e
 end
+function M.fittedSprite(id,w,h)
+    local sprite,e=M.sprite(id);if not sprite then return nil end
+    sprite:setScale(math.min(w/e.crop.width,h/e.crop.height))
+    return sprite
+end
 function M.panel(parent,id,x,y,w,h,z)
     local e=M.get(id);if not e or not e.caps then return nil end
     local r,c,s=e.crop,e.caps,e.scale

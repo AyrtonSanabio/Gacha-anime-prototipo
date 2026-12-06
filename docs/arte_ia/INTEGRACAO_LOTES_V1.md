@@ -76,3 +76,10 @@ adaptador. Precisao, critico, velocidade e demais recursos foram importados para
 encaixe dedicado. A arte generica de fragmento nao substitui a identidade dos
 fragmentos de cada personagem. Os tamanhos de referencia seguem as medidas dos
 arquivos anteriores, e a economia nao foi alterada.
+
+O primeiro bloco de 21 estados foi conectado aos chips e marcas de combate.
+Os emblemas cabem em 22x22 nos chips e 34x34 nas marcas, sem esticar a imagem.
+Contadores mantem o valor/duracao e ganham fundo escuro sobre as novas artes.
+As siglas das marcas ficam abaixo do emblema. Prioridade, avisos de controle e
+calculo dos efeitos continuam nos componentes existentes. Sem arte disponivel,
+permanece o icone/chip anterior; o buff de defesa conserva seu escudo especifico.

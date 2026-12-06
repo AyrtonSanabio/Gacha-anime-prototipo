@@ -47,6 +47,14 @@ function M.iconFor(effect)
     return ICONE_STATUS[effect.key]
 end
 
+-- ID de apresentacao. Efeitos sem imagem revisada conservam o caminho legado.
+-- O buff de defesa continua usando seu escudo especifico, em vez da seta generica.
+function M.artIdFor(effect)
+    if type(effect.key)~="string" then return nil end
+    if M.iconFor(effect)=="status_def_up.png" then return "STATUS_DEF_UP" end
+    return "STATUS_"..effect.key:upper()
+end
+
 -- Numero que vai no chip. Acumulo guarda { value = N } e estado booleano
 -- guarda value = true -- pegar `value` cru imprimia "SSJtrue" no chip e, no
 -- caminho do icone, comparava booleano com numero e derrubava o refreshCard
