@@ -150,10 +150,10 @@ class AFC:
     def __init__(self, sock):
         self.sock, self.packet = sock, 0
 
-    def command(self, operation, data=b''):
+    def command(self, operation, data=b'', trailer=b''):
         self.packet += 1
-        self.sock.sendall(struct.pack('<8sQQQQ', b'CFA6LPAA', 40 + len(data),
-                                     40 + len(data), self.packet, operation) + data)
+        self.sock.sendall(struct.pack('<8sQQQQ', b'CFA6LPAA', 40 + len(data) + len(trailer),
+                                     40 + len(data), self.packet, operation) + data + trailer)
         magic, size, _, packet, operation = struct.unpack('<8sQQQQ', read(self.sock, 40))
         if magic != b'CFA6LPAA' or packet != self.packet or size < 40:
             raise RuntimeError('Resposta AFC invalida')
@@ -178,6 +178,17 @@ class AFC:
             self.command(20, struct.pack('<Q', handle))
         return bytes(result)
 
+    def write_file(self, name, contents):
+        if not name.startswith('Documents/src/') or '..' in name.split('/') or '\\' in name:
+            raise ValueError('Escrita de diagnostico restrita a Documents/src')
+        _, payload = self.command(13, struct.pack('<Q', 3) + name.encode() + b'\0')
+        handle = struct.unpack('<Q', payload)[0]
+        try:
+            for offset in range(0, len(contents), 65536):
+                self.command(16, struct.pack('<Q', handle), contents[offset:offset + 65536])
+        finally:
+            self.command(20, struct.pack('<Q', handle))
+
 
 def main():
     with Device() as device:
@@ -185,7 +196,8 @@ def main():
                    'Domain': 'com.apple.security.mac.amfi', 'Key': 'DeveloperModeStatus'})
         print('Modo Desenvolvedor:', mode.get('Value', mode.get('Error')))
         afc = device.documents()
-        for name in ('Documents/gacha_log.txt', 'gacha_log.txt',
+        for name in ('Documents/gacha_boot.txt', 'gacha_boot.txt',
+                     'Documents/gacha_log.txt', 'gacha_log.txt',
                      'Documents/res/gacha-resources.json', 'res/gacha-resources.json'):
             try:
                 data = afc.read_file(name)
@@ -196,7 +208,7 @@ def main():
                 metadata = json.loads(data)
                 print(name + ': ' + str(metadata.get('file_count')) + ' recursos instalados')
             else:
-                destination = ROOT / 'tmp/mobile-ios/iphone-boot.log'
+                destination = ROOT / 'tmp/mobile-ios' / ('iphone-' + Path(name).name)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(data)
                 print(name + ':\n' + data.decode('utf-8', errors='replace')[-6000:])
