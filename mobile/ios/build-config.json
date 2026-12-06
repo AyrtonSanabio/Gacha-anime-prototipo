@@ -1,0 +1,9 @@
+{
+  "engine_commit": "f7e11a2467e4508738ad9cf4b3992da05f9d1e7c",
+  "engine_url": "https://codeload.github.com/cocos2d/cocos2d-x/zip/f7e11a2467e4508738ad9cf4b3992da05f9d1e7c",
+  "dependencies_url": "https://codeload.github.com/cocos2d/cocos2d-x-3rd-party-libs-bin/zip/refs/tags/v3-deps-35",
+  "deployment_target": "15.0",
+  "architecture": "arm64",
+  "bundle_id": "com.ayrtonsanabio.gachateste",
+  "display_name": "Gacha Teste"
+}
