@@ -23,9 +23,72 @@ recursos locais nao devem ser adicionados a este repositorio publico. A
 preparacao do pacote local e sua importacao no iPhone serao etapas separadas da
 compilacao do motor. Saves e dados do jogador nao fazem parte desse pacote.
 
-## Estado
+## Preparacao executada em 06/12/2026
 
-Preparacao iniciada. O primeiro workflow apenas confere o ambiente macOS/Xcode.
-Nao existe ainda um IPA gerado nem teste em aparelho. Compilar no Windows nao
-comprova compatibilidade com iOS. O modelo do iPhone e a versao do iOS foram
-solicitados ao usuario para ajustar o destino de compatibilidade.
+- GitHub autorizado com escopo workflow; helper restrito a este repositorio.
+- Mac remoto confirmado: macOS 15, Xcode 16.4 e SDK iOS 18.5.
+- Motor Cocos 3.5 original e bindings Lua compilados para arm64 no run
+  https://github.com/AyrtonSanabio/Gacha-anime-prototipo/actions/runs/47642412287.
+- A unica incompatibilidade encontrada nessa etapa foi system() no antigo
+  AssetsManager. A copia iOS usa FileUtils::removeDirectory; o motor Windows
+  local nao foi alterado.
+- Aplicativo nativo implementado com importador ZIP, verificacao SHA256 e CRC,
+  diretorio de trabalho isolado e troca dos recursos preservando os saves.
+- Validacao local: 348 arquivos Lua, 87 grupos do jogo e 7 testes mobile.
+- Criptografia CMS AES-256/RSA e recuperacao local verificadas com um pacote
+  sintetico. Isso nao constitui teste do aplicativo real.
+
+O aplicativo completo esta em compilacao. Ainda nao existe IPA real entregue
+nem teste em aparelho. O destino inicial e iOS 15 ou posterior, arm64; o modelo
+do iPhone e a versao do iOS foram solicitados para confirmar compatibilidade.
+
+## Arquivos locais
+
+No acervo irmao do repositorio, `gacha-materiais/IOS_TESTE_PESSOAL`:
+
+- `GachaResources.zip`: 4.217 recursos originais, 953 MiB compactados e 983,4 MiB
+  descompactados; sem saves. Nao enviar ao GitHub publico.
+- `privado/artifact-private.pem`: chave para recuperar o IPA do workflow.
+  Somente o certificado publico `mobile/ios/artifact-recipient.pem` esta no Git.
+- `GachaTeste.ipa`: destino da recuperacao, quando a compilacao terminar.
+
+As ferramentas baixadas foram colocadas no disco A: GitHub CLI em
+`A:\Tools\gh-ios`; AltServer 1.8.04 extraido em `A:\Tools\AltServer\portable`;
+instaladores oficiais de iTunes e iCloud em `A:\Tools\Apple-iOS`, com assinatura
+Apple validada. Os componentes Apple ainda nao foram instalados.
+
+## Repetir a compilacao
+
+1. Disparar `.github/workflows/ios-build.yml` no GitHub Actions.
+2. Baixar o artefato `gacha-ios-pessoal-criptografado` para uma pasta local.
+3. Recuperar o aplicativo neste computador:
+
+```
+python tools/mobile/artifact.py decrypt --encrypted CAMINHO/GachaTeste.ipa.cms
+```
+
+O helper confere o SHA256 do download, descriptografa com a chave local e valida
+o ZIP, o executavel Mach-O arm64 e a presenca de src/main.lua. O IPA e gerado sem
+assinatura Apple: AltStore devera assina-lo para a conta pessoal na instalacao.
+
+Para atualizar somente as artes locais:
+
+```
+python tools/mobile/resource_pack.py
+```
+
+No iPhone, o aplicativo oferece "Importar recursos do jogo" pelo app Arquivos.
+Tambem aceita o ZIP em sua pasta Documentos via compartilhamento de arquivos.
+A importacao instala as artes em Documentos/res, separada dos saves.
+
+## Etapa que depende do aparelho
+
+Conectar o iPhone desbloqueado ao Windows por USB e autorizar "Confiar".
+Seguir a instalacao pessoal do AltStore, usando a conta Apple somente nas
+janelas oficiais da ferramenta. No iOS 16 ou posterior, habilitar Modo de
+Desenvolvedor quando solicitado. O fluxo gratuito exige renovacao periodica
+da assinatura. Nenhuma credencial Apple e pedida por estes scripts.
+
+Referencias: [instalacao Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows),
+[renovacao pessoal](https://faq.altstore.io/altstore-classic/your-altstore),
+[runner publico](https://docs.github.com/en/actions/concepts/billing-and-usage).

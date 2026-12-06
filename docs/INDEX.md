@@ -17,6 +17,7 @@ marcadas como armadilha no protocolo nao podem ser alteradas por uma limpeza.
 
 ## Especificacoes ativas
 
+- `IOS_TESTE_PESSOAL.md`: compilacao remota gratuita, IPA pessoal e recursos locais.
 - `COMBATE_6X6.md`
 - `DESIGN_HABILIDADES_PERSONAGENS.md`
 - `KITS_LUFFY_COMPLETOS.md`
