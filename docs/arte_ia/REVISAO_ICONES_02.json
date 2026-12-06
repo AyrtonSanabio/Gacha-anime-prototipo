@@ -14,11 +14,25 @@
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
   },
   {
+    "id": "NAV_BACK",
+    "source": "02_icones\\NAV_BACK_v1.png",
+    "sha256": "7b0446d4f7457c1f8629483fa75332940c70284da68442d28ef4d2793d980e6c",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
     "id": "NAV_BACKPACK",
     "source": "02_icones\\NAV_BACKPACK_v1.png",
     "sha256": "c17ba7ce99c8bd79f339f0f2281f11665750fcfe43adaae8a6edbbf0d4e161aa",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_BONDS",
+    "source": "02_icones\\NAV_BONDS_v1.png",
+    "sha256": "841ddf4e18d04af3b2b06198309c0074d69b8461a50d7465bb908ed26260ad15",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
   },
   {
     "id": "NAV_CAMPAIGN",
@@ -35,11 +49,39 @@
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
   },
   {
+    "id": "NAV_CHECK",
+    "source": "02_icones\\NAV_CHECK_v1.png",
+    "sha256": "d5519983d0a181b03e2c452b50d71272ce3bff261592bbdec8b50e644824ad69",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_CLAIM",
+    "source": "02_icones\\NAV_CLAIM_v1.png",
+    "sha256": "43ec1aae03e049ad130e96bf8550e080849f03d7bce6c5c82fe2d48fd6642cbf",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_CLOSE",
+    "source": "02_icones\\NAV_CLOSE_v1.png",
+    "sha256": "abfce3c258cc7e0275f6e4d7a9bbe2aa61bc4281b8e43e179a5e45cc09c77bf2",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
     "id": "NAV_CREW",
     "source": "02_icones\\NAV_CREW_v1.png",
     "sha256": "57a287f5b36b975b4ed11ce63c040c42ed75044b6d7929e136bb0343b6707f5a",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_DISASSEMBLE",
+    "source": "02_icones\\NAV_DISASSEMBLE_v1.png",
+    "sha256": "6e5e811d4103fdc8834439e5671617fb620c30c1a5e35aa5242c06ff063bf510",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
   },
   {
     "id": "NAV_EQUIPMENT",
@@ -49,11 +91,32 @@
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
   },
   {
+    "id": "NAV_EVENTS",
+    "source": "02_icones\\NAV_EVENTS_v1.png",
+    "sha256": "9739bc397448521897534749e23353aefd2ff2ccd661197aa829d80379e5a92f",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_FACTION_WAR",
+    "source": "02_icones\\NAV_FACTION_WAR_v1.png",
+    "sha256": "5642874fceaaa68451b74307647c9b350e3dedf1ad3c8a2f63afb04ce70aa75c",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
     "id": "NAV_FIGHT",
     "source": "02_icones\\NAV_FIGHT_v1.png",
     "sha256": "db6be66dbeadfc57bad2646907d9bcd8e97197786b0efed808a7535080f39575",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_FILTER",
+    "source": "02_icones\\NAV_FILTER_v1.png",
+    "sha256": "f22fa88e7c39dfcd3dc737da633ae758d63bac73dd65ed4395539965187c3fb2",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
   },
   {
     "id": "NAV_FORMATION",
@@ -91,11 +154,53 @@
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
   },
   {
+    "id": "NAV_INFO",
+    "source": "02_icones\\NAV_INFO_v1.png",
+    "sha256": "58ce22ea6d81e53d3c3025c212b3cbc4fa6e0586d1abc65c22730060d01a1d86",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_LOCK",
+    "source": "02_icones\\NAV_LOCK_v1.png",
+    "sha256": "2dcabed9ad1b5b4c5184c5e786f40dd44e819f8898619ba948766ae6b31f1687",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_LOGIN",
+    "source": "02_icones\\NAV_LOGIN_v1.png",
+    "sha256": "250d216ea36b5069403cd7397fa2720a9d298311ad24c81007b5e1568591fb33",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
     "id": "NAV_MAIL",
     "source": "02_icones\\NAV_MAIL_v1.png",
     "sha256": "093fd6df77fd0fa9ceaf7ffcadc330023e47a5deac0fedd5da99a24d91642d8f",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_MARKET",
+    "source": "02_icones\\NAV_MARKET_v1.png",
+    "sha256": "12a1d2e1abb609c2367d93cb8d74f0ea7d645c1a9707eb15208336ba54264f37",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_MINING",
+    "source": "02_icones\\NAV_MINING_v1.png",
+    "sha256": "95c79e5bcd6d8b56e1f98b01d0a5bf222bf02b0b4ea4a1a053219b58a71dea91",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_NEXT",
+    "source": "02_icones\\NAV_NEXT_v1.png",
+    "sha256": "443445ac705928320a748a8d95601ce5178622988ef72b1792993cef47e4dd27",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
   },
   {
     "id": "NAV_PROFILE",
@@ -138,5 +243,26 @@
     "sha256": "9b23df69d24d95eb288844b5e08015c0ae02e223e8487ea66c0ea6adf4a46e68",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_SORT",
+    "source": "02_icones\\NAV_SORT_v1.png",
+    "sha256": "8e3a4f517b7dba498f3fc3132aa8dd509d19616c2dc8c26c6d3f7703a4010ba4",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_TOWER",
+    "source": "02_icones\\NAV_TOWER_v1.png",
+    "sha256": "d074de7d616e7673856011997f26611420b549a1709b33b790556fa48d373026",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
+  },
+  {
+    "id": "NAV_WORLD_BOSS",
+    "source": "02_icones\\NAV_WORLD_BOSS_v1.png",
+    "sha256": "b5eff678f594c1867ba0f65fa9f2534b326e8ec2a30a81ca2eb879819d373fe4",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Simbolo individual coerente; aplicar sem substituir nomes, contadores ou regras."
   }
 ]

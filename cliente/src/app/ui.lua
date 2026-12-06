@@ -448,7 +448,9 @@ function M.confirm(parent, message, onConfirm, opts)
 
     local w, h = opts.w or 500, opts.h or 190
     local x, y = display.cx - w / 2, display.cy - h / 2
-    M.creamPanel(root, x, y, w, h, 1)
+    if not require("app.ui.GeneratedArt").panel(root,"UI_PANEL_MODAL",x,y,w,h,1) then
+        M.creamPanel(root, x, y, w, h, 1)
+    end
     M.titleLabel(root, opts.title or "CONFIRMAR GASTO", display.cx, y + h - 38,
         20, cc.c3b(35, 30, 24)):setLocalZOrder(3)
     M.label(root, message, display.cx, y + h - 86, 15, cc.c3b(55, 48, 40))

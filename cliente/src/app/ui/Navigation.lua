@@ -1,6 +1,7 @@
 -- Elementos compartilhados de navegacao e moldura de cena.
 local M = {}
 local Layout = require("app.layout")
+local GeneratedArt = require("app.ui.GeneratedArt")
 
 function M.background(scene, file)
     local width, height = display.width, display.height
@@ -32,14 +33,18 @@ end
 function M.topBar(ui, scene, heightPx, titleText)
     local width = display.width
     local barHeight = heightPx or 90
-    local topBar = display.newSprite("hud/bar_top_gradient.png")
-    topBar:setAnchorPoint(0.5, 1)
-    topBar:setPosition(display.cx, display.top)
-    local size = topBar:getContentSize()
-    topBar:setScaleX(width / size.width)
-    topBar:setScaleY(barHeight / size.height)
-    topBar:setFlippedY(true)
-    scene:addChild(topBar)
+    local topBar = GeneratedArt.panel(scene,"UI_PANEL_TOPBAR",display.left,
+        display.top-barHeight,width,barHeight,0)
+    if not topBar then
+        topBar = display.newSprite("hud/bar_top_gradient.png")
+        topBar:setAnchorPoint(0.5, 1)
+        topBar:setPosition(display.cx, display.top)
+        local size = topBar:getContentSize()
+        topBar:setScaleX(width / size.width)
+        topBar:setScaleY(barHeight / size.height)
+        topBar:setFlippedY(true)
+        scene:addChild(topBar)
+    end
     local accentY
     if titleText then
         local titleY = display.top - math.min(30, barHeight * 0.34)
@@ -76,14 +81,20 @@ end
 
 function M.backButton(ui, scene, onClick)
     local x, y = display.left + 42, display.top - 34
-    local glyph = cc.DrawNode:create()
-    glyph:drawDot(cc.p(0, 0), 27, cc.c4f(0.02, 0.025, 0.035, 0.78))
-    glyph:drawCircle(cc.p(0, 0), 26, 0, 48, false, cc.c4f(0.96, 0.96, 0.96, 0.96))
-    glyph:drawSegment(cc.p(8, 0), cc.p(-8, 0), 2.2, cc.c4f(1, 1, 1, 1))
-    glyph:drawSegment(cc.p(-8, 0), cc.p(1, 9), 2.2, cc.c4f(1, 1, 1, 1))
-    glyph:drawSegment(cc.p(-8, 0), cc.p(1, -9), 2.2, cc.c4f(1, 1, 1, 1))
-    glyph:drawSegment(cc.p(-17, -19), cc.p(17, -19), 1.4,
-        cc.c4f(1, 0.82, 0, 0.88))
+    local glyph = GeneratedArt.sprite("NAV_BACK")
+    if glyph then
+        local size=glyph:getContentSize()
+        glyph:setScale(44/math.max(size.width,size.height))
+    else
+        glyph = cc.DrawNode:create()
+        glyph:drawDot(cc.p(0, 0), 27, cc.c4f(0.02, 0.025, 0.035, 0.78))
+        glyph:drawCircle(cc.p(0, 0), 26, 0, 48, false, cc.c4f(0.96, 0.96, 0.96, 0.96))
+        glyph:drawSegment(cc.p(8, 0), cc.p(-8, 0), 2.2, cc.c4f(1, 1, 1, 1))
+        glyph:drawSegment(cc.p(-8, 0), cc.p(1, 9), 2.2, cc.c4f(1, 1, 1, 1))
+        glyph:drawSegment(cc.p(-8, 0), cc.p(1, -9), 2.2, cc.c4f(1, 1, 1, 1))
+        glyph:drawSegment(cc.p(-17, -19), cc.p(17, -19), 1.4,
+            cc.c4f(1, 0.82, 0, 0.88))
+    end
     glyph:setPosition(x, y)
     scene:addChild(glyph, 90)
 

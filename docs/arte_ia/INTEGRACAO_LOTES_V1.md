@@ -14,7 +14,7 @@ substitui a avaliacao artistica do usuario.
 - Quatro estados de TAB aguardam correcao: o estado normal tem uma mancha/vazio
   no centro, e o pressionado tambem compromete a area do texto. A familia foi
   retida para evitar estados visuais inconsistentes.
-- Navegacao: 20 icones inspecionados integralmente e importados. Os aliases de
+- Navegacao: 38 icones inspecionados integralmente e importados. Os aliases de
   Crew, mochila, recrutamento, loja, herois, missoes, combate, arena, aventura,
   amigos, ranking, correio, perfil, configuracoes, chat e guilda estao mapeados
   para os pontos que passam por `PilotTheme`/`ui.icon`. Os icones de campanha,
@@ -22,6 +22,9 @@ substitui a avaliacao artistica do usuario.
 - Outros componentes importados aguardam encaixe por tela. Importacao nao
   significa aplicacao automatica: rodape com seis espacos e resultado com cinco
   espacos, por exemplo, exigem composicao que respeite o conteudo dinamico.
+- Barra superior compartilhada e modal de confirmacao usam seus paineis
+  dedicados. O botao de voltar usa o novo simbolo com a mesma area clicavel
+  e callback. Eventos, mercado e login diario usam os novos icones na home.
 - Colecao: moldura de retrato aplicada sobre a imagem recortada, com fundo
   branco separado. Nome e estrelas ocupam as faixas inferiores da moldura.
   Estrelas geradas preservam a cor; unidades bloqueadas continuam esmaecidas.
