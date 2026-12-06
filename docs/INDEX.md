@@ -18,6 +18,7 @@ marcadas como armadilha no protocolo nao podem ser alteradas por uma limpeza.
 ## Especificacoes ativas
 
 - `IOS_TESTE_PESSOAL.md`: compilacao remota gratuita, IPA pessoal e recursos locais.
+- `IOS_AUDITORIA_RECURSOS_2026-12-06.md`: hashes do ZIP, artes lidas no iPhone e scripts dos IPAs.
 - `COMBATE_6X6.md`
 - `DESIGN_HABILIDADES_PERSONAGENS.md`
 - `KITS_LUFFY_COMPLETOS.md`
