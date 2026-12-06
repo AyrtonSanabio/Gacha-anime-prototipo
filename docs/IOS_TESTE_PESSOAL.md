@@ -81,6 +81,22 @@ Autorizar em Ajustes > Geral > VPN e Gerenciamento de Dispositivo > desenvolvedo
 da conta pessoal > Confiar/Permitir. Depois abrir AltStore novamente. Essa etapa
 exige confirmacao no aparelho; nao se resolve repetindo o login no Windows.
 
+## Conectividade do AltStore com o PC
+
+Apos ativar Modo de Desenvolvedor, o iPhone informou "AltServer could not be
+found" ao instalar o jogo. AltServer e Bonjour estavam ativos, mas as regras
+do Bonjour permitiam somente o perfil Public; a interface Ethernet 3 usa Private.
+
+Foi criada a regra Gacha-Bonjour-Private-Discovery: entrada UDP 5353 para o
+executavel Bonjour ja instalado, somente LocalSubnet, interface Ethernet 3 e
+perfil Private. As regras anteriores e os adaptadores VPN foram preservados.
+AltServer foi reiniciado sem abrir outra janela de login. O listener TCP voltou
+e uma consulta mDNS _altserver._tcp.local pela interface 10.0.0.41 recebeu resposta.
+Esse teste confirma o anuncio no PC; ainda falta repetir a instalacao no iPhone.
+
+Ao encerrar os testes, a regra adicionada pode ser removida com
+`Remove-NetFirewallRule -Name Gacha-Bonjour-Private-Discovery`.
+
 ## Arquivos locais
 
 No acervo irmao do repositorio, `gacha-materiais/IOS_TESTE_PESSOAL`:
