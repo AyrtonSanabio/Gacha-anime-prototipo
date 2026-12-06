@@ -6,6 +6,8 @@ import prepare_engine
 import resource_pack
 import prepare_app
 import plistlib
+import artifact
+import struct
 
 class EnginePreparationTests(unittest.TestCase):
     def setUp(self):
@@ -66,5 +68,25 @@ class EnginePreparationTests(unittest.TestCase):
         self.assertFalse(any('cliente/res' in p or 'runtime/win32' in p for p in paths))
         target=next(o for o in objects.values() if o['isa']=='PBXNativeTarget')
         self.assertEqual(target['dependencies'],[])
+
+    def test_ipa_validation_rejects_wrong_architecture_and_private_resources(self):
+        ipa=self.root/'test.ipa'
+        def write(cpu=0x100000c, resource=False):
+            with zipfile.ZipFile(ipa,'w') as archive:
+                prefix='Payload/GachaTeste.app/'
+                archive.writestr(prefix+'Info.plist',plistlib.dumps({'CFBundleExecutable':'GachaTeste'}))
+                archive.writestr(prefix+'GachaTeste',struct.pack('<II',0xfeedfacf,cpu))
+                archive.writestr(prefix+'src/main.lua','return true')
+                if resource:archive.writestr(prefix+'res/private.bin','local-only')
+        write();self.assertEqual(artifact.validate_ipa(ipa)['CFBundleExecutable'],'GachaTeste')
+        write(cpu=7)
+        with self.assertRaises(ValueError):artifact.validate_ipa(ipa)
+        write(resource=True)
+        with self.assertRaises(ValueError):artifact.validate_ipa(ipa)
+
+    def test_private_key_is_never_created_inside_repository(self):
+        key=self.root/'artifact-private.pem'
+        with self.assertRaises(ValueError):artifact.initialize(key,self.root/'cert.pem')
+        self.assertFalse(key.exists())
 
 if __name__=='__main__':unittest.main()
