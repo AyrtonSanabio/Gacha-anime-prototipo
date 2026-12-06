@@ -13,7 +13,9 @@ test("pilot_theme_preserves_visible_icon_scale_caps_and_legacy_fallback",functio
             function n:setScale(value)self.scale=value end
             return n
         end
-        cc={FileUtils={getInstance=function()return {isFileExist=function()return files end}end},
+        cc={FileUtils={getInstance=function()return {isFileExist=function(_,file)
+                return files==true or (files=="pilots" and not file:find("generated_ui/",1,true))
+            end}end},
             rect=function(x,y,w,h)return {x=x,y=y,width=w,height=h}end,
             size=function(w,h)return {width=w,height=h}end,c3b=function(...)return {...}end,
             Sprite={create=function(_,file,crop)local n=node();n.file=file;n.crop=crop;return n end},
@@ -22,13 +24,19 @@ test("pilot_theme_preserves_visible_icon_scale_caps_and_legacy_fallback",functio
         local Theme=require("app.ui.PilotTheme")
         assert(Theme.active() and Theme.background("old.png")==Config.background)
         local sprite,spec=Theme.sprite("op_coin.png")
-        assert(sprite.crop.width==366 and spec.nativeSize==112)
+        assert(sprite.file:find("generated_ui/resource_coin",1,true) and spec.nativeSize==112)
         assert(math.abs(Theme.legacyScale(spec)*math.max(spec.crop.width,spec.crop.height)-112)<.001)
         local button=Theme.menuItem("op_backpack.png")
         assert(button.normal.file:find("generated_ui/nav_backpack",1,true) and button.selected.color[1]==255)
         local nav,navSpec=Theme.sprite("op_crew.png")
         assert(nav and navSpec.nativeSize==128)
         assert(math.abs(Theme.legacyScale(navSpec)*math.max(navSpec.crop.width,navSpec.crop.height)-128)<.001)
+        files="pilots"
+        local pilotCoin=Theme.sprite("op_coin.png")
+        assert(pilotCoin.crop.width==366,"sem o lote novo conserva o piloto")
+        local pilotBackpack=Theme.menuItem("op_backpack.png")
+        assert(pilotBackpack.normal.crop.width==349)
+        files=true
         local parent={addChild=function(self,n,z)self.child=n;self.z=z end}
         local panel=Theme.panel(parent,5,8,220,410,4)
         assert(panel.size.width*panel.scale==220 and panel.size.height*panel.scale==410)

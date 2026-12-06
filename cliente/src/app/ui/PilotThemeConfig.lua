@@ -17,6 +17,11 @@ return {
             crop={x=81,y=84,width=349,height=362}},
     },
     generatedReplacements = {
+        ["op_coin.png"] = {id="RESOURCE_COIN",nativeSize=112},
+        ["type_tank.png"] = {id="CLASS_TANK",nativeSize=48},
+        ["type_suporte.png"] = {id="CLASS_SUPORTE",nativeSize=48},
+        ["type_assassino.png"] = {id="CLASS_ASSASSINO",nativeSize=48},
+        ["type_def.png"] = {id="CLASS_DEF_PHYSICAL",nativeSize=48},
         ["roster_star_small.png"] = {id="UI_MARKER_STAR_FULL",nativeSize=28},
         ["op_crew.png"] = {id="NAV_CREW",nativeSize=128},
         ["op_backpack.png"] = {id="NAV_BACKPACK",nativeSize=128},

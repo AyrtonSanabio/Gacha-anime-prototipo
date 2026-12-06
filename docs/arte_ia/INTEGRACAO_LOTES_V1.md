@@ -29,6 +29,11 @@ substitui a avaliacao artistica do usuario.
   branco separado. Nome e estrelas ocupam as faixas inferiores da moldura.
   Estrelas geradas preservam a cor; unidades bloqueadas continuam esmaecidas.
   Letra de raridade, selecao e equipe continuam sendo dados desenhados pelo jogo.
+- Classes: Tank, Suporte e Assassino usam os novos simbolos no adaptador e nos
+  filtros da Colecao, preservando suas cores. Moeda usa o lote de recursos, com
+  o piloto como fallback. SP, defesa magica e esquiva aguardam pontos proprios
+  de exibicao. Vida (`CLASS_HP`) aguarda correcao: ha um buraco/mancha dentro do
+  coracao, e essa versao nao foi importada.
 
 ## Importacao e fallback
 

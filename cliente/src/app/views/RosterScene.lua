@@ -304,12 +304,14 @@ function RosterScene:onCreate()
             rect(parent, x+7, y + 7, 3, h - 14, cc.c4b(255,208,0,255), 3)
         end
         if spec.icon then
-            local ic = ui.safeSprite(spec.icon)
+            local ic,generatedSpec = PilotTheme.sprite(spec.icon)
+            ic = ic or ui.safeSprite(spec.icon)
             ic:setPosition(x + w * 0.15, y + h / 2)
             local iconTarget = h * 0.57
             ic:setScale(math.min(iconTarget / ic:getContentSize().width,
                 iconTarget / ic:getContentSize().height))
-            ic:setColor(active and ui.HIFI_BLACK or ui.HIFI_DARK)
+            ic:setColor(generatedSpec and cc.c3b(255,255,255)
+                or (active and ui.HIFI_BLACK or ui.HIFI_DARK))
             parent:addChild(ic, 3)
         end
         ui.label(parent, spec.label, x + w * 0.36, y + h / 2, active and 13 or 12,

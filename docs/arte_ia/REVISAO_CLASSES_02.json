@@ -1,0 +1,51 @@
+[
+  {
+    "id": "CLASS_ASSASSINO",
+    "source": "02_icones\\CLASS_ASSASSINO_v1.png",
+    "sha256": "57dac533e21a3d11cf8544ede4647925a52eeffc9a9d1163040b02048f25d24d",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "CLASS_DEF_MAGICAL",
+    "source": "02_icones\\CLASS_DEF_MAGICAL_v1.png",
+    "sha256": "be7efb27de3348f90355fe841952dff6f432a7f331a6b11c5ff8a5d7ee37730c",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "CLASS_DEF_PHYSICAL",
+    "source": "02_icones\\CLASS_DEF_PHYSICAL_v1.png",
+    "sha256": "f9264dd2c1f8389147ce055221888cd4fdf2cc4dcc3a53fb63ccadae1535d050",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "CLASS_EVASION",
+    "source": "02_icones\\CLASS_EVASION_v1.png",
+    "sha256": "4f9c9c481c7b826e59c2e166fbd8484c65cc58d5f9c1d827bc59c35ad78211f7",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "CLASS_HP",
+    "source": "02_icones\\CLASS_HP_v1.png",
+    "sha256": "3319ec66c43ce0a72c14b2a60fc7cf16d133df1bbfd40b3f6723dc9d8adc8331",
+    "review": "AGUARDA_CORRECAO",
+    "note": "Buraco/mancha de transparencia na face esquerda do coracao; manter icone anterior."
+  },
+  {
+    "id": "CLASS_SUPORTE",
+    "source": "02_icones\\CLASS_SUPORTE_v1.png",
+    "sha256": "98508e67b6eb0cc95dcf5e907482c1a8a5a562bc236fa6b1a4a0dd83593bfa2b",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "CLASS_TANK",
+    "source": "02_icones\\CLASS_TANK_v1.png",
+    "sha256": "041b9fce8bf9873f64d79edc64b1bfcec27ea3df6aa84992ec71c70186fbd21c",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  }
+]
