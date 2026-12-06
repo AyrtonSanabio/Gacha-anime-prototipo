@@ -60,7 +60,7 @@ def project_document(engine, libraries, config, root=ROOT):
     products = add('products', 'PBXGroup', children=[app], name='Products', sourceTree='<group>')
     group = add('main-group', 'PBXGroup', children=sources + resources + links + [products],
                 sourceTree='<group>')
-    includes = [native, engine, engine / 'cocos', engine / 'cocos/platform/ios',
+    includes = [native, engine, engine / 'cocos', engine / 'cocos/platform', engine / 'cocos/platform/ios',
                 engine / 'cocos/audio/include', engine / 'cocos/editor-support',
                 engine / 'extensions', engine / 'external',
                 engine / 'external/chipmunk/include/chipmunk',
@@ -69,7 +69,7 @@ def project_document(engine, libraries, config, root=ROOT):
                 engine / 'cocos/scripting/lua-bindings/auto',
                 engine / 'templates/lua-template-default/frameworks/runtime-src/Classes']
     settings = dict(
-        SDKROOT='iphoneos', ARCHS='arm64', VALID_ARCHS='arm64',
+        SDKROOT='iphoneos', ARCHS='arm64', VALID_ARCHS='arm64', ALWAYS_SEARCH_USER_PATHS='NO',
         PRODUCT_NAME='GachaTeste', PRODUCT_BUNDLE_IDENTIFIER=config['bundle_id'],
         INFOPLIST_FILE=str(root / 'mobile/ios/Info.plist'),
         IPHONEOS_DEPLOYMENT_TARGET=config['deployment_target'],
