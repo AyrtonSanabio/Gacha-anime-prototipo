@@ -4,9 +4,10 @@ local RosterScene = class("RosterScene", cc.load("mvc").ViewBase)
 -- Filtros laterais, cards verticais e foco em leitura rapida de personagem.
 
 local ui = require("app.ui")
+local PilotTheme = require("app.ui.PilotTheme")
 
 local MAX_TEAM_SIZE = 6
-local CARD_ASPECT = 120 / 205
+local CARD_ASPECT = PilotTheme.active() and .72 or (120 / 205)
 local COLS, ROWS = 4, 2
 local PER_PAGE = COLS * ROWS
 
@@ -25,6 +26,15 @@ local function outline(parent, x, y, w, h, color, z)
 end
 
 local function cardSprite(parent, file, x, y, w, h, z)
+    if PilotTheme.active() and w>=PilotTheme.config.panel.minimumWidth then
+        if file:find("_overlay.png",1,true) then
+            local empty=cc.Sprite:create()
+            parent:addChild(empty,z or 1)
+            return empty
+        end
+        local panel=PilotTheme.panel(parent,x,y,w,h,z)
+        if panel then return panel end
+    end
     local s = display.newSprite("hud/" .. file)
     local size = s:getContentSize()
     s:setAnchorPoint(0, 0)
@@ -36,6 +46,11 @@ local function cardSprite(parent, file, x, y, w, h, z)
 end
 
 local function scale9Panel(parent, file, x, y, w, h, z)
+    if PilotTheme.active() then
+        if file:find("_overlay.png",1,true) then return nil end
+        local panel=PilotTheme.panel(parent,x,y,w,h,z)
+        if panel then return panel end
+    end
     local s = cc.Scale9Sprite:create("hud/" .. file, cc.rect(100, 16, 184, 32))
     s:setAnchorPoint(0, 0)
     s:setPosition(x, y)
@@ -48,9 +63,22 @@ local function rarityLetter(name)
     return ui.RARITY_LETTER[name] or "?"
 end
 
--- Os cards usam exatamente a mesma arte fullbody e o mesmo movimento ocioso
--- da HUD principal. A figura e plantada pelos pes e cabe inteira no card.
+-- O piloto usa retratos na grade e conserva o corpo inteiro no detalhe.
+-- Sem os PNGs do tema, permanece a apresentacao anterior por corpo inteiro.
 local function fullBodyFigure(parent, character, x, clipW, clipH, grayscale)
+    if PilotTheme.active() and character.portrait then
+        local file=character.portrait
+        local grayFile="crew_gray/"..file
+        if grayscale and ui.assetUsable(grayFile) then file=grayFile end
+        rect(parent,0,0,clipW,clipH,cc.c4b(215,228,242,255),0)
+        local figure=display.newSprite("hud/"..file)
+        local size=figure:getContentSize()
+        figure:setAnchorPoint(.5,1)
+        figure:setPosition(x,clipH-3)
+        figure:setScale(math.min((clipW-4)/size.width,(clipH-6)/size.height))
+        parent:addChild(figure,1)
+        return figure
+    end
     local file = character.fullbody or character.portrait or "roster_silhouette.png"
     local displayFile = grayscale and ("crew_gray/" .. file) or file
     if grayscale and not ui.assetUsable(displayFile) then
@@ -78,7 +106,7 @@ function RosterScene:onCreate()
     local GRID_GAP_X = 12
     local GRID_GAP_Y = 18
     local DETAIL_GAP = 18
-    local DETAIL_W = 148
+    local DETAIL_W = PilotTheme.active() and PilotTheme.config.roster.detailWidth or 148
     local contentLeft = display.left + 154
     local contentRight = display.right - 144
     local availableGridW = contentRight - contentLeft - DETAIL_GAP - DETAIL_W
@@ -90,9 +118,9 @@ function RosterScene:onCreate()
     local GROUP_W = GRID_W + DETAIL_GAP + DETAIL_W
     local groupX = contentLeft + math.max(0, (contentRight - contentLeft - GROUP_W) / 2)
 
-    ui.background(self, "bg_ia_crew.png")
-    ui.dim(self, 108)
-    local _, topBarLayout = ui.topBar(self, 76, "Crew")
+    ui.background(self, PilotTheme.background("bg_ia_crew.png"))
+    ui.dim(self, PilotTheme.active() and PilotTheme.config.roster.backgroundDim or 108)
+    local _, topBarLayout = ui.topBar(self, 76, "COLECAO")
 
     local all = {}
     for _, c in ipairs(CharacterRegistry.roster()) do
@@ -254,11 +282,11 @@ function RosterScene:onCreate()
     local function filterButton(parent, spec, x, y, w, h, active, onClick)
         local paper = cardSprite(parent, "ui_crew_filter_manga.png", x, y, w, h, 1)
         paper:setOpacity(active and 255 or 224)
-        if active then paper:setColor(ui.HIFI_YELLOW) end
+        if active and not PilotTheme.active() then paper:setColor(ui.HIFI_YELLOW) end
         local overlay = cardSprite(parent, "ui_crew_filter_manga_overlay.png", x, y, w, h, 2)
         overlay:setOpacity(active and 255 or 210)
         if active then
-            rect(parent, x, y + 3, 4, h - 6, cc.c4b(12, 12, 12, 255), 3)
+            rect(parent, x+7, y + 7, 3, h - 14, cc.c4b(255,208,0,255), 3)
         end
         if spec.icon then
             local ic = ui.safeSprite(spec.icon)
@@ -371,8 +399,10 @@ function RosterScene:onCreate()
             local cardFloor = -CARD_H / 2
             local cardTop = CARD_H / 2
             local footerH = math.floor(CARD_H * 0.20)
-            local frameInsetX = math.max(4, math.floor(CARD_W * 20 / 528))
-            local frameTopInset = math.max(4, math.floor(CARD_H * 25 / 900))
+            local frameInsetX = PilotTheme.active() and PilotTheme.config.roster.portraitInset
+                or math.max(4, math.floor(CARD_W * 20 / 528))
+            local frameTopInset = PilotTheme.active() and PilotTheme.config.roster.portraitTopInset
+                or math.max(4, math.floor(CARD_H * 25 / 900))
             local artX, artY = cardLeft + frameInsetX, cardFloor + footerH + 2
             local artW = CARD_W - frameInsetX * 2
             local artH = CARD_H - footerH - frameTopInset - 2
