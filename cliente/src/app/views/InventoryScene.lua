@@ -17,6 +17,7 @@ local InventoryScene = class("InventoryScene", ViewBase)
 
 local ui = require("app.ui")
 local ResourceStrip = require("app.ui.ResourceStrip")
+local ItemCardFrame = require("app.ui.ItemCardFrame")
 local okArtBounds, ART_BOUNDS = pcall(require, "app.logic.art_bounds")
 if not okArtBounds then ART_BOUNDS = {} end
 
@@ -78,10 +79,10 @@ local function mixColor(base, accent, amount)
     )
 end
 
-local function animateItemIcon(icon, baseX, baseY, phase, emphasized)
+local function animateItemIcon(icon, baseX, baseY, phase, emphasized, liftLimit)
     local baseScale = icon:getScale()
     local scalePeak = baseScale * (emphasized and 1.04 or 1.025)
-    local lift = emphasized and 3 or 2
+    local lift = math.min(emphasized and 3 or 2,liftLimit or 3)
     local delay = ((phase or 0) % 5) * 0.11
     icon:runAction(cc.RepeatForever:create(cc.Sequence:create(
         cc.DelayTime:create(delay),
@@ -428,23 +429,29 @@ function InventoryScene:onCreate()
         )))
     end
 
+    local function drawCardBorder(border,x,y,isSelected,frame)
+        if frame then ItemCardFrame.selection(border,frame.bounds,isSelected);return end
+        border:clear()
+        local color = isSelected and cc.c4f(1, 0.78, 0, 1) or INK
+        border:drawRect(cc.p(x-cardW/2,y-cardH/2),cc.p(x+cardW/2,y+cardH/2),color)
+        if isSelected then
+            for inset=2,3 do
+                border:drawRect(cc.p(x-cardW/2+inset,y-cardH/2+inset),
+                    cc.p(x+cardW/2-inset,y+cardH/2-inset),color)
+            end
+        end
+    end
+
     local function refreshCardHighlight()
         for _, info in pairs(cardBorderInfo) do
             local isSelected = info.key == selectedKey
             info.bg:setColor(isSelected and mixColor(ui.HIFI_WHITE, ui.HIFI_YELLOW, 0.24) or ui.HIFI_WHITE)
             configureGlow(info.glow, isSelected)
             info.icon:stopAllActions()
-            animateItemIcon(info.icon, info.x, info.y + 5, info.phase, isSelected)
-            info.node:clear()
-            local color = isSelected and cc.c4f(1, 0.78, 0, 1) or INK
-            info.node:drawRect(cc.p(info.x - cardW / 2, info.y - cardH / 2),
-                cc.p(info.x + cardW / 2, info.y + cardH / 2), color)
-            if isSelected then
-                info.node:drawRect(cc.p(info.x - cardW / 2 + 2, info.y - cardH / 2 + 2),
-                    cc.p(info.x + cardW / 2 - 2, info.y + cardH / 2 - 2), color)
-                info.node:drawRect(cc.p(info.x - cardW / 2 + 3, info.y - cardH / 2 + 3),
-                    cc.p(info.x + cardW / 2 - 3, info.y + cardH / 2 - 3), color)
-            end
+            info.icon:setScale(info.iconScale)
+            info.icon:setPosition(info.x,info.iconY)
+            animateItemIcon(info.icon,info.x,info.iconY,info.phase,isSelected,info.liftLimit)
+            drawCardBorder(info.node,info.x,info.y,isSelected,info.frame)
         end
     end
 
@@ -488,12 +495,14 @@ function InventoryScene:onCreate()
             local cardBg = cc.LayerColor:create(ui.withAlpha(cardColor, 248), cardW, cardH)
             cardBg:setPosition(x - cardW / 2, y - cardH / 2)
             pageContainer:addChild(cardBg)
+            local frame=ItemCardFrame.create(pageContainer,x-cardW/2,y-cardH/2,cardW,cardH,1)
+            local itemIconY=frame and (frame.content.y+frame.content.height/2) or y+5
 
             local iconShadow = ui.safeSprite("shadow_soft.png")
             local shadowSize = iconShadow:getContentSize()
             iconShadow:setScaleX(62 / shadowSize.width)
             iconShadow:setScaleY(14 / shadowSize.height)
-            iconShadow:setPosition(x + 2, y - 24)
+            iconShadow:setPosition(x + 2, frame and itemIconY-20 or y-24)
             iconShadow:setOpacity(58)
             pageContainer:addChild(iconShadow)
 
@@ -507,28 +516,21 @@ function InventoryScene:onCreate()
                 refreshDetail(it)
                 refreshCardHighlight()
             end)
-            cc.Menu:create(hit):move(x, y):addTo(pageContainer)
+            cc.Menu:create(hit):move(x, y):addTo(pageContainer,5)
 
             local border = cc.DrawNode:create()
-            local borderColor = isSelected and cc.c4f(1, 0.78, 0, 1) or INK
-            border:drawRect(cc.p(x - cardW / 2, y - cardH / 2),
-                cc.p(x + cardW / 2, y + cardH / 2), borderColor)
-            if isSelected then
-                border:drawRect(cc.p(x - cardW / 2 + 2, y - cardH / 2 + 2),
-                    cc.p(x + cardW / 2 - 2, y + cardH / 2 - 2), borderColor)
-                border:drawRect(cc.p(x - cardW / 2 + 3, y - cardH / 2 + 3),
-                    cc.p(x + cardW / 2 - 3, y + cardH / 2 - 3), borderColor)
-            end
-            pageContainer:addChild(border)
-            -- 84x72 ocupa cerca de 79% da largura e 82% da altura do slot.
-            local itemIconY = y + 5
+            drawCardBorder(border,x,y,isSelected,frame)
+            pageContainer:addChild(border,3)
+            -- A arte original cabe na janela da moldura, inclusive durante o pulso.
             local itemIcon = safeItemIcon(pageContainer, it.img, x, itemIconY,
-                { w = 84, h = 72 })
-            animateItemIcon(itemIcon, x, itemIconY, posInPage, isSelected)
+                {w=84,h=frame and math.min(72,frame.content.height-4) or 72})
+            local iconScale=itemIcon:getScale()
+            local liftLimit=frame and 1 or nil
+            animateItemIcon(itemIcon,x,itemIconY,posInPage,isSelected,liftLimit)
 
             -- Reflexo desenhado sobre a arte, como uma estrela incidindo no item.
             local glow = display.newSprite("hud/glow_sparkle.png",
-                x + cardW / 2 - 14, y - cardH / 2 + 9):addTo(pageContainer)
+                x + cardW / 2 - 14, frame and frame.content.y+4 or y-cardH/2+9):addTo(pageContainer,2)
             configureGlow(glow, isSelected)
 
             cardBorderInfo[i] = {
@@ -540,13 +542,19 @@ function InventoryScene:onCreate()
                 y = y,
                 phase = posInPage,
                 key = it.key,
+                frame=frame,iconY=itemIconY,iconScale=iconScale,liftLimit=liftLimit,
             }
 
-            local badgeBg = cc.LayerColor:create(cc.c4b(20, 20, 20, 235), 32, 18)
-            badgeBg:setPosition(x + cardW / 2 - 30, y - cardH / 2)
-            pageContainer:addChild(badgeBg)
-            ui.label(pageContainer, tostring(count), x + cardW / 2 - 14, y - cardH / 2 + 9, 11,
-                count > 0 and ui.HIFI_YELLOW or cc.c3b(140, 140, 145))
+            if not frame then
+                local badgeBg=cc.LayerColor:create(cc.c4b(20,20,20,235),32,18)
+                badgeBg:setPosition(x+cardW/2-30,y-cardH/2);pageContainer:addChild(badgeBg)
+            end
+            local countLabel=ui.label(pageContainer,tostring(count),
+                frame and frame.badge.x or x+cardW/2-14,
+                frame and frame.badge.y or y-cardH/2+9,11,
+                count>0 and (frame and ui.HIFI_BLACK or ui.HIFI_YELLOW) or cc.c3b(140,140,145))
+            countLabel:setLocalZOrder(4)
+            if frame then ItemCardFrame.fitLabel(countLabel,frame.badge.width) end
         end
 
         -- A grade se comporta como uma pagina de manga, sem trocar o fade
