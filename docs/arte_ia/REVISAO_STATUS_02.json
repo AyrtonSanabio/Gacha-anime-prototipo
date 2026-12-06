@@ -504,10 +504,45 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo."
   },
   {
+    "id": "STATUS_SUSANOO",
+    "source": "02_icones\\STATUS_SUSANOO_v1.png",
+    "sha256": "d892cca5df7bb560a514f18a1ce18d912e4f0341a2ad213005b7361de8514eee",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
+  },
+  {
     "id": "STATUS_ULTTAX",
     "source": "02_icones\\STATUS_ULTTAX_v1.png",
     "sha256": "5b90470b278a90ee1788c7887ebce5437fd4c7d56d61c512e9889293f572e567",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo."
+  },
+  {
+    "id": "STATUS_UNDYING",
+    "source": "02_icones\\STATUS_UNDYING_v1.png",
+    "sha256": "640e3a6d90149a0ba31ab66025cdbc590f32eaf7582a7bb208e484786f80223d",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
+  },
+  {
+    "id": "STATUS_VISIONS",
+    "source": "02_icones\\STATUS_VISIONS_v1.png",
+    "sha256": "d293b650964d812f4dc70a52dcb0f5e3edcea991c67fda80bff1d1e0373799d8",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
+  },
+  {
+    "id": "STATUS_WARMACHINE",
+    "source": "02_icones\\STATUS_WARMACHINE_v1.png",
+    "sha256": "1a6b92cccc31b2b4eebe931020ca3d5c390ca16947e152e04d862043706e6c78",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
+  },
+  {
+    "id": "STATUS_WETMARK",
+    "source": "02_icones\\STATUS_WETMARK_v1.png",
+    "sha256": "157aa7089b697544b2ac120bdd06c2b42cb07e494503c4e0414fd953eefa4b65",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
   }
 ]

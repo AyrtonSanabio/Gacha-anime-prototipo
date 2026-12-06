@@ -1,6 +1,6 @@
 -- GERADO: somente arquivos inspecionados, completos e com hash conferido.
 return {
-    revision="95b6b190bbb306536cfb9f6ef1267f5854b7decde27357444a80efb415f50406",
+    revision="b617ac609bc2a9b35c683f345bf1c5243e4001fdcb80818685585767f7ba1a09",
     entries={
         ["CLASS_ACCURACY"]={["crop"]={["height"]=316,["width"]=326,["x"]=93,["y"]=103},["file"]="generated_ui/class_accuracy_a42d4fc099d1.png",["kind"]="icon",["scale"]=0.14,["sha256"]="a42d4fc099d1a273fe449f6e441dbfb88a4a5f5b5c79f83eeb443afb35fc7f5f"},
         ["CLASS_ASSASSINO"]={["crop"]={["height"]=318,["width"]=340,["x"]=86,["y"]=102},["file"]="generated_ui/class_assassino_57dac533e21a.png",["kind"]="icon",["scale"]=0.14,["sha256"]="57dac533e21a3d11cf8544ede4647925a52eeffc9a9d1163040b02048f25d24d"},
@@ -138,7 +138,12 @@ return {
         ["STATUS_SPGAINDOWN"]={["crop"]={["height"]=334,["width"]=259,["x"]=127,["y"]=91},["file"]="generated_ui/status_spgaindown_3afd91b51d89.png",["kind"]="icon",["scale"]=0.14,["sha256"]="3afd91b51d892ca45216061517c4bbfe93d0d4bb2bc4b3f08634a51daacbcbc6"},
         ["STATUS_SSJFORM"]={["crop"]={["height"]=395,["width"]=360,["x"]=76,["y"]=58},["file"]="generated_ui/status_ssjform_e2536a1e1090.png",["kind"]="icon",["scale"]=0.14,["sha256"]="e2536a1e109066d14f531816c872351b2eed37ced5bbc185c8242a28ab5e7c67"},
         ["STATUS_STUN"]={["crop"]={["height"]=320,["width"]=335,["x"]=90,["y"]=102},["file"]="generated_ui/status_stun_dc83808d9f79.png",["kind"]="icon",["scale"]=0.14,["sha256"]="dc83808d9f795f2ffd6e971fee23be6d186be5b6b152c2895834c8efe9749847"},
+        ["STATUS_SUSANOO"]={["crop"]={["height"]=369,["width"]=409,["x"]=51,["y"]=82},["file"]="generated_ui/status_susanoo_d892cca5df7b.png",["kind"]="icon",["scale"]=0.14,["sha256"]="d892cca5df7bb560a514f18a1ce18d912e4f0341a2ad213005b7361de8514eee"},
         ["STATUS_ULTTAX"]={["crop"]={["height"]=429,["width"]=297,["x"]=106,["y"]=40},["file"]="generated_ui/status_ulttax_5b90470b278a.png",["kind"]="icon",["scale"]=0.14,["sha256"]="5b90470b278a90ee1788c7887ebce5437fd4c7d56d61c512e9889293f572e567"},
+        ["STATUS_UNDYING"]={["crop"]={["height"]=331,["width"]=338,["x"]=85,["y"]=107},["file"]="generated_ui/status_undying_640e3a6d9014.png",["kind"]="icon",["scale"]=0.14,["sha256"]="640e3a6d90149a0ba31ab66025cdbc590f32eaf7582a7bb208e484786f80223d"},
+        ["STATUS_VISIONS"]={["crop"]={["height"]=378,["width"]=389,["x"]=61,["y"]=66},["file"]="generated_ui/status_visions_d293b650964d.png",["kind"]="icon",["scale"]=0.14,["sha256"]="d293b650964d812f4dc70a52dcb0f5e3edcea991c67fda80bff1d1e0373799d8"},
+        ["STATUS_WARMACHINE"]={["crop"]={["height"]=330,["width"]=325,["x"]=93,["y"]=97},["file"]="generated_ui/status_warmachine_1a6b92cccc31.png",["kind"]="icon",["scale"]=0.14,["sha256"]="1a6b92cccc31b2b4eebe931020ca3d5c390ca16947e152e04d862043706e6c78"},
+        ["STATUS_WETMARK"]={["crop"]={["height"]=374,["width"]=362,["x"]=75,["y"]=69},["file"]="generated_ui/status_wetmark_157aa7089b69.png",["kind"]="icon",["scale"]=0.14,["sha256"]="157aa7089b697544b2ac120bdd06c2b42cb07e494503c4e0414fd953eefa4b65"},
         ["UI_BUTTON_DANGER_DISABLED"]={["caps"]={["height"]=87,["width"]=413,["x"]=116,["y"]=55},["crop"]={["height"]=197,["width"]=645,["x"]=62,["y"]=26},["file"]="generated_ui/ui_button_danger_disabled_68b3da90d619.png",["kind"]="button",["scale"]=0.22,["sha256"]="68b3da90d619c5bdc03828326251b24e25ac915f9882a5b200080c7c0b28cb72"},
         ["UI_BUTTON_DANGER_NORMAL"]={["caps"]={["height"]=87,["width"]=413,["x"]=116,["y"]=55},["crop"]={["height"]=197,["width"]=645,["x"]=62,["y"]=26},["file"]="generated_ui/ui_button_danger_normal_361e44bc418e.png",["kind"]="button",["scale"]=0.22,["sha256"]="361e44bc418effee66d96459163dc9f64d1f388bc558ca2ccb1c9df0ed84d5ba"},
         ["UI_BUTTON_DANGER_PRESSED"]={["caps"]={["height"]=87,["width"]=413,["x"]=116,["y"]=55},["crop"]={["height"]=197,["width"]=645,["x"]=62,["y"]=26},["file"]="generated_ui/ui_button_danger_pressed_daaf4f99c7e5.png",["kind"]="button",["scale"]=0.22,["sha256"]="daaf4f99c7e579f8a03ac05f5442b845a1242cc82dc6ba90ef9d6934b30c1e89"},
