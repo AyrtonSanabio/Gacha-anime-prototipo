@@ -38,3 +38,12 @@ Pendente: jogar e conferir a apresentacao real no simulador. Nenhum teste desta 
 
 ### Revisao final: formacao
 As operacoes externas de colocar, retirar e trocar slots tambem delimitam a transacao, incluindo selectedIds. O save interno nao encerra a fronteira antes da alteracao dos slots. A tela mantem a selecao e informa o erro em falhas. Modelos puros sem callback de persistencia preservam o uso em fixtures sem I/O.
+
+Na quebra de ovos, o commit tambem precede o som de premio e a alteracao visual permanente do ovo. Em falha, o ovo pode ser escolhido novamente sem gastar tentativa.
+
+## Resultado tecnico
+- python tools/validate_game.py: 342 arquivos Lua, integridade de assets e 83 grupos aprovados.
+- python tools/check_behavior_equivalence.py: 40 duelos equivalentes apos a migracao dos behaviors.
+- python tools/check_behavior_equivalence.py --gameplay-only: 40 duelos com estado e gameplay equivalentes apos mudar os eventos; a nova representacao de domainEvents e omitida nessa comparacao.
+- Revisao local dos fluxos alterados e git diff --check sem erros.
+- Jogo/simulador nao abertos. A verificacao visual continua pendente.

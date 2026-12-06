@@ -57,6 +57,12 @@ function EventEggsScene:onCreate()
         refreshInfo()
         local prize = Events.weightedPick(Events.EGG_PRIZES)
         smashHammer(x, cy, function()
+            local accepted, reason = Events.commitAttempt(shared, prize)
+            if not accepted then
+                Events.cancelAttempt(shared)
+                busy = false; broken[i] = nil; refreshInfo()
+                ui.toast(self, ActionErrors.message(reason)); return
+            end
             audio.playSound("sounds/sfx_coin.mp3")
             eggNode:stopAllActions()
             eggNode:runAction(cc.ScaleTo:create(0.15, 0.55, 0.7))
@@ -66,12 +72,6 @@ function EventEggsScene:onCreate()
                 cc.Spawn:create(cc.FadeOut:create(0.5), cc.ScaleTo:create(0.5, 1.3)),
                 cc.CallFunc:create(function() burst:removeFromParent() end)
             ))
-            local accepted, reason = Events.commitAttempt(shared, prize)
-            if not accepted then
-                Events.cancelAttempt(shared)
-                busy = false
-                ui.toast(self, ActionErrors.message(reason)); return
-            end
             ui.label(self, prize.label, x, cy - 60, 13, cc.c3b(150, 255, 170))
             busy = false
         end)
