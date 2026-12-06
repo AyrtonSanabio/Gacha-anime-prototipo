@@ -191,10 +191,13 @@ end
 
 function M.creamPanel(parent, x, y, w, h, z)
     z = z or 0
-    local fill = cc.LayerColor:create(M.CREAM, w, h)
-    fill:setPosition(x, y)
-    parent:addChild(fill, z)
-    M.blackBorder(parent, x, y, w, h, z)
+    local fill = require("app.ui.PilotTheme").panel(parent,x,y,w,h,z)
+    if not fill then
+        fill = cc.LayerColor:create(M.CREAM, w, h)
+        fill:setPosition(x, y)
+        parent:addChild(fill, z)
+        M.blackBorder(parent, x, y, w, h, z)
+    end
     local regions = CREAM_REGIONS[parent]
     if not regions then
         regions = {}
@@ -227,19 +230,22 @@ end
 function M.mangaPanel(parent, x, y, w, h, opts)
     opts = opts or {}
     local z = opts.z or 0
-    local shadow = cc.LayerColor:create(cc.c4b(0, 0, 0, opts.shadowAlpha or 118), w, h)
-    shadow:setPosition(x + (opts.shadowX or 6), y - (opts.shadowY or 6))
-    parent:addChild(shadow, z)
+    local fill = not opts.fill and require("app.ui.PilotTheme").panel(parent,x,y,w,h,z+1)
+    if not fill then
+        local shadow = cc.LayerColor:create(cc.c4b(0, 0, 0, opts.shadowAlpha or 118), w, h)
+        shadow:setPosition(x + (opts.shadowX or 6), y - (opts.shadowY or 6))
+        parent:addChild(shadow, z)
 
-    local fill = cc.LayerColor:create(opts.fill or M.CREAM, w, h)
-    fill:setPosition(x, y)
-    parent:addChild(fill, z + 1)
-    M.blackBorder(parent, x, y, w, h, z + 2)
+        fill = cc.LayerColor:create(opts.fill or M.CREAM, w, h)
+        fill:setPosition(x, y)
+        parent:addChild(fill, z + 1)
+        M.blackBorder(parent, x, y, w, h, z + 2)
 
-    local inner = cc.DrawNode:create()
-    inner:drawRect(cc.p(x + 4, y + 4), cc.p(x + w - 4, y + h - 4),
-        cc.c4f(0, 0, 0, opts.innerAlpha or 0.34))
-    parent:addChild(inner, z + 2)
+        local inner = cc.DrawNode:create()
+        inner:drawRect(cc.p(x + 4, y + 4), cc.p(x + w - 4, y + h - 4),
+            cc.c4f(0, 0, 0, opts.innerAlpha or 0.34))
+        parent:addChild(inner, z + 2)
+    end
 
     local regions = CREAM_REGIONS[parent]
     if not regions then
@@ -357,8 +363,13 @@ function M.titleLabel(parent, text, x, y, size, color, alignX)
 end
 
 function M.icon(parent, file, x, y, scale)
-    local s = display.newSprite("hud/" .. file, x, y):addTo(parent)
-    if scale then s:setScale(scale) end
+    local theme = require("app.ui.PilotTheme")
+    local s,spec = theme.sprite(file)
+    s = s or display.newSprite("hud/" .. file)
+    s:setPosition(x,y)
+    parent:addChild(s)
+    if spec then s:setScale((scale or 1)*theme.legacyScale(spec))
+    elseif scale then s:setScale(scale) end
     return s
 end
 

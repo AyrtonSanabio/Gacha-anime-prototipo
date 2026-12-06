@@ -5,6 +5,7 @@ local MainScene = class("MainScene", cc.load("mvc").ViewBase)
 local Layout = require("app.layout")
 local Fonts = require("app.fonts")
 local ui = require("app.ui")
+local PilotTheme = require("app.ui.PilotTheme")
 
 -- Layout replica a estrutura confirmada de home_button.csb (fileira de nav com
 -- Button_wujiang/warehouse/shop_0/zhaomu/friends/yangcheng/legion, Button_chat,
@@ -14,11 +15,14 @@ local ui = require("app.ui")
 -- aspect ratio real da janela, height fica fixo em 640.
 
 local function icon(parent, file, x, y, scale)
-    local s = display.newSprite("hud/" .. file, x, y):addTo(parent)
+    local s,spec = PilotTheme.sprite(file)
+    s = s or display.newSprite("hud/" .. file)
+    s:setPosition(x,y)
+    parent:addChild(s)
     if type(scale) == "table" then
         s:setScale(Layout.scaleFor(s, scale.target or 36, scale.mode))
-    elseif scale then
-        s:setScale(scale)
+    elseif scale or spec then
+        s:setScale((scale or 1)*(spec and PilotTheme.legacyScale(spec) or 1))
     end
     return s
 end
@@ -77,12 +81,13 @@ end
 -- sem isso, personagem adicionado depois no código desenhava por cima do botão
 -- e roubava o clique dele.
 local function navButton(parent, file, x, y, captionText, onClick, scale, zOrder, rotation)
-    local item = cc.MenuItemImage:create("hud/" .. file, "hud/" .. file)
-        :onClicked(function()
+    local item,pilotSpec = PilotTheme.menuItem(file)
+    item = item or cc.MenuItemImage:create("hud/" .. file, "hud/" .. file)
+    item:onClicked(function()
             playClick()
             if onClick then onClick() end
         end)
-    if HUD_NAV_ICON_TINT_ENABLED then
+    if HUD_NAV_ICON_TINT_ENABLED and not pilotSpec then
         local normalImage = item:getNormalImage()
         local selectedImage = item:getSelectedImage()
         if normalImage then normalImage:setColor(HUD_NAV_ICON_COLOR) end
@@ -94,7 +99,8 @@ local function navButton(parent, file, x, y, captionText, onClick, scale, zOrder
     if type(scale) == "table" then
         local sz = item:getContentSize()
         local target = scale.target or math.max(sz.width, sz.height)
-        item:setScale(target / (NAV_VISIBLE_MAX[file] or math.max(sz.width, sz.height)))
+        local visibleSize = pilotSpec and math.max(sz.width,sz.height) or NAV_VISIBLE_MAX[file]
+        item:setScale(target / (visibleSize or math.max(sz.width, sz.height)))
         labelOffset = scale.labelOffset or (target * 0.5 + 18)
         labelSize = scale.labelSize or labelSize
     elseif scale then
@@ -194,7 +200,7 @@ function MainScene:onCreate()
 
     -- fundo genérico (cidade sci-fi, sem personagens/marcas de franquia) --
     -- escolhido em Settings (shared.settings.backgroundIndex)
-    local bg = display.newSprite("hud/" .. Music.currentBackground()):addTo(self)
+    local bg = display.newSprite("hud/" .. PilotTheme.background(Music.currentBackground())):addTo(self)
     bg:setPosition(cx, cy)
     local bgSize = bg:getContentSize()
     bg:setScaleX(W / bgSize.width)
