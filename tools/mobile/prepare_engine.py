@@ -60,6 +60,15 @@ def patch_projects(engine,deployment):
         text=re.sub(r'(usr/lib/lib[^/;"\s]+)\.dylib',r'\1.tbd',text)
         path.write_text(text,encoding='utf-8')
 
+def patch_sources(engine):
+    path=engine/'extensions/assets-manager/AssetsManager.cpp'
+    text=path.read_text(encoding='utf-8')
+    old='#if (CC_TARGET_PLATFORM == CC_PLATFORM_WINRT) || (CC_TARGET_PLATFORM == CC_PLATFORM_WP8)\n    FileUtils::getInstance()->removeDirectory(_storagePath.c_str());'
+    new='#if (CC_TARGET_PLATFORM == CC_PLATFORM_IOS) || (CC_TARGET_PLATFORM == CC_PLATFORM_WINRT) || (CC_TARGET_PLATFORM == CC_PLATFORM_WP8) // GACHA_IOS_NO_SHELL\n    FileUtils::getInstance()->removeDirectory(_storagePath.c_str());'
+    if 'GACHA_IOS_NO_SHELL' not in text:
+        if text.count(old)!=1:raise ValueError('AssetsManager diferente da revisao auditada')
+        path.write_text(text.replace(old,new),encoding='utf-8')
+
 def prepare(workspace,config):
     workspace=Path(workspace).resolve();workspace.mkdir(parents=True,exist_ok=True)
     engine=workspace/'engine';marker=engine/'gacha-ios-vendor.json'
@@ -76,6 +85,7 @@ def prepare(workspace,config):
         extract(archives['engine'],engine,strip_first=True)
         extract(archives['dependencies'],engine/'external',strip_first=True,ios_dependencies=True)
     patch_projects(engine,config['deployment_target'])
+    patch_sources(engine)
     marker.write_text(json.dumps({'engine_commit':config['engine_commit'],
         'engine_sha256':config['engine_sha256'],'dependencies_sha256':config['dependencies_sha256']},indent=2)+'\n',encoding='utf-8')
     return engine

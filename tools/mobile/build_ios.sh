@@ -29,10 +29,21 @@ COMMON=(
 xcodebuild -version
 xcrun --sdk iphoneos --show-sdk-version
 
-xcodebuild -project "$ENGINE/build/cocos2d_libs.xcodeproj" \
-  -target "libcocos2d iOS" -jobs 3 "${COMMON[@]}" build 2>&1 | tee "$OUTPUT/engine-build.log"
+build_target() {
+  local project="$1" target="$2" log="$3"
+  echo "Compilando: $target"
+  if xcodebuild -project "$project" -target "$target" -jobs 3 "${COMMON[@]}" build > "$log" 2>&1; then
+    echo "Compilacao aprovada: $target"
+  else
+    grep -nE 'error:|fatal error:|BUILD FAILED|Undefined symbols' "$log" | head -60 || true
+    tail -20 "$log"
+    return 1
+  fi
+}
 
-xcodebuild -project "$ENGINE/cocos/scripting/lua-bindings/proj.ios_mac/cocos2d_lua_bindings.xcodeproj" \
-  -target "libluacocos2d iOS" -jobs 3 "${COMMON[@]}" build 2>&1 | tee "$OUTPUT/lua-build.log"
+build_target "$ENGINE/build/cocos2d_libs.xcodeproj" "libcocos2d iOS" "$OUTPUT/engine-build.log"
+
+build_target "$ENGINE/cocos/scripting/lua-bindings/proj.ios_mac/cocos2d_lua_bindings.xcodeproj" \
+  "libluacocos2d iOS" "$OUTPUT/lua-build.log"
 
 printf 'Motor e bindings Lua compilados.\n' > "$OUTPUT/compatibility-ok.txt"
