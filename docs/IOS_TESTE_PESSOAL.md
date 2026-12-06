@@ -38,9 +38,17 @@ compilacao do motor. Saves e dados do jogador nao fazem parte desse pacote.
 - Criptografia CMS AES-256/RSA e recuperacao local verificadas com um pacote
   sintetico. Isso nao constitui teste do aplicativo real.
 
-O aplicativo completo esta em compilacao. Ainda nao existe IPA real entregue
-nem teste em aparelho. O destino inicial e iOS 15 ou posterior, arm64; o modelo
-do iPhone e a versao do iOS foram solicitados para confirmar compatibilidade.
+O aplicativo completo compilou com sucesso no run
+https://github.com/AyrtonSanabio/Gacha-anime-prototipo/actions/runs/47645536431
+(revisao 3ee6dd7). O artefato criptografado foi baixado e recuperado neste
+computador. IPA real disponivel em
+`A:\Projetos\gacha-materiais\IOS_TESTE_PESSOAL\GachaTeste.ipa`.
+
+Validacao do arquivo real: ZIP/CRC integro, Mach-O arm64 para iPhoneOS (nao
+simulador), destino minimo iOS 15.0, todos os 343 Lua versionados presentes e compartilhamento
+de arquivos habilitado. Ainda falta assinatura pessoal, instalacao e teste no
+aparelho. Nenhum iPhone foi detectado conectado ao Windows durante a preparacao.
+O modelo e a versao do iOS ainda precisam ser confirmados.
 
 ## Arquivos locais
 
@@ -50,12 +58,15 @@ No acervo irmao do repositorio, `gacha-materiais/IOS_TESTE_PESSOAL`:
   descompactados; sem saves. Nao enviar ao GitHub publico.
 - `privado/artifact-private.pem`: chave para recuperar o IPA do workflow.
   Somente o certificado publico `mobile/ios/artifact-recipient.pem` esta no Git.
-- `GachaTeste.ipa`: destino da recuperacao, quando a compilacao terminar.
+- `GachaTeste.ipa`: aplicativo real compilado e recuperado localmente.
 
 As ferramentas baixadas foram colocadas no disco A: GitHub CLI em
 `A:\Tools\gh-ios`; AltServer 1.8.04 extraido em `A:\Tools\AltServer\portable`;
 instaladores oficiais de iTunes e iCloud em `A:\Tools\Apple-iOS`, com assinatura
-Apple validada. Os componentes Apple ainda nao foram instalados.
+Apple validada. Os componentes Apple foram extraidos administrativamente no A:,
+sem instalar os servicos/drivers. A pasta para selecionar no AltServer, caso ele
+solicite os componentes Apple, e:
+`A:\Tools\Apple-iOS\cloud32\Common Files\Apple`.
 
 ## Repetir a compilacao
 
