@@ -6,6 +6,7 @@ local ShopScene = class("ShopScene", cc.load("mvc").ViewBase)
 local ui = require("app.ui")
 local Layout = require("app.layout")
 local ShopOfferArt = require("app.shop_offer_art")
+local ItemCardFrame = require("app.ui.ItemCardFrame")
 
 -- Referência estrutural: cocostudio/shop/shop.csb (grid de banners/itens com
 -- botões de compra e preço com ícone de moeda ao lado) - ver decrypted/assets/res/
@@ -166,12 +167,15 @@ function ShopScene:onCreate()
                 math.floor(235 + rarity.b * 0.035), 255)
             rect(pageContainer, x - cardW / 2, y - cardH / 2, cardW, cardH,
                 cardBase, 1)
-            outline(pageContainer, x - cardW / 2, y - cardH / 2, cardW, cardH,
-                cc.c4f(rarity.r / 255, rarity.g / 255, rarity.b / 255, 1), 2)
-            rect(pageContainer, x - cardW / 2, y + cardH / 2 - 7, cardW, 7,
-                cc.c4b(rarity.r, rarity.g, rarity.b, 255), 3)
-            rect(pageContainer, x - cardW / 2 + 5, y - cardH / 2 + 5, cardW - 10, 25,
-                cc.c4b(24, 25, 28, 244), 3)
+            local frame=ItemCardFrame.create(pageContainer,x-cardW/2,y-cardH/2,cardW,cardH,2,true)
+            if not frame then
+                outline(pageContainer,x-cardW/2,y-cardH/2,cardW,cardH,
+                    cc.c4f(rarity.r/255,rarity.g/255,rarity.b/255,1),2)
+                rect(pageContainer,x-cardW/2,y+cardH/2-7,cardW,7,
+                    cc.c4b(rarity.r,rarity.g,rarity.b,255),3)
+                rect(pageContainer,x-cardW/2+5,y-cardH/2+5,cardW-10,25,
+                    cc.c4b(24,25,28,244),3)
+            end
             local card = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
                 :onClicked(function()
                     playClick()
@@ -194,14 +198,28 @@ function ShopScene:onCreate()
             card:setScaleX(cardW / 130)
             card:setScaleY(cardH / 110)
             cc.Menu:create(card):move(x, y):addTo(pageContainer, 5)
-            safeItemIcon(pageContainer, it.img, x, y + 20, 72, 60)
-            label(pageContainer, it.name, x, y - 21, 12, ui.HIFI_BLACK):setLocalZOrder(4)
-            icon(pageContainer, it.currency == "diamond" and "op_diamond.png" or "op_coin.png",
-                x - 30, y - 47, 0.22):setLocalZOrder(4)
-            local price = label(pageContainer, ui.formatAmount(it.price), x - 14, y - 47, 12, ui.HIFI_WHITE)
-            price:setAnchorPoint(0, 0.5)
+            safeItemIcon(pageContainer,it.img,x,
+                frame and frame.content.y+frame.content.height/2 or y+20,
+                72,frame and math.min(60,frame.content.height-12) or 60)
+            local itemName=label(pageContainer,it.name,x,frame and frame.name.y or y-21,
+                frame and 11 or 12,ui.HIFI_BLACK)
+            itemName:setLocalZOrder(4)
+            if frame then ItemCardFrame.fitLabel(itemName,frame.name.width) end
+            icon(pageContainer,it.currency=="diamond" and "op_diamond.png" or "op_coin.png",
+                frame and frame.footer.x+7 or x-30,frame and frame.footer.y or y-47,
+                frame and .14 or .22):setLocalZOrder(4)
+            local price=label(pageContainer,ui.formatAmount(it.price),
+                frame and frame.badge.x or x-14,frame and frame.badge.y or y-47,
+                frame and 10 or 12,frame and ui.HIFI_BLACK or ui.HIFI_WHITE)
+            price:setLocalZOrder(4)
+            if frame then
+                ItemCardFrame.fitLabel(price,frame.badge.width)
+                local currency=label(pageContainer,it.currency=="diamond" and "DIAM." or "MOEDAS",
+                    frame.footer.x+19,frame.footer.y,8,ui.HIFI_WHITE)
+                currency:setAnchorPoint(0,.5);currency:setLocalZOrder(4)
+            else price:setAnchorPoint(0,.5) end
             local rarityName = label(pageContainer, string.upper(it.rarity or "COMUM"),
-                x + cardW / 2 - 7, y + cardH / 2 - 15, 8, rarity)
+                x + cardW / 2 - 7, y + cardH / 2 - (frame and 10 or 15), 8, rarity)
             rarityName:setAnchorPoint(1, 0.5)
             rarityName:setLocalZOrder(4)
         end
