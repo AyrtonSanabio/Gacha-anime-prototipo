@@ -40,3 +40,11 @@ gacha_save.lua*
 # Imagens soltas na raiz do projeto
 /t_login*.png
 docs/calibragem_bruto.txt
+
+# Instalacao pessoal iOS: certificados privados e pacotes somente locais.
+*.ipa
+*.ipa.cms
+*.p12
+*.p8
+*.mobileprovision
+*-private.pem
