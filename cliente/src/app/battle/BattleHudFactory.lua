@@ -1,4 +1,5 @@
 local ui = require("app.ui")
+local GeneratedArt = require("app.ui.GeneratedArt")
 local M = {}
 
 function M.textButton(parent, text, x, y, width, z, onClick, opts)
@@ -49,11 +50,14 @@ function M.setGlow(glow, enabled, period, amount)
 end
 
 function M.targetArrow(parent, y, size)
-    local arrow = cc.DrawNode:create()
     size = size or 12
-    arrow:drawPolygon({
-        cc.p(-size, size * 0.9), cc.p(size, size * 0.9), cc.p(0, -size * 0.55),
-    }, 3, cc.c4f(1, 0.55, 0.10, 0.92), 1.5, cc.c4f(1, 0.86, 0.45, 1))
+    local arrow = GeneratedArt.fittedSprite("UI_MARKER_TARGET_ARROW",2*size,2*size)
+    if not arrow then
+        arrow = cc.DrawNode:create()
+        arrow:drawPolygon({
+            cc.p(-size, size * 0.9), cc.p(size, size * 0.9), cc.p(0, -size * 0.55),
+        }, 3, cc.c4f(1, 0.55, 0.10, 0.92), 1.5, cc.c4f(1, 0.86, 0.45, 1))
+    end
     arrow:setPosition(0, y)
     arrow:setVisible(false)
     parent:addChild(arrow, 12)
