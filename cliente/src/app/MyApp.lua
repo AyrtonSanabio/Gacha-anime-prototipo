@@ -24,7 +24,9 @@ function MyApp:enterScene(sceneName, transition, time, more)
         Log.write("voltando para MainScene")
         return MyApp.super.enterScene(self, "MainScene")
     end
-    return nil
+    -- Sem uma MainScene anterior, continuar esconderia a falha numa tela preta.
+    -- Deixa o bootstrap registrar e apresentar o erro original.
+    error(err, 0)
 end
 
 function MyApp:onCreate()
