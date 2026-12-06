@@ -3,6 +3,7 @@ import tempfile
 import unittest
 import zipfile
 import prepare_engine
+import resource_pack
 
 class EnginePreparationTests(unittest.TestCase):
     def setUp(self):
@@ -38,5 +39,18 @@ class EnginePreparationTests(unittest.TestCase):
         self.assertIn(b'CC_PLATFORM_IOS',first)
         self.assertIn(b'FileUtils::getInstance()->removeDirectory',first)
         self.assertIn(b'system(command.c_str())',first)
+
+    def test_resource_pack_preserves_bytes_and_excludes_save(self):
+        source=self.root/'res';(source/'hud').mkdir(parents=True)
+        original=b'original-resource-contents'
+        (source/'hud/item.bin').write_bytes(original)
+        (source/'gacha_save.lua').write_text('private-player-save',encoding='utf-8')
+        output=self.root/'GachaResources.zip'
+        manifest=resource_pack.create_pack(source,output,'test-revision')
+        self.assertEqual(manifest['file_count'],1)
+        with zipfile.ZipFile(output) as archive:
+            self.assertEqual(archive.read('res/hud/item.bin'),original)
+            self.assertNotIn('res/gacha_save.lua',archive.namelist())
+        with self.assertRaises(ValueError):resource_pack.create_pack(source,source/'wrong.zip')
 
 if __name__=='__main__':unittest.main()
