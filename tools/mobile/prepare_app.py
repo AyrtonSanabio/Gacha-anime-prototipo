@@ -80,6 +80,7 @@ def project_document(engine, libraries, config, root=ROOT):
         GCC_PREPROCESSOR_DEFINITIONS=['NDEBUG', 'USE_FILE32API', 'CC_LUA_ENGINE_ENABLED=1',
                                       'CC_ENABLE_CHIPMUNK_INTEGRATION=1', 'CC_TARGET_OS_IPHONE'],
         HEADER_SEARCH_PATHS=[str(path) for path in includes],
+        LIBRARY_SEARCH_PATHS=sorted({str(path.parent) for path in libraries}),
         OTHER_LDFLAGS=['-ObjC'], DEBUG_INFORMATION_FORMAT='dwarf',
         ENABLE_USER_SCRIPT_SANDBOXING='YES', GENERATE_INFOPLIST_FILE='NO',
     )
