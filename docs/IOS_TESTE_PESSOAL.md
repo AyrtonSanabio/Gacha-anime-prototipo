@@ -52,11 +52,18 @@ Apple Mobile Device USB Device e USB Composite Device, todos OK e codigo zero.
 Essa deteccao confirma o USB; ainda nao comprova pareamento ou instalacao.
 O modelo e a versao do iOS ainda precisam ser confirmados.
 
-O servico Apple Mobile Device Service ainda nao esta instalado. Uma tentativa
-de registrar somente o executavel extraido nao iniciou o servico (timeout 1053).
-O servico temporario e os valores de registro criados nessa tentativa foram
-removidos; os binarios continuam no A:. Falta concluir a configuracao oficial
-dos componentes Apple antes de instalar pelo AltServer.
+O servico Apple Mobile Device Service foi instalado pelo MSI oficial, com os
+binarios em `A:\Tools\Apple-iOS\installed\MobileDevice64`, e esta em execucao.
+Foi selecionado somente AppleMobileDeviceSupport, sem SyncServices/MS_CRT,
+com pastas de programa e cache do instalador direcionadas ao A:.
+Antes disso, registrar manualmente apenas o executavel extraido havia falhado;
+essa tentativa provisoria foi revertida antes de usar o instalador oficial.
+
+Consulta real ao usbmux/lockdownd confirmou um aparelho USB, ProductType
+`iPhone12,1` e iOS `26.6.1`. Nenhum numero de serie ou identificador do aparelho
+foi gravado nos documentos. Ainda nao havia registro de confianca neste PC.
+AltServer foi iniciado na area de notificacao; a proxima etapa requer autorizar
+o iPhone e informar a conta Apple na interface do AltServer.
 
 ## Arquivos locais
 
@@ -71,8 +78,9 @@ No acervo irmao do repositorio, `gacha-materiais/IOS_TESTE_PESSOAL`:
 As ferramentas baixadas foram colocadas no disco A: GitHub CLI em
 `A:\Tools\gh-ios`; AltServer 1.8.04 extraido em `A:\Tools\AltServer\portable`;
 instaladores oficiais de iTunes e iCloud em `A:\Tools\Apple-iOS`, com assinatura
-Apple validada. Os componentes Apple foram extraidos administrativamente no A:,
-sem instalar os servicos/drivers. A pasta para selecionar no AltServer, caso ele
+Apple validada. O suporte de dispositivos foi instalado oficialmente no A:;
+os componentes de autenticacao foram extraidos administrativamente. A pasta
+para selecionar no AltServer, caso ele
 solicite os componentes Apple, e:
 `A:\Tools\Apple-iOS\cloud32\Common Files\Apple`.
 
