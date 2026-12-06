@@ -16,6 +16,11 @@ Os 177 itens do catálogo têm prompts de reilustração opcionais. A recriaçã
 254 personagens é uma expansão opcional separada, com referências individuais.
 Nenhum desses arquivos substitui automaticamente o acervo atual.
 
+Habilidades recebem quatro ícones genéricos de fallback (básico, carregado,
+ultimate e passiva). As artes específicas já existentes por personagem são
+preservadas. Esses ícones pertencem ao detalhe do personagem; não criam uma
+janela de seleção de ataque no combate.
+
 Referências internas lidas integralmente: REGRAS_DO_PROJETO.md,
 DIRECAO_VISUAL_HIFI_RUSH_2026-07-12.md e
 DIRECAO_VISUAL_COLORIDA_2026-08-01.md. A arquitetura e os catálogos foram
@@ -136,6 +141,7 @@ alfa nem arquivo em camadas quando o serviço só exportar uma imagem achatada.
 REF_STYLE_APPROVED: prancha escolhida após o piloto PILOTO_ESTILO.
 REF_PANEL_APPROVED: painel escolhido após PILOTO_PAINEL.
 REF_ICON_APPROVED: ícone escolhido após PILOTO_ICONE.
+REF_NAV_APPROVED: pictograma plano escolhido após PILOTO_NAVEGACAO.
 REF_BG_APPROVED: cenário escolhido após PILOTO_CENARIO.
 REF_ROSTER_APPROVED: conceito da coleção escolhido após PILOTO_COLECAO.
 
@@ -152,8 +158,9 @@ necessária. Não reiniciar o desenho de cada estado com um prompt independente.
 
 ## 8. Ordem de geração
 
-LOTE 00 — pilotos: estilo, painel, ícone, cenário e conceito da coleção. Gerar
-separadamente; comparar lado a lado; escolher os cinco resultados de referência.
+LOTE 00 — pilotos: estilo, painel, ícone de objeto, pictograma de navegação,
+cenário e conceito da coleção. Gerar separadamente; comparar lado a lado;
+escolher os seis resultados de referência.
 Uma prancha de estilo pode conter vários exemplos; as peças finais são saídas
 individuais, em sua própria resolução.
 
