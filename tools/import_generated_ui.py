@@ -77,6 +77,7 @@ def main():
         if not target.exists():shutil.copy2(p,target)
         assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
         kind=job['kind'];scale=.22 if kind=='button' else .13 if kind=='card' else .14
+        if review['id']=='UI_CARD_PORTRAIT':scale=.18
         entry={'file':'generated_ui/'+filename,'crop':crop,'scale':scale,'kind':kind,'sha256':digest}
         if kind in ('panel','card','button'):
             w,h=crop['width'],crop['height']

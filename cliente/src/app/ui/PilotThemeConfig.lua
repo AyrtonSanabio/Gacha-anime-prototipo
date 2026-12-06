@@ -17,6 +17,7 @@ return {
             crop={x=81,y=84,width=349,height=362}},
     },
     generatedReplacements = {
+        ["roster_star_small.png"] = {id="UI_MARKER_STAR_FULL",nativeSize=28},
         ["op_crew.png"] = {id="NAV_CREW",nativeSize=128},
         ["op_backpack.png"] = {id="NAV_BACKPACK",nativeSize=128},
         ["icon_backpack.png"] = {id="NAV_BACKPACK",nativeSize=128},
@@ -38,5 +39,6 @@ return {
         ["icon_guild.png"] = {id="NAV_GUILD",nativeSize=128},
         ["op_guild.png"] = {id="NAV_GUILD",nativeSize=88},
     },
-    roster = {detailWidth=220, backgroundDim=38, portraitTopInset=29, portraitInset=9},
+    roster = {detailWidth=220, backgroundDim=38, portraitTopInset=29, portraitInset=9,
+        generatedNameY=20,generatedStarY=7,generatedStarScale=.40},
 }

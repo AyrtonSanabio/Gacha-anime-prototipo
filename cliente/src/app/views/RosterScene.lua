@@ -5,6 +5,8 @@ local RosterScene = class("RosterScene", cc.load("mvc").ViewBase)
 
 local ui = require("app.ui")
 local PilotTheme = require("app.ui.PilotTheme")
+local GeneratedArt = require("app.ui.GeneratedArt")
+local GENERATED_PORTRAIT = PilotTheme.active() and GeneratedArt.get("UI_CARD_PORTRAIT") ~= nil
 
 local MAX_TEAM_SIZE = 6
 local CARD_ASPECT = PilotTheme.active() and .72 or (120 / 205)
@@ -26,6 +28,14 @@ local function outline(parent, x, y, w, h, color, z)
 end
 
 local function cardSprite(parent, file, x, y, w, h, z)
+    if GENERATED_PORTRAIT then
+        if file=="ui_crew_card_manga.png" then
+            return rect(parent,x,y,w,h,cc.c4b(255,255,255,255),z)
+        elseif file=="ui_crew_card_manga_overlay.png" then
+            local frame=GeneratedArt.panel(parent,"UI_CARD_PORTRAIT",x,y,w,h,z)
+            if frame then return frame end
+        end
+    end
     if PilotTheme.active() and w>=PilotTheme.config.panel.minimumWidth then
         if file:find("_overlay.png",1,true) then
             local empty=cc.Sprite:create()
@@ -61,6 +71,12 @@ end
 
 local function rarityLetter(name)
     return ui.RARITY_LETTER[name] or "?"
+end
+
+local function starColor(owned,focused)
+    if not owned then return cc.c3b(120,120,120) end
+    if PilotTheme.replacement("roster_star_small.png") then return cc.c3b(255,255,255) end
+    return focused and ui.HIFI_YELLOW or cc.c3b(24,24,24)
 end
 
 -- O piloto usa retratos na grade e conserva o corpo inteiro no detalhe.
@@ -196,8 +212,7 @@ function RosterScene:onCreate()
         view.node:setLocalZOrder(focused and 2 or 1)
         view.focusOutline:setVisible(focused)
         for _, star in ipairs(view.stars) do
-            star:setColor(focused and view.owned and ui.HIFI_YELLOW
-                or (view.owned and cc.c3b(24, 24, 24) or cc.c3b(120, 120, 120)))
+            star:setColor(starColor(view.owned,focused))
         end
     end
 
@@ -427,7 +442,7 @@ function RosterScene:onCreate()
             focusOutline:setVisible(focused)
 
             ui.label(cardNode, ui.compactCharacterName(c), 0,
-                cardFloor + footerH - 14, 11,
+                cardFloor + (GENERATED_PORTRAIT and PilotTheme.config.roster.generatedNameY or footerH - 14), 11,
                 owned and ui.HIFI_BLACK or cc.c3b(105, 105, 112)):setLocalZOrder(6)
             local starCount = math.min(c.stars or 3, 5)
             local starSpacing = math.max(15, math.floor(CARD_W * 0.125))
@@ -435,9 +450,9 @@ function RosterScene:onCreate()
             local stars = {}
             for s = 1, starCount do
                 local star = ui.icon(cardNode, "roster_star_small.png", starStartX + (s - 1) * starSpacing,
-                    cardFloor + 15, 0.52)
-                star:setColor(focused and owned and ui.HIFI_YELLOW
-                    or (owned and cc.c3b(24, 24, 24) or cc.c3b(120, 120, 120)))
+                    cardFloor + (GENERATED_PORTRAIT and PilotTheme.config.roster.generatedStarY or 15),
+                    GENERATED_PORTRAIT and PilotTheme.config.roster.generatedStarScale or .52)
+                star:setColor(starColor(owned,focused))
                 if not owned then star:setOpacity(62) end
                 star:setLocalZOrder(5)
                 stars[#stars + 1] = star

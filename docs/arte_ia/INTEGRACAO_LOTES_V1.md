@@ -22,6 +22,10 @@ substitui a avaliacao artistica do usuario.
 - Outros componentes importados aguardam encaixe por tela. Importacao nao
   significa aplicacao automatica: rodape com seis espacos e resultado com cinco
   espacos, por exemplo, exigem composicao que respeite o conteudo dinamico.
+- Colecao: moldura de retrato aplicada sobre a imagem recortada, com fundo
+  branco separado. Nome e estrelas ocupam as faixas inferiores da moldura.
+  Estrelas geradas preservam a cor; unidades bloqueadas continuam esmaecidas.
+  Letra de raridade, selecao e equipe continuam sendo dados desenhados pelo jogo.
 
 ## Importacao e fallback
 

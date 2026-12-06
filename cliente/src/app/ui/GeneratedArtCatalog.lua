@@ -1,6 +1,6 @@
 -- GERADO: somente arquivos inspecionados, completos e com hash conferido.
 return {
-    revision="3d41b3a03fa1eed78cf95729585e6e18a2d4334be7b2a57afe7f54de94f14b96",
+    revision="8c7d5a4017b489fba1a199eb2b3787b13b46a1d6e61e83b9a7bc5c6f9fa519f3",
     entries={
         ["NAV_ADVENTURE"]={["crop"]={["height"]=390,["width"]=282,["x"]=115,["y"]=60},["file"]="generated_ui/nav_adventure_a0f36b396776.png",["kind"]="icon",["scale"]=0.14,["sha256"]="a0f36b3967763e37e6a8ed54ff7a9ffd87096072b6630dc1c778feea45f78cf8"},
         ["NAV_ARENA"]={["crop"]={["height"]=346,["width"]=382,["x"]=65,["y"]=93},["file"]="generated_ui/nav_arena_0c4ff247aa65.png",["kind"]="icon",["scale"]=0.14,["sha256"]="0c4ff247aa65966901934f696e1bd105b9a912326d24f72d3a9f351fbc23e0a6"},
@@ -36,7 +36,7 @@ return {
         ["UI_BUTTON_SECONDARY_SELECTED"]={["caps"]={["height"]=85,["width"]=406,["x"]=113,["y"]=52},["crop"]={["height"]=189,["width"]=632,["x"]=68,["y"]=31},["file"]="generated_ui/ui_button_secondary_selected_3ae9ff6a71ac.png",["kind"]="button",["scale"]=0.22,["sha256"]="3ae9ff6a71ac7aaf3f1bcb55407bed6364d1ab54bc82d456f8a9245481e15437"},
         ["UI_CARD_EQUIPMENT"]={["caps"]={["height"]=389,["width"]=341,["x"]=95,["y"]=159},["crop"]={["height"]=760,["width"]=531,["x"]=118,["y"]=113},["file"]="generated_ui/ui_card_equipment_70247c44a2ee.png",["kind"]="card",["scale"]=0.13,["sha256"]="70247c44a2ee0a036bbfed279796c26df4537be7936705a4c5e02462c002e7da"},
         ["UI_CARD_ITEM"]={["caps"]={["height"]=454,["width"]=453,["x"]=126,["y"]=186},["crop"]={["height"]=888,["width"]=705,["x"]=32,["y"]=69},["file"]="generated_ui/ui_card_item_392a0ff7d244.png",["kind"]="card",["scale"]=0.13,["sha256"]="392a0ff7d2442fc7a8a50432cfdeb7c40c4dd3a22684f7b87e790e8ef13c613f"},
-        ["UI_CARD_PORTRAIT"]={["caps"]={["height"]=423,["width"]=355,["x"]=99,["y"]=174},["crop"]={["height"]=829,["width"]=553,["x"]=109,["y"]=95},["file"]="generated_ui/ui_card_portrait_fba7c19ae698.png",["kind"]="card",["scale"]=0.13,["sha256"]="fba7c19ae698c4e2347a07d49477c373570a9f7403b72745da03f2955beac290"},
+        ["UI_CARD_PORTRAIT"]={["caps"]={["height"]=423,["width"]=355,["x"]=99,["y"]=174},["crop"]={["height"]=829,["width"]=553,["x"]=109,["y"]=95},["file"]="generated_ui/ui_card_portrait_fba7c19ae698.png",["kind"]="card",["scale"]=0.18,["sha256"]="fba7c19ae698c4e2347a07d49477c373570a9f7403b72745da03f2955beac290"},
         ["UI_CARD_REWARD"]={["caps"]={["height"]=482,["width"]=398,["x"]=111,["y"]=197},["crop"]={["height"]=942,["width"]=620,["x"]=76,["y"]=43},["file"]="generated_ui/ui_card_reward_1cbc01bad882.png",["kind"]="card",["scale"]=0.13,["sha256"]="1cbc01bad882ff46ed721543fe3c01c781952a3847b947992432e09b7673092b"},
         ["UI_MARKER_NOTIFICATION"]={["crop"]={["height"]=335,["width"]=327,["x"]=90,["y"]=92},["file"]="generated_ui/ui_marker_notification_70c3f5585e94.png",["kind"]="icon",["scale"]=0.14,["sha256"]="70c3f5585e9410ba57a54a73db63dbf58fed31645a8f2a28a07104af9c2b5a22"},
         ["UI_MARKER_RARITY_BLUE"]={["crop"]={["height"]=360,["width"]=369,["x"]=72,["y"]=76},["file"]="generated_ui/ui_marker_rarity_blue_f5e51c35018c.png",["kind"]="icon",["scale"]=0.14,["sha256"]="f5e51c35018cb5db8caa049fb711cc8545b580c38ed9f0d74dc4c47257ce2c1d"},
