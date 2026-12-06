@@ -27,5 +27,34 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
           xcrun --sdk iphoneos --find clang
+      - name: Recuperar motor publico ja compilado
+        id: engine-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            tmp/mobile-ios/vendor
+            tmp/mobile-ios/output/build/Release-iphoneos/*.a
+          key: ios-engine-v1-macos15-intel-xcode16.4-${{ hashFiles('tools/mobile/prepare_engine.py', 'mobile/ios/build-config.json') }}
       - name: Compilar motor e Lua para iPhone arm64
-        run: bash tools/mobile/build_ios.sh
+        env:
+          GACHA_IOS_ENGINE_CACHED: ${{ steps.engine-cache.outputs.cache-hit }}
+        run: bash tools/mobile/build_ios.sh --engine-only
+      - name: Guardar somente motor publico no cache
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            tmp/mobile-ios/vendor
+            tmp/mobile-ios/output/build/Release-iphoneos/*.a
+          key: ${{ steps.engine-cache.outputs.cache-primary-key }}
+      - name: Compilar aplicativo e criptografar IPA
+        run: bash tools/mobile/build_ios.sh --app-only
+      - name: Disponibilizar somente o IPA criptografado
+        uses: actions/upload-artifact@v4
+        with:
+          name: gacha-ios-pessoal-criptografado
+          path: |
+            tmp/mobile-ios/output/encrypted/GachaTeste.ipa.cms
+            tmp/mobile-ios/output/encrypted/GachaTeste.ipa.cms.sha256
+          if-no-files-found: error
+          retention-days: 3

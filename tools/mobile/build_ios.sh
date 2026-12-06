@@ -5,6 +5,11 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 WORKSPACE="${GACHA_IOS_WORKSPACE:-$ROOT/tmp/mobile-ios/vendor}"
 OUTPUT="${GACHA_IOS_OUTPUT:-$ROOT/tmp/mobile-ios/output}"
+MODE="${1:---all}"
+if [[ "$MODE" != --all && "$MODE" != --engine-only && "$MODE" != --app-only ]]; then
+  echo "Uso: build_ios.sh [--all|--engine-only|--app-only]" >&2
+  exit 2
+fi
 mkdir -p "$OUTPUT"
 
 if [[ "$(uname -s)" != Darwin ]]; then
@@ -41,9 +46,24 @@ build_target() {
   fi
 }
 
-build_target "$ENGINE/build/cocos2d_libs.xcodeproj" "libcocos2d iOS" "$OUTPUT/engine-build.log"
+if [[ "$MODE" != --app-only ]]; then
+  if [[ "${GACHA_IOS_ENGINE_CACHED:-false}" == true &&
+        -f "$OUTPUT/build/Release-iphoneos/libcocos2d iOS.a" &&
+        -f "$OUTPUT/build/Release-iphoneos/libluacocos2d iOS.a" ]]; then
+    echo "Motor e Lua recuperados do cache desta versao do Xcode."
+  else
+    build_target "$ENGINE/build/cocos2d_libs.xcodeproj" "libcocos2d iOS" "$OUTPUT/engine-build.log"
 
-build_target "$ENGINE/cocos/scripting/lua-bindings/proj.ios_mac/cocos2d_lua_bindings.xcodeproj" \
-  "libluacocos2d iOS" "$OUTPUT/lua-build.log"
+    build_target "$ENGINE/cocos/scripting/lua-bindings/proj.ios_mac/cocos2d_lua_bindings.xcodeproj" \
+      "libluacocos2d iOS" "$OUTPUT/lua-build.log"
+  fi
+  printf 'Motor e bindings Lua compilados.\n' > "$OUTPUT/compatibility-ok.txt"
+fi
 
-printf 'Motor e bindings Lua compilados.\n' > "$OUTPUT/compatibility-ok.txt"
+if [[ "$MODE" != --engine-only ]]; then
+  python3 tools/mobile/prepare_app.py --engine "$ENGINE" --output "$OUTPUT"
+  build_target "$OUTPUT/app-project/GachaTeste.xcodeproj" "GachaTeste" "$OUTPUT/app-build.log"
+  APP="$OUTPUT/build/Release-iphoneos/GachaTeste.app"
+  xcrun lipo -verify_arch arm64 "$APP/GachaTeste"
+  python3 tools/mobile/artifact.py pack --app "$APP" --output "$OUTPUT/encrypted"
+fi
