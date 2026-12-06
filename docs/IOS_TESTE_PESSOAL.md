@@ -61,9 +61,12 @@ essa tentativa provisoria foi revertida antes de usar o instalador oficial.
 
 Consulta real ao usbmux/lockdownd confirmou um aparelho USB, ProductType
 `iPhone12,1` e iOS `26.6.1`. Nenhum numero de serie ou identificador do aparelho
-foi gravado nos documentos. Ainda nao havia registro de confianca neste PC.
-AltServer foi iniciado na area de notificacao; a proxima etapa requer autorizar
-o iPhone e informar a conta Apple na interface do AltServer.
+foi gravado nos documentos. Consulta posterior confirmou registro de confianca
+e pareamento neste PC. Uma sessao autenticada de leitura ao installation_proxy
+confirmou que AltStore e Gacha Teste ainda nao estao instalados. Somente os nomes
+destes dois aplicativos foram verificados no resultado, sem registrar os demais.
+AltServer esta respondendo na area de notificacao, sem janela de erro visivel.
+A proxima etapa e Install AltStore > iPhone e conta Apple na interface propria.
 
 ## Arquivos locais
 
