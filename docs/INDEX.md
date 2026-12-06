@@ -38,3 +38,4 @@ continua sendo o codigo e os catalogos em `cliente/src/app`.
 
 - `arte_ia/BIBLIA_VISUAL_V1.md`: proposta de estilo e contratos tecnicos; aguarda pilotos.
 - `arte_ia/PACOTE_PROMPTS_V1.md`: entrega portatil, contagens e uso dos prompts externos.
+- `arte_ia/APLICACAO_PILOTOS_V1.md`: integracao dos seis pilotos, origem dos PNGs e verificacao no cliente.
