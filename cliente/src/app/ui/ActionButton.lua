@@ -1,5 +1,6 @@
 local Fonts = require("app.fonts")
 local Theme = require("app.ui.Theme")
+local GeneratedArt = require("app.ui.GeneratedArt")
 local M = {}
 
 local function face(width, height, fill, border)
@@ -18,19 +19,28 @@ function M.create(ui, parent, text, x, y, w, h, onClick, opts)
     local style = Theme.button({ secondary = opts.secondary, danger = opts.danger, size = opts.size })
     w, h = w or 180, h or style.height
     local button
+    local generated = false
     if opts.asset then
         -- Compatibilidade para controles que pedem arte especifica.
         button = cc.MenuItemImage:create("hud/" .. opts.asset, "hud/" .. opts.asset)
         ui.fitNode(button, w, h)
     else
-        local disabled = Theme.button({ enabled = false })
-        button = cc.MenuItemSprite:create(face(w, h, style.fill, style.border),
-            face(w, h, style.pressed, style.pressedBorder), face(w, h, disabled.fill, disabled.border))
+        local family=opts.danger and "DANGER" or opts.secondary and "SECONDARY" or "PRIMARY"
+        local normal,pressed,disabledFace=GeneratedArt.button(family,w,h,opts.selected)
+        if normal then
+            button=cc.MenuItemSprite:create(normal,pressed,disabledFace)
+            generated=true
+        else
+            local disabled = Theme.button({ enabled = false })
+            button = cc.MenuItemSprite:create(face(w, h, style.fill, style.border),
+                face(w, h, style.pressed, style.pressedBorder), face(w, h, disabled.fill, disabled.border))
+        end
     end
     if opts.tint then button:setColor(opts.tint) end
     local label = Fonts.createBodyLabel(string.upper(text or ""), style.size, true)
     label:setPosition(x, y)
-    local color = opts.textColor or cc.c3b(style.text[1], style.text[2], style.text[3])
+    local color = opts.textColor or (generated and cc.c3b(24,24,28))
+        or cc.c3b(style.text[1], style.text[2], style.text[3])
     label:setColor(color)
     local size = label:getContentSize()
     label:setScale(math.min(1, (w - style.padding * 2) / math.max(1, size.width),

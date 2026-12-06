@@ -32,7 +32,11 @@ function M.menuItem(file)
     selected:setColor(cc.c3b(255,244,205))
     return cc.MenuItemSprite:create(normal,selected),spec
 end
-function M.panel(parent,x,y,width,height,z)
+function M.panel(parent,x,y,width,height,z,role)
+    if Config.enabled then
+        local generated=require("app.ui.GeneratedArt").panel(parent,role or "UI_PANEL_PRIMARY",x,y,width,height,z)
+        if generated then return generated end
+    end
     local spec=Config.panel
     if not available(spec.file) or width<spec.minimumWidth or height<spec.minimumHeight then return nil end
     local r,c=spec.crop,spec.caps

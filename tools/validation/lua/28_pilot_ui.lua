@@ -40,3 +40,40 @@ test("pilot_theme_preserves_visible_icon_scale_caps_and_legacy_fallback",functio
     Config.enabled=enabled;cc=previous
     assert(ok,err)
 end)
+
+test("generated_buttons_keep_hitboxes_and_state_registration",function()
+    local previous=cc
+    local Config=require("app.ui.PilotThemeConfig");local enabled=Config.enabled
+    local ok,err=pcall(function()
+        local files=true
+        local function node()
+            local n={children={}}
+            function n:setContentSize(s)self.size=s end
+            function n:setAnchorPoint()end
+            function n:setPosition()end
+            function n:setScale(s)self.scale=s end
+            function n:addChild(c)table.insert(self.children,c)end
+            return n
+        end
+        cc={FileUtils={getInstance=function()return{isFileExist=function()return files end}end},
+            Sprite={create=function()return node()end},
+            Scale9Sprite={create=function(_,file,crop,caps)local n=node();n.file=file;n.crop=crop;n.caps=caps;return n end},
+            rect=function(x,y,w,h)return{x=x,y=y,width=w,height=h}end,
+            size=function(w,h)return{width=w,height=h}end}
+        local Art=require("app.ui.GeneratedArt")
+        for _,family in ipairs({"PRIMARY","SECONDARY","DANGER"})do
+            local normal,pressed,disabled=Art.button(family,180,44)
+            assert(normal and pressed and disabled)
+            for _,face in ipairs({normal,pressed,disabled})do
+                assert(face.size.width==180 and face.size.height==44,"hitbox nao herda o tamanho do master")
+                local skin=face.children[1]
+                assert(math.abs(skin.size.width*skin.scale-180)<.001 and math.abs(skin.size.height*skin.scale-44)<.001)
+                assert(skin.crop.x==normal.children[1].crop.x and skin.crop.width==normal.children[1].crop.width)
+            end
+        end
+        assert(Art.button("TAB",180,44)==nil,"familia retida nao substitui os controles atuais")
+        files=false;assert(Art.button("PRIMARY",180,44)==nil)
+        files=true;Config.enabled=false;assert(Art.button("PRIMARY",180,44)==nil)
+    end)
+    Config.enabled=enabled;cc=previous;assert(ok,err)
+end)
