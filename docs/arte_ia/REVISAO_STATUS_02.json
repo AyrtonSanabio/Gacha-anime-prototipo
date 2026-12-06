@@ -448,6 +448,13 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo."
   },
   {
+    "id": "STATUS_SAGEMODE",
+    "source": "02_icones\\STATUS_SAGEMODE_v1.png",
+    "sha256": "378c35b6cc2a81a961cfbbe3a24d66d868c249bfc07b15c331530ebcc697fb75",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema limpo; manter valores, duracao e sigla como elementos dinamicos."
+  },
+  {
     "id": "STATUS_SHADOWS",
     "source": "02_icones\\STATUS_SHADOWS_v1.png",
     "sha256": "f71f240b61fec3fb8242a4bb5fda58a3db9260249686a135d08c0ade3fed6a33",
@@ -483,6 +490,13 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo."
   },
   {
+    "id": "STATUS_SOAKED",
+    "source": "02_icones\\STATUS_SOAKED_v1.png",
+    "sha256": "4a09391099c543ca91c27a30a779d94c18816482176f0ffdb053d2eaf3b09999",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema limpo; manter valores, duracao e sigla como elementos dinamicos."
+  },
+  {
     "id": "STATUS_SPGAINDOWN",
     "source": "02_icones\\STATUS_SPGAINDOWN_v1.png",
     "sha256": "3afd91b51d892ca45216061517c4bbfe93d0d4bb2bc4b3f08634a51daacbcbc6",
@@ -497,6 +511,13 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem contadores; textos de silencio/atordoamento permanecem no jogo."
   },
   {
+    "id": "STATUS_STEALHEALING",
+    "source": "02_icones\\STATUS_STEALHEALING_v1.png",
+    "sha256": "7f2b0a09cff5d1d1d5727ea24c3a72c8faf51aa2e01d845d69a08a35d6c6a465",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema limpo; manter valores, duracao e sigla como elementos dinamicos."
+  },
+  {
     "id": "STATUS_STUN",
     "source": "02_icones\\STATUS_STUN_v1.png",
     "sha256": "dc83808d9f795f2ffd6e971fee23be6d186be5b6b152c2895834c8efe9749847",
@@ -509,6 +530,20 @@
     "sha256": "d892cca5df7bb560a514f18a1ce18d912e4f0341a2ad213005b7361de8514eee",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
+  },
+  {
+    "id": "STATUS_TEAMCOUNTER",
+    "source": "02_icones\\STATUS_TEAMCOUNTER_v1.png",
+    "sha256": "840453f15037422dd9ee0ba8b7cca90f7247834ae6f4fd2b16e656d7c3134b72",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema limpo; manter valores, duracao e sigla como elementos dinamicos."
+  },
+  {
+    "id": "STATUS_TEMPERATURE",
+    "source": "02_icones\\STATUS_TEMPERATURE_v1.png",
+    "sha256": "008957ec7787d7c9e38f35131ee07a5727a6c13f932927be32c157d97965aa22",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema limpo; manter valores, duracao e sigla como elementos dinamicos."
   },
   {
     "id": "STATUS_ULTTAX",
@@ -537,6 +572,13 @@
     "sha256": "1a6b92cccc31b2b4eebe931020ca3d5c390ca16947e152e04d862043706e6c78",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual sem texto; preservar valores e explicacoes do efeito."
+  },
+  {
+    "id": "STATUS_WEAKENINCOMING",
+    "source": "02_icones\\STATUS_WEAKENINCOMING_v1.png",
+    "sha256": "be001c599085d925e5aa9a8538a9f00d41fbdf6b8ed2982e2ae2b374cd443bf3",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema limpo; manter valores, duracao e sigla como elementos dinamicos."
   },
   {
     "id": "STATUS_WETMARK",
