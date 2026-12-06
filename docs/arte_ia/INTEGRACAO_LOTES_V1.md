@@ -67,3 +67,12 @@ Os demais menus ainda exigem conferencia visual individual; nao foi aberta uma
 bateria de cenas. Neste ponto, 84 arquivos dos lotes estao importados e cinco
 retidos por defeitos visuais (quatro TAB e CLASS_HP). Arquivos que chegaram depois
 da revisao continuam aguardando inspecao e nao entram automaticamente.
+
+## Continuacao dos lotes
+
+Ataque e Skill receberam os simbolos de classe revisados. Diamante, stamina,
+comida e presente passaram a usar o lote de recursos nos pontos atendidos pelo
+adaptador. Precisao, critico, velocidade e demais recursos foram importados para
+encaixe dedicado. A arte generica de fragmento nao substitui a identidade dos
+fragmentos de cada personagem. Os tamanhos de referencia seguem as medidas dos
+arquivos anteriores, e a economia nao foi alterada.

@@ -1,10 +1,31 @@
 [
   {
+    "id": "CLASS_ACCURACY",
+    "source": "02_icones\\CLASS_ACCURACY_v1.png",
+    "sha256": "a42d4fc099d1a273fe449f6e441dbfb88a4a5f5b5c79f83eeb443afb35fc7f5f",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
     "id": "CLASS_ASSASSINO",
     "source": "02_icones\\CLASS_ASSASSINO_v1.png",
     "sha256": "57dac533e21a3d11cf8544ede4647925a52eeffc9a9d1163040b02048f25d24d",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "CLASS_ATK",
+    "source": "02_icones\\CLASS_ATK_v1.png",
+    "sha256": "777f60e4d6af227da14e5294bafcf5263150d83630656ef1c575b2394e80362b",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "CLASS_CRITICAL",
+    "source": "02_icones\\CLASS_CRITICAL_v1.png",
+    "sha256": "5ad44148e34656797246378ee3e2366b0dc6c84150656677c5ba9525b83300ca",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
   },
   {
     "id": "CLASS_DEF_MAGICAL",
@@ -33,6 +54,20 @@
     "sha256": "3319ec66c43ce0a72c14b2a60fc7cf16d133df1bbfd40b3f6723dc9d8adc8331",
     "review": "AGUARDA_CORRECAO",
     "note": "Buraco/mancha de transparencia na face esquerda do coracao; manter icone anterior."
+  },
+  {
+    "id": "CLASS_SKILL",
+    "source": "02_icones\\CLASS_SKILL_v1.png",
+    "sha256": "1d39988e0509a6f4293a2464861e531f6fccb66a94f64712e89a13558aefb585",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "CLASS_SPEED",
+    "source": "02_icones\\CLASS_SPEED_v1.png",
+    "sha256": "ffe6d3793c0615a7e733774c46a635411150a031b7d878787615d59070926865",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
   },
   {
     "id": "CLASS_SUPORTE",

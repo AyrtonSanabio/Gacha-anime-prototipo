@@ -18,6 +18,12 @@ return {
     },
     generatedReplacements = {
         ["op_coin.png"] = {id="RESOURCE_COIN",nativeSize=112},
+        ["op_diamond.png"] = {id="RESOURCE_DIAMOND",nativeSize=112},
+        ["op_energy.png"] = {id="RESOURCE_ENERGY",nativeSize=80},
+        ["food_01.png"] = {id="RESOURCE_FOOD",nativeSize=100},
+        ["icon_gift_box.png"] = {id="RESOURCE_GIFT",nativeSize=128},
+        ["type_atk.png"] = {id="CLASS_ATK",nativeSize=48},
+        ["type_skill.png"] = {id="CLASS_SKILL",nativeSize=48},
         ["type_tank.png"] = {id="CLASS_TANK",nativeSize=48},
         ["type_suporte.png"] = {id="CLASS_SUPORTE",nativeSize=48},
         ["type_assassino.png"] = {id="CLASS_ASSASSINO",nativeSize=48},

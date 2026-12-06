@@ -1,5 +1,19 @@
 [
   {
+    "id": "RESOURCE_CHARGE",
+    "source": "02_icones\\RESOURCE_CHARGE_v1.png",
+    "sha256": "3e7f69921940d0b906897e464878a8dd0e8a3e53b95c9ee7dfdbc59f1fbdd4a8",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_CHEST",
+    "source": "02_icones\\RESOURCE_CHEST_v1.png",
+    "sha256": "b55765502e3756db151b63b3604b288458975c1dd41c5e3cc99f8a7b23047959",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
     "id": "RESOURCE_COIN",
     "source": "02_icones\\RESOURCE_COIN_v1.png",
     "sha256": "ddb0e74ce5feadfd773f4176847a1f88473fa466d4dd96a4153859afd73fd340",
@@ -7,10 +21,66 @@
     "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
   },
   {
+    "id": "RESOURCE_DIAMOND",
+    "source": "02_icones\\RESOURCE_DIAMOND_v1.png",
+    "sha256": "d7ae4da308253943a70ecc5477faeffa97714abef59e6de2c34ee36830f0d294",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_ENERGY",
+    "source": "02_icones\\RESOURCE_ENERGY_v1.png",
+    "sha256": "2fb0b4f983730b42ff0419cfd735c886ad7f5d184c9c83f6f3cbb5d978fb83ff",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_FOOD",
+    "source": "02_icones\\RESOURCE_FOOD_v1.png",
+    "sha256": "af011a9ad4ac60b70ad28e80a3fdc634d8a5ebcaee6812beba09b1e4d6957800",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_GIFT",
+    "source": "02_icones\\RESOURCE_GIFT_v1.png",
+    "sha256": "20ab399671e44231c5067e7b6cb4112d6c9905515be3bd897bc8137793fd87be",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_ORE",
+    "source": "02_icones\\RESOURCE_ORE_v1.png",
+    "sha256": "c1d78027296af5abc3501002965fe8c5b2976a1083f92e20f302f25f8c4ead4d",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_SHARD",
+    "source": "02_icones\\RESOURCE_SHARD_v1.png",
+    "sha256": "6d829ee388e8550ee0996f777d610112b5907c6711f04131769bef81aa0e5102",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo. Possui silhueta generica; nao substituir fragmentos que identificam personagens especificos."
+  },
+  {
     "id": "RESOURCE_SP",
     "source": "02_icones\\RESOURCE_SP_v1.png",
     "sha256": "2fa986c781a32235fa0691bf034004828ea3696ce08ac9748051cd03493fa30a",
     "review": "REVISADO",
     "note": "Inspecionado visualmente em 05/12/2026. Aplicacao por funcao; SP nao substitui stamina."
+  },
+  {
+    "id": "RESOURCE_STONE",
+    "source": "02_icones\\RESOURCE_STONE_v1.png",
+    "sha256": "18d38a415be784ed06b1728ed685660703bda415655700cd84839b6da5d58fea",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
+  },
+  {
+    "id": "RESOURCE_XP",
+    "source": "02_icones\\RESOURCE_XP_v1.png",
+    "sha256": "bc892534e14627b2a7868ea6f12284ad3c1aff6de8da76c0e650dfb4df726184",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Arte individual, transparencia e sem texto; usar conforme a funcao do recurso ou atributo."
   }
 ]
