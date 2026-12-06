@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -53,7 +54,7 @@ M["after_hit_7"]=function(ctx)
     local combat=ctx.combat
     local dealt=ctx.dealt
     if attacker.id == 20029 and active(attacker, "ssjForm") and dealt > 0 then
-        attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .05))
+        Health.set(attacker, math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .05)))
     end
 end
 M["turn_10"]=function(ctx)
@@ -66,7 +67,7 @@ M["turn_10"]=function(ctx)
             local rodadas = (unit.special.ssjRounds or 0) + 1
             unit.special.ssjRounds = rodadas
             local custo = .08 * (2 ^ (rodadas - 1))
-            unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * custo))
+            Health.set(unit, math.max(1, unit.hp - math.floor(unit.maxHp * custo)))
             if rodadas >= 4 then
                 -- Exaustao: volta a forma base, perde a acao seguinte e recupera
                 -- apenas parte da vida.
@@ -76,7 +77,7 @@ M["turn_10"]=function(ctx)
                 -- duracao 2: o proprio tickUnit decrementa logo abaixo, entao 1 se
                 -- cancelaria no mesmo instante. beforeAction limpa o restante.
                 effect(unit, "exhausted", true, 2)
-                unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .25))
+                Health.set(unit, math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .25)))
             end
         elseif not active(unit, "exhausted")
                 and ((unit.sp or 0) >= math.floor((unit.maxSp or 100) * .60)

@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local Behaviors=require("app.characters.CharacterBehaviorRegistry")
 -- Modificadores especiais aplicados no caminho quente de dano.
 local KitUtils = require("app.characters.CharacterKitUtils")
@@ -97,7 +98,7 @@ function M.outgoingMultiplier(attacker, target)
                 if not attacker.special.debtPaidThisAction then
                     attacker.special.debtPaidThisAction = true
                     addSp(ally, 5)
-                    ally.hp = math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .015 * debts))
+                    Health.set(ally, math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .015 * debts)))
                 end
                 break
             end

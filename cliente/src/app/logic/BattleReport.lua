@@ -16,6 +16,8 @@ local function makeEntry(unit)
         remainingHp = math.max(0, math.floor(unit.hp or 0)),
         damageDealt = 0,
         damageReceived = 0,
+        healingDone = 0,
+        healingReceived = 0,
     }
 end
 
@@ -134,15 +136,36 @@ end
 
 -- Consumidor dos eventos autoritativos, sem ler cards ou recalcular a batalha.
 function BattleReport:recordEvents(actor, events)
-    local changes,indirect={},{}
-    for _,event in ipairs(events or {})do
-        if event.kind=="health_changed" then
-            changes[#changes+1]={unit=event.target,before=event.before,after=event.after}
-        elseif event.kind=="damage_source" then
-            indirect[#indirect+1]={target=event.target,source=event.source,amount=event.amount,kind=event.cause}
+    local individual=false
+    for _,event in ipairs(events or {}) do if event.effect then individual=true; break end end
+    if not individual then
+        local changes,indirect={},{}
+        for _,event in ipairs(events or {}) do
+            if event.kind=="health_changed" then
+                changes[#changes+1]={unit=event.target,before=event.before,after=event.after}
+            elseif event.kind=="damage_source" then
+                indirect[#indirect+1]={target=event.target,source=event.source,amount=event.amount,kind=event.cause}
+            end
+        end
+        self:record(actor,changes,indirect)
+        return
+    end
+    for _,event in ipairs(events or {}) do
+        local target=event.target
+        local entry=target and self.byKey[unitKey(target.team,target.slot)]
+        if entry and event.kind=="health_changed" then entry.remainingHp=math.max(0,event.after) end
+        if entry and event.effect then
+            local amount=math.max(0,math.floor(event.amount or 0))
+            local source=self:entryForSource(event.source or actor,target)
+            if event.kind=="damage" then
+                entry.damageReceived=entry.damageReceived+amount
+                if source and source.team~=target.team then self:creditDamage(source,amount) end
+            elseif event.kind=="healing" then
+                entry.healingReceived=entry.healingReceived+amount
+                if source then source.healingDone=source.healingDone+amount end
+            end
         end
     end
-    self:record(actor,changes,indirect)
 end
 
 function BattleReport:snapshot()

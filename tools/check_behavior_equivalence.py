@@ -6,6 +6,7 @@ from validate_game import new_runtime
 import argparse,subprocess,tempfile
 parser=argparse.ArgumentParser()
 parser.add_argument("--baseline",default="349f9d2")
+parser.add_argument("--gameplay-only",action="store_true",help="Ignora somente a nova representacao de domainEvents")
 args=parser.parse_args()
 ROOT=Path(__file__).resolve().parents[1]
 SOURCES={"damage":"cliente/src/app/characters/CharacterDamageRules.lua","turn":"cliente/src/app/characters/CharacterTurnHooks.lua","team":"cliente/src/app/characters/CharacterTeamReactions.lua","kits":"cliente/src/app/logic/CharacterKits.lua"}
@@ -33,16 +34,16 @@ def run(legacy, seed):
  local function dump(value,seen)
   if type(value)~="table" then return type(value)=="function" and "fn" or tostring(value) end
   seen=seen or {};if seen[value] then return "cycle" end;seen[value]=true
-  local keys={};for k in pairs(value)do if k~="_battle" then keys[#keys+1]=k end end
+  local keys={};for k in pairs(value)do if k~="_battle" and (not GAMEPLAY_ONLY or k~="domainEvents") then keys[#keys+1]=k end end
   table.sort(keys,function(a,b)return keyname(a)<keyname(b)end)
   local parts={};for _,k in ipairs(keys)do parts[#parts+1]=keyname(k).."="..dump(value[k],seen)end
   seen[value]=nil;return "{"..table.concat(parts,",").."}"
  end
  return dump({result=result,player=P,enemy=E})
- '''.replace('SEED',str(seed)))
+ '''.replace('SEED',str(seed)).replace('GAMEPLAY_ONLY','true' if args.gameplay_only else 'false'))
 for seed in range(1,41):
  old,new=run(True,seed),run(False,seed)
  if old!=new:
   # Fail before publishing; no save, scene or global RNG is touched outside this process.
   raise AssertionError('divergencia seed '+str(seed))
-print('Equivalencia: 40 partidas, unidades/estados/eventos identicos.')
+print('Equivalencia: 40 partidas, unidades e estados identicos; domainEvents omitidos.' if args.gameplay_only else 'Equivalencia: 40 partidas, unidades/estados/eventos identicos.')

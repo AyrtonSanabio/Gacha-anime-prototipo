@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -22,7 +23,7 @@ M["team_4"]=function(ctx)
         end
         if pior and pior.hp < pior.maxHp then
             local faltando = pior.maxHp - pior.hp
-            pior.hp = math.min(pior.maxHp, pior.hp + math.floor(faltando * .02))
+            Health.set(pior, math.min(pior.maxHp, pior.hp + math.floor(faltando * .02)))
         end
     end
 end

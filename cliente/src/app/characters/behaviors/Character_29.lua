@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -21,7 +22,7 @@ M["turn_7"]=function(ctx)
             for _, a in ipairs(aliados) do
                 if a.hp > 0 then
                     if clima == 1 then
-                        a.hp = math.min(a.maxHp, a.hp + math.floor(a.maxHp * .04))
+                        Health.set(a, math.min(a.maxHp, a.hp + math.floor(a.maxHp * .04)))
                     elseif clima == 2 then
                         effect(a, "dodgeNext", .35, 1)
                     else

@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -20,7 +21,7 @@ M["team_12"]=function(ctx)
             if foe.slot == unit.special.hateSlot and foe.hp <= 0 then
                 -- Odio que Encadeia: a queda do alvo alimenta o proximo.
                 unit.special.hateSlot = nil
-                unit.hp = unit.maxHp
+                Health.set(unit, unit.maxHp)
                 unit.sp = unit.maxSp or 100
                 addStack(unit, "hate", 1)
                 local proximo

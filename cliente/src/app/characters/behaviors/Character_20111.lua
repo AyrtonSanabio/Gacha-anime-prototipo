@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -41,7 +42,7 @@ M["team_9"]=function(ctx)
                     end
                 end
                 if duro then
-                    duro.hp = math.max(0, duro.hp - guardado)
+                    Health.set(duro, math.max(0, duro.hp - guardado))
                     unit.special.susanooDump = guardado
                 end
             end

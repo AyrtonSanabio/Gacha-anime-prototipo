@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -55,7 +56,7 @@ M["after_hit_1"]=function(ctx)
         -- Execucao da Furia 5: alvo abaixo de 20% cai, e ele golpeia de novo na hora.
         if stackValue(attacker, "berserk") >= 5 and target and target.hp > 0
                 and target.hp / math.max(1, target.maxHp) < .20 then
-            target.hp = 0
+            Health.set(target, 0)
             event.executed = target.name
             local foes = attacker.team == "player" and battle.enemy or battle.player
             for _, foe in ipairs(foes) do
@@ -161,7 +162,7 @@ M["observeAction_2"] = function(ctx)
                                 end
                                 if #frente == 0 then for _, foe in ipairs(foes) do if foe.hp > 0 then frente[#frente + 1] = foe end end end
                                 local fatia = math.floor(guardado / math.max(1, #frente))
-                                for _, foe in ipairs(frente) do foe.hp = math.max(0, foe.hp - fatia) end
+                                for _, foe in ipairs(frente) do Health.set(foe, math.max(0, foe.hp - fatia)) end
                             end
         end
     end

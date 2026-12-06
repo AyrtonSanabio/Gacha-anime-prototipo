@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 -- Registro explicito de comportamento por personagem. Sem require do executor.
 local entries={
     [14]=require("app.characters.behaviors.Character_14"),
@@ -83,7 +84,7 @@ function M.get(id) return entries[tonumber(id)] end
 function M.dispatch(hook,unit,context)
     local behavior=unit and M.get(unit.id)
     local handler=behavior and behavior[hook]
-    if handler then return handler(context) end
+    if handler then return Health.invoke(unit,handler,context) end
 end
 function M.hasTrait(unit,trait)
     local behavior=unit and M.get(unit.id)

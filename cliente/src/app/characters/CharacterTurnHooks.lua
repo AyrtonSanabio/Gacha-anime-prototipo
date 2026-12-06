@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local Behaviors=require("app.characters.CharacterBehaviorRegistry")
 -- Ganchos por unidade: custos, regeneracao, transformacoes e expiracao.
 -- Dano indireto usa o callback do executor para preservar autoria/relatorio.
@@ -41,7 +42,7 @@ local function tickNewKits(unit, automaticDamage)
             local foes = unit.team == "player" and battle.enemy or battle.player
             for _, foe in ipairs(foes) do
                 if Behaviors.hasTrait(foe,"temperatureOwner") and foe.hp > 0 then
-                    foe.hp = math.min(foe.maxHp, foe.hp + math.floor(burn * .05)); break
+                    Health.set(foe, math.min(foe.maxHp, foe.hp + math.floor(burn * .05))); break
                 end
             end
         end
@@ -95,7 +96,7 @@ function M.tick(unit, automaticDamage)
     tickNewKits(unit, automaticDamage)
     local fortress = active(unit, "guardianFortress")
     if fortress and fortress.turns == 1 then
-        unit.hp = math.min(unit.maxHp, unit.hp + math.floor((fortress.damageReceived or 0) * .30))
+        Health.set(unit, math.min(unit.maxHp, unit.hp + math.floor((fortress.damageReceived or 0) * .30)))
         unit._shield = math.max(unit._shield or 0, math.floor(unit.maxHp * .15))
         unit._shieldTurns = math.max(unit._shieldTurns or 0, 2)
     end

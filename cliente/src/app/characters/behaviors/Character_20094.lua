@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -20,7 +21,7 @@ M["team_16"]=function(ctx)
         for _, foe in ipairs(foes) do if foe.hp <= 0 then dead = dead + 1 end end
         if dead > (unit.special.mealsCounted or 0) then
             unit.special.mealsCounted = dead
-            unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .20))
+            Health.set(unit, math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .20)))
             unit.charge = unit.maxCharge
         end
     end

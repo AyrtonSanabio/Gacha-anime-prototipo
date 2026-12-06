@@ -26,3 +26,6 @@ O botao Voltar confirma a retirada e chama o mesmo resultado de derrota usado no
 
 ### Migracao dos comportamentos restantes
 Mais 47 regras de dano, armadura, barreiras, cura, preparacao e reacao foram transferidas para estrategias por personagem. Sinergias e regras pequenas consultam traits dos comportamentos; o runtime e os quatro modulos centrais nao comparam mais IDs numericos de personagem. A regra de fileira tambem pertence ao comportamento. As fases ordenadas preservam a intercalacao com efeitos genericos. O comparador contra a revisao anterior inclui agora CharacterDamageRules, alem de kits e hooks.
+
+### Eventos por efeito
+As 66 escritas de HP do motor e dos comportamentos passam por BattleHealth. Cada perda e recuperacao efetiva registra origem, alvo, ordem e valores antes/depois. Dano seguido de cura, morte seguida de reanimacao e redirecionamento preservam os efeitos intermediarios. Passivas usam o dono como autor; DoTs e golpes declaram a origem. O relatorio soma esses efeitos e usa o delta final somente para o HP restante. O diario e fechado mesmo em excecoes e nao armazena referencias vivas nos eventos.

@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local Behaviors=require("app.characters.CharacterBehaviorRegistry")
 -- Runtime dos kits. As definicoes estaticas vivem em app.characters.KitCatalog.
 local M = {}
@@ -46,7 +47,7 @@ end
 
 local function automaticDamage(target, amount, minimumHp, source, kind)
     local before = math.max(0, target.hp or 0)
-    target.hp = math.max(minimumHp or 0, before - math.max(0, math.floor(amount or 0)))
+    Health.set(target, math.max(minimumHp or 0, before - math.max(0, math.floor(amount or 0))), source, kind)
     local dealt = math.max(0, before - target.hp)
     queueIndirectDamage(target, source, dealt, kind)
     return dealt
@@ -77,7 +78,7 @@ local function monkWard(target, key)
     if not target.special.wardUsed then
         target.special.wardUsed = true
         addSp(target, 8)
-        target.hp = math.min(target.maxHp, target.hp + math.floor(target.maxHp * .04))
+        Health.set(target, math.min(target.maxHp, target.hp + math.floor(target.maxHp * .04)))
     end
     return true
 end
@@ -170,7 +171,7 @@ function M.adjustHealing(target, amount)
                     if foe.hp > 0 and (not maisVida or foe.hp > maisVida.hp) then maisVida = foe end
                 end
                 if maisVida then
-                    maisVida.hp = math.max(0, maisVida.hp - math.floor(amount * .25))
+                    Health.set(maisVida, math.max(0, maisVida.hp - math.floor(amount * .25)), nami, "healingReversal")
                 end
                 break
             end
@@ -184,7 +185,7 @@ function M.adjustHealing(target, amount)
                 local recipient = lowest(alive({ aliveMembers = function(list) return list end }, allies), function(unit) return unit.hp / unit.maxHp end)
                 if recipient then
                     local share = active(nami, "stealHealing") and .30 or .50
-                    recipient.hp = math.min(recipient.maxHp, recipient.hp + math.floor(amount * share))
+                    Health.set(recipient, math.min(recipient.maxHp, recipient.hp + math.floor(amount * share)), nami, "healingTheft")
                 end
                 break
             end
@@ -214,7 +215,7 @@ function M.adjustHealing(target, amount)
             acumulado = acumulado - limiar
             local ganho = math.floor((target.maxHp or 0) * .50)
             target.maxHp = (target.maxHp or 0) + ganho
-            target.hp = (target.hp or 0) + ganho
+            Health.set(target, (target.hp or 0) + ganho)
             limiar = (target.maxHp or 1) * 2
         end
         target.special.dizimo = acumulado
@@ -232,7 +233,7 @@ function M.adjustHealing(target, amount)
                         croc._shield = (croc._shield or 0) + sobraC
                         croc._shieldTurns = math.max(croc._shieldTurns or 0, 2)
                     end
-                    croc.hp = math.min(croc.maxHp, croc.hp + pingo)
+                    Health.set(croc, math.min(croc.maxHp, croc.hp + pingo))
                     croc.special.dizimo = (croc.special.dizimo or 0) + pingo
                 end
                 break
@@ -342,7 +343,7 @@ function M.beforeAction(battle, unit, action, combat)
     local contract = active(unit, "devilContract")
     if contract and (action == "charged" or action == "ultimate") then
         local pct = BattleConfig.statusCosts.devilContract[action]
-        unit.hp = math.max(0, unit.hp - math.floor(unit.maxHp * pct))
+        Health.set(unit, math.max(0, unit.hp - math.floor(unit.maxHp * pct)))
         if unit.hp <= 0 then return false, "contract" end
     end
     -- Ino esta com a mente fora do corpo: perde a proxima acao.
@@ -350,7 +351,7 @@ function M.beforeAction(battle, unit, action, combat)
     -- O embrulho do Luffy Natal estoura na cara de quem ia agir.
     if active(unit, "giftTrap") then
         unit.special.giftTrap = nil
-        unit.hp = math.max(0, unit.hp - math.floor(unit.maxHp * BattleConfig.statusCosts.giftTrap))
+        Health.set(unit, math.max(0, unit.hp - math.floor(unit.maxHp * BattleConfig.statusCosts.giftTrap)))
         if unit.hp <= 0 then return false, "presente" end
     end
     -- Zoro Gutts: guarda quem ja estava caido ANTES da acao dele, para o
@@ -378,7 +379,7 @@ function M.beforeAction(battle, unit, action, combat)
                 if unit.hp <= 0 then
                     -- A passiva interrompe a ultimate, mas nao pode produzir uma
                     -- morte sem acao nem feedback para o jogador.
-                    unit.hp = 1
+                    Health.set(unit, 1)
                     return false, "interrompido"
                 end
                 break
@@ -489,7 +490,7 @@ function M.afterAction(battle, event)
         if angel then
             for _, ally in ipairs(team) do
                 if ally.hp <= 0 and ally ~= angel then
-                    ally.hp = math.max(1, math.floor(ally.maxHp * .25))
+                    Health.set(ally, math.max(1, math.floor(ally.maxHp * .25)))
                     ally._shield = math.floor(ally.maxHp * .15)
                     ally._shieldTurns = 2
                     angel.special.reviveUsed = true
@@ -540,7 +541,7 @@ function M.beforeIncoming(battle, attacker, target, action)
             local allies = target.team == "player" and battle_.player or battle_.enemy
             for _, ally in ipairs(allies) do
                 if Behaviors.hasTrait(ally, "parasolSupport") and ally.hp > 0 then addSp(ally, 20) end
-                if ally.hp > 0 then ally.hp = math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .08)) end
+                if ally.hp > 0 then Health.set(ally, math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .08))) end
             end
         end
         return { prevented = true, reason = "parasol" }
@@ -746,7 +747,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     Behaviors.dispatch("after_hit_1", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
     if sk.trueMaxHp and target.hp > 0 then
         local extra = math.floor(target.maxHp * sk.trueMaxHp)
-        target.hp = math.max(0, target.hp - extra)
+        Health.set(target, math.max(0, target.hp - extra))
         event.damage = (event.damage or 0) + extra
         event.trueDamage = (event.trueDamage or 0) + extra
     end
@@ -755,7 +756,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         attacker.special[key] = (attacker.special[key] or 0) + 1
         if attacker.special[key] % 2 == 0 and target.hp > 0 then
             local extra = math.floor(target.maxHp * .12)
-            target.hp = math.max(0, target.hp - extra)
+            Health.set(target, math.max(0, target.hp - extra))
             event.damage = (event.damage or 0) + extra
             event.trueDamage = (event.trueDamage or 0) + extra
         end
@@ -803,8 +804,8 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         if primeiro then
             -- erguer do zero custa vida, mas devolve folego: sem isso ele nunca
             -- sobrevive ao proprio ciclo de reerguer o Susanoo.
-            attacker.hp = math.max(1, attacker.hp - custo)
-            attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(attacker.maxHp * .15))
+            Health.set(attacker, math.max(1, attacker.hp - custo))
+            Health.set(attacker, math.min(attacker.maxHp, attacker.hp + math.floor(attacker.maxHp * .15)))
         else
             novo = math.max(0, novo - custo)
         end
@@ -953,7 +954,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         local stacks = stackValue(target, "temperature")
         if stacks > 0 and target.hp > 0 then
             local extra = math.floor(target.maxHp * sk.detonateTemp * stacks)
-            target.hp = math.max(0, target.hp - extra)
+            Health.set(target, math.max(0, target.hp - extra))
             event.damage = (event.damage or 0) + extra
             event.trueDamage = (event.trueDamage or 0) + extra
             clearStack(target, "temperature")
@@ -973,7 +974,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     end
     if sk.vsHealed and target.special and target.special.healedThisRound and target.hp > 0 then
         local extra = math.floor(target.maxHp * sk.vsHealed)
-        target.hp = math.max(0, target.hp - extra)
+        Health.set(target, math.max(0, target.hp - extra))
         event.damage = (event.damage or 0) + extra
         event.trueDamage = (event.trueDamage or 0) + extra
     end
@@ -1019,7 +1020,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         end
     end
     if sk.koExecute and stackValue(target, "knockdown") >= sk.koExecute and target.hp > 0 then
-        target.hp = 0
+        Health.set(target, 0)
         event.executed = true
     end
     if sk.drainCharge and target.hp > 0 then
@@ -1047,7 +1048,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         })
     end
     if sk.mateExecute and target.hp > 0 and target.hp / target.maxHp < sk.mateExecute then
-        target.hp = 0
+        Health.set(target, 0)
         event.executed = true
     end
     if sk.chargeOnKill and target.hp <= 0 then attacker.charge = attacker.maxCharge end
@@ -1128,7 +1129,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
         attacker.special.preyThreshold = math.min(40, (attacker.special.preyThreshold or 8) + sk.preyThreshold)
     end
     if sk.preyExecute and target.slot == attacker.special.preySlot and target.hp / target.maxHp <= (attacker.special.preyThreshold or 8) / 100 then
-        target.hp = 0; event.executed = true; heal(attacker, .25); addSp(attacker, 50)
+        Health.set(target, 0); event.executed = true; heal(attacker, .25); addSp(attacker, 50)
         -- "escolhe nova presa" estava so no texto do kit: a presa nunca era
         -- trocada, entao depois da primeira execucao o preySlot apontava para um
         -- morto e todo o kit condicional dele parava de funcionar pelo resto da
@@ -1206,7 +1207,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 local faltando = math.max(0, (ally.maxHp or 0) - (ally.hp or 0))
                 local cura = math.floor(faltando * sk.healMissingLowest)
                 if M.adjustHealing then cura = M.adjustHealing(ally, cura) end
-                ally.hp = math.min(ally.maxHp, ally.hp + cura)
+                Health.set(ally, math.min(ally.maxHp, ally.hp + cura))
                 event.healed = cura
             end
         end
@@ -1215,7 +1216,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 local faltando = math.max(0, (ally.maxHp or 0) - (ally.hp or 0))
                 local cura = math.floor(faltando * sk.healMissingAll)
                 if M.adjustHealing then cura = M.adjustHealing(ally, cura) end
-                ally.hp = math.min(ally.maxHp, ally.hp + cura)
+                Health.set(ally, math.min(ally.maxHp, ally.hp + cura))
             end
         end
         if sk.deathWard then
@@ -1294,7 +1295,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
                 raised.special = raised.special or {}
                 raised.special.edoUsed = true
                 raised.special.edoMaster = attacker.team
-                raised.hp = math.floor(raised.maxHp * .50)
+                Health.set(raised, math.floor(raised.maxHp * .50))
                 raised.sp = 0
                 raised.charge = 0
                 removeNegatives(raised)
@@ -1310,7 +1311,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     Behaviors.dispatch("after_hit_7", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, dealt=dealt, Effects=Effects, combat={strike=combat.strike}})
     if sk.healDamage and dealt > 0 then
         local amount = math.min(math.floor(dealt * sk.healDamage), math.floor(attacker.maxHp * (sk.healCap or 1)))
-        attacker.hp = math.min(attacker.maxHp, attacker.hp + amount)
+        Health.set(attacker, math.min(attacker.maxHp, attacker.hp + amount))
     end
     -- Ritmo do Nak Muay. `muayScale` dobra a cada GOLPE (carregado e ultimate);
     -- `muayScaleOnce` dobra uma vez por acao (basico). A escada nao tem teto,
@@ -1318,8 +1319,8 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     Behaviors.dispatch("after_hit_8", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, dealt=dealt, Effects=Effects, combat={strike=combat.strike}})
     -- Quebra de ritmo: golpe esquivado, bloqueado ou anulado zera a escada.
     Behaviors.dispatch("after_hit_9", attacker, {battle=battle, attacker=attacker, target=target, action=action, sk=sk, event=event, Effects=Effects, combat={strike=combat.strike}})
-    if active(target, "graceMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .10)) end
-    if active(target, "wetMark") and dealt > 0 then attacker.hp = math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .08)); addSp(attacker, 6) end
+    if active(target, "graceMark") and dealt > 0 then Health.set(attacker, math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .10))) end
+    if active(target, "wetMark") and dealt > 0 then Health.set(attacker, math.min(attacker.maxHp, attacker.hp + math.floor(dealt * .08))); addSp(attacker, 6) end
     if sk.guardianBasic or sk.guardianWall then
         local allies = alive(combat, combat.teamOf(battle, attacker.team))
         local candidates = {}

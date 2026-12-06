@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -23,7 +24,7 @@ M["after_hit_4"]=function(ctx)
             local ganho = math.floor((attacker.maxHp or 0) * .10)
             attacker.special.cityHpBonus = ganho
             attacker.maxHp = (attacker.maxHp or 0) + ganho
-            attacker.hp = (attacker.hp or 0) + ganho
+            Health.set(attacker, (attacker.hp or 0) + ganho)
         end
         effect(attacker, "cityBoost", true, 2)
     end
@@ -36,7 +37,7 @@ M["turn_8"]=function(ctx)
         local ganho = unit.special.cityHpBonus
         unit.special.cityHpBonus = nil
         unit.maxHp = math.max(1, (unit.maxHp or 1) - ganho)
-        unit.hp = math.max(1, math.min(unit.hp or 1, unit.maxHp))
+        Health.set(unit, math.max(1, math.min(unit.hp or 1, unit.maxHp)))
     end
 end
 M.traits = { debtCollector = true }

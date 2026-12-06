@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -23,7 +24,7 @@ M["incomingArmor_8"] = function(ctx)
                             actionToken = actionToken or {}
                             if not actionToken._parasite then
                                 actionToken._parasite = true
-                                foe.hp = math.max(0, foe.hp - math.floor((target.atk or 0) * share))
+                                Health.set(foe, math.max(0, foe.hp - math.floor((target.atk or 0) * share)))
                             end
                             mult = mult * (1 - share * .5)
                             break

@@ -108,3 +108,36 @@ test("remaining_damage_rules_are_dispatched_by_behavior",function()
     assert(R.hasTrait({id=20127},"rageLadder") and not R.hasTrait(b,"rageLadder"))
     assert(R.get(20033).rowRule=="any")
 end)
+
+
+test("effect_journal_keeps_damage_healing_death_and_revival_in_one_action",function()
+    local H=require("app.logic.BattleHealth")
+    local E=require("app.logic.BattleEvents")
+    local R=require("app.logic.BattleReport")
+    local a={id=1,name="Same",team="player",slot=1,hp=100,maxHp=100}
+    local b={id=2,name="Same",team="enemy",slot=1,hp=100,maxHp=100}
+    local battle={player={a},enemy={b}};a._battle=battle;b._battle=battle
+    local report=R.new({a},{b});local before=E.capture(battle,a)
+    H.set(b,60,a,"strike");H.set(b,100,b,"heal")
+    H.set(b,0,a,"execution")
+    H.invoke(b,function()H.set(b,50,nil,"revive")end,{})
+    local events=E.finish(before,a,{})
+    local damage,healing,died,revived=0,0,0,0
+    for i,event in ipairs(events) do
+        assert(event.sequence==i and not event.target._battle)
+        if event.kind=="damage" then damage=damage+event.amount end
+        if event.kind=="healing" then healing=healing+event.amount end
+        if event.kind=="died" then died=died+1 end
+        if event.kind=="revived" then revived=revived+1 end
+    end
+    assert(damage==140 and healing==90 and died==1 and revived==1 and battle._healthJournal==nil)
+    report:recordEvents(a,events)
+    local snapshot=report:snapshot()
+    assert(snapshot.player[1].damageDealt==140 and snapshot.enemy[1].damageReceived==140)
+    assert(snapshot.enemy[1].healingReceived==90 and snapshot.enemy[1].remainingHp==50)
+    b.hp=100;assert(events[1].after==60)
+    before=E.capture(battle,a);H.set(b,75,a);H.set(b,100,b)
+    events=E.finish(before,a,{})
+    local changes=0;for _,event in ipairs(events)do if event.kind=="health_changed" then changes=changes+1 end end
+    assert(changes==0 and #events==2 and events[1].kind=="damage" and events[2].kind=="healing")
+end)

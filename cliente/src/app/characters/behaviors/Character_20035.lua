@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -13,7 +14,7 @@ M["turn_4"]=function(ctx)
     local unit=ctx.unit
     local automaticDamage=ctx.automaticDamage
     if unit.id == 20035 then
-        unit.hp = math.max(1, unit.hp - math.floor(unit.maxHp * .06))  -- doenca terminal
+        Health.set(unit, math.max(1, unit.hp - math.floor(unit.maxHp * .06)))  -- doenca terminal
     end
 end
 return M

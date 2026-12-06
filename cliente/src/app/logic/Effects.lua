@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 --[[
 Effects.lua
 
@@ -135,7 +136,7 @@ function M.apply(c, key, opts)
     if key == "heal" then
         local maxHp = c.maxHp or c.hp or 0
         local amount = CharacterKits.adjustHealing(c, math.floor(maxHp * (mag or 0.15)))
-        c.hp = math.min(maxHp, (c.hp or 0) + amount)
+        Health.set(c, math.min(maxHp, (c.hp or 0) + amount), opts.source, "heal")
         return { key = key, applied = true, amount = amount }
     elseif key == "shield" then
         local maxHp = c.maxHp or c.hp or 0
@@ -262,7 +263,7 @@ function M.tick(c)
                 dmg = math.floor(maxHp * (e.mag or 0.05))
             end
             dmg = math.max(1, dmg)
-            c.hp = math.max(0, (c.hp or 0) - dmg)
+            Health.set(c, math.max(0, (c.hp or 0) - dmg), e.source, e.key)
             res.dot = res.dot + dmg
             res.events[#res.events + 1] = {
                 key = e.key,

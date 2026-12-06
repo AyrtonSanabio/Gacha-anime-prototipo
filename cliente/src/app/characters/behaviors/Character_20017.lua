@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -26,7 +27,7 @@ M["team_6"]=function(ctx)
     local orochimaruAlive=ctx.orochimaruAlive
     if unit.id == 20017 and unit.special.frankyArmed and (unit._shield or 0) <= 0 then
         unit.special.frankyArmed = nil
-        unit.hp = math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .08))
+        Health.set(unit, math.min(unit.maxHp, unit.hp + math.floor(unit.maxHp * .08)))
         addSp(unit, 15)
         unit.special.giftDouble = true
     end

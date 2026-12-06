@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 --[[
 Combat.lua
 
@@ -444,12 +445,12 @@ function M.strike(attacker, target, ratioPct, magic, opts)
     local passed, absorbed
     if opts.bypassShield then passed, absorbed = raw, 0
     else passed, absorbed = Effects.absorb(target, raw) end
-    target.hp = math.max(0, target.hp - passed)
+    Health.set(target, math.max(0, target.hp - passed), attacker, opts.action or "strike")
     local redirectedDamage, redirectedAbsorbed = 0, 0
     if split and split.guardian and split.guardian.hp > 0 then
         redirectedDamage, redirectedAbsorbed = Effects.absorb(split.guardian, split.guardianDamage)
         local floor = split.immortal and 1 or 0
-        split.guardian.hp = math.max(floor, split.guardian.hp - redirectedDamage)
+        Health.set(split.guardian, math.max(floor, split.guardian.hp - redirectedDamage), attacker, "redirected")
     end
     return {
         damage = passed,
@@ -596,8 +597,9 @@ end
 
 function M.unitTurn(battle,unit,forcedAction,forcedTarget)
     if not M.isAlive(unit) then return nil end
-    local before=BattleEvents.capture(battle)
-    local event,tick=resolveUnitTurn(battle,unit,forcedAction,forcedTarget)
+    local before=BattleEvents.capture(battle,unit)
+    local ok,event,tick=pcall(resolveUnitTurn,battle,unit,forcedAction,forcedTarget)
+    if not ok then Health.finish(battle); error(event,0) end
     if event then event.domainEvents=BattleEvents.finish(before,unit,event) end
     return event,tick
 end

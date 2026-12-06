@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local Behaviors=require("app.characters.CharacterBehaviorRegistry")
 -- Reacoes de equipe depois de cada acao: quedas, acumulos e passivas de grupo.
 local M = {}
@@ -26,7 +27,7 @@ function M.afterAction(battle)
             -- o corpo reanimado cai de novo no fim do prazo ou com o invocador
             if unit.special.edoMaster and unit.hp > 0 then
                 if not active(unit, "edoTensei") or not orochimaruAlive[unit.special.edoMaster] then
-                    unit.hp = 0
+                    Health.set(unit, 0)
                     unit.special.edoMaster = nil
                 end
             end
@@ -69,12 +70,12 @@ function M.afterAction(battle)
             Behaviors.dispatch("team_14", unit, {battle=battle, unit=unit, team=team, orochimaruAlive=orochimaruAlive})
             -- Fora de perigo (Cirurgia de Emergencia) e o resgate do Chopper
             if unit.hp <= 0 and active(unit, "deathWard") then
-                unit.hp = 1
+                Health.set(unit, 1)
                 unit.special.deathWard = nil
             end
             -- Furia 5: nao cai por 3 rodadas. Ao contrario do deathWard, nao se
             -- consome no primeiro golpe -- e o efeito de "quase deus".
-            if unit.hp <= 0 and active(unit, "undying") then unit.hp = 1 end
+            if unit.hp <= 0 and active(unit, "undying") then Health.set(unit, 1) end
             -- a Furia inteira morre com ele: sobreviver e o preco da escada.
             Behaviors.dispatch("team_15", unit, {battle=battle, unit=unit, team=team, orochimaruAlive=orochimaruAlive})
             if unit.hp <= 0 then
@@ -82,7 +83,7 @@ function M.afterAction(battle)
                     if Behaviors.hasTrait(ally, "flameStacks") and ally.hp > 0 and ally.special
                             and not ally.special.rescueUsed then
                         ally.special.rescueUsed = true
-                        unit.hp = math.floor(unit.maxHp * .15)
+                        Health.set(unit, math.floor(unit.maxHp * .15))
                         break
                     end
                 end

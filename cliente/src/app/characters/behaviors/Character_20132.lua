@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -72,11 +73,11 @@ M["incomingArmor_12"] = function(ctx)
                         actionToken._kaidoPlates[target] = actionReduction
                         mult = mult * actionReduction
                         if war and attacker and attacker.hp > 0 then
-                            attacker.hp = math.max(0, attacker.hp - math.floor(target.atk * .60))
+                            Health.set(attacker, math.max(0, attacker.hp - math.floor(target.atk * .60)))
                         end
                         if plates.value == 0 and target.special.modularArmed then
                             target.special.modularArmed = false
-                            target.hp = math.min(target.maxHp, target.hp + math.floor(target.maxHp * .10))
+                            Health.set(target, math.min(target.maxHp, target.hp + math.floor(target.maxHp * .10)))
                             addSp(target, 15)
                             target.special.modularBasic = true
                             for index, state in ipairs(target._fx or {}) do

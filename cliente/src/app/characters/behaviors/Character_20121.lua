@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -14,7 +15,7 @@ M["deathRule_1"] = function(ctx)
     local function apply()
         if true then
             unit.special.cheatedDeath = true
-                                unit.hp = 1
+                                Health.set(unit, 1)
         end
     end
     local result, extra = apply()

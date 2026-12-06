@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -17,7 +18,7 @@ M["team_5"]=function(ctx)
     if unit.id == 20109 and unit.hp > 0 then
         for _, ally in ipairs(team) do
             if ally.hp > 0 and ally.hp / ally.maxHp < .40 then
-                ally.hp = math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .05))
+                Health.set(ally, math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .05)))
             end
         end
     end

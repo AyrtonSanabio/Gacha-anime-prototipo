@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -21,7 +22,7 @@ M["incomingArmor_7"] = function(ctx)
                     actionToken = actionToken or {}
                     if attacker and attacker.hp > 0 and not actionToken._wetThorns then
                         actionToken._wetThorns = true
-                        attacker.hp = math.max(0, attacker.hp - math.floor((target.atk or 0) * .40))
+                        Health.set(attacker, math.max(0, attacker.hp - math.floor((target.atk or 0) * .40)))
                     end
         end
     end

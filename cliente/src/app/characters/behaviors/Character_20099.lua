@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -46,7 +47,7 @@ M["incomingArmor_11"] = function(ctx)
             actionToken = actionToken or {}
                     if not actionToken._sageCounter then
                         actionToken._sageCounter = true
-                        attacker.hp = math.max(0, attacker.hp - math.floor((target.atk or 0) * .80))
+                        Health.set(attacker, math.max(0, attacker.hp - math.floor((target.atk or 0) * .80)))
                     end
         end
     end

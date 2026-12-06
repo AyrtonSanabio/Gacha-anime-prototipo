@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 -- Operacoes comuns usadas pelos ganchos de kits especiais.
 local M = {}
 
@@ -26,7 +27,7 @@ end
 function M.heal(unit, pct, adjust)
     local amount = math.floor((unit.maxHp or 0) * pct)
     if adjust then amount = adjust(unit, amount) end
-    unit.hp = math.min(unit.maxHp, unit.hp + amount)
+    Health.set(unit, math.min(unit.maxHp, unit.hp + amount))
     return amount
 end
 

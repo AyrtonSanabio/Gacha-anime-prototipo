@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -29,7 +30,7 @@ M["hitSequence_2"] = function(ctx)
             local dobrado = {}
                     for _, r in ipairs(ratios) do dobrado[#dobrado + 1] = r; dobrado[#dobrado + 1] = r end
                     ratios = dobrado
-                    attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .05))
+                    Health.set(attacker, math.max(1, attacker.hp - math.floor(attacker.maxHp * .05)))
         end
     end
     local result, extra = apply()

@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -23,7 +24,7 @@ M["team_14"]=function(ctx)
     local orochimaruAlive=ctx.orochimaruAlive
     if unit.id == 20055 and unit.hp <= 0 and stackValue(unit, "lives") > 0 then
         addStack(unit, "lives", -1)
-        unit.hp = 1
+        Health.set(unit, 1)
         unit.atk = math.floor((unit.atk or 0) * .80)
     end
 end

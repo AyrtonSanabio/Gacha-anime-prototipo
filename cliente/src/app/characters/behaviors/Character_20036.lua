@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -20,7 +21,7 @@ M["incoming_5"]=function(ctx)
         target.special.visionUsed = true
         target.special.dodgedRecently = true
         addStack(target, "visions", 1)
-        target.hp = math.min(target.maxHp, target.hp + math.floor(target.maxHp * .05))
+        Health.set(target, math.min(target.maxHp, target.hp + math.floor(target.maxHp * .05)))
         return { prevented = true, reason = "presciencia" }
     end
 end
@@ -36,7 +37,7 @@ M["deathRule_1"] = function(ctx)
     local function apply()
         if true then
             unit.special.cheatedDeath = true
-                                unit.hp = 1
+                                Health.set(unit, 1)
         end
     end
     local result, extra = apply()

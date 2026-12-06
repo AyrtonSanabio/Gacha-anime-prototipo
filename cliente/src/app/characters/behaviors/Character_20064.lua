@@ -1,3 +1,4 @@
+local Health = require("app.logic.BattleHealth")
 local KitUtils = require("app.characters.CharacterKitUtils")
 local U = KitUtils
 local BattleRandom = require("app.logic.BattleRandom")
@@ -31,7 +32,7 @@ M["after_hit_8"]=function(ctx)
         if sk.muayScaleOnce then event._muayOnce = true end
         if dobra then
             attacker.special.muayMult = (attacker.special.muayMult or 1.0) * 2
-            attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .02))
+            Health.set(attacker, math.max(1, attacker.hp - math.floor(attacker.maxHp * .02)))
         end
     end
 end
