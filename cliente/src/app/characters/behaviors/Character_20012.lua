@@ -1,7 +1,13 @@
-local U=require("app.characters.CharacterKitUtils")
-local BattleRandom=require("app.logic.BattleRandom")
-local active,effect,addSp,addStack,clearStack=U.active,U.effect,U.addSp,U.addStack,U.clearStack
-local stackValue,applyShield=U.stackValue,U.applyShield
+local KitUtils = require("app.characters.CharacterKitUtils")
+local U = KitUtils
+local BattleRandom = require("app.logic.BattleRandom")
+local active,effect,addSp,addStack,clearStack = U.active,U.effect,U.addSp,U.addStack,U.clearStack
+local stackValue,applyShield,removeNegatives = U.stackValue,U.applyShield,U.removeNegatives
+local alive,lowest,fallenEnemies = U.alive,U.lowest,U.fallenEnemies
+local function bluePressure(unit)
+    local state=unit.special and unit.special.bluePressure
+    return state and state.value or 0
+end
 local M={}
 M["after_hit_4"]=function(ctx)
     local battle=ctx.battle
@@ -33,4 +39,5 @@ M["turn_8"]=function(ctx)
         unit.hp = math.max(1, math.min(unit.hp or 1, unit.maxHp))
     end
 end
+M.traits = { debtCollector = true }
 return M

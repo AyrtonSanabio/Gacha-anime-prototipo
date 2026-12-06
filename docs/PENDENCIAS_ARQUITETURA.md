@@ -23,3 +23,6 @@ Inventario, desmontagem, eventos, chefe, torre, exploracao, recompensas e resets
 
 ### Conclusao unica da Arena
 O botao Voltar confirma a retirada e chama o mesmo resultado de derrota usado no combate. Tentativa, rank, recompensa, estatisticas e relatorio passam por BattleResultService. Falha de save deixa a conclusao repetivel; a FSM so termina apos gravar. O resultado bem-sucedido fica em cache para impedir cobranca duplicada.
+
+### Migracao dos comportamentos restantes
+Mais 47 regras de dano, armadura, barreiras, cura, preparacao e reacao foram transferidas para estrategias por personagem. Sinergias e regras pequenas consultam traits dos comportamentos; o runtime e os quatro modulos centrais nao comparam mais IDs numericos de personagem. A regra de fileira tambem pertence ao comportamento. As fases ordenadas preservam a intercalacao com efeitos genericos. O comparador contra a revisao anterior inclui agora CharacterDamageRules, alem de kits e hooks.

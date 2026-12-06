@@ -1,7 +1,13 @@
-local U=require("app.characters.CharacterKitUtils")
-local BattleRandom=require("app.logic.BattleRandom")
-local active,effect,addSp,addStack,clearStack=U.active,U.effect,U.addSp,U.addStack,U.clearStack
-local stackValue,applyShield=U.stackValue,U.applyShield
+local KitUtils = require("app.characters.CharacterKitUtils")
+local U = KitUtils
+local BattleRandom = require("app.logic.BattleRandom")
+local active,effect,addSp,addStack,clearStack = U.active,U.effect,U.addSp,U.addStack,U.clearStack
+local stackValue,applyShield,removeNegatives = U.stackValue,U.applyShield,U.removeNegatives
+local alive,lowest,fallenEnemies = U.alive,U.lowest,U.fallenEnemies
+local function bluePressure(unit)
+    local state=unit.special and unit.special.bluePressure
+    return state and state.value or 0
+end
 local M={}
 M["initialize_8"]=function(ctx)
     local battle=ctx.battle
@@ -42,4 +48,33 @@ M["team_9"]=function(ctx)
         end
     end
 end
+
+M["incomingArmor_5"] = function(ctx)
+    local target = ctx.target
+    local mult = ctx.mult
+    local function apply()
+        if (target._shield or 0) <= 0 then
+            mult = mult * 1.20
+        end
+    end
+    local result, extra = apply()
+    ctx.mult = mult
+    return result, extra
+end
+
+M["effectWard_1"] = function(ctx)
+    local target = ctx.target
+    local key = ctx.key
+    local opts = ctx.opts
+    local function apply()
+        if (target._shield or 0) > 0
+            and (key == "stun" or key == "silence" or key == "control" or key == "confused") then
+            return "__blocked", opts
+        end
+    end
+    local result, extra = apply()
+    return result, extra
+end
+
+M.traits = { chakraArmor = true }
 return M

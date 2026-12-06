@@ -123,7 +123,7 @@ end)
 test("character_behavior_registry_extends_without_executor_changes", function()
     local R=require("app.characters.CharacterBehaviorRegistry")
     local C=require("app.logic.Combat")
-    assert(#R.ids()==43 and R.get(-999)==nil)
+    assert(#R.ids()>=43 and R.get(-999)==nil)
     local definition=R.get(20029)
     local previous=definition.onPrepare
     local calls=0

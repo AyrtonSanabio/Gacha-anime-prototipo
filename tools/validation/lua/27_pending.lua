@@ -93,3 +93,18 @@ test("arena_withdrawal_uses_one_atomic_result_and_can_retry",function()
     local file=assert(io.open("cliente/src/app/views/BattleScene.lua","rb"));local scene=file:read("*a");file:close()
     assert(not scene:find("Arena.resolveBattle",1,true))
 end)
+
+
+test("remaining_damage_rules_are_dispatched_by_behavior",function()
+    local R=require("app.characters.CharacterBehaviorRegistry")
+    local Rules=require("app.characters.CharacterDamageRules")
+    local a={id=20040,hp=50,maxHp=100,special={}}
+    local b={id=-1,hp=100,maxHp=100,special={},type="atk"}
+    local definition=assert(R.get(a.id));local previous=definition.outgoingPrimary_1
+    definition.outgoingPrimary_1=function(ctx)ctx.mult=ctx.mult*2 end
+    local ok,err=pcall(function() assert(Rules.outgoingMultiplier(a,b)==2) end)
+    definition.outgoingPrimary_1=previous;assert(ok,err)
+    assert(Rules.outgoingMultiplier(a,b)==1.75)
+    assert(R.hasTrait({id=20127},"rageLadder") and not R.hasTrait(b,"rageLadder"))
+    assert(R.get(20033).rowRule=="any")
+end)

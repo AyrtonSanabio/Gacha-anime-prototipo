@@ -8,12 +8,12 @@ parser=argparse.ArgumentParser()
 parser.add_argument("--baseline",default="349f9d2")
 args=parser.parse_args()
 ROOT=Path(__file__).resolve().parents[1]
-SOURCES={"turn":"cliente/src/app/characters/CharacterTurnHooks.lua","team":"cliente/src/app/characters/CharacterTeamReactions.lua","kits":"cliente/src/app/logic/CharacterKits.lua"}
+SOURCES={"damage":"cliente/src/app/characters/CharacterDamageRules.lua","turn":"cliente/src/app/characters/CharacterTurnHooks.lua","team":"cliente/src/app/characters/CharacterTeamReactions.lua","kits":"cliente/src/app/logic/CharacterKits.lua"}
 
 def run(legacy, seed):
  lua=new_runtime()
  if legacy:
-  for name,key in [('app.characters.CharacterTurnHooks','turn'),('app.characters.CharacterTeamReactions','team'),('app.logic.CharacterKits','kits')]:
+  for name,key in [('app.characters.CharacterDamageRules','damage'),('app.characters.CharacterTurnHooks','turn'),('app.characters.CharacterTeamReactions','team'),('app.logic.CharacterKits','kits')]:
    source=subprocess.check_output(["git","show",args.baseline+":"+SOURCES[key]],cwd=ROOT).decode("utf-8-sig")
    loader=lua.eval("function(name,source) package.loaded[name]=assert(loadstring(source))() end")
    loader(name,source)

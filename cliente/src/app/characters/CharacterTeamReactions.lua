@@ -47,7 +47,7 @@ function M.afterAction(battle)
                 unit._shieldTurns = math.max(unit._shieldTurns or 0, 2)
                 unit.special.frankyRebuild = nil
                 for _, ally in ipairs(team) do
-                    if ally.id == 20017 and ally.hp > 0 then addSp(ally, 8); break end
+                    if Behaviors.hasTrait(ally, "shieldRebuildSource") and ally.hp > 0 then addSp(ally, 8); break end
                 end
             end
             -- Ino: cada acao aliada alimenta a Rede Mental
@@ -79,7 +79,7 @@ function M.afterAction(battle)
             Behaviors.dispatch("team_15", unit, {battle=battle, unit=unit, team=team, orochimaruAlive=orochimaruAlive})
             if unit.hp <= 0 then
                 for _, ally in ipairs(team) do
-                    if ally.id == 20010 and ally.hp > 0 and ally.special
+                    if Behaviors.hasTrait(ally, "flameStacks") and ally.hp > 0 and ally.special
                             and not ally.special.rescueUsed then
                         ally.special.rescueUsed = true
                         unit.hp = math.floor(unit.maxHp * .15)
@@ -89,16 +89,10 @@ function M.afterAction(battle)
             end
             -- Sobrevivencias de uma vez: Usopp mente, Orochimaru troca de corpo
             if unit.hp <= 0 and not unit.special.cheatedDeath then
-                if unit.id == 20036 then
-                    unit.special.cheatedDeath = true
-                    unit.hp = 1
-                elseif unit.id == 20121 then
-                    unit.special.cheatedDeath = true
-                    unit.hp = 1
-                elseif unit.id == 20102 then
-                    unit.special.cheatedDeath = true
-                    unit.hp = math.floor(unit.maxHp * .30)
-                    removeNegatives(unit)
+                do
+                    local ctx={unit=unit}
+                    local result,extra=Behaviors.dispatch("deathRule_1", unit, ctx)
+                    if result ~= nil then return result,extra end
                 end
             end
             -- Naruto Doceria: abate restaura folego

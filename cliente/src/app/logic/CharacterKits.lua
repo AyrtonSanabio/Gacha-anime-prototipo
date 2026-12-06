@@ -9,9 +9,10 @@ function M.get(id) return K[tonumber(id)] end
 
 -- Quem ignora a protecao da linha de frente na escolha de alvo.
 -- Hinata Rainha do Xadrez alcanca qualquer casa; Usopp e sniper e mira o fundo.
-local ANY_ROW = { [20033] = "any", [20121] = "back", [20009] = "any", [20112] = "front" }
-
-function M.rowRule(unit) return unit and ANY_ROW[unit.id] or nil end
+function M.rowRule(unit)
+    local behavior=unit and Behaviors.get(unit.id)
+    return behavior and behavior.rowRule or nil
+end
 function M.has(id) return K[tonumber(id)] ~= nil end
 
 local StatusCatalog = require("app.characters.CharacterStatusCatalog")
@@ -71,7 +72,7 @@ local MIND_FX = { confused = true, stun = true, silence = true, control = true }
 -- Mente Inabalavel (Luffy Monge): nenhum efeito negativo cola nele, e cada um
 -- impedido vira SP e cura -- no maximo uma vez por acao inimiga.
 local function monkWard(target, key)
-    if target.id ~= 20057 or not KitUtils.isNegative(key) then return false end
+    if not Behaviors.hasTrait(target, "monkWard") or not KitUtils.isNegative(key) then return false end
     target.special = target.special or {}
     if not target.special.wardUsed then
         target.special.wardUsed = true
@@ -84,9 +85,10 @@ end
 function M.transformEffect(target, key, opts)
     if monkWard(target, key) then return "__blocked", opts end
     -- Armadura de Chakra: com o Susanoo de pe, controle nao pega.
-    if target.id == 20111 and (target._shield or 0) > 0
-            and (key == "stun" or key == "silence" or key == "control" or key == "confused") then
-        return "__blocked", opts
+    do
+        local ctx={target=target, key=key, opts=opts}
+        local result,extra=Behaviors.dispatch("effectWard_1", target, ctx)
+        if result ~= nil then return result,extra end
     end
     -- Mahoraga: adaptacao permanente ao ultimo tipo sofrido
     local adapted = target.special and target.special.mahoraga
@@ -96,17 +98,19 @@ function M.transformEffect(target, key, opts)
     if MIND_FX[key] and target._battle then
         local allies = target.team == "player" and target._battle.player or target._battle.enemy
         for _, ally in ipairs(allies) do
-            if ally.id == 20034 and ally.hp > 0 then return "__blocked", opts end
+            if Behaviors.hasTrait(ally, "mindNetwork") and ally.hp > 0 then return "__blocked", opts end
         end
     end
-    if target.id == 20130 and (active(target, "guardianWall") or active(target, "guardianFortress"))
-            and (key == "stun" or key == "silence" or key == "control") then
-        return "__blocked", opts
+    do
+        local ctx={target=target, key=key, opts=opts}
+        local result,extra=Behaviors.dispatch("effectWard_2", target, ctx)
+        if result ~= nil then return result,extra end
     end
     -- Furia 2 (Nao Sente Mais): controle nenhum segura o Zoro Gutts.
-    if target.id == 20127 and stackValue(target, "berserk") >= 2
-            and (key == "stun" or key == "silence" or key == "control" or key == "fear") then
-        return "__blocked", opts
+    do
+        local ctx={target=target, key=key, opts=opts}
+        local result,extra=Behaviors.dispatch("effectWard_3", target, ctx)
+        if result ~= nil then return result,extra end
     end
     if (key == "buff" or key == "crit") and active(target, "invertBuff") then
         local original = key
@@ -129,10 +133,11 @@ function M.adjustHealing(target, amount)
     if active(target, "healBlock") then return 0 end
     -- Furia 2 corta a cura dele pela metade; a Furia 4 fecha de vez. Ele deixa
     -- de ser sustentavel pelo time exatamente quando fica mais perigoso.
-    if target.id == 20127 then
-        local raiva = stackValue(target, "berserk")
-        if raiva >= 4 then return 0 end
-        if raiva >= 2 then amount = math.floor(amount * .50) end
+    do
+        local ctx={target=target, amount=amount}
+        local result,extra=Behaviors.dispatch("healingRule_1", target, ctx)
+        amount=ctx.amount
+        if result ~= nil then return result,extra end
     end
     local down = active(target, "healDown")
     if down then amount = math.floor(amount * (1 - down.value)) end
@@ -144,7 +149,7 @@ function M.adjustHealing(target, amount)
     if battle then
         local foes = target.team == "player" and battle.enemy or battle.player
         for _, foe in ipairs(foes) do
-            if foe.id == 20076 and foe.hp > 0 then amount = math.floor(amount * .55); break end
+            if Behaviors.hasTrait(foe, "healingSuppression") and foe.hp > 0 then amount = math.floor(amount * .55); break end
         end
     end
     if amount > 0 then
@@ -158,7 +163,7 @@ function M.adjustHealing(target, amount)
     if battle and amount > 0 then
         local proprios = target.team == "player" and battle.player or battle.enemy
         for _, nami in ipairs(proprios) do
-            if nami.id == 20085 and nami.hp > 0 and nami ~= target then
+            if Behaviors.hasTrait(nami, "healingReverse") and nami.hp > 0 and nami ~= target then
                 local foes = nami.team == "player" and battle.enemy or battle.player
                 local maisVida
                 for _, foe in ipairs(foes) do
@@ -174,7 +179,7 @@ function M.adjustHealing(target, amount)
     if battle and amount > 0 then
         local enemy = target.team == "player" and battle.enemy or battle.player
         for _, nami in ipairs(enemy) do
-            if nami.id == 20085 and nami.hp > 0 then
+            if Behaviors.hasTrait(nami, "healingReverse") and nami.hp > 0 then
                 local allies = nami.team == "player" and battle.player or battle.enemy
                 local recipient = lowest(alive({ aliveMembers = function(list) return list end }, allies), function(unit) return unit.hp / unit.maxHp end)
                 if recipient then
@@ -190,7 +195,7 @@ function M.adjustHealing(target, amount)
     -- Codigo da Familia (Crocodile Mafioso 2). Tres partes, todas aqui porque
     -- adjustHealing e o funil unico por onde passa TODA cura do jogo.
     -- ============================================================
-    if target.id == 20012 then
+    if Behaviors.hasTrait(target, "debtCollector") then
         -- Enquanto O Dono da Cidade estiver de pe, a cura que ele recebe rende mais.
         if active(target, "cityBoost") then amount = math.floor(amount * 1.25) end
         target.special = target.special or {}
@@ -218,7 +223,7 @@ function M.adjustHealing(target, amount)
         -- na vida e nao por adjustHealing, senao o dizimo se realimentaria.
         local proprios = target.team == "player" and battle.player or battle.enemy
         for _, croc in ipairs(proprios) do
-            if croc.id == 20012 and croc.hp > 0 then
+            if Behaviors.hasTrait(croc, "debtCollector") and croc.hp > 0 then
                 local pingo = math.floor(amount * .25)
                 if pingo > 0 then
                     croc.special = croc.special or {}
@@ -350,11 +355,10 @@ function M.beforeAction(battle, unit, action, combat)
     end
     -- Zoro Gutts: guarda quem ja estava caido ANTES da acao dele, para o
     -- contador de Furia creditar so os abates desta acao.
-    if unit.id == 20127 then
-        local mortos = {}
-        local foes = unit._battle and (unit.team == "player" and unit._battle.enemy or unit._battle.player)
-        for _, foe in ipairs(foes or {}) do if foe.hp <= 0 then mortos[foe.slot] = true end end
-        unit.special.gutsDeadBefore = mortos
+    do
+        local ctx={unit=unit}
+        local result,extra=Behaviors.dispatch("prepareAction_1", unit, ctx)
+        if result ~= nil then return result,extra end
     end
     -- Goku exausto: gasta um turno se recuperando depois da transformacao.
     -- tickUnit nao roda quando a acao e bloqueada, entao a exaustao se consome
@@ -367,7 +371,7 @@ function M.beforeAction(battle, unit, action, combat)
     if action == "ultimate" and combat then
         local foes = unit.team == "player" and battle.enemy or battle.player
         for _, foe in ipairs(foes) do
-            if foe.id == 20037 and foe.hp > 0 and not (foe.special or {}).lightUsed then
+            if Behaviors.hasTrait(foe, "lightInterrupt") and foe.hp > 0 and not (foe.special or {}).lightUsed then
                 foe.special = foe.special or {}
                 foe.special.lightUsed = true
                 combat.strike(foe, unit, 150, false, { battle = battle, action = "interrupt" })
@@ -387,25 +391,22 @@ end
 function M.targetOverride(battle, attacker, action, preview)
     -- Jiu Jitsu: o dano dele e "proprio + parte do ATK do alvo". O kit inteiro
     -- foi desenhado para o alvo forte e ate agora batia em quem calhasse.
-    if attacker.id == 20054 then
-        local foes = attacker.team == "player" and battle.enemy or battle.player
-        local melhor
-        for _, foe in ipairs(foes) do
-            if foe.hp > 0 and (not melhor or (foe.atk or 0) > (melhor.atk or 0)) then melhor = foe end
-        end
-        if melhor then return melhor end
+    do
+        local ctx={battle=battle, attacker=attacker}
+        local result,extra=Behaviors.dispatch("chooseTarget_1", attacker, ctx)
+        if result ~= nil then return result,extra end
     end
     if action == "basic" or action == "charged" then
         local foes = attacker.team == "player" and battle.enemy or battle.player
         for _, foe in ipairs(foes) do
-            if foe.hp > 0 and foe.id == 20132 and active(foe, "warMachine") then return foe end
+            if foe.hp > 0 and Behaviors.hasTrait(foe, "modularArmor") and active(foe, "warMachine") then return foe end
         end
         for _, foe in ipairs(foes) do
-            if foe.hp > 0 and foe.id == 20123 and active(foe, "blueTaunt") then return foe end
+            if foe.hp > 0 and Behaviors.hasTrait(foe, "bluePressure") and active(foe, "blueTaunt") then return foe end
         end
         if active(attacker, "debtForced") then
             for _, foe in ipairs(foes) do
-                if foe.hp > 0 and foe.id == 20012 then return foe end
+                if foe.hp > 0 and Behaviors.hasTrait(foe, "debtCollector") then return foe end
             end
         end
     end
@@ -429,7 +430,7 @@ function M.targetOverride(battle, attacker, action, preview)
         local hidden, others = nil, {}
         for _, foe in ipairs(foes) do
             if foe.hp > 0 then
-                if foe.id == 20019 and active(foe, "disguised") then hidden = foe
+                if Behaviors.hasTrait(foe, "hiddenIdentity") and active(foe, "disguised") then hidden = foe
                 else others[#others + 1] = foe end
             end
         end
@@ -463,79 +464,27 @@ function M.afterAction(battle, event)
             -- Comando Revolucionario: rodada fechada sem tomar dano vira ATK.
             -- "nao ser atingido" e medido por vida que nao caiu, que e o sinal
             -- que existe aqui sem instrumentar o caminho de dano.
-            if unit.id == 20107 and unit.special and unit.hp > 0 then
-                local rodada = battle.round or 1
-                if unit.special.royalRound ~= rodada then
-                    if unit.special.royalRound and unit.hp >= (unit.special.royalHp or unit.hp) then
-                        unit.atk = (unit.atk or 0) + math.floor((unit.special.royalBaseAtk or 0) * .20)
-                    end
-                    unit.special.royalRound = rodada
-                    unit.special.royalHp = unit.hp
-                end
+            do
+                local ctx={battle=battle, unit=unit}
+                local result,extra=Behaviors.dispatch("observeAction_1", unit, ctx)
+                if result ~= nil then return result,extra end
             end
-            if unit.id == 20127 and unit.special then
-                -- Armadura Cobra o Preco: 10% da vida maxima perdida (acumulada,
-                -- nao atual) vira +15% do ATK base. Sem teto: ele ja e o kit que
-                -- menos morre cedo no elenco, entao apanhar e o recurso dele.
-                local last = unit.special.gutsLastHp or unit.hp
-                if unit.hp < last then
-                    unit.special.gutsLoss = (unit.special.gutsLoss or 0) + (last - unit.hp)
-                end
-                unit.special.gutsLastHp = unit.hp
-                local passo = math.max(1, math.floor(unit.maxHp * .10))
-                while (unit.special.gutsLoss or 0) >= passo do
-                    unit.special.gutsLoss = unit.special.gutsLoss - passo
-                    -- Furia 3 dobra a taxa: 10% da vida perdida vale +30%.
-                    local taxa = stackValue(unit, "berserk") >= 3 and .30 or .15
-                    unit.atk = (unit.atk or 0) + math.floor((unit.special.gutsBaseAtk or 0) * taxa)
-                end
-                -- Furia do Berserker: o escudo devolve o que absorveu quando quebra
-                local antes = unit.special.gutsShield or 0
-                local agora = unit._shield or 0
-                if agora < antes then
-                    unit.special.gutsAbsorbed = (unit.special.gutsAbsorbed or 0) + (antes - agora)
-                end
-                unit.special.gutsShield = agora
-                if agora <= 0 and (unit.special.gutsAbsorbed or 0) > 0 then
-                    local guardado = unit.special.gutsAbsorbed
-                    unit.special.gutsAbsorbed = 0
-                    local foes = unit.team == "player" and battle.enemy or battle.player
-                    local frente = {}
-                    for _, foe in ipairs(foes) do
-                        if foe.hp > 0 and (foe.row or "front") == "front" then frente[#frente + 1] = foe end
-                    end
-                    if #frente == 0 then for _, foe in ipairs(foes) do if foe.hp > 0 then frente[#frente + 1] = foe end end end
-                    local fatia = math.floor(guardado / math.max(1, #frente))
-                    for _, foe in ipairs(frente) do foe.hp = math.max(0, foe.hp - fatia) end
-                end
+            do
+                local ctx={battle=battle, unit=unit}
+                local result,extra=Behaviors.dispatch("observeAction_2", unit, ctx)
+                if result ~= nil then return result,extra end
             end
-            if unit.id == 20123 and unit.special then
-                local last = unit.special.blueLastHp or unit.hp
-                if unit.hp < last then
-                    unit.special.blueLoss = (unit.special.blueLoss or 0) + (last - unit.hp)
-                end
-                unit.special.blueLastHp = unit.hp
-                local step = math.max(1, math.floor(unit.maxHp * .12))
-                while (unit.special.blueLoss or 0) >= step do
-                    unit.special.blueLoss = unit.special.blueLoss - step
-                    unit.defPhysical = (unit.defPhysical or unit.def or 0) + math.floor((unit.special.blueBaseDefP or 0) * .12)
-                    unit.defMagical = (unit.defMagical or unit.def or 0) + math.floor((unit.special.blueBaseDefM or 0) * .12)
-                    unit.def = unit.defPhysical
-                    unit.atk = (unit.atk or 0) + math.floor((unit.special.blueBaseAtk or 0) * .05)
-                end
-                if not unit.special.bluePride and unit.hp > 0 and unit.hp / unit.maxHp < .30 then
-                    unit.special.bluePride = true
-                    removeNegatives(unit)
-                    unit._shield = math.max(unit._shield or 0, math.floor(unit.maxHp * .15))
-                    unit._shieldTurns = math.max(unit._shieldTurns or 0, 2)
-                end
+            do
+                local ctx={unit=unit}
+                local result,extra=Behaviors.dispatch("observeAction_3", unit, ctx)
+                if result ~= nil then return result,extra end
             end
         end
     end
     for _, team in ipairs({ battle.player, battle.enemy }) do
         local angel
         for _, unit in ipairs(team) do
-            if unit.id == 20039 and unit.hp > 0 and not unit.special.reviveUsed then angel = unit; break end
+            if Behaviors.hasTrait(unit, "teamRevive") and unit.hp > 0 and not unit.special.reviveUsed then angel = unit; break end
         end
         if angel then
             for _, ally in ipairs(team) do
@@ -552,7 +501,7 @@ function M.afterAction(battle, event)
     end
     for _, team in ipairs({ battle.player, battle.enemy }) do
         local guardian
-        for _, unit in ipairs(team) do if unit.id == 20130 and unit.hp > 0 then guardian = unit; break end end
+        for _, unit in ipairs(team) do if Behaviors.hasTrait(unit, "fortress") and unit.hp > 0 then guardian = unit; break end end
         if guardian then
             guardian.special.lastShield = guardian.special.lastShield or {}
             for _, ally in ipairs(team) do
@@ -580,8 +529,8 @@ function M.beforeIncoming(battle, attacker, target, action)
     -- Mihawk nunca erra: esquiva, bloqueio e anulacao nao funcionam contra ele.
     local skAtual = attacker.kit and attacker.kit[action]
     -- Wado, o primeiro passo do Ciclo das Tres Espadas, nao erra.
-    local wado = attacker.id == 56 and (attacker.special or {}).zoroStep == 1
-    local unstoppable = (attacker.id == 20131 and action == "ultimate") or attacker.id == 20077
+    local wado = Behaviors.hasTrait(attacker, "bladeCycle") and (attacker.special or {}).zoroStep == 1
+    local unstoppable = (Behaviors.hasTrait(attacker, "flawlessUltimate") and action == "ultimate") or Behaviors.hasTrait(attacker, "flawless")
         or (skAtual and (skAtual.flawless or skAtual.unstoppable)) == true or wado
     -- Guarda-Sol da Nami Praia: anula a proxima ultimate inimiga.
     if action == "ultimate" and active(target, "parasol") then
@@ -590,7 +539,7 @@ function M.beforeIncoming(battle, attacker, target, action)
         if battle_ then
             local allies = target.team == "player" and battle_.player or battle_.enemy
             for _, ally in ipairs(allies) do
-                if ally.id == 20088 and ally.hp > 0 then addSp(ally, 20) end
+                if Behaviors.hasTrait(ally, "parasolSupport") and ally.hp > 0 then addSp(ally, 20) end
                 if ally.hp > 0 then ally.hp = math.min(ally.maxHp, ally.hp + math.floor(ally.maxHp * .08)) end
             end
         end
@@ -611,13 +560,13 @@ function M.beforeIncoming(battle, attacker, target, action)
     do local result=Behaviors.dispatch("incoming_6", target, {battle=battle, attacker=attacker, target=target, action=action, unstoppable=unstoppable}); if result then return result end end
     if active(target, "dodgeNext") and BattleRandom.draw(battle) < active(target, "dodgeNext").value then
         target.special.dodgeNext = nil
-        if target.id == 20030 then addStack(target, "dodges", 1); target.special.dodgedRecently = true end
+        if Behaviors.hasTrait(target, "ultraInstinct") then addStack(target, "dodges", 1); target.special.dodgedRecently = true end
         -- o contra-ataque vinha de um id hardcoded; agora sai da propria flag do
         -- kit, entao qualquer personagem com counterOnDodge responde ao esquivar.
         local resposta = active(target, "dodgeNext")
         return { prevented = true, reason = "dodge", counterBy = target,
             counterRatio = (resposta and resposta.counterRatio)
-                or (target.id == 20030 and 100 or nil) }
+                or (Behaviors.hasTrait(target, "ultraInstinct") and 100 or nil) }
     end
     local guard = active(target, "counterGuard")
     if guard and action == "basic" then
@@ -642,14 +591,14 @@ local function consume(attacker, action, skill, Config)
         attacker.charge = 0
         if not active(attacker, "noResource") then
             local factor = 1 - (active(attacker, "spGainDown") and active(attacker, "spGainDown").value or 0)
-            if attacker.id == 20080 then factor = factor * 1.25 end
+            if Behaviors.hasTrait(attacker, "spBoost") then factor = factor * 1.25 end
             addSp(attacker, Config.spPerCharged * factor)
         end
     else
         if not active(attacker, "noResource") then
             local factor = 1 - (active(attacker, "spGainDown") and active(attacker, "spGainDown").value or 0)
             attacker.charge = math.min(attacker.maxCharge, attacker.charge + Config.chargePerBasic * factor)
-            if attacker.id == 20080 then factor = factor * 1.25 end
+            if Behaviors.hasTrait(attacker, "spBoost") then factor = factor * 1.25 end
             addSp(attacker, Config.spPerBasic * factor)
         end
     end
@@ -740,8 +689,11 @@ local function customRatio(attacker, target, action, sk, combat)
     end
     -- Furia Berserker 1 (Sangue na Lamina): o basico dele era o mais fraco do
     -- elenco (70%). Com uma carga ele passa a bater como um basico normal.
-    if attacker.id == 20127 and action == "basic" and stackValue(attacker, "berserk") >= 1 then
-        ratio = math.max(ratio, 100)
+    do
+        local ctx={attacker=attacker, action=action, ratio=ratio}
+        local result,extra=Behaviors.dispatch("basicRatio_1", attacker, ctx)
+        ratio=ctx.ratio
+        if result ~= nil then return result,extra end
     end
     ratio = ratio * reacaoElemental(sk, target)
     if sk.hateStrike and active(target, "hateMark") then ratio = sk.hateStrike end
@@ -750,7 +702,7 @@ local function customRatio(attacker, target, action, sk, combat)
         local allies = attacker.team == "player" and attacker._battle.player or attacker._battle.enemy
         for _, ally in ipairs(allies) do
             local base = ally.baseCharacter or ""
-            if ally.hp > 0 and ally ~= attacker and (base == "Goku" or ally.id == 20029 or ally.id == 20030 or ally.id == 20027) then
+            if ally.hp > 0 and ally ~= attacker and (base == "Goku" or Behaviors.hasTrait(ally, "superSaiyan") or Behaviors.hasTrait(ally, "ultraInstinct") or Behaviors.hasTrait(ally, "antiSkill")) then
                 ratio = ratio * (1 + sk.gokuBond); break
             end
         end
@@ -1081,7 +1033,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
             source = KitUtils.sourceRef(attacker),
             sourceAtk = attacker.atk,
         })
-        if attacker.id == 20002 then
+        if Behaviors.hasTrait(attacker, "markedHealing") then
             target.special = target.special or {}
             target.special.burnedByAce = true
         end
@@ -1140,7 +1092,7 @@ local function applyAfterHit(combat, Effects, battle, attacker, target, action, 
     if sk.ultTax then target.maxSp = target.maxSp + sk.ultTax end
     if sk.drainSp then
         addSp(target, -sk.drainSp)
-        if attacker.id == 20004 then addSp(attacker, math.floor(sk.drainSp * .5)) end
+        if Behaviors.hasTrait(attacker, "spDrainRefund") then addSp(attacker, math.floor(sk.drainSp * .5)) end
     end
     if sk.weaken then effect(target, "damageDown", sk.weaken, 1) end
     if sk.reflectWeaken then effect(target, "weakenIncoming", sk.reflectWeaken, 2) end
@@ -1468,13 +1420,13 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                 break
             end
         end
-    elseif attacker.id == 20128 and stackValue(attacker, "loot") >= 5 and target then
+    elseif Behaviors.hasTrait(attacker, "lootFeast") and stackValue(attacker, "loot") >= 5 and target then
         areaNoMesmoGolpe = true
         -- cinco bonus roubados viram um banquete: o golpe atinge todo mundo.
         clearStack(attacker, "loot")
         targets = alive(combat, combat.enemyTeamOf(battle, attacker.team))
         if #targets == 0 then targets[1] = target end
-    elseif (sk.rowAll or (attacker.id == 20127 and stackValue(attacker, "berserk") >= 4
+    elseif (sk.rowAll or (Behaviors.hasTrait(attacker, "rageLadder") and stackValue(attacker, "berserk") >= 4
             and (action == "basic" or action == "charged"))) and target then
         areaNoMesmoGolpe = true
         -- toda a fileira do alvo. nao move ninguem de lugar: so escolhe quem leva.
@@ -1507,23 +1459,25 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
         return out
     end
     -- Espadachim Iniciante: cada 25% da vida perdida ensina um corte novo.
-    if attacker.id == 14 and action == "basic" then
-        local perdido = 1 - (attacker.hp / math.max(1, attacker.maxHp))
-        ratios = comExtras(ratios, math.min(3, math.floor(perdido / .25)), 35)
+    do
+        local ctx={attacker=attacker, action=action, ratios=ratios, comExtras=comExtras}
+        local result,extra=Behaviors.dispatch("hitSequence_1", attacker, ctx)
+        ratios=ctx.ratios
+        if result ~= nil then return result,extra end
     end
     -- Gear Second: enquanto ativo, cada acao sai dobrada e cobra 5% da vida.
-    if attacker.id == 20043 and active(attacker, "gear2") then
-        local dobrado = {}
-        for _, r in ipairs(ratios) do dobrado[#dobrado + 1] = r; dobrado[#dobrado + 1] = r end
-        ratios = dobrado
-        attacker.hp = math.max(1, attacker.hp - math.floor(attacker.maxHp * .05))
+    do
+        local ctx={attacker=attacker, ratios=ratios}
+        local result,extra=Behaviors.dispatch("hitSequence_2", attacker, ctx)
+        ratios=ctx.ratios
+        if result ~= nil then return result,extra end
     end
     if sk.bounce then ratios = sk.bounce end
     if sk.comboChances then
         ratios = { sk.ratio }
         -- a ginga continua tambem pelo critico: liga a passiva dele (cada golpe
         -- extra rola critico proprio) a algo, o que antes nao acontecia.
-        local extra = attacker.id == 20046 and (attacker.critRate or 0) or 0
+        local extra = Behaviors.hasTrait(attacker, "critCombos") and (attacker.critRate or 0) or 0
         for _, chance in ipairs(sk.comboChances) do
             if BattleRandom.draw(battle) <= chance + extra then ratios[#ratios + 1] = 90 else break end
         end
@@ -1662,7 +1616,7 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                     if sk.ssjIgnoreDef and active(attacker, "ssjForm") then hitIgnoreDef = sk.ssjIgnoreDef end
                     if sk.lowHpIgnoreDef and victim.hp / victim.maxHp < .40 then hitIgnoreDef = sk.lowHpIgnoreDef end
                     if sk.lastHitIgnoreDef and index == #ratios then hitIgnoreDef = sk.lastHitIgnoreDef end
-                    if attacker.id == 20032 then hitIgnoreDef = math.max(hitIgnoreDef or 0, .25) end
+                    if Behaviors.hasTrait(attacker, "defensePiercer") then hitIgnoreDef = math.max(hitIgnoreDef or 0, .25) end
                     local incoming = M.beforeIncoming(battle, attacker, victim, action)
                     local hit
                     if incoming and incoming.prevented then
@@ -1673,13 +1627,13 @@ function M.resolveAction(combat, Effects, Config, battle, attacker, action, forc
                         hit = combat.strike(attacker, victim, ratio, sk.magic, { battle = battle, action = action,
                             actionToken = event,
                             ignoreDef = hitIgnoreDef or zoroIgnoreDef,
-                            bypassShield = sk.bypassShield or attacker.id == 20032,
+                            bypassShield = sk.bypassShield or Behaviors.hasTrait(attacker, "defensePiercer"),
                             forceCrit = sk.forceCrit
-                                or (attacker.id == 20116 and active(victim, "hateMark") ~= nil)
+                                or (Behaviors.hasTrait(attacker, "hate") and active(victim, "hateMark") ~= nil)
                                 or (sk.critAfterDodge and (attacker.special or {}).dodgedRecently ~= nil),
                             critMult = sk.critMult,
                             critBonus = (sk.critBonus or 0) + zoroCritBonus
-                                + (attacker.id == 20133 and .15 or 0) })
+                                + (Behaviors.hasTrait(attacker, "critDamage") and .15 or 0) })
                     end
                     event.hits[#event.hits + 1] = hit
                     total = total + (hit.damage or 0)

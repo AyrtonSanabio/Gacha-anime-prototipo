@@ -40,7 +40,7 @@ local function tickNewKits(unit, automaticDamage)
         if battle then
             local foes = unit.team == "player" and battle.enemy or battle.player
             for _, foe in ipairs(foes) do
-                if foe.id == 20025 and foe.hp > 0 then
+                if Behaviors.hasTrait(foe,"temperatureOwner") and foe.hp > 0 then
                     foe.hp = math.min(foe.maxHp, foe.hp + math.floor(burn * .05)); break
                 end
             end
@@ -73,7 +73,7 @@ local function tickNewKits(unit, automaticDamage)
         local aliados = unit.team == "player" and unit._battle.player or unit._battle.enemy
         local temDesfile = false
         for _, a in ipairs(aliados) do
-            if a.id == 20047 and a.hp > 0 then temDesfile = true; break end
+            if Behaviors.hasTrait(a,"paradeSource") and a.hp > 0 then temDesfile = true; break end
         end
         if temDesfile then
             for _, a in ipairs(aliados) do
