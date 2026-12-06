@@ -79,6 +79,40 @@ test("generated_status_art_fits_badges_and_preserves_defense_and_fallback",funct
     Config.enabled=enabled;cc=previous;assert(ok,err)
 end)
 
+test("item_frames_keep_grid_bounds_and_separate_art_from_numbers",function()
+    local previous=cc
+    local Config=require("app.ui.PilotThemeConfig");local enabled=Config.enabled
+    local ok,err=pcall(function()
+        local files=true
+        local function node()
+            return {setAnchorPoint=function()end,setPosition=function()end,
+                setContentSize=function(self,s)self.size=s end,setScale=function(self,s)self.scale=s end}
+        end
+        cc={FileUtils={getInstance=function()return{isFileExist=function()return files end}end},
+            Scale9Sprite={create=function()return node()end},
+            rect=function(x,y,w,h)return{x=x,y=y,width=w,height=h}end,
+            size=function(w,h)return{width=w,height=h}end}
+        local Frame=require("app.ui.ItemCardFrame")
+        local parent={addChild=function()end}
+        for _,size in ipairs({{106,88,false},{142,122,true},{145,198,false}})do
+            local frame=assert(Frame.create(parent,20,30,size[1],size[2],2,size[3]))
+            assert(frame.bounds.width==size[1] and frame.bounds.height==size[2])
+            assert(math.abs(frame.skin.size.width*frame.skin.scale-size[1])<.001)
+            assert(frame.content.y>frame.badge.y+frame.badge.height/2)
+            assert(frame.content.y+frame.content.height<=30+size[2])
+            if size[3] then
+                assert(frame.name.y+frame.name.height/2<frame.content.y)
+            end
+        end
+        local label={getContentSize=function()return{width=100,height=12}end,
+            setScale=function(self,s)self.scale=s end}
+        Frame.fitLabel(label,25);assert(label.scale==.25,"contagem longa cabe sem invadir a arte")
+        files=false;assert(Frame.create(parent,0,0,106,88,2)==nil)
+        files=true;Config.enabled=false;assert(Frame.create(parent,0,0,106,88,2)==nil)
+    end)
+    Config.enabled=enabled;cc=previous;assert(ok,err)
+end)
+
 test("generated_buttons_keep_hitboxes_and_state_registration",function()
     local previous=cc
     local Config=require("app.ui.PilotThemeConfig");local enabled=Config.enabled
