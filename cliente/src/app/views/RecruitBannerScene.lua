@@ -11,6 +11,7 @@ local RecruitBannerScene = class("RecruitBannerScene", ViewBase)
 -- esquerda; reveal chamativo (ui.revealCharacter) pra Azul/Roxo.
 
 local ui = require("app.ui")
+local GeneratedArt = require("app.ui.GeneratedArt")
 
 function RecruitBannerScene:showWithScene(transition, time, more)
     return ViewBase.showWithScene(self, transition or "PAGETURN", time or 0.46, more)
@@ -269,11 +270,15 @@ function RecruitBannerScene:onCreate()
             .. "  |  FALTAM " .. collection.remaining)
     ui.label(self, collectionText, pityLeft + barW, barY + 24, 10,
         cc.c3b(240, 236, 222), "right", "semibold"):setLocalZOrder(5)
-    local barFrame = ui.safeSprite("ui_recruit_pity_bar_manga.png")
-    ui.fitNode(barFrame, barW, barH)
-    barFrame:setAnchorPoint(0, 0.5)
-    barFrame:setPosition(pityLeft, barY)
-    self:addChild(barFrame, 3)
+    local barFrame = GeneratedArt.panel(self,"UI_PANEL_PITY_TRACK",pityLeft,
+        barY-barH/2,barW,barH,3)
+    if not barFrame then
+        barFrame = ui.safeSprite("ui_recruit_pity_bar_manga.png")
+        ui.fitNode(barFrame, barW, barH)
+        barFrame:setAnchorPoint(0, 0.5)
+        barFrame:setPosition(pityLeft, barY)
+        self:addChild(barFrame, 3)
+    end
     local fillInset = 5
     local fillH = barH - fillInset * 2
     local barFill = cc.LayerColor:create(ui.withAlpha(ui.HIFI_YELLOW, 255), 1, fillH)
