@@ -35,3 +35,6 @@ BattleActionRenderer recebe os cards e portas de apresentacao para executar core
 
 ## Verificacao visual
 Pendente: jogar e conferir a apresentacao real no simulador. Nenhum teste desta rodada abre o jogo. Os resultados automatizados cobrem logica, integracao por portas, contratos de codigo e integridade dos assets; nao constituem aprovacao visual.
+
+### Revisao final: formacao
+As operacoes externas de colocar, retirar e trocar slots tambem delimitam a transacao, incluindo selectedIds. O save interno nao encerra a fronteira antes da alteracao dos slots. A tela mantem a selecao e informa o erro em falhas. Modelos puros sem callback de persistencia preservam o uso em fixtures sem I/O.

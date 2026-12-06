@@ -1,3 +1,4 @@
+local ActionErrors = require("app.ui.ActionErrors")
 
 local FormationScene = class("FormationScene", cc.load("mvc").ViewBase)
 
@@ -217,7 +218,8 @@ function FormationScene:onCreate()
         local moveLabel = slotIndex <= 3 and "Mover p/ tras" or "Mover p/ frente"
         mangaButton(slotActionNode, moveLabel, firstX, actionY, buttonW, buttonH, function()
             ui.playClick()
-            Formation.moveToOppositeRow(formationShared, slotIndex)
+            local accepted, reason = Formation.moveToOppositeRow(formationShared, slotIndex)
+            if not accepted then ui.toast(self, ActionErrors.message(reason)); return end
             slotActionNode:removeFromParent()
             slotActionNode = nil
             focusedSlot = nil
@@ -232,7 +234,8 @@ function FormationScene:onCreate()
         mangaButton(slotActionNode, "Remover", firstX + (buttonW + gap) * 2,
             actionY, buttonW, buttonH, function()
             ui.playClick()
-            Formation.clear(formationShared, slotIndex)
+            local accepted, reason = Formation.clear(formationShared, slotIndex)
+            if not accepted then ui.toast(self, ActionErrors.message(reason)); return end
             slotActionNode:removeFromParent()
             slotActionNode = nil
             focusedSlot = nil
@@ -348,7 +351,8 @@ function FormationScene:onCreate()
                 local btn = cc.MenuItemImage:create("hud/roster_card_frame.png", "hud/roster_card_frame.png")
                     :onClicked(function()
                         ui.playClick()
-                        Formation.place(formationShared, pos, c.id)
+                        local accepted, reason = Formation.place(formationShared, pos, c.id)
+                        if not accepted then ui.toast(self, ActionErrors.message(reason)); return end
                         pickerNode:removeFromParent(); pickerNode = nil
                         focusedSlot = nil
                         instructionLabel:setVisible(true)

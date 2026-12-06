@@ -188,3 +188,17 @@ test("extracted_action_renderer_commits_repeated_contacts_once",function()
     end)
     cc=previous;assert(ok,err)
 end)
+
+
+test("formation_rolls_back_slots_and_selected_ids_when_save_fails",function()
+    local F=require("app.logic.Formation")
+    local state={ownedCharacters={1,2},formation={slots={1,0,0,0,0,0},selectedIds={1}},
+        save=function()return false,"disk"end}
+    local slots,selected=state.formation.slots,state.formation.selectedIds
+    local ok,reason=F.place(state,2,2)
+    assert(not ok and reason=="save" and slots[2]==0 and state.formation.selectedIds==selected)
+    assert(not F.moveToOppositeRow(state,1) and slots[1]==1 and slots[4]==0)
+    local writes=0;state.save=function()writes=writes+1;return true end
+    assert(F.place(state,2,2) and writes==1 and slots[2]==2 and #state.formation.selectedIds==2)
+    state.save=nil;assert(F.clear(state,2) and slots[2]==0)
+end)

@@ -8,6 +8,8 @@ function M.wrap(module, name, options)
     local action = assert(module[name], name)
     module[name] = function(state, ...)
         local args = pack(...)
+        -- Modelos puros/fixtures sem repositorio mantem o contrato sem I/O.
+        if type(state.save) ~= "function" then return action(state, unpack(args, 1, args.n)) end
         -- Chamadores com transacao propria controlam o unico commit externo.
         if options.deferArgument and args[options.deferArgument] then
             return action(state, unpack(args, 1, args.n))

@@ -192,4 +192,9 @@ end
 
 local PersistedActions = require("app.services.PersistedActions")
 PersistedActions.wrap(M, "syncSelected")
+PersistedActions.wrap(M, "place")
+PersistedActions.wrap(M, "clear")
+PersistedActions.wrap(M, "remove")
+PersistedActions.wrap(M, "addFirstEmpty")
+PersistedActions.wrap(M, "moveToOppositeRow")
 return M
