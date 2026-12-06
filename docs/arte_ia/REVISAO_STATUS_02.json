@@ -238,6 +238,13 @@
     "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
   },
   {
+    "id": "STATUS_FRANKYREBUILD",
+    "source": "02_icones\\STATUS_FRANKYREBUILD_v1.png",
+    "sha256": "29cc75fd06883c7d360a3b703fd98343fe608c05d1c1f410bd1de72fa4a409ac",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
     "id": "STATUS_FURY",
     "source": "02_icones\\STATUS_FURY_v1.png",
     "sha256": "7d3dec0ea990e886cfcbc42f27afa16853813c82d38c43f4531f2a897f4af60c",
@@ -252,6 +259,13 @@
     "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
   },
   {
+    "id": "STATUS_GIFTTRAP",
+    "source": "02_icones\\STATUS_GIFTTRAP_v1.png",
+    "sha256": "1e6caf7ed2ec0cf618acdf3685736906153ddc6493d81a0c56cbd13684fda755",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
     "id": "STATUS_GRACEMARK",
     "source": "02_icones\\STATUS_GRACEMARK_v1.png",
     "sha256": "e8969c41ba6f9adffb4ddad6a1fcdf2e423df30d9d22799ed3182c5b390162c8",
@@ -264,6 +278,34 @@
     "sha256": "93b06d69373561eb3a11ef86183d45b4513f11116881eeb922e2f9c9868195d1",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_GUARDIANFORTRESS",
+    "source": "02_icones\\STATUS_GUARDIANFORTRESS_v1.png",
+    "sha256": "e98c753416eebde395517d5d1fdf8670aea673d22d02cb1d030f6ab04d115312",
+    "review": "AGUARDA_CORRECAO",
+    "note": "Mascara irregular com ruido e vazios no interior superior do escudo, acima das torres. Conservar chip anterior ate correcao."
+  },
+  {
+    "id": "STATUS_GUARDIANWALL",
+    "source": "02_icones\\STATUS_GUARDIANWALL_v1.png",
+    "sha256": "2e8ca220c2e4fb091da8b5b7944265b996c72cb93e7d8676822510e097e1da20",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_HATE",
+    "source": "02_icones\\STATUS_HATE_v1.png",
+    "sha256": "ee1c691560f053b3e615f5c4d5d4b28741369f6af3b3ef6036d86a8bf2168108",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_HATEMARK",
+    "source": "02_icones\\STATUS_HATEMARK_v1.png",
+    "sha256": "eadd9601bec8c2bd160675ce369eaa68f314dafd0f0bf689f54df73d31fdf097",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
   },
   {
     "id": "STATUS_HEAL",
@@ -285,5 +327,103 @@
     "sha256": "9ba2513eff5f74fab25958a5eeb83238d858f0f0b2b76d9b3be4b2a7f03400f4",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Silhueta e acento de cor adequados ao efeito; contagem permanece uma camada do jogo."
+  },
+  {
+    "id": "STATUS_HOMEWORK",
+    "source": "02_icones\\STATUS_HOMEWORK_v1.png",
+    "sha256": "29b2b29367362c6b6e8276b4e97381de8c4c8ae040cdcd68b36681b1fe9e2f30",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_HYPE",
+    "source": "02_icones\\STATUS_HYPE_v1.png",
+    "sha256": "82654491ae83eed5f894a0c564cb71b3014927450d242b22d834dcb9e1a31891",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_INVERTBUFF",
+    "source": "02_icones\\STATUS_INVERTBUFF_v1.png",
+    "sha256": "ba1fcd6d131901c813a11a1abfb7576948b82d7496cca8b8580abcd12f4f30e8",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_KNOCKDOWN",
+    "source": "02_icones\\STATUS_KNOCKDOWN_v1.png",
+    "sha256": "f5301909e4401aa52fdfeb09f805356f8dbacb2745c67996fb73814ab12ecab9",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_LOOT",
+    "source": "02_icones\\STATUS_LOOT_v1.png",
+    "sha256": "42183942da1ce45224d978786d72b527b2d10a16bfcb13e6b7685b30a03cbfbc",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_MAHORAGA",
+    "source": "02_icones\\STATUS_MAHORAGA_v1.png",
+    "sha256": "d7a660574fed98f917a127609057ad4cbccb6570936fd0c63cf889f2f7f80023",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_MEDITATE",
+    "source": "02_icones\\STATUS_MEDITATE_v1.png",
+    "sha256": "916dc3d1be94cf672dc499bda76374d786aa3752209ba9268a276e00f9b30e70",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_MOONS",
+    "source": "02_icones\\STATUS_MOONS_v1.png",
+    "sha256": "cf0e5c276b648c9b0b77331e6eee1d38a3a00d4514b38c5f339f68a9ad1ebd8a",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_NORESOURCE",
+    "source": "02_icones\\STATUS_NORESOURCE_v1.png",
+    "sha256": "183b50efbbe78031643058ebef9ff07cd9e70384bec48b65e09cff9b29095b8a",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_PARASITE",
+    "source": "02_icones\\STATUS_PARASITE_v1.png",
+    "sha256": "9881cb3e8ce706eed1ba0da2c0be916b3ce5f8998f778616dd75402232a3c80a",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_PHASED",
+    "source": "02_icones\\STATUS_PHASED_v1.png",
+    "sha256": "2a28bed9a20f2334e1070cd2125d4571defa93d48e3e5e7923d61a0fb168ea5d",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_PLATES",
+    "source": "02_icones\\STATUS_PLATES_v1.png",
+    "sha256": "39f620031567f0dfb74bfbd90fd62d85fdd5011b48fcb42aba36e53594a4cefa",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_SHADOWS",
+    "source": "02_icones\\STATUS_SHADOWS_v1.png",
+    "sha256": "f71f240b61fec3fb8242a4bb5fda58a3db9260249686a135d08c0ade3fed6a33",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_SHIELDDOWN",
+    "source": "02_icones\\STATUS_SHIELDDOWN_v1.png",
+    "sha256": "aad672c5aa39a2ac63a9061403f580f6ba728dcdf9dcfd2f70658d292c7f6feb",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
   }
 ]
