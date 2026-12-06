@@ -14,6 +14,7 @@ local CharacterDetailScene = class("CharacterDetailScene", cc.load("mvc").ViewBa
 local ui = require("app.ui")
 local Layout = require("app.layout")
 local SkillIcons = require("app.logic.SkillIcons")
+local GeneratedArt = require("app.ui.GeneratedArt")
 
 -- ícone por categoria de skill (assets existentes -- medalhas de classe)
 local CAT_ICON = {
@@ -428,7 +429,12 @@ function CharacterDetailScene:onCreate()
             cc.c4b(250, 248, 238, 255), 4)
         rect(self, cardLeft + 3, y + cardH / 2 - 19, cardW - 6, 16,
             cc.c4b(35, 35, 35, 255), 5)
-        ui.label(self, string.upper(sd.tag), x, y + cardH / 2 - 11,
+        local familyIcon=GeneratedArt.fittedSprite("SKILL_FAMILY_"..sd.slot:upper(),14,14)
+        if familyIcon then
+            familyIcon:setPosition(cardLeft+12,y+cardH/2-11)
+            self:addChild(familyIcon,6)
+        end
+        ui.label(self, string.upper(sd.tag), familyIcon and x+7 or x, y + cardH / 2 - 11,
             9, ui.HIFI_WHITE):setLocalZOrder(6)
         local skillIcon = ui.safeSprite(sd.icon, sd.fallback)
         skillIcon:setPosition(x, y - 6)

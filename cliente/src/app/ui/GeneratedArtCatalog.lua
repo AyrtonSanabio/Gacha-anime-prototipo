@@ -1,6 +1,6 @@
 -- GERADO: somente arquivos inspecionados, completos e com hash conferido.
 return {
-    revision="2579faa2435921f377a30002469ca9439887ed91553ed27fa3543274685a3789",
+    revision="f15ddca8e48686152a2a8e33d6758eab6234332502c21f5703ef90ac6529b671",
     entries={
         ["CLASS_ACCURACY"]={["crop"]={["height"]=316,["width"]=326,["x"]=93,["y"]=103},["file"]="generated_ui/class_accuracy_a42d4fc099d1.png",["kind"]="icon",["scale"]=0.14,["sha256"]="a42d4fc099d1a273fe449f6e441dbfb88a4a5f5b5c79f83eeb443afb35fc7f5f"},
         ["CLASS_ASSASSINO"]={["crop"]={["height"]=318,["width"]=340,["x"]=86,["y"]=102},["file"]="generated_ui/class_assassino_57dac533e21a.png",["kind"]="icon",["scale"]=0.14,["sha256"]="57dac533e21a3d11cf8544ede4647925a52eeffc9a9d1163040b02048f25d24d"},
@@ -63,6 +63,10 @@ return {
         ["RESOURCE_SP"]={["crop"]={["height"]=424,["width"]=280,["x"]=114,["y"]=47},["file"]="generated_ui/resource_sp_2fa986c781a3.png",["kind"]="item",["scale"]=0.14,["sha256"]="2fa986c781a32235fa0691bf034004828ea3696ce08ac9748051cd03493fa30a"},
         ["RESOURCE_STONE"]={["crop"]={["height"]=399,["width"]=289,["x"]=120,["y"]=64},["file"]="generated_ui/resource_stone_18d38a415be7.png",["kind"]="item",["scale"]=0.14,["sha256"]="18d38a415be784ed06b1728ed685660703bda415655700cd84839b6da5d58fea"},
         ["RESOURCE_XP"]={["crop"]={["height"]=419,["width"]=277,["x"]=106,["y"]=48},["file"]="generated_ui/resource_xp_bc892534e146.png",["kind"]="item",["scale"]=0.14,["sha256"]="bc892534e14627b2a7868ea6f12284ad3c1aff6de8da76c0e650dfb4df726184"},
+        ["SKILL_FAMILY_BASIC"]={["crop"]={["height"]=321,["width"]=339,["x"]=83,["y"]=95},["file"]="generated_ui/skill_family_basic_a02b1c9f360a.png",["kind"]="icon",["scale"]=0.14,["sha256"]="a02b1c9f360ac50a493ba56c9816c57f1728cc31243a48688bf4af138093e8ad"},
+        ["SKILL_FAMILY_CHARGED"]={["crop"]={["height"]=258,["width"]=359,["x"]=75,["y"]=139},["file"]="generated_ui/skill_family_charged_2de49ae161c1.png",["kind"]="icon",["scale"]=0.14,["sha256"]="2de49ae161c1d6352479004c8f77363d549fe06325467f5f73f48a6587091828"},
+        ["SKILL_FAMILY_PASSIVE"]={["crop"]={["height"]=373,["width"]=372,["x"]=70,["y"]=73},["file"]="generated_ui/skill_family_passive_cbd7e6d9466c.png",["kind"]="icon",["scale"]=0.14,["sha256"]="cbd7e6d9466ce31ebef2575025a2785b1c2be320fffcfab590c6cbe1a704b25c"},
+        ["SKILL_FAMILY_ULTIMATE"]={["crop"]={["height"]=351,["width"]=338,["x"]=87,["y"]=81},["file"]="generated_ui/skill_family_ultimate_5bd1cffc9025.png",["kind"]="icon",["scale"]=0.14,["sha256"]="5bd1cffc90253b76bec1e479afaac0d6d6b70258b31138e3db6ecc1b3898574d"},
         ["STATUS_AMATERASU"]={["crop"]={["height"]=383,["width"]=279,["x"]=116,["y"]=71},["file"]="generated_ui/status_amaterasu_7ab0f73ddade.png",["kind"]="icon",["scale"]=0.14,["sha256"]="7ab0f73ddade3b6878a07c6d8c094388ac1c4336c13d18cf3c3bd1987b8a2f5f"},
         ["STATUS_AMPLIFYBUFF"]={["crop"]={["height"]=324,["width"]=333,["x"]=89,["y"]=104},["file"]="generated_ui/status_amplifybuff_5f3a38a879b7.png",["kind"]="icon",["scale"]=0.14,["sha256"]="5f3a38a879b791fb073f53447e6afb60054c6123821e671cc51a6684f41a1f76"},
         ["STATUS_BASICONLY"]={["crop"]={["height"]=386,["width"]=377,["x"]=67,["y"]=67},["file"]="generated_ui/status_basiconly_ed1a8783421d.png",["kind"]="icon",["scale"]=0.14,["sha256"]="ed1a8783421d4d4e4850a2b8dfb565a1654ea4974d48bf1a2bc3b41ce8d3e0bb"},

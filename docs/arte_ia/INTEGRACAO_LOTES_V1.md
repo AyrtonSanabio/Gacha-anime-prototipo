@@ -83,3 +83,9 @@ Contadores mantem o valor/duracao e ganham fundo escuro sobre as novas artes.
 As siglas das marcas ficam abaixo do emblema. Prioridade, avisos de controle e
 calculo dos efeitos continuam nos componentes existentes. Sem arte disponivel,
 permanece o icone/chip anterior; o buff de defesa conserva seu escudo especifico.
+
+Um segundo bloco de 20 estados ampliou dano, cura, protecao e esquiva. A
+validacao completa passou com 346 arquivos Lua e 86 grupos de testes. Os quatro
+simbolos de familia de habilidade aparecem como pequenos identificadores nos
+cabecalhos da ficha do personagem. As ilustracoes especificas de cada habilidade
+e a acao de inspecionar permanecem presentes.

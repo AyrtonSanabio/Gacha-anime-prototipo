@@ -476,6 +476,42 @@
     "runtime_file": "generated_ui/ui_panel_topbar_82c35840e26b.png"
   },
   {
+    "id": "SKILL_FAMILY_BASIC",
+    "source": "02_icones\\SKILL_FAMILY_BASIC_v1.png",
+    "sha256": "a02b1c9f360ac50a493ba56c9816c57f1728cc31243a48688bf4af138093e8ad",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Pictograma generico da familia para a ficha; nao substituir ilustracoes de habilidades de personagens.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/skill_family_basic_a02b1c9f360a.png"
+  },
+  {
+    "id": "SKILL_FAMILY_CHARGED",
+    "source": "02_icones\\SKILL_FAMILY_CHARGED_v1.png",
+    "sha256": "2de49ae161c1d6352479004c8f77363d549fe06325467f5f73f48a6587091828",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Pictograma generico da familia para a ficha; nao substituir ilustracoes de habilidades de personagens.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/skill_family_charged_2de49ae161c1.png"
+  },
+  {
+    "id": "SKILL_FAMILY_PASSIVE",
+    "source": "02_icones\\SKILL_FAMILY_PASSIVE_v1.png",
+    "sha256": "cbd7e6d9466ce31ebef2575025a2785b1c2be320fffcfab590c6cbe1a704b25c",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Pictograma generico da familia para a ficha; nao substituir ilustracoes de habilidades de personagens.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/skill_family_passive_cbd7e6d9466c.png"
+  },
+  {
+    "id": "SKILL_FAMILY_ULTIMATE",
+    "source": "02_icones\\SKILL_FAMILY_ULTIMATE_v1.png",
+    "sha256": "5bd1cffc90253b76bec1e479afaac0d6d6b70258b31138e3db6ecc1b3898574d",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Pictograma generico da familia para a ficha; nao substituir ilustracoes de habilidades de personagens.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/skill_family_ultimate_5bd1cffc9025.png"
+  },
+  {
     "id": "NAV_ADVENTURE",
     "source": "02_icones\\NAV_ADVENTURE_v1.png",
     "sha256": "a0f36b3967763e37e6a8ed54ff7a9ffd87096072b6630dc1c778feea45f78cf8",
