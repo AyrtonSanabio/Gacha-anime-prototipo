@@ -6,8 +6,6 @@ on:
     branches: [master]
     paths:
       - .github/workflows/ios-build.yml
-      - mobile/ios/**
-      - tools/mobile/**
 
 permissions:
   contents: read
@@ -19,8 +17,9 @@ concurrency:
 jobs:
   ios:
     runs-on: macos-15-intel
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v4
       - name: Conferir Mac e SDK iOS
         run: |
           set -euo pipefail
@@ -28,3 +27,5 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
           xcrun --sdk iphoneos --find clang
+      - name: Compilar motor e Lua para iPhone arm64
+        run: bash tools/mobile/build_ios.sh

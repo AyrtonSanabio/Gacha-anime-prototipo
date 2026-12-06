@@ -1,7 +1,9 @@
 {
   "engine_commit": "f7e11a2467e4508738ad9cf4b3992da05f9d1e7c",
   "engine_url": "https://codeload.github.com/cocos2d/cocos2d-x/zip/f7e11a2467e4508738ad9cf4b3992da05f9d1e7c",
+  "engine_sha256": "c32a48d439d38cc88277a4a80dcc9ee31b7b3f20c47b487d3141ea38c926e187",
   "dependencies_url": "https://codeload.github.com/cocos2d/cocos2d-x-3rd-party-libs-bin/zip/refs/tags/v3-deps-35",
+  "dependencies_sha256": "349527b2497366b756227f9312fb6203070fcd7509e145ad7e5f1a8071925dca",
   "deployment_target": "15.0",
   "architecture": "arm64",
   "bundle_id": "com.ayrtonsanabio.gachateste",
