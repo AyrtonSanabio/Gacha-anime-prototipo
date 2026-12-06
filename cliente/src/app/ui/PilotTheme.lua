@@ -1,4 +1,4 @@
--- Adaptador dos quatro assets de producao do lote 00. Originais ficam intactos.
+-- Adaptador dos pilotos e lotes revisados. Originais ficam intactos.
 local Config = require("app.ui.PilotThemeConfig")
 local M = {config=Config}
 
@@ -13,6 +13,11 @@ function M.active()
     return available(Config.background) and available(Config.panel.file)
 end
 function M.replacement(file)
+    local alias=(Config.generatedReplacements or {})[file]
+    local entry=alias and require("app.ui.GeneratedArt").get(alias.id)
+    if entry then
+        return {file=entry.file,crop=entry.crop,nativeSize=alias.nativeSize}
+    end
     local spec=Config.replacements[file]
     return spec and available(spec.file) and spec or nil
 end

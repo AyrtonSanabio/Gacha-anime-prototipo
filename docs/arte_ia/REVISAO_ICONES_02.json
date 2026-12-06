@@ -1,0 +1,142 @@
+[
+  {
+    "id": "NAV_ADVENTURE",
+    "source": "02_icones\\NAV_ADVENTURE_v1.png",
+    "sha256": "a0f36b3967763e37e6a8ed54ff7a9ffd87096072b6630dc1c778feea45f78cf8",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_ARENA",
+    "source": "02_icones\\NAV_ARENA_v1.png",
+    "sha256": "0c4ff247aa65966901934f696e1bd105b9a912326d24f72d3a9f351fbc23e0a6",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_BACKPACK",
+    "source": "02_icones\\NAV_BACKPACK_v1.png",
+    "sha256": "c17ba7ce99c8bd79f339f0f2281f11665750fcfe43adaae8a6edbbf0d4e161aa",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_CAMPAIGN",
+    "source": "02_icones\\NAV_CAMPAIGN_v1.png",
+    "sha256": "49d91c11a72e669fc5ef327cb998f23aa0d828800093598118f0e0b698a4bfd5",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_CHAT",
+    "source": "02_icones\\NAV_CHAT_v1.png",
+    "sha256": "bced9adfb7c32f916b71e61f4faa3ed7658c57683cb49ef5bf590bb7ff1b582d",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_CREW",
+    "source": "02_icones\\NAV_CREW_v1.png",
+    "sha256": "57a287f5b36b975b4ed11ce63c040c42ed75044b6d7929e136bb0343b6707f5a",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_EQUIPMENT",
+    "source": "02_icones\\NAV_EQUIPMENT_v1.png",
+    "sha256": "9873c427cd083703525ead2bf90a3bf681d4799551a824ffec5ff09d48189012",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_FIGHT",
+    "source": "02_icones\\NAV_FIGHT_v1.png",
+    "sha256": "db6be66dbeadfc57bad2646907d9bcd8e97197786b0efed808a7535080f39575",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_FORMATION",
+    "source": "02_icones\\NAV_FORMATION_v1.png",
+    "sha256": "f3b4e82c7cf33c45e342feb8f8cf49106441d50a664ef6ec7f619dbd87e66aeb",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_FRIENDS",
+    "source": "02_icones\\NAV_FRIENDS_v1.png",
+    "sha256": "d2cc1440093c7e573e7c8ab31eadb01d9083f570cbb41ee78c80c7b4db8279a5",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_GALLERY",
+    "source": "02_icones\\NAV_GALLERY_v1.png",
+    "sha256": "bda2f1cb9ec72c711088c28684872d96a05798ba6f534a34fe264b46a0c9aed4",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_GUILD",
+    "source": "02_icones\\NAV_GUILD_v1.png",
+    "sha256": "4a05532721ca934a8efd6b3b01744a79c771d2eeba04c0e2c73b520288d5372e",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_HEROES",
+    "source": "02_icones\\NAV_HEROES_v1.png",
+    "sha256": "8b09ecbb738632436a69c3f20876d1bed13fccb1bdb576a5a5080d1720b47996",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_MAIL",
+    "source": "02_icones\\NAV_MAIL_v1.png",
+    "sha256": "093fd6df77fd0fa9ceaf7ffcadc330023e47a5deac0fedd5da99a24d91642d8f",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_PROFILE",
+    "source": "02_icones\\NAV_PROFILE_v1.png",
+    "sha256": "c5598fa35c845578dbd03ff24e5f636e9ceb47ed48b3569afbaff6b358b376bd",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_QUESTS",
+    "source": "02_icones\\NAV_QUESTS_v1.png",
+    "sha256": "d68561c337c0a3df1ca0ee1f2ba707d49374dd4adbd5916587be34f89a6a8c89",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_RANKING",
+    "source": "02_icones\\NAV_RANKING_v1.png",
+    "sha256": "216049cb4edc0b44c5ecc1a595b4313d0715beaa598dba2d2c6aaf9f33f57d42",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_RECRUIT",
+    "source": "02_icones\\NAV_RECRUIT_v1.png",
+    "sha256": "a3b85fc646c62e234f4db08a45b4f563a3f012153ecba18d67ee4ccede8913f9",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_SETTINGS",
+    "source": "02_icones\\NAV_SETTINGS_v1.png",
+    "sha256": "6808fac3c5c92d8003e58a3e9416ff7e74a55cd9c13bb046db33fe5454871b47",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  },
+  {
+    "id": "NAV_SHOP",
+    "source": "02_icones\\NAV_SHOP_v1.png",
+    "sha256": "9b23df69d24d95eb288844b5e08015c0ae02e223e8487ea66c0ea6adf4a46e68",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao."
+  }
+]

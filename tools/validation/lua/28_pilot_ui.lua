@@ -25,7 +25,10 @@ test("pilot_theme_preserves_visible_icon_scale_caps_and_legacy_fallback",functio
         assert(sprite.crop.width==366 and spec.nativeSize==112)
         assert(math.abs(Theme.legacyScale(spec)*math.max(spec.crop.width,spec.crop.height)-112)<.001)
         local button=Theme.menuItem("op_backpack.png")
-        assert(button.normal.crop.width==349 and button.selected.color[1]==255)
+        assert(button.normal.file:find("generated_ui/nav_backpack",1,true) and button.selected.color[1]==255)
+        local nav,navSpec=Theme.sprite("op_crew.png")
+        assert(nav and navSpec.nativeSize==128)
+        assert(math.abs(Theme.legacyScale(navSpec)*math.max(navSpec.crop.width,navSpec.crop.height)-128)<.001)
         local parent={addChild=function(self,n,z)self.child=n;self.z=z end}
         local panel=Theme.panel(parent,5,8,220,410,4)
         assert(panel.size.width*panel.scale==220 and panel.size.height*panel.scale==410)

@@ -1,0 +1,48 @@
+# Integracao incremental das artes externas
+
+Pasta observada: `A:/Projetos/gacha-materiais/PACOTE_UI_IA_2026-12-05_V1/outputs`.
+O pedido autoriza integrar os PNGs conforme chegam. A revisao tecnica nao
+substitui a avaliacao artistica do usuario.
+
+## Estado em 05/12/2026
+
+- Pilotos: cenario, painel, moeda e mochila aplicados; prancha e colecao usadas
+  somente como referencias. Registro anterior em `APLICACAO_PILOTOS_V1.md`.
+- Componentes: 42 imagens inspecionadas integralmente. 38 importadas. Botoes
+  primarios, secundarios e de perigo usam os estados normal, pressionado,
+  selecionado e desabilitado. Paineis primarios usam a nova familia.
+- Quatro estados de TAB aguardam correcao: o estado normal tem uma mancha/vazio
+  no centro, e o pressionado tambem compromete a area do texto. A familia foi
+  retida para evitar estados visuais inconsistentes.
+- Navegacao: 20 icones inspecionados integralmente e importados. Os aliases de
+  Crew, mochila, recrutamento, loja, herois, missoes, combate, arena, aventura,
+  amigos, ranking, correio, perfil, configuracoes, chat e guilda estao mapeados
+  para os pontos que passam por `PilotTheme`/`ui.icon`. Os icones de campanha,
+  equipamento, formacao e galeria ficam disponiveis para composicoes dedicadas.
+- Outros componentes importados aguardam encaixe por tela. Importacao nao
+  significa aplicacao automatica: rodape com seis espacos e resultado com cinco
+  espacos, por exemplo, exigem composicao que respeite o conteudo dinamico.
+
+## Importacao e fallback
+
+`tools/import_generated_ui.py` considera apenas arquivos estaveis, PNGs inteiros
+e registros `REVISAO_*.json` com SHA256 identico ao arquivo visto. Novos arquivos
+sem revisao permanecem fora do catalogo. A copia e byte a byte, sem alteracao do
+original. Dimensoes, transparencia e origem ficam registradas.
+
+`ARQUIVOS_IMPORTADOS.json` e o inventario cumulativo atual; o antigo
+`COMPONENTES_IMPORTADOS_01.json` preserva a fotografia da primeira importacao.
+Os arquivos do jogo ficam em `cliente/res/hud/generated_ui` (acervo local
+ignorado pelo Git). Catalogo, revisoes e codigo ficam versionados.
+
+Recortes retiram so as margens transparentes na exibicao. Estados de um mesmo
+botao compartilham o retangulo para nao saltarem ao pressionar. O tamanho
+clicavel permanece no wrapper do botao. Icones preservam o tamanho de referencia
+dos arquivos anteriores. Desativar `PilotThemeConfig.enabled` ou faltar uma
+imagem restaura o fallback anterior.
+
+O processo aberto carrega os modulos na inicializacao. Alteracoes posteriores
+entram na proxima abertura; nao ha recarga automatica nem abertura repetitiva
+de janelas. Em 05/12, uma captura da instancia solicitada foi conferida em
+`_test_output/componentes_01/RosterScene.png` (1136x640), antes dos novos aliases
+de navegacao. A validacao de logica nao equivale a aceite visual de todas as telas.

@@ -1,0 +1,552 @@
+[
+  {
+    "id": "UI_BUTTON_DANGER_DISABLED",
+    "source": "01_componentes\\UI_BUTTON_DANGER_DISABLED_v1.png",
+    "sha256": "68b3da90d619c5bdc03828326251b24e25ac915f9882a5b200080c7c0b28cb72",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_danger_disabled_68b3da90d619.png"
+  },
+  {
+    "id": "UI_BUTTON_DANGER_NORMAL",
+    "source": "01_componentes\\UI_BUTTON_DANGER_NORMAL_v1.png",
+    "sha256": "361e44bc418effee66d96459163dc9f64d1f388bc558ca2ccb1c9df0ed84d5ba",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_danger_normal_361e44bc418e.png"
+  },
+  {
+    "id": "UI_BUTTON_DANGER_PRESSED",
+    "source": "01_componentes\\UI_BUTTON_DANGER_PRESSED_v1.png",
+    "sha256": "daaf4f99c7e579f8a03ac05f5442b845a1242cc82dc6ba90ef9d6934b30c1e89",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_danger_pressed_daaf4f99c7e5.png"
+  },
+  {
+    "id": "UI_BUTTON_DANGER_SELECTED",
+    "source": "01_componentes\\UI_BUTTON_DANGER_SELECTED_v1.png",
+    "sha256": "8b4c964f06cb4d6a2eb536e43e87eaf550dbfeb3c1a123b6bd1dcc6015dca4db",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_danger_selected_8b4c964f06cb.png"
+  },
+  {
+    "id": "UI_BUTTON_PRIMARY_DISABLED",
+    "source": "01_componentes\\UI_BUTTON_PRIMARY_DISABLED_v1.png",
+    "sha256": "697c35a5350ef592ec7de5fe541aa0def9fa4964fee930d513def122238e0ae3",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_primary_disabled_697c35a5350e.png"
+  },
+  {
+    "id": "UI_BUTTON_PRIMARY_NORMAL",
+    "source": "01_componentes\\UI_BUTTON_PRIMARY_NORMAL_v1.png",
+    "sha256": "0af7b25a1bd4d154945894837b4031f1125b0cf017bccedbc037341e30ba0269",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_primary_normal_0af7b25a1bd4.png"
+  },
+  {
+    "id": "UI_BUTTON_PRIMARY_PRESSED",
+    "source": "01_componentes\\UI_BUTTON_PRIMARY_PRESSED_v1.png",
+    "sha256": "fc80d752496c6680166b01daed36824c16556b4a220c035dc82f9f1919c36c27",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_primary_pressed_fc80d752496c.png"
+  },
+  {
+    "id": "UI_BUTTON_PRIMARY_SELECTED",
+    "source": "01_componentes\\UI_BUTTON_PRIMARY_SELECTED_v1.png",
+    "sha256": "276e839fd7608517b0e4d39781fd8a3d7e1a139b2a8e9d97ba8f3cc442452521",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_primary_selected_276e839fd760.png"
+  },
+  {
+    "id": "UI_BUTTON_SECONDARY_DISABLED",
+    "source": "01_componentes\\UI_BUTTON_SECONDARY_DISABLED_v1.png",
+    "sha256": "0bd354084ba7fc1f2bda5bb42fd70878994e4bd48a8b272bd0ac4ef01665c87f",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_secondary_disabled_0bd354084ba7.png"
+  },
+  {
+    "id": "UI_BUTTON_SECONDARY_NORMAL",
+    "source": "01_componentes\\UI_BUTTON_SECONDARY_NORMAL_v1.png",
+    "sha256": "4270ed94051734db486bf5ba033fc40cc55385a437f8ebfa733759572a2027b5",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_secondary_normal_4270ed940517.png"
+  },
+  {
+    "id": "UI_BUTTON_SECONDARY_PRESSED",
+    "source": "01_componentes\\UI_BUTTON_SECONDARY_PRESSED_v1.png",
+    "sha256": "720d375724b0f92a066064b2647d046e26e415829ab2491c42fe4c9f22cade61",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_secondary_pressed_720d375724b0.png"
+  },
+  {
+    "id": "UI_BUTTON_SECONDARY_SELECTED",
+    "source": "01_componentes\\UI_BUTTON_SECONDARY_SELECTED_v1.png",
+    "sha256": "3ae9ff6a71ac7aaf3f1bcb55407bed6364d1ab54bc82d456f8a9245481e15437",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_button_secondary_selected_3ae9ff6a71ac.png"
+  },
+  {
+    "id": "UI_BUTTON_TAB_DISABLED",
+    "source": "01_componentes\\UI_BUTTON_TAB_DISABLED_v1.png",
+    "sha256": "2384c9cbb5a519c1e5ac7460936e3c506c58596227f2747131e4714b26e046a6",
+    "review": "AGUARDA_CORRECAO",
+    "note": "Familia retida: base normal com buraco/mancha no centro; manter geometria e limpar area de texto."
+  },
+  {
+    "id": "UI_BUTTON_TAB_NORMAL",
+    "source": "01_componentes\\UI_BUTTON_TAB_NORMAL_v1.png",
+    "sha256": "2f017a6bcfc3b621d27be5d4fbaa88a029831dd9ddbff7a482440314d29a1208",
+    "review": "AGUARDA_CORRECAO",
+    "note": "Familia retida: base normal com buraco/mancha no centro; manter geometria e limpar area de texto."
+  },
+  {
+    "id": "UI_BUTTON_TAB_PRESSED",
+    "source": "01_componentes\\UI_BUTTON_TAB_PRESSED_v1.png",
+    "sha256": "e77d36a9da88a2d80a5626e02153039075a0e8ffb1fcfc6ff7b9722d4236f36b",
+    "review": "AGUARDA_CORRECAO",
+    "note": "Familia retida: base normal com buraco/mancha no centro; manter geometria e limpar area de texto."
+  },
+  {
+    "id": "UI_BUTTON_TAB_SELECTED",
+    "source": "01_componentes\\UI_BUTTON_TAB_SELECTED_v1.png",
+    "sha256": "919ca99ac71259f5998ae3c4d43655fb9ef6bbfbf1b6d242c75ce7eee575d2db",
+    "review": "AGUARDA_CORRECAO",
+    "note": "Familia retida: base normal com buraco/mancha no centro; manter geometria e limpar area de texto."
+  },
+  {
+    "id": "UI_CARD_EQUIPMENT",
+    "source": "01_componentes\\UI_CARD_EQUIPMENT_v1.png",
+    "sha256": "70247c44a2ee0a036bbfed279796c26df4537be7936705a4c5e02462c002e7da",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_card_equipment_70247c44a2ee.png"
+  },
+  {
+    "id": "UI_CARD_ITEM",
+    "source": "01_componentes\\UI_CARD_ITEM_v1.png",
+    "sha256": "392a0ff7d2442fc7a8a50432cfdeb7c40c4dd3a22684f7b87e790e8ef13c613f",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_card_item_392a0ff7d244.png"
+  },
+  {
+    "id": "UI_CARD_PORTRAIT",
+    "source": "01_componentes\\UI_CARD_PORTRAIT_v1.png",
+    "sha256": "fba7c19ae698c4e2347a07d49477c373570a9f7403b72745da03f2955beac290",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_card_portrait_fba7c19ae698.png"
+  },
+  {
+    "id": "UI_CARD_REWARD",
+    "source": "01_componentes\\UI_CARD_REWARD_v1.png",
+    "sha256": "1cbc01bad882ff46ed721543fe3c01c781952a3847b947992432e09b7673092b",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_card_reward_1cbc01bad882.png"
+  },
+  {
+    "id": "UI_MARKER_NOTIFICATION",
+    "source": "01_componentes\\UI_MARKER_NOTIFICATION_v1.png",
+    "sha256": "70c3f5585e9410ba57a54a73db63dbf58fed31645a8f2a28a07104af9c2b5a22",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_notification_70c3f5585e94.png"
+  },
+  {
+    "id": "UI_MARKER_RARITY_BLUE",
+    "source": "01_componentes\\UI_MARKER_RARITY_BLUE_v1.png",
+    "sha256": "f5e51c35018cb5db8caa049fb711cc8545b580c38ed9f0d74dc4c47257ce2c1d",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_rarity_blue_f5e51c35018c.png"
+  },
+  {
+    "id": "UI_MARKER_RARITY_GREEN",
+    "source": "01_componentes\\UI_MARKER_RARITY_GREEN_v1.png",
+    "sha256": "cd96f1a57b99d0f6c81364476c4a172f50938f403bf7534b727ce8092103458c",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_rarity_green_cd96f1a57b99.png"
+  },
+  {
+    "id": "UI_MARKER_RARITY_PURPLE",
+    "source": "01_componentes\\UI_MARKER_RARITY_PURPLE_v1.png",
+    "sha256": "e2ccb39029e781611b2c0091beea602b0655f920c635dc6da457719a4f13ef30",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_rarity_purple_e2ccb39029e7.png"
+  },
+  {
+    "id": "UI_MARKER_RARITY_WHITE",
+    "source": "01_componentes\\UI_MARKER_RARITY_WHITE_v1.png",
+    "sha256": "34433559c269e0b8532712166d1160ad9158ae73daed27230a7df6ea97c9520f",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_rarity_white_34433559c269.png"
+  },
+  {
+    "id": "UI_MARKER_STAGE_NODE",
+    "source": "01_componentes\\UI_MARKER_STAGE_NODE_v1.png",
+    "sha256": "8152d2f52ab7ff153c014330f469e5b2ddb8a2d184da228cc2f99839bd689f33",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_stage_node_8152d2f52ab7.png"
+  },
+  {
+    "id": "UI_MARKER_STAR_EMPTY",
+    "source": "01_componentes\\UI_MARKER_STAR_EMPTY_v1.png",
+    "sha256": "4040640efaee48057d573c1fad60093268bfa2122d2fe337b960b02e75f2aca9",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_star_empty_4040640efaee.png"
+  },
+  {
+    "id": "UI_MARKER_STAR_FULL",
+    "source": "01_componentes\\UI_MARKER_STAR_FULL_v1.png",
+    "sha256": "cc9208fe5badadf08d5104f78348a85a334189c86710896b4212097b230f8ac4",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_star_full_cc9208fe5bad.png"
+  },
+  {
+    "id": "UI_MARKER_TARGET_ARROW",
+    "source": "01_componentes\\UI_MARKER_TARGET_ARROW_v1.png",
+    "sha256": "0ceaf81866c3c44a9cd16a01e571437f50d2d9a2a413e25e3157f29f1cf5d113",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_target_arrow_0ceaf81866c3.png"
+  },
+  {
+    "id": "UI_MARKER_TOGGLE_KNOB",
+    "source": "01_componentes\\UI_MARKER_TOGGLE_KNOB_v1.png",
+    "sha256": "fb9cf1afcac530492f9a4775517f87c0df11c254190839cff38eda7a1dfa466d",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_marker_toggle_knob_fb9cf1afcac5.png"
+  },
+  {
+    "id": "UI_PANEL_BANNER_FRAME",
+    "source": "01_componentes\\UI_PANEL_BANNER_FRAME_v1.png",
+    "sha256": "e0ee03d8b6e51b83ae9d3b692f6c744c09a3235275d27bffd4a50e7bc34224eb",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_banner_frame_e0ee03d8b6e5.png"
+  },
+  {
+    "id": "UI_PANEL_FOOTER",
+    "source": "01_componentes\\UI_PANEL_FOOTER_v1.png",
+    "sha256": "3c582cd853121c265d737baabeba3256594b49efde7939361823da8d594844af",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_footer_3c582cd85312.png"
+  },
+  {
+    "id": "UI_PANEL_HP_TRACK",
+    "source": "01_componentes\\UI_PANEL_HP_TRACK_v1.png",
+    "sha256": "57a37e9b84d665b86c1117a684a8917136d300c441286aba2ec2c6227b54147e",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_hp_track_57a37e9b84d6.png"
+  },
+  {
+    "id": "UI_PANEL_MODAL",
+    "source": "01_componentes\\UI_PANEL_MODAL_v1.png",
+    "sha256": "c7e6c07f3205c7dd903eb00d32e094d7171ae8614f1285e4779ffa099fdb011c",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_modal_c7e6c07f3205.png"
+  },
+  {
+    "id": "UI_PANEL_PITY_TRACK",
+    "source": "01_componentes\\UI_PANEL_PITY_TRACK_v1.png",
+    "sha256": "f7f63ae372f32f481f59c77041e5254b6236eb911b1013032967484773f1c17c",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_pity_track_f7f63ae372f3.png"
+  },
+  {
+    "id": "UI_PANEL_PRIMARY",
+    "source": "01_componentes\\UI_PANEL_PRIMARY_v1.png",
+    "sha256": "aec79fa614df7f795ca25ac665202949b35a16a998209957cae0f11c87619641",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_primary_aec79fa614df.png"
+  },
+  {
+    "id": "UI_PANEL_RESOURCE_TRACK",
+    "source": "01_componentes\\UI_PANEL_RESOURCE_TRACK_v1.png",
+    "sha256": "cba13f1e4a79e5b4224162ac42afaead96be149f1b778472322f5a3db19340e2",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_resource_track_cba13f1e4a79.png"
+  },
+  {
+    "id": "UI_PANEL_RESULT",
+    "source": "01_componentes\\UI_PANEL_RESULT_v1.png",
+    "sha256": "1f7fe924f8f9d24883fc8c4cd1f32518f48b89553f2eb39d991fa3117f011f09",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_result_1f7fe924f8f9.png"
+  },
+  {
+    "id": "UI_PANEL_SECONDARY",
+    "source": "01_componentes\\UI_PANEL_SECONDARY_v1.png",
+    "sha256": "ecd7839c482507c6273173611445bdf0b7c30a466259fbc80a6550cf58bf21fb",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_secondary_ecd7839c4825.png"
+  },
+  {
+    "id": "UI_PANEL_TOAST",
+    "source": "01_componentes\\UI_PANEL_TOAST_v1.png",
+    "sha256": "a24dcde72266ae93948bee2ff108061570618b9e7afd724e6ccc2bc07e843321",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_toast_a24dcde72266.png"
+  },
+  {
+    "id": "UI_PANEL_TOOLTIP",
+    "source": "01_componentes\\UI_PANEL_TOOLTIP_v1.png",
+    "sha256": "b83bc8b78015fd4d9e9c0383a121de754e777c107b7ee3a9302492c23c78e05d",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_tooltip_b83bc8b78015.png"
+  },
+  {
+    "id": "UI_PANEL_TOPBAR",
+    "source": "01_componentes\\UI_PANEL_TOPBAR_v1.png",
+    "sha256": "82c35840e26b7763f18981f4f31c69dba187b94ec13be5ea240befff8222de0b",
+    "review": "REVISADO",
+    "note": "Arquivo inspecionado visualmente; uso depende do encaixe e validacao da tela.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/ui_panel_topbar_82c35840e26b.png"
+  },
+  {
+    "id": "NAV_ADVENTURE",
+    "source": "02_icones\\NAV_ADVENTURE_v1.png",
+    "sha256": "a0f36b3967763e37e6a8ed54ff7a9ffd87096072b6630dc1c778feea45f78cf8",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_adventure_a0f36b396776.png"
+  },
+  {
+    "id": "NAV_ARENA",
+    "source": "02_icones\\NAV_ARENA_v1.png",
+    "sha256": "0c4ff247aa65966901934f696e1bd105b9a912326d24f72d3a9f351fbc23e0a6",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_arena_0c4ff247aa65.png"
+  },
+  {
+    "id": "NAV_BACKPACK",
+    "source": "02_icones\\NAV_BACKPACK_v1.png",
+    "sha256": "c17ba7ce99c8bd79f339f0f2281f11665750fcfe43adaae8a6edbbf0d4e161aa",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_backpack_c17ba7ce99c8.png"
+  },
+  {
+    "id": "NAV_CAMPAIGN",
+    "source": "02_icones\\NAV_CAMPAIGN_v1.png",
+    "sha256": "49d91c11a72e669fc5ef327cb998f23aa0d828800093598118f0e0b698a4bfd5",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_campaign_49d91c11a72e.png"
+  },
+  {
+    "id": "NAV_CHAT",
+    "source": "02_icones\\NAV_CHAT_v1.png",
+    "sha256": "bced9adfb7c32f916b71e61f4faa3ed7658c57683cb49ef5bf590bb7ff1b582d",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_chat_bced9adfb7c3.png"
+  },
+  {
+    "id": "NAV_CREW",
+    "source": "02_icones\\NAV_CREW_v1.png",
+    "sha256": "57a287f5b36b975b4ed11ce63c040c42ed75044b6d7929e136bb0343b6707f5a",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_crew_57a287f5b36b.png"
+  },
+  {
+    "id": "NAV_EQUIPMENT",
+    "source": "02_icones\\NAV_EQUIPMENT_v1.png",
+    "sha256": "9873c427cd083703525ead2bf90a3bf681d4799551a824ffec5ff09d48189012",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_equipment_9873c427cd08.png"
+  },
+  {
+    "id": "NAV_FIGHT",
+    "source": "02_icones\\NAV_FIGHT_v1.png",
+    "sha256": "db6be66dbeadfc57bad2646907d9bcd8e97197786b0efed808a7535080f39575",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_fight_db6be66dbead.png"
+  },
+  {
+    "id": "NAV_FORMATION",
+    "source": "02_icones\\NAV_FORMATION_v1.png",
+    "sha256": "f3b4e82c7cf33c45e342feb8f8cf49106441d50a664ef6ec7f619dbd87e66aeb",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_formation_f3b4e82c7cf3.png"
+  },
+  {
+    "id": "NAV_FRIENDS",
+    "source": "02_icones\\NAV_FRIENDS_v1.png",
+    "sha256": "d2cc1440093c7e573e7c8ab31eadb01d9083f570cbb41ee78c80c7b4db8279a5",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_friends_d2cc1440093c.png"
+  },
+  {
+    "id": "NAV_GALLERY",
+    "source": "02_icones\\NAV_GALLERY_v1.png",
+    "sha256": "bda2f1cb9ec72c711088c28684872d96a05798ba6f534a34fe264b46a0c9aed4",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_gallery_bda2f1cb9ec7.png"
+  },
+  {
+    "id": "NAV_GUILD",
+    "source": "02_icones\\NAV_GUILD_v1.png",
+    "sha256": "4a05532721ca934a8efd6b3b01744a79c771d2eeba04c0e2c73b520288d5372e",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_guild_4a05532721ca.png"
+  },
+  {
+    "id": "NAV_HEROES",
+    "source": "02_icones\\NAV_HEROES_v1.png",
+    "sha256": "8b09ecbb738632436a69c3f20876d1bed13fccb1bdb576a5a5080d1720b47996",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_heroes_8b09ecbb7386.png"
+  },
+  {
+    "id": "NAV_MAIL",
+    "source": "02_icones\\NAV_MAIL_v1.png",
+    "sha256": "093fd6df77fd0fa9ceaf7ffcadc330023e47a5deac0fedd5da99a24d91642d8f",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_mail_093fd6df77fd.png"
+  },
+  {
+    "id": "NAV_PROFILE",
+    "source": "02_icones\\NAV_PROFILE_v1.png",
+    "sha256": "c5598fa35c845578dbd03ff24e5f636e9ceb47ed48b3569afbaff6b358b376bd",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_profile_c5598fa35c84.png"
+  },
+  {
+    "id": "NAV_QUESTS",
+    "source": "02_icones\\NAV_QUESTS_v1.png",
+    "sha256": "d68561c337c0a3df1ca0ee1f2ba707d49374dd4adbd5916587be34f89a6a8c89",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_quests_d68561c337c0.png"
+  },
+  {
+    "id": "NAV_RANKING",
+    "source": "02_icones\\NAV_RANKING_v1.png",
+    "sha256": "216049cb4edc0b44c5ecc1a595b4313d0715beaa598dba2d2c6aaf9f33f57d42",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_ranking_216049cb4edc.png"
+  },
+  {
+    "id": "NAV_RECRUIT",
+    "source": "02_icones\\NAV_RECRUIT_v1.png",
+    "sha256": "a3b85fc646c62e234f4db08a45b4f563a3f012153ecba18d67ee4ccede8913f9",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_recruit_a3b85fc646c6.png"
+  },
+  {
+    "id": "NAV_SETTINGS",
+    "source": "02_icones\\NAV_SETTINGS_v1.png",
+    "sha256": "6808fac3c5c92d8003e58a3e9416ff7e74a55cd9c13bb046db33fe5454871b47",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_settings_6808fac3c5c9.png"
+  },
+  {
+    "id": "NAV_SHOP",
+    "source": "02_icones\\NAV_SHOP_v1.png",
+    "sha256": "9b23df69d24d95eb288844b5e08015c0ae02e223e8487ea66c0ea6adf4a46e68",
+    "review": "REVISADO",
+    "note": "Inspecionado visualmente em 05/12/2026: simbolo individual, sem texto, familia branco/azul/amarelo. Aplicacao conforme funcao do botao.",
+    "import_status": "IMPORTADO",
+    "runtime_file": "generated_ui/nav_shop_9b23df69d24d.png"
+  }
+]

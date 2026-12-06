@@ -42,8 +42,13 @@ def main():
     state=scan(source)
     if args.scan_only:
         print(json.dumps(state,ensure_ascii=False,indent=2));return
-    review_path=ROOT/'docs/arte_ia/REVISAO_COMPONENTES_01.json'
-    reviews=json.loads(review_path.read_text(encoding='utf-8'))
+    review_paths=sorted((ROOT/'docs/arte_ia').glob('REVISAO_*.json'))
+    reviews=[];review_ids=set()
+    for review_path in review_paths:
+        for review in json.loads(review_path.read_text(encoding='utf-8')):
+            if review['id'] in review_ids:
+                raise ValueError('Revisao duplicada: '+review['id'])
+            review_ids.add(review['id']);reviews.append(review)
     queue=source.parent/'05_FILA_PORTATIL.jsonl'
     jobs={j['id']:j for j in (json.loads(line) for line in queue.read_text(encoding='utf-8').splitlines())}
     ready={r['file'] for r in state if r['status']=='PRONTO_PARA_REVISAO'}
@@ -100,7 +105,7 @@ def main():
     content+='    },\n}\n'
     temp.write_text(content,encoding='utf-8')
     os.replace(temp,path)
-    (ROOT/'docs/arte_ia/COMPONENTES_IMPORTADOS_01.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'docs/arte_ia/ARQUIVOS_IMPORTADOS.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'imported':len(entries),'reviewed_records':len(reviews),'outputs_seen':len(state),'revision':revision[:12]},ensure_ascii=False))
 
 if __name__=='__main__':main()
