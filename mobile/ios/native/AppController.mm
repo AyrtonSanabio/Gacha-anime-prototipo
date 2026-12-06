@@ -27,6 +27,7 @@ std::string GachaBundlePath() { return std::string(NSBundle.mainBundle.resourceP
 @property(nonatomic,strong) UILabel *status;
 @property(nonatomic,strong) UIButton *importButton;
 @property(nonatomic,assign) BOOL gameStarted;
+- (void)showStartupFailure:(NSString *)message;
 @end
 
 @implementation AppController {
@@ -38,6 +39,7 @@ std::string GachaBundlePath() { return std::string(NSBundle.mainBundle.resourceP
 }
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
+    GachaBootLog("Aplicativo: abertura");
     _game.reset(new AppDelegate());
     self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
     GameController *controller = [GameController new];
@@ -106,16 +108,46 @@ std::string GachaBundlePath() { return std::string(NSBundle.mainBundle.resourceP
 - (void)startGame {
     if (self.gameStarted) return;
     self.gameStarted = YES;
+    GachaBootLog("Aplicativo: preparando contexto grafico");
     cocos2d::Application::getInstance()->initGLContextAttrs();
     cocos2d::GLViewImpl::convertAttrs();
     GameController *controller = [GameController new]; controller.view.backgroundColor = UIColor.blackColor;
     self.window.rootViewController = controller; [self.window layoutIfNeeded]; [controller.view layoutIfNeeded];
     CGRect frame = UIEdgeInsetsInsetRect(controller.view.bounds,controller.view.safeAreaInsets);
+    if (frame.size.width <= 0 || frame.size.height <= 0) {
+        GachaReportStartupFailure("A area de desenho do jogo ficou sem tamanho.");
+        return;
+    }
     CCEAGLView *view = [CCEAGLView viewWithFrame:frame pixelFormat:(__bridge NSString *)cocos2d::GLViewImpl::_pixelFormat
         depthFormat:cocos2d::GLViewImpl::_depthFormat preserveBackbuffer:NO sharegroup:nil multiSampling:NO numberOfSamples:0];
+    if (!view) {
+        GachaReportStartupFailure("Nao foi possivel criar o contexto grafico do jogo.");
+        return;
+    }
     view.multipleTouchEnabled = YES; controller.glView = view; [controller.view addSubview:view];
     cocos2d::Director::getInstance()->setOpenGLView(cocos2d::GLViewImpl::createWithEAGLView((__bridge void *)view));
     cocos2d::Application::getInstance()->run();
+}
+
+- (void)showStartupFailure:(NSString *)message {
+    self.gameStarted = NO;
+    UIViewController *controller = [GameController new];
+    controller.view.backgroundColor = [UIColor colorWithRed:.08 green:.10 blue:.15 alpha:1];
+    UITextView *report = [UITextView new];
+    report.backgroundColor = UIColor.clearColor;
+    report.textColor = UIColor.whiteColor;
+    report.font = [UIFont systemFontOfSize:17];
+    report.editable = NO;
+    report.text = [@"Nao foi possivel iniciar o jogo.\n\n" stringByAppendingString:message];
+    report.translatesAutoresizingMaskIntoConstraints = NO;
+    [controller.view addSubview:report];
+    [NSLayoutConstraint activateConstraints:@[
+        [report.topAnchor constraintEqualToAnchor:controller.view.safeAreaLayoutGuide.topAnchor constant:20],
+        [report.bottomAnchor constraintEqualToAnchor:controller.view.safeAreaLayoutGuide.bottomAnchor constant:-20],
+        [report.leadingAnchor constraintEqualToAnchor:controller.view.safeAreaLayoutGuide.leadingAnchor constant:20],
+        [report.trailingAnchor constraintEqualToAnchor:controller.view.safeAreaLayoutGuide.trailingAnchor constant:-20]
+    ]];
+    self.window.rootViewController = controller;
 }
 
 - (void)applicationDidEnterBackground:(UIApplication *)application {
@@ -125,3 +157,12 @@ std::string GachaBundlePath() { return std::string(NSBundle.mainBundle.resourceP
     if (self.gameStarted) cocos2d::Application::getInstance()->applicationWillEnterForeground();
 }
 @end
+
+void GachaReportStartupFailure(const std::string& message) {
+    GachaBootLog("Falha de inicializacao: " + message);
+    NSString *text = [[NSString alloc] initWithBytes:message.data() length:message.size() encoding:NSUTF8StringEncoding];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        AppController *delegate = (AppController *)UIApplication.sharedApplication.delegate;
+        [delegate showStartupFailure:text ?: @"Erro de inicializacao sem descricao."];
+    });
+}

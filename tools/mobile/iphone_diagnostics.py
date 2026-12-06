@@ -196,7 +196,8 @@ def main():
                    'Domain': 'com.apple.security.mac.amfi', 'Key': 'DeveloperModeStatus'})
         print('Modo Desenvolvedor:', mode.get('Value', mode.get('Error')))
         afc = device.documents()
-        for name in ('Documents/gacha_boot.txt', 'gacha_boot.txt',
+        for name in ('Documents/gacha_native_boot.txt',
+                     'Documents/gacha_boot.txt', 'gacha_boot.txt',
                      'Documents/gacha_log.txt', 'gacha_log.txt',
                      'Documents/res/gacha-resources.json', 'res/gacha-resources.json'):
             try:

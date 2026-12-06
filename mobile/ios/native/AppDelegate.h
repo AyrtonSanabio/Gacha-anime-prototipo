@@ -13,3 +13,5 @@ public:
 
 std::string GachaDocumentsPath();
 std::string GachaBundlePath();
+void GachaBootLog(const std::string& message);
+void GachaReportStartupFailure(const std::string& message);
