@@ -55,9 +55,15 @@ bool AppDelegate::applicationDidFinishLaunching() {
     auto state = stack->getLuaState();
     lua_module_register(state);
     GachaBootLog("Motor: modulos Lua registrados");
-    const auto entry = files->fullPathForFilename("src/main.lua");
+    // A entrada deve pertencer a este instalador. Um main.lua temporario em
+    // Documents/src, usado no diagnostico USB, nao pode ocultar uma atualizacao.
+    const auto entry = files->fullPathForFilename(GachaBundlePath() + "src/main.lua");
+    if (entry.empty()) {
+        GachaReportStartupFailure("O aplicativo nao encontrou src/main.lua no instalador.");
+        return false;
+    }
     const auto source = files->getStringFromFile(entry);
-    if (entry.empty() || source.empty()) {
+    if (source.empty()) {
         GachaBootLog("ERRO: entrada Lua ausente ou vazia");
         GachaReportStartupFailure("O aplicativo nao encontrou src/main.lua.");
         return false;

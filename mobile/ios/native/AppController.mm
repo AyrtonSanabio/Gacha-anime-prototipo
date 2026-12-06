@@ -39,7 +39,10 @@ std::string GachaBundlePath() { return std::string(NSBundle.mainBundle.resourceP
 }
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
-    GachaBootLog("Aplicativo: abertura");
+    NSDictionary *info = NSBundle.mainBundle.infoDictionary;
+    NSString *build = [NSString stringWithFormat:@"Aplicativo: abertura; versao %@; build %@",
+        info[@"CFBundleShortVersionString"], info[@"CFBundleVersion"]];
+    GachaBootLog(build.UTF8String);
     _game.reset(new AppDelegate());
     self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
     GameController *controller = [GameController new];
