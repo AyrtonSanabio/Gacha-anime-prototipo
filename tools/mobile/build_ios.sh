@@ -64,6 +64,6 @@ if [[ "$MODE" != --engine-only ]]; then
   python3 tools/mobile/prepare_app.py --engine "$ENGINE" --output "$OUTPUT"
   build_target "$OUTPUT/app-project/GachaTeste.xcodeproj" "GachaTeste" "$OUTPUT/app-build.log"
   APP="$OUTPUT/build/Release-iphoneos/GachaTeste.app"
-  xcrun lipo -verify_arch arm64 "$APP/GachaTeste"
+  xcrun lipo "$APP/GachaTeste" -verify_arch arm64
   python3 tools/mobile/artifact.py pack --app "$APP" --output "$OUTPUT/encrypted"
 fi

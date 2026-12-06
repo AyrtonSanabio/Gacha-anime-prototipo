@@ -8,6 +8,7 @@ import plistlib
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -18,9 +19,18 @@ CERTIFICATE = ROOT / 'mobile/ios/artifact-recipient.pem'
 
 
 def openssl():
-    configured = os.environ.get('GACHA_OPENSSL') or shutil.which('openssl')
+    configured = os.environ.get('GACHA_OPENSSL')
     if configured:
         return configured
+    # O LibreSSL incluido no macOS nao oferece todos os comandos CMS.
+    # O runner fornece OpenSSL 3 pelo Homebrew, sem instalacao adicional.
+    if sys.platform == 'darwin' and (brew := shutil.which('brew')):
+        prefix = subprocess.run([brew, '--prefix', 'openssl@3'], capture_output=True, text=True)
+        candidate = Path(prefix.stdout.strip()) / 'bin/openssl'
+        if prefix.returncode == 0 and candidate.is_file():
+            return str(candidate)
+    if installed := shutil.which('openssl'):
+        return installed
     git_openssl = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'Git/usr/bin/openssl.exe'
     if git_openssl.is_file():
         return str(git_openssl)
