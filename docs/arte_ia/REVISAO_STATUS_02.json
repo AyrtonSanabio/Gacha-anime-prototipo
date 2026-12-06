@@ -392,11 +392,25 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
   },
   {
+    "id": "STATUS_PACIFIED",
+    "source": "02_icones\\STATUS_PACIFIED_v1.png",
+    "sha256": "2bd8efa74d3776679857f1e1aef465a0e3dda203f2340ec6cc0c6576a5c09a44",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Simbolo individual limpo; comportamento e contagem preservados no jogo."
+  },
+  {
     "id": "STATUS_PARASITE",
     "source": "02_icones\\STATUS_PARASITE_v1.png",
     "sha256": "9881cb3e8ce706eed1ba0da2c0be916b3ce5f8998f778616dd75402232a3c80a",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_PARASOL",
+    "source": "02_icones\\STATUS_PARASOL_v1.png",
+    "sha256": "7d3e4e0dfd67920cb09405b3b9382959146e29f7b02c0168c250b90d4e507545",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Simbolo individual limpo; comportamento e contagem preservados no jogo."
   },
   {
     "id": "STATUS_PHASED",
@@ -413,11 +427,32 @@
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
   },
   {
+    "id": "STATUS_POISON",
+    "source": "02_icones\\STATUS_POISON_v1.png",
+    "sha256": "e7bff310c31b7d911409b6bbc620fd17c4c39a659a0d031e0e6b7c782e1e517a",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Simbolo individual limpo; comportamento e contagem preservados no jogo."
+  },
+  {
+    "id": "STATUS_RAGE",
+    "source": "02_icones\\STATUS_RAGE_v1.png",
+    "sha256": "fa02b39e725c5610d792d71b68b8c53a311b4d6f90560b3423534295af7ac2dc",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Simbolo individual limpo; comportamento e contagem preservados no jogo."
+  },
+  {
     "id": "STATUS_SHADOWS",
     "source": "02_icones\\STATUS_SHADOWS_v1.png",
     "sha256": "f71f240b61fec3fb8242a4bb5fda58a3db9260249686a135d08c0ade3fed6a33",
     "review": "REVISADO",
     "note": "Inspecionado integralmente em 05/12/2026. Emblema individual legivel; manter siglas e contadores do jogo."
+  },
+  {
+    "id": "STATUS_SHIELD",
+    "source": "02_icones\\STATUS_SHIELD_v1.png",
+    "sha256": "1c9eaa8bf7afc86ff3bdde184796ebfa2604175e9f4c131ca22b142f4a27546e",
+    "review": "REVISADO",
+    "note": "Inspecionado integralmente em 05/12/2026. Simbolo individual limpo; comportamento e contagem preservados no jogo."
   },
   {
     "id": "STATUS_SHIELDDOWN",
