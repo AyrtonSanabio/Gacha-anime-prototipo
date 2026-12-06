@@ -151,3 +151,31 @@ da assinatura. Nenhuma credencial Apple e pedida por estes scripts.
 Referencias: [instalacao Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows),
 [renovacao pessoal](https://faq.altstore.io/altstore-classic/your-altstore),
 [runner publico](https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+## Diagnostico da tela preta - 06/12/2026
+
+A auditoria de recursos esta em IOS_AUDITORIA_RECURSOS_2026-12-06.md. Os 4.217
+arquivos do pacote correspondem ao acervo atual; 190 PNGs foram lidos do proprio
+iPhone e conferidos por SHA256. Isso nao confirma a renderizacao do jogo.
+
+Foram corrigidas duas formas de ocultar falhas de inicializacao: main.lua agora
+protege tambem config/framework/fontes e propaga o erro ao bootstrap nativo;
+MyApp deixa de retornar silenciosamente quando a propria MainScene falha.
+Runtimes antigos tentam mostrar uma cena de erro, e o atual mostra erro nativo.
+Quatro testes de boot passaram, incluindo falhas injetadas antes do framework
+e na primeira cena. A validacao geral passou: 348 Lua e 87 grupos de logica.
+Esses testes nao substituem a abertura real no iPhone.
+
+O build 2, versao 0.1.1, carrega main.lua do proprio instalador para que a entrada
+temporaria em Documents/src nao esconda atualizacoes. Essa entrada temporaria
+continua no aparelho ate poder ser removida com seguranca pelo diagnostico USB.
+Nao apagar Documents/res nem os saves. Compilacao solicitada no run 47661397852.
+
+O depurador pymobiledevice3 11.70.0 esta em A:\Tools\ios-debug, com ambiente,
+cache e temporarios no A:. O wrapper pmd3.py direciona o estado para essa pasta.
+tools/mobile/launch_ios_debug.py usa somente o bundle do Gacha instalado, permite
+tunel em userspace e reabre o app capturando a saida; nao pede credenciais Apple.
+Nenhum DDI foi montado nem o app relancado por essa ferramenta: o iPhone deixou
+de aparecer no usbmux e depois no PnP do Windows. O servico Apple esta ativo.
+A causa original da falha e a correcao visual continuam pendentes do aparelho
+reconectado e desbloqueado; nao afirmar que o jogo ja foi consertado no telefone.
