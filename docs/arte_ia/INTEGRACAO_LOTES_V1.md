@@ -58,3 +58,12 @@ entram na proxima abertura; nao ha recarga automatica nem abertura repetitiva
 de janelas. Em 05/12, uma captura da instancia solicitada foi conferida em
 `_test_output/componentes_01/RosterScene.png` (1136x640), antes dos novos aliases
 de navegacao. A validacao de logica nao equivale a aceite visual de todas as telas.
+
+A pedido do usuario, a unica instancia foi atualizada apos as integracoes e
+permaneceu aberta na Colecao. A captura atual
+`_test_output/componentes_01/RosterScene_atual.png` (1136x640) foi conferida: barra
+superior, voltar, molduras, nomes, estrelas e filtros aparecem sem erro de Lua.
+Os demais menus ainda exigem conferencia visual individual; nao foi aberta uma
+bateria de cenas. Neste ponto, 84 arquivos dos lotes estao importados e cinco
+retidos por defeitos visuais (quatro TAB e CLASS_HP). Arquivos que chegaram depois
+da revisao continuam aguardando inspecao e nao entram automaticamente.
