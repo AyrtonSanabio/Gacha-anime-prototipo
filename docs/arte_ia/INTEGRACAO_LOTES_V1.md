@@ -101,3 +101,9 @@ banners. Icones continuam exigindo alfa. Arquivos recentes ou sem IEND completo
 nao entram no catalogo. A copia usa o conteudo cujo hash foi revisado, gravacao
 atomica e recuperacao de copia local danificada. Quatro testes Python verificam
 formato opaco, alfa obrigatorio, dimensoes e PNG incompleto.
+
+O lote 02 terminou com os 150 PNGs inspecionados, 148 importados e dois retidos
+(vida e fortaleza). Somados aos componentes, sao 186 arquivos importados e seis
+retidos. Ataque, defesa fisica, defesa magica e critico tambem aparecem nas
+linhas de atributos da ficha, ao lado dos nomes e valores originais. HP continua
+identificado por texto enquanto sua arte aguarda correcao.

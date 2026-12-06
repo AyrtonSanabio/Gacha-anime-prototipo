@@ -288,12 +288,13 @@ function CharacterDetailScene:onCreate()
     sectionHeader(self, panelX + 12, display.top - H * 0.245,
         panelW - 24, "ATRIBUTOS")
     local statRows = {}
+    local statIconsActive=GeneratedArt.get("CLASS_ATK")~=nil
     local STAT_DEFS = {
-        { cap = "HP",   get = function(st) return math.floor(st.hp) end },
-        { cap = "ATK",  get = function(st) return math.floor(st.atk) end },
-        { cap = "DEF-F", get = function(st) return math.floor(st.defPhysical) end },
-        { cap = "DEF-M", get = function(st) return math.floor(st.defMagical) end },
-        { cap = "CRIT", get = function(st) return string.format("%.0f%%", st.critRate * 100) end },
+        { cap = "HP", art="CLASS_HP", get = function(st) return math.floor(st.hp) end },
+        { cap = "ATK", art="CLASS_ATK", get = function(st) return math.floor(st.atk) end },
+        { cap = "DEF-F", art="CLASS_DEF_PHYSICAL", get = function(st) return math.floor(st.defPhysical) end },
+        { cap = "DEF-M", art="CLASS_DEF_MAGICAL", get = function(st) return math.floor(st.defMagical) end },
+        { cap = "CRIT", art="CLASS_CRITICAL", get = function(st) return string.format("%.0f%%", st.critRate * 100) end },
     }
     for i, sdef in ipairs(STAT_DEFS) do
         local y = display.top - H * 0.295 - (i - 1) * H * 0.040
@@ -302,7 +303,11 @@ function CharacterDetailScene:onCreate()
                 or cc.c4b(248, 246, 237, 224), 2)
         rect(self, panelX + 16, y - 11, 4, 22,
             cc.c4b(35, 35, 35, 220), 3)
-        ui.label(self, sdef.cap, panelX + 28, y, 11, ui.HIFI_DARK,
+        local statIcon=statIconsActive and GeneratedArt.fittedSprite(sdef.art,16,16)
+        if statIcon then
+            statIcon:setPosition(panelX+32,y);self:addChild(statIcon,4)
+        end
+        ui.label(self, sdef.cap, panelX + (statIconsActive and 48 or 28), y, 11, ui.HIFI_DARK,
             "left"):setLocalZOrder(4)
         statRows[i] = ui.label(self, "", panelX + panelW - 26, y, 12,
             ui.HIFI_BLACK, "right")
